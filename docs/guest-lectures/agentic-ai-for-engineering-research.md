@@ -11,15 +11,15 @@ generated:
   at: "2026-11-27T00:00:00Z"
 sources:
   - id: lecture-html
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/guest-lectures/agentic-ai-for-engineering-research.html"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/guest-lectures/agentic-ai-for-engineering-research.html"
     title: "Agentic AI for Engineering Research: Agents, Watermarks and Research Integrity (interactive HTML slides)"
     author: "Tyson L. Swetnam"
   - id: agentic-ai-loops
-    resource: "https://tyson-swetnam.github.io/AI-Automation-and-Agents/guest-lectures/agentic-ai-loops/"
+    resource: "https://unm-cs.github.io/aiaa-s27/guest-lectures/agentic-ai-loops/"
     title: "Guest Lecture: Agentic AI Loops (this site)"
     author: "Tyson L. Swetnam"
   - id: say-what-you-mean
-    resource: "https://tyson-swetnam.github.io/AI-Automation-and-Agents/guest-lectures/say-what-you-mean/"
+    resource: "https://unm-cs.github.io/aiaa-s27/guest-lectures/say-what-you-mean/"
     title: "Guest Lecture: Say What You Mean (this site; shares the slide viewer and branding)"
     author: "Tyson L. Swetnam"
   - id: mesa

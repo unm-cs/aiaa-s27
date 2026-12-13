@@ -1,6 +1,6 @@
 ---
 title: 'Module 2 Overview: Agent Reasoning Architectures and Tool Integration'
-description: 'Overview of Module 2 (8 hours): agent reasoning paradigms (Chain-of-Thought, ReAct, Tree of Thoughts, LATS), LangChain tool integration, prompt design, reasoning-trace evaluation, chapter checklist, and grade weights.'
+description: 'Overview of Module 2: agent reasoning paradigms (Chain-of-Thought, ReAct, Tree of Thoughts, LATS), LangChain tool integration, prompt design, reasoning-trace evaluation, the chapter checklist, and what is homework and what is practice in CS 491 / CS 591.'
 type: Overview
 tags:
 - module-2
@@ -12,7 +12,6 @@ tags:
 - tool-use
 - prompt-engineering
 module: 2
-time_estimate: 8 hours
 status: stable
 stale_after: '2027-09-01T00:00:00Z'
 generated:
@@ -27,8 +26,6 @@ sources:
 wiki_page: Module-2:-Overview
 ---
 # Module 2 Overview: Agent Reasoning Architectures and Tool Integration
-
-**Time:** 8 hours
 
 ## Introduction
 
@@ -73,12 +70,13 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 | **Project** | Hands-On Project | 2.0 hrs | LO 3, 4 | Add your own tool |
 | **Discussion** | Project Proposal and Peer Review | 1.0 hr | LO 5 | Discussion Post + 2 Peer Feedback |
 
-## Grade Weight Summary
+## Homework and practice in CS 491 and CS 591
 
-!!! info "Grade weight summary"
+- **Homework:** the guided lab (a multi-tool LangChain agent) and the hands-on project (Add your own tool). The hands-on project is this module's main homework. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date.
+- **Module quiz:** the graded Module 2 quiz is in Canvas. The chapter quizzes on this site are ungraded practice for self-study.
+- **Discussion post and peer reply:** see Canvas for the assignment and its due date. The checklist calls this post a project proposal. It is this module's discussion post, which you write on your own. It is not the group midterm project or the group final project.
+- An item on this site that has no Canvas assignment is practice.
 
-    Chapter Quizzes (Units 1–5): 100% of module grade — 20% each
+The syllabus of record is in Canvas, and Canvas governs. [How this course works](../../start-here/how-this-course-works.md) explains how homework is turned in.
 
-    Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners
-
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview){target=_blank} (wiki page last changed 2026-08-06). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-2/overview.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview){target=_blank} (wiki page last changed 2026-08-06). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-2/overview.md){target=_blank}.</p>

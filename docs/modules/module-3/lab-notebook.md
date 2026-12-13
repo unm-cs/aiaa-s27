@@ -19,7 +19,7 @@ generated:
   at: "2026-09-08T00:00:00Z"
 sources:
   - id: notebook
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module3/Module-3-Lab.ipynb"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module3/Module-3-Lab.ipynb"
     title: "Module-3-Lab.ipynb"
     author: "team:ua-ai2s"
     last_modified: "2026-09-02T10:27:43-07:00"
@@ -27,10 +27,10 @@ sources:
 
 # Module 3 Lab: Building a RAG Pipeline with LangChain + Chroma
 
-[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module3/Module-3-Lab.ipynb){ target=_blank }
+[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/unm-cs/aiaa-s27/blob/main/docs/materials/module3/Module-3-Lab.ipynb){ target=_blank }
 
 [:material-download: Download the notebook (.ipynb)](../../materials/module3/Module-3-Lab.ipynb){ .md-button }
-[:fontawesome-brands-github: View on GitHub](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module3/Module-3-Lab.ipynb){ .md-button target=_blank }
+[:fontawesome-brands-github: View on GitHub](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module3/Module-3-Lab.ipynb){ .md-button target=_blank }
 
 !!! warning "API keys"
 
@@ -58,7 +58,7 @@ sources:
 | B | Runs 1–4 | Controlled experiment: change one retrieval setting at a time, score ten evaluation questions | ~75 min |
 | B | Log + RAGAS | Write up the experiment, then interpret four RAGAS scores for a non-technical reader | ~30 min |
 
-The step times are for the work itself. Allow extra for setup, reading output, and writing your answers. On the free path, allow more for Part B — its introduction explains why.
+The step times are for the work itself. Allow extra for setup, reading output, and writing your answers. On the local path, allow more for Part B — its introduction explains why.
 
 #### How to work through this notebook
 
@@ -72,10 +72,10 @@ This notebook runs on **LangChain 1.4.0**. The install cell pins that version an
 
 Run the next cell once. It pins `langchain==1.4.0` and installs the integration packages this lab needs. On Colab this takes 2–4 minutes.
 
-Pick your path before running:
+Pick your path before running. Model access for the labs is announced in Canvas.
 
-- **Paid path** — OpenAI embeddings + OpenAI chat model. Fastest, needs an API key.
-- **Free path** — local `sentence-transformers/all-MiniLM-L6-v2` embeddings. No key, no cost, first run downloads ~90 MB.
+- **Hosted path** — OpenAI embeddings + OpenAI chat model. Fastest, needs an API key.
+- **Local path** — local `sentence-transformers/all-MiniLM-L6-v2` embeddings. No key, first run downloads ~90 MB.
 
 The install cell covers both; you choose which one is active in the Configuration cell below.
 
@@ -89,10 +89,10 @@ The install cell covers both; you choose which one is active in the Configuratio
     "chromadb" \
     "pypdf"
 
-# Paid path (OpenAI embeddings + chat model)
+# Hosted path (OpenAI embeddings + chat model)
 %pip install -q "langchain-openai"
 
-# Free path (local sentence-transformers embeddings)
+# Local path (local sentence-transformers embeddings)
 %pip install -q "langchain-huggingface" "sentence-transformers" "accelerate"
 
 print("Install step finished.")
@@ -128,7 +128,7 @@ assert version("langchain").startswith("1."), "This lab requires LangChain 1.4.0
 Set your options here. Everything downstream reads these variables, so this is the only cell you need to edit for path/model choices.
 
 - `EMBEDDING_PATH` — `"openai"` or `"local"`
-- `LLM_PROVIDER` — `"openai"`, `"local"`, `"ollama"`, or `"none"`. `"local"` downloads a small model that runs on the Colab CPU, so the free path can still generate answers. Use `"none"` only if you have no model access at all: retrieval still runs and Steps A1–A2 and A4's retrieval comparison still work, but the generated answers in A3 are stubs and you will not be able to observe the faithfulness behavior the lab asks about.
+- `LLM_PROVIDER` — `"openai"`, `"local"`, `"ollama"`, or `"none"`. `"local"` downloads a small model that runs on the Colab CPU, so the local path can still generate answers. Use `"none"` only if you have no model access at all: retrieval still runs and Steps A1–A2 and A4's retrieval comparison still work, but the generated answers in A3 are stubs and you will not be able to observe the faithfulness behavior the lab asks about.
 - `CORPUS_1` / `CORPUS_2` — where the two lab PDFs are saved. The cell after the API key cell downloads them if they are not already there, so there is nothing to upload.
 
 ```python
@@ -140,7 +140,7 @@ LLM_PROVIDER   = "openai"        # "openai" | "local" | "ollama" | "none"
 OPENAI_EMBED_MODEL = "text-embedding-3-small"
 OPENAI_CHAT_MODEL  = "gpt-4o-mini"
 LOCAL_EMBED_MODEL  = "sentence-transformers/all-MiniLM-L6-v2"
-LOCAL_CHAT_MODEL   = "Qwen/Qwen2.5-0.5B-Instruct"   # free-path generator
+LOCAL_CHAT_MODEL   = "Qwen/Qwen2.5-0.5B-Instruct"   # local-path generator
 OLLAMA_CHAT_MODEL  = "llama3.1"
 
 CORPUS_1 = "NIST.AI.100-1.pdf"   # AI RMF 1.0 - Steps A1-A3 and Part B
@@ -185,7 +185,7 @@ else:
 # edition of either document would shift those page numbers.
 import hashlib, os, urllib.request
 
-COURSE_MATERIALS = "https://tyson-swetnam.github.io/AI-Automation-and-Agents/materials/module3"
+COURSE_MATERIALS = "https://unm-cs.github.io/aiaa-s27/materials/module3"
 CORPUS_FILES = {
     CORPUS_1: ("https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
                "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1"),
@@ -432,7 +432,7 @@ A retrieval QA chain is four steps wired together:
 
 You build it explicitly below instead of calling one prebuilt helper. That costs about six extra lines and buys you an inspectable value at every stage, which is precisely what this step's diagnostic work needs. The chain returns two keys: `result` (the generated answer) and `source_documents` (the chunks the retriever actually supplied). Record both — a good answer built on bad retrieval is still a pipeline failure, and you can only see that by reading the sources.
 
-> **Free path note.** With `LLM_PROVIDER = "local"` the generator is a small model and will give short or hedged answers. Do not read a thin answer as a retrieval failure. Judge the retrieval on the source chunks, and judge the answer against what those chunks actually contain.
+> **Local path note.** With `LLM_PROVIDER = "local"` the generator is a small model and will give short or hedged answers. Do not read a thin answer as a retrieval failure. Judge the retrieval on the source chunks, and judge the answer against what those chunks actually contain.
 
 ```python
 # Chat model. init_chat_model is the unified entry point - "provider:model" or model_provider=.
@@ -444,7 +444,7 @@ if LLM_PROVIDER == "openai":
     llm = init_chat_model(f"openai:{OPENAI_CHAT_MODEL}", temperature=0)
     print(f"Chat model: openai:{OPENAI_CHAT_MODEL}")
 elif LLM_PROVIDER == "local":
-    # Free path: a small instruction-tuned model pulled from Hugging Face. No account or
+    # Local path: a small instruction-tuned model pulled from Hugging Face. No account or
     # token needed - this model is public. Uses the GPU if the runtime has one, else CPU.
     # First run downloads ~1 GB. It is deliberately small, so expect short, plain answers.
     from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
@@ -708,7 +708,7 @@ Run 2 changes chunk size and holds the retriever fixed; Run 3 changes the retrie
 
 Only an answer the retrieved chunks support can earn a 4. An answer that is accurate but unsupported by its chunks is the faithfulness failure you flagged in Step A3, so score it as hallucinated. With `LLM_PROVIDER = "none"` there are no answers to score: score whether the retrieved chunks contain the reference answer instead, on the same scale, and say so in your log.
 
-**Time on the free path.** The two-hour budget assumes the paid path. With `LLM_PROVIDER = "local"`, Part B generates about 40 answers on a small CPU model — ten questions in each of Runs 1–3, and five twice in Run 4 — and that waiting is the slowest part of the lab. Do Runs 1–3 first, and Run 4 only if you have time.
+**Time on the local path.** The two-hour budget assumes the hosted path. With `LLM_PROVIDER = "local"`, Part B generates about 40 answers on a small CPU model — ten questions in each of Runs 1–3, and five twice in Run 4 — and that waiting is the slowest part of the lab. Do Runs 1–3 first, and Run 4 only if you have time.
 
 ```python
 # The evaluation set: ten questions about the AI RMF, each with a reference answer taken from the
@@ -971,6 +971,6 @@ For each metric, write **one sentence** saying what this particular score means 
 - [ ] Retrieval check run, and whether it agrees with your conclusion noted
 - [ ] RAGAS table: four plain-language sentences, plus both questions under it answered
 
-Save the notebook as `Module3_Lab_[YourName].ipynb` and add it to your GitHub portfolio.
+Save the notebook as `Module3_Lab_[YourName].ipynb`, commit it to your course GitHub repository, and turn it in through its Canvas assignment.
 
-<p class="course-provenance" markdown>Rendered by nbconvert from the notebook [Module-3-Lab.ipynb](../../materials/module3/Module-3-Lab.ipynb) (`docs/materials/module3/Module-3-Lab.ipynb` in the [course repository](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module3/Module-3-Lab.ipynb){target=_blank}); outputs cleared. Spotted a problem? Fix the notebook, not this page.</p>
+<p class="course-provenance" markdown>Rendered by nbconvert from the notebook [Module-3-Lab.ipynb](../../materials/module3/Module-3-Lab.ipynb) (`docs/materials/module3/Module-3-Lab.ipynb` in the [course repository](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module3/Module-3-Lab.ipynb){target=_blank}); outputs cleared. Spotted a problem? Fix the notebook, not this page.</p>

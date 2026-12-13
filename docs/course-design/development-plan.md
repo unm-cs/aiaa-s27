@@ -21,6 +21,10 @@ wiki_page: Development-Plan
 ---
 # Course Development Plan
 
+!!! info "Design of the original course"
+
+    This page documents the design of the original course, developed at the University of Arizona and at the Center for Advanced Research Computing (CARC) at the University of New Mexico. It is kept as a record of how the course material was designed. The requirements for CS 491 and CS 591 are in Canvas.
+
 *The course team tracks development milestones in a shared spreadsheet (an institutional login may be required).*
 
 !!! note "Draft"
@@ -29,4 +33,4 @@ wiki_page: Development-Plan
 
 [Course Development Plan: Milestones](https://docs.google.com/spreadsheets/d/1CLGBxgTmmN-7wBuU1NBKe1ldebV8frxvghbz6R0oYrw/edit?usp=sharing){target=_blank}
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Development-Plan){target=_blank} (wiki page last changed 2026-04-30). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/course-design/development-plan.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Development-Plan){target=_blank} (wiki page last changed 2026-04-30). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/course-design/development-plan.md){target=_blank}.</p>

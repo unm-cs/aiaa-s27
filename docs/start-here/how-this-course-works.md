@@ -1,87 +1,236 @@
 ---
 title: "How this course works"
-description: "The fixed learner path inside every module, the eight-hour time budget, how assessments are weighted, the Workflow Audit you return to in every module, and the tools and free-tier path."
+description: "How CS 491 / CS 591 runs in Spring 2027: fifteen weeks and five modules, two meetings a week, homework turned in on GitHub and in Canvas, the two group projects, what the quizzes on this site are for, and how each module's pages are laid out."
 type: Guide
-tags: [course, student-facing, learner-path, time-budget, assessment, workflow-audit, free-tier]
+tags: [course, student-facing, schedule, homework, projects, groups, canvas, github, workflow-audit]
 time_estimate: "10 minutes"
 status: stable
 generated:
-  by: "claude/fable-5-1"
-  at: "2026-09-09T00:00:00Z"
+  by: "claude/fable-5-2"
+  at: "2026-12-13T00:00:00Z"
 sources:
+  - id: canvas-syllabus
+    resource: "https://canvas.unm.edu/courses/78449"
+    title: "CS 491 / CS 591 AI Automation and Agents, Spring 2027: the syllabus of record in UNM Canvas (not public; UNM sign-in required; the CS 591 course is canvas.unm.edu/courses/78448)"
+    author: "Tyson Swetnam"
   - id: wiki-home
     resource: "https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki"
-    title: "AI Automation and Agents v2 wiki: Home"
+    title: "AI Automation and Agents v2 wiki: Home (module page set)"
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
     last_modified: "2026-08-28T19:24:31-07:00"
   - id: wiki-m1-overview
     resource: "https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Overview"
-    title: "AI Automation and Agents v2 wiki: Module-1:-Overview (grade weight summary, diagnostic self-survey)"
+    title: "AI Automation and Agents v2 wiki: Module-1:-Overview (Workflow Audit, diagnostic self-survey)"
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
     last_modified: "2026-07-22T16:32:11-07:00"
   - id: wiki-m2-overview
     resource: "https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview"
-    title: "AI Automation and Agents v2 wiki: Module-2:-Overview (module checklist, grade weight summary)"
+    title: "AI Automation and Agents v2 wiki: Module-2:-Overview (module checklist)"
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
-  - id: wiki-learning-design
-    resource: "https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Formal-Learning-Design-Information"
-    title: "AI Automation and Agents v2 wiki: Formal-Learning-Design-Information (standard activity structure, Bloom's spiral)"
-    author: "Carlos Lizárraga-Celaya; Michelle Yung"
-    last_modified: "2026-07-14T15:32:06-07:00"
-  - id: syllabus-v2
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/assets/files/AI_Automation_Agents_Syllabus_v2.pdf"
-    title: "AI Automation & Agents — Course Syllabus v2.0 (revised April 2026)"
-    author: "University of Arizona Online; Arizona Institute for Artificial Intelligence (AI2S)"
 ---
 
 # How this course works
 
-*AI Automation and Agents* is five self-paced modules of about eight hours each
-(40 hours in total), offered by the Center for Advanced Research Computing as
-non-credit professional development with optional instructor-led cohort
-sessions. Every module has the same shape, so once you have worked
-through Module 1 you know how the other four will go. This page explains that
-shape, how your time is budgeted, what is graded, and which tools you will need.
+*AI Automation and Agents* (CS 491 and CS 591) meets in person for fifteen
+weeks in Spring 2027. You work through five modules, do homework for nearly
+every class meeting, and build two projects with a group. This page describes
+the term, the weekly rhythm, where your work is turned in, and how the module
+pages on this site are laid out.
 
-!!! tip "Do the diagnostic survey before anything else"
+!!! info "Canvas governs"
 
-    Module 1 opens with a 12-question, ungraded
-    [Diagnostic Knowledge Survey](../modules/module-1/diagnostic-survey.md)
-    (about 10 minutes). Complete it *before* you read anything: its purpose is
-    to capture your current mental models, and its last question seeds the
-    Workflow Audit described below.
+    The syllabus of record is in Canvas, with the grading weights, the due
+    dates and the course policies. This page describes how the work is done.
+    It states no weights and no policies. Where this site and Canvas disagree,
+    follow Canvas and tell the instructor.
+    [Course information and syllabus](syllabus.md) lists the settled facts
+    and the key dates.
 
-## The learner path in every module
+## The term
+
+Class meets on Tuesday and Thursday, 11:00 a.m. to 12:15 p.m., from Tuesday,
+January 19 to Thursday, May 6, 2027. That is 30 regular class meetings in 15
+weeks of instruction.
+
+| Weeks | Dates | What runs |
+| :--: | :-- | :-- |
+| 1-2 | January 19 to January 28 | [Module 1: From Prompts to Pipelines](../modules/module-1/overview.md) |
+| 3-5 | February 2 to February 18 | [Module 2: Agent Reasoning Architectures and Tool Integration](../modules/module-2/overview.md) |
+| 6-8 | February 23 to March 11 | [Module 3: Memory Architectures and Retrieval-Augmented Generation](../modules/module-3/overview.md). Midterm project demonstrations on March 9 and March 11 |
+| - | March 14 to March 21 | Spring Break, no class |
+| 9-11 | March 23 to April 8 | [Module 4: Multi-Agent Systems](../modules/module-4/overview.md) |
+| 12-14 | April 13 to April 29 | [Module 5: Responsible Agentic AI](../modules/module-5/overview.md) |
+| 15 | May 4 and May 6 | Final project demonstrations begin |
+| Final meeting | Expected Tuesday, May 11, 2027, 12:30 to 2:30 p.m.; confirm in Canvas | Remaining final project demonstrations |
+
+There is no midterm examination and no final examination. The class uses the
+final meeting for project demonstrations.
+
+## A week in the course
+
+- **Two class meetings.** This is an in-person, hands-on class. Bring your
+  laptop to every meeting.
+- **Homework.** Homework is assigned for nearly every class meeting. See
+  Canvas for each assignment and its due date.
+- **The module's pages on this site.** The lessons, reading guides, labs and
+  activities for the week are here. The schedule in the Canvas syllabus says
+  which topics each week covers.
+- **A module quiz in Canvas** at the end of each module.
+- **Project work with your group**, once the groups are announced in week 3.
+- **If you are in CS 591**, a short critique of a research paper for each
+  module, and one paper discussion that you lead in class. See Canvas for
+  the list of papers, the discussion schedule and each assignment.
+
+## Homework
+
+Homework builds the skills that the projects need. It is made up of:
+
+- the module labs: two labs in Module 1 that run on your own computer, and
+  one lab in a Google Colab notebook in each of Modules 2 to 5;
+- the activities and worksheets on this site;
+- a short quiz in Canvas at the end of each module.
+
+Each module has one main homework. The module pages call these *hands-on
+projects*.
+
+| Module | Main homework | What you do |
+| :--: | :-- | :-- |
+| 1 | [Workflow Audit](../modules/module-1/activities.md) | Map three repetitive workflows from your own work or studies, score each one for how rule-based it is and how serious an error would be, and justify which automation approach fits |
+| 2 | [Add your own tool](../modules/module-2/activities.md) | Extend the lab's LangChain agent with a tool that you define, test it with three prompts, and compare the agent's behavior before and after |
+| 3 | [Retrieval optimization experiment](../modules/module-3/activities.md) | Run a controlled set of changes to a RAG pipeline, score the answers, keep an experiment log, and interpret RAGAS scores |
+| 4 | [Framework comparison](../modules/module-4/activities.md) | Build the same three-role pipeline (Researcher, Analyst, Critic) in LangGraph and in CrewAI, and write a comparison report |
+| 5 | [Comparative observability study](../modules/module-5/activities.md) | Run one agent under two or three configurations, analyze the traces in LangSmith, and recommend a configuration |
+
+Every graded homework has a Canvas assignment, which says what to turn in and
+when. An item on this site that has no Canvas assignment is practice.
+
+### Turn in every homework in two places
+
+Every homework has two steps, and both are required:
+
+1. **Commit it to your course GitHub repository** and push it, so that it
+   appears on GitHub.
+2. **Turn it in through its Canvas assignment.** Upload the work in the form
+   the assignment asks for, and include the link to the commit or folder in
+   your repository.
+
+Homework that is only on GitHub, or only in Canvas, is not turned in. The
+Canvas copy is the graded one, and your grade and feedback come back to you
+in Canvas. The GitHub copy is the open one. Module quizzes are the exception:
+you take them in Canvas only, and nothing from a quiz goes on GitHub.
+
+### Homework is open
+
+Your course repository is public, so you can read your classmates' homework
+and they can read yours. You may learn from a classmate's homework. When you
+refer to it while you do your own, say so in your assignment: name the person
+and say what you used, so that they get credit. In the GitHub copy, which is
+public, use the person's GitHub username instead of their name.
+
+### Homework and project work carry an AI-use note
+
+You will use AI tools throughout this course. Every homework and every
+project deliverable that you turn in includes a short AI-use note: which
+tools you used, what you used them for, and what you checked. In CS 591 the
+same goes for every paper critique and for the additional paper. If you have
+nothing to disclose, say so in one line. Module quizzes and teammate
+evaluations do not need a note. The generative AI rules are in the Canvas
+syllabus.
+
+## The quizzes and the survey on this site are practice
+
+| On this site | What it is in CS 491 and CS 591 |
+| :-- | :-- |
+| Chapter quizzes (five in each module) | Ungraded practice. The answers and feedback are on the page, collapsed under *Show answer and feedback* |
+| [Module 1 concept quiz](../modules/module-1/concept-quiz.md) | Ungraded practice, scored in your browser. Nothing is recorded |
+| [Diagnostic survey](../modules/module-1/diagnostic-survey.md) | A preview copy. You take the survey itself in Canvas in week 1. It is ungraded |
+
+The graded quizzes are in Canvas, one at the end of each module. See Canvas
+for each quiz and its due date.
+
+## The two projects and your group
+
+You do both projects in a group of three to five students. Each group mixes
+CS 491 and CS 591 students.
+
+- **Interest statement.** You turn in a project interest statement through
+  Canvas by Friday, January 29: your skills, your interests, and any dataset
+  or partner that you bring.
+- **Groups and leads.** The groups and their leads are announced in week 3.
+  Each group has a lead. Graduate students are expected to lead groups.
+  Undergraduates are not expected to lead a group, but may volunteer.
+- **A repository on real datasets.** Every project is a GitHub repository
+  built on real datasets. Your group creates its repository from the
+  [team project template](https://github.com/unm-cs/aiaa-s27-team-project){target=_blank}.
+- **Teammate evaluations.** After each project you evaluate the contribution
+  of every teammate in a short, private Canvas form.
+
+| Part | Midterm project | Final project |
+| :-- | :-- | :-- |
+| Covers | Modules 1 to 3: designing an agent system, reasoning and tool use, memory and retrieval | What Modules 4 and 5 teach: multi-agent coordination where it is warranted, evaluation, observability and responsible-AI documentation |
+| Proposal | Friday, February 12 | Friday, March 26 |
+| Progress check-in | Not a part | Friday, April 16 |
+| Demonstration | In class on Tuesday, March 9 and Thursday, March 11 | In class on Tuesday, May 4 and Thursday, May 6, and in the final meeting |
+| Repository | Friday, March 12 | The day of the final meeting, expected Tuesday, May 11, 2027; confirm in Canvas |
+
+**Partners.** A group led by a graduate student does its final project for a
+real partner and uses the partner's real datasets. A partner is a UNM faculty
+member, a UNM center, or an early-adopter community member of
+[MESA](https://idss-mesa.github.io/){target=_blank}, the Multidisciplinary
+Environment for Scientific Advancement, an open-source, agentic AI platform
+for research data. The guest lecture
+[Agentic AI for Engineering Research](../guest-lectures/agentic-ai-for-engineering-research.md)
+describes MESA and its tools. The instructor helps match groups with
+partners. If you are a graduate student with your own thesis or laboratory
+data, you may propose your advisor as the partner.
+
+Each part of a project has a Canvas assignment, which says what to submit.
+
+## Your course repository
+
+In week 1 you create your course repository on your own GitHub account from
+the
+[course portfolio template](https://github.com/unm-cs/aiaa-s27-portfolio){target=_blank}.
+The repository is public, and it publishes your course website with GitHub
+Pages. The template's README has the setup steps. You turn in the address of
+your repository and of your website through a Canvas assignment in week 1.
+
+Because the repository is public, keep API keys, restricted data and other
+people's private information out of it. If you have a concern about your work
+being public under your name, talk with the instructor before you create the
+repository. The [GitHub setup page](github-portfolio-setup.md) has more.
+
+## How a module is laid out on this site
+
+Every module has the same set of pages, so once you have worked through
+Module 1 you know how the other four will go.
 
 ```mermaid
 flowchart LR
   A[Overview] --> B[Foundational<br>concepts] --> C[Reading<br>guides] --> D[Activities] --> E[Lab<br>notebook] --> F[Chapter<br>quizzes] --> G[Additional<br>resources]
 ```
 
-Work through the pages of a module in this order. The navigation sidebar lists
-them the same way.
+The navigation sidebar lists the pages in this order.
 
-1. **Overview** - the module's introduction, topics, learning objectives, a
-   checklist table of chapters and deliverables with time estimates, and the
-   *Grade weight summary* for that module. Read it first and come back to it
-   as your checklist.
+1. **Overview** - the module's introduction, topics, learning objectives and
+   a checklist table of its chapters and deliverables. Read it first and come
+   back to it as your checklist.
 2. **Foundational concepts** - the five chapter lessons. Each chapter ends
-   with its learning resources and a button to that chapter's quiz.
+   with its learning resources and a button to that chapter's practice quiz.
 3. **Reading guides** - structured guides to the readings and videos each
    chapter draws on, with the questions you should be able to answer
    afterwards.
 4. **Activities** - self-check prompts, the guided lab instructions, the
-   hands-on project with its rubric, and the discussion post and peer reply.
-   Follow the *What to submit* boxes.
+   module's main homework with its rubric, and the discussion post and peer
+   reply.
 5. **Lab notebook** (Modules 2-5) - the Colab notebook for the guided lab,
    rendered as a page with an *Open in Colab* button and a download link. See
    [Labs, Colab, and API keys](labs-and-notebooks.md) before your first lab.
    Module 1's two labs (Ollama and Openwork) run on your own computer and are
    described in full on the
    [Module 1 activities page](../modules/module-1/activities.md).
-6. **Chapter quizzes** - the five self-evaluating quizzes for the module.
-   Answers and feedback are on the page, collapsed under *Show answer and
-   feedback*; check them after you have committed to an answer.
+6. **Chapter quizzes** - five practice quizzes for the module. Commit to an
+   answer before you open *Show answer and feedback*.
 7. **Additional resources** (Modules 1-3) - optional further reading and
    tools.
 
@@ -90,121 +239,70 @@ Module 1 has a few extra pages because it is the conceptual foundation: the
 **readings** (what an agent is, an automation-and-multi-agent-frameworks
 comparison, and a summary of Wooldridge and Jennings' *Intelligent Agents*),
 two **worksheets** (the AI agents glossary and the automation paradigms
-comparison), and the auto-graded
+comparison), and the
 [Module 1 concept quiz](../modules/module-1/concept-quiz.md).
 
-## Time budget
-
-Plan on **about 8 hours per module, 40 hours for the course**. The learning
-design gives every module the same standard activity structure, which is
-where those eight hours go:
-
-| Activity type | Bloom's level | Est. hours | What it looks like |
-| :-- | :-- | :--: | :-- |
-| Reading and video content | L1 - Remember | 1.5 h | Curated readings from official documentation, textbook chapters or research summaries, plus two or three short videos |
-| Concept quiz / retrieval check | L1-L2 | 0.5 h | 10-15 auto-graded questions on vocabulary, framework concepts and compare/contrast distinctions |
-| Guided lab exercise | L2-L3 - Apply | 2.0 h | A step-by-step walkthrough that replicates a demonstrated workflow (a Colab notebook in Modules 2-5) |
-| Hands-on project | L3 - Apply | 2.5 h | An open-ended project anchored to your own Workflow Audit, producing a deliverable |
-| Case study / comparative analysis | L4 - Analyze | 1.0 h | A structured written analysis using a provided rubric |
-| Discussion / peer review | L2-L4 | 0.5 h | An asynchronous discussion prompt or structured peer review |
-
-Each module overview carries a checklist table with the exact per-chapter
-breakdown for that module; the totals differ slightly from module to module.
 The time estimates on lesson headings (*Estimated time: ~10 min*) are for the
-reading itself, not for the activities.
+reading itself.
 
-The course follows a **Bloom's spiral**: Modules 1-2 are weighted toward
-Remember and Understand (vocabulary and mental models), Modules 3-4 toward
-Understand and Apply (integrating tools and building working agent systems),
-and Module 5 toward Apply and Analyze (auditing, evaluating and governing
-complete systems). The
-[formal learning design](../course-design/learning-design.md) documents the
-skills each module develops and the research behind the structure.
+!!! note "Words the module pages use"
 
-## What is assessed, and how it is weighted
+    The module pages were written before this course became CS 491 and
+    CS 591, and a few of their words mean something specific here.
 
-Every module uses the same kinds of assessment; the weights differ between
-Module 1 and Modules 2-5. Each module overview states its own *Grade weight
-summary*; this table summarises the pattern.
+    - A **hands-on project** on a module page is that module's main homework.
+      In this course, *project* means the group midterm project or the group
+      final project.
+    - A **capstone** or a **project proposal** on a module page means that
+      module's discussion post, which you write on your own. It is not the
+      midterm project or the final project.
+    - A **learner** is you, and **the LMS** is Canvas.
 
-| Item | Module 1 | Modules 2-5 |
-| :-- | :-- | :-- |
-| Chapter quizzes (five per module) | Self-check | **100% of the module grade, 20% each** |
-| [Concept quiz](../modules/module-1/concept-quiz.md) (Module 1 only) | Formative: two attempts, best score retained | - |
-| Guided lab | Formative: required for your portfolio, not graded numerically | Submit the executed notebook to your GitHub portfolio |
-| Hands-on project | **Workflow Audit Project: the primary module grade**, scored with its rubric | Portfolio deliverable described on the activities page |
-| Discussion post and peer reply | Completion grade (participation, not content quality) | Required for the certificate; completion only |
-| Diagnostic survey | Ungraded baseline | - |
+## The Workflow Audit
 
-!!! info "Your LMS is authoritative"
+The Module 1 main homework is the **Workflow Audit**, and the later modules
+return to it. You identify three repetitive tasks from your own work or
+studies, map each one with the Workflow Mapping Template (trigger, steps,
+tools, conditional branches, output), score them on two dimensions (how
+rule-based the task is and how severe the consequences of an error would be),
+rank them by automation potential, and reflect on which automation paradigm
+fits your top-ranked task.
 
-    Weights, attempt limits and due dates are configured in the learning
-    management system for your cohort. The [syllabus](syllabus.md) states that a
-    digital certificate of completion requires completing all five module
-    projects and passing all five concept quizzes at 70% or above. When this
-    site and your LMS disagree, follow the LMS and tell your instructor.
-
-## The Workflow Audit: your anchor artifact
-
-The one deliverable you will keep coming back to is the **Workflow Audit
-Project** from Module 1. You identify three repetitive tasks from your own
-work or studies, map each one with the Workflow Mapping Template (trigger,
-steps, tools, conditional branches, output), score them on two dimensions
-(how rule-based the task is and how severe the consequences of an error would
-be), rank them by automation potential, and reflect on which automation
-paradigm fits your top-ranked task.
-
-Every later module builds on it: Module 2 begins with your top-ranked
-workflow, Modules 3 and 4 ask you to design retrieval and multi-agent systems
-for your own domain, and the Module 5 capstone discussion asks you for a
-responsible deployment plan for your own agent system. The
-diagnostic survey's open-ended question ("Name one repetitive task at work or
-school that you wish you could hand off") is where the audit starts. Choose
-genuine workflows from your practice, not generic examples; the quality of
-everything that follows depends on it.
+Module 2 begins with your top-ranked workflow, and Modules 3 and 4 ask you to
+design retrieval and multi-agent systems for your own domain. The diagnostic
+survey's open-ended question ("Name one repetitive task at work or school
+that you wish you could hand off") is where the audit starts. Choose genuine
+workflows from your own practice, not generic examples.
 
 ## Tools you will use
 
-The course is deliberately tool-light in Module 1 and introduces frameworks
-one at a time afterwards. Nothing requires a paid subscription.
+Module 1 is deliberately tool-light, and the frameworks are introduced one at
+a time afterwards.
 
-| Tool | Where you use it | Cost |
-| :-- | :-- | :-- |
-| [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A (run Llama 3.2 locally); the free provider option in every Colab lab | Free, runs on your computer (about 2-2.5 GB of disk for the model) |
-| [Openwork](https://openworklabs.com/){target=_blank} | Module 1 Lab B: a free, open-source local agent interface pointed at your Ollama model | Free |
-| [Claude Desktop](https://claude.ai/download){target=_blank} (Chat, Cowork and Code tabs) | Introduced conceptually in Module 1; Cowork can substitute for Openwork in Lab B if you have access to it | Cowork requires a paid Claude plan; optional |
-| [Google Colab](https://colab.research.google.com/){target=_blank} | The guided lab notebooks in Modules 2-5 | Free tier is sufficient; needs a Google account |
-| [LangChain](https://www.langchain.com/){target=_blank} | Module 2 (ReAct agent with tools) and Module 3 (RAG pipeline with Chroma) | Open source |
-| [LangGraph](https://www.langchain.com/langgraph){target=_blank} | Module 4 (three-role pipeline) and Module 5 (instrumented agent) | Open source |
-| [CrewAI](https://crewai.com/){target=_blank} | Module 4 (the same pipeline, for a framework comparison) | Open source |
-| [LangSmith](https://smith.langchain.com){target=_blank} | Module 5 (tracing and evaluation) | Free account |
-| A model provider for the labs | OpenAI, Hugging Face Inference Providers, Groq or NVIDIA API keys, or Ollama locally | Free options exist for every lab; see [Labs, Colab, and API keys](labs-and-notebooks.md) |
+| Tool | Where you use it |
+| :-- | :-- |
+| [GitHub](https://github.com/){target=_blank} | Your course repository and your group's project repositories, all term |
+| [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A: you run a language model on your own computer (the model needs about 2.5 GB of free disk space) |
+| [Openwork](https://openworklabs.com/){target=_blank} | Module 1 Lab B: an open-source agent interface on your own computer, pointed at your Ollama model |
+| [Claude Desktop](https://claude.ai/download){target=_blank} (Cowork and Code) and n8n | Introduced and compared in Module 1 |
+| [Google Colab](https://colab.research.google.com/){target=_blank} | The guided lab notebooks in Modules 2-5; needs a Google account |
+| [LangChain](https://www.langchain.com/){target=_blank} | Module 2 (an agent with tools) and Module 3 (a RAG pipeline with Chroma) |
+| [LangGraph](https://www.langchain.com/langgraph){target=_blank} | Module 4 (three-role pipeline) and Module 5 (instrumented agent) |
+| [CrewAI](https://crewai.com/){target=_blank} | Module 4 (the same pipeline, for a framework comparison) |
+| [LangSmith](https://smith.langchain.com){target=_blank} | Module 5 (tracing and evaluation); needs a LangSmith account |
 
-### The free-tier path
-
-The syllabus guarantees a **no-cost completion path** using Ollama, Google
-Colab and free community tools, and learners who complete every activity that
-way are eligible for the same certificate. In practice each Colab notebook
-has a free provider option (a local Ollama model, Hugging Face's free tier, or
-a small local embedding and generation model), and Module 1's labs use only
-free software. The syllabus also names n8n Community Edition as a free
-no-code platform; the current Module 1 activities use Openwork for the same
-role.
-
-## Your portfolio
-
-Lab notebooks and project deliverables go into a public GitHub repository
-named `ai-automation-agents-portfolio`, with one folder per module and a
-running learning log. Set it up before your first lab by following
-[GitHub portfolio setup](github-portfolio-setup.md). Employers and
-collaborators can see it, so keep API keys out of it (the labs page explains
-how).
+Model access and any paid tools for the labs are announced in Canvas.
+[Labs, Colab, and API keys](labs-and-notebooks.md) explains how the lab
+notebooks run and how to handle API keys safely.
 
 ## Where to go next
 
-- Read the [syllabus](syllabus.md) for the course information table and
-  learning outcomes, then start with the
-  [Module 1 overview](../modules/module-1/overview.md).
+- Open Canvas for your section and read the syllabus there. Then read
+  [Course information and syllabus](syllabus.md) for the settled facts and
+  the key dates.
+- Create your course repository: see the
+  [GitHub setup page](github-portfolio-setup.md).
+- Start with the [Module 1 overview](../modules/module-1/overview.md).
 - Module overviews: [Module 1](../modules/module-1/overview.md) -
   [Module 2](../modules/module-2/overview.md) -
   [Module 3](../modules/module-3/overview.md) -

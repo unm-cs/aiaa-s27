@@ -1,6 +1,6 @@
 ---
 title: Module 5 Chapter Quizzes
-description: Five self-evaluating five-question chapter quizzes with collapsed answer keys and per-option feedback for Module 5, Responsible Agentic AI.
+description: Five ungraded practice quizzes of five questions each, with collapsed answer keys and per-option feedback, for Module 5, Responsible Agentic AI. The graded module quiz is in Canvas.
 type: Assessment
 tags:
 - module-5
@@ -36,7 +36,7 @@ wiki_page: Module-5.2-Addendum
 ---
 # Module 5 Chapter Quizzes
 
-**Instructions:** Select the single best answer for each question. After selecting, reveal the feedback for your chosen option.
+**Instructions:** Select the single best answer for each question. After selecting, reveal the feedback for your chosen option. In CS 491 and CS 591 these chapter quizzes are ungraded practice for self-study. The graded Module 5 quiz is in Canvas: see Canvas for the assignment and its due date.
 
 ## Chapter 1 Quiz: From Prototype to Production { #chapter-1-quiz }
 
@@ -648,4 +648,4 @@ A team builds an agent that generates weekly summaries of internal engineering m
 
     **D** ❌ Human review does not change the classification tier. This is the most common misclassification error. If the output affects individuals in a protected domain and wrong outputs cause significant harm, the system is High Risk regardless of human involvement.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5.2-Addendum){target=_blank} (wiki page last changed 2026-09-03). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-5/chapter-quizzes.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5.2-Addendum){target=_blank} (wiki page last changed 2026-09-03). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-5/chapter-quizzes.md){target=_blank}.</p>

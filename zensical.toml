@@ -1,12 +1,12 @@
 [project]
 site_name = "AI Automation and Agents"
-site_url = "https://tyson-swetnam.github.io/AI-Automation-and-Agents/"
-site_description = "AI Automation and Agents: a five-module course from the Center for Advanced Research Computing (CARC) at the University of New Mexico on AI agents, reasoning architectures, memory and RAG, multi-agent systems, and responsible agentic AI."
+site_url = "https://unm-cs.github.io/aiaa-s27/"
+site_description = "AI Automation and Agents (CS 491 / CS 591, Spring 2027): a five-module course in the Department of Computer Science at the University of New Mexico on AI agents, reasoning architectures, memory and RAG, multi-agent systems, and responsible agentic AI."
 site_author = "Center for Advanced Research Computing, University of New Mexico"
 copyright = "&copy; 2026 The Regents of the University of New Mexico &mdash; <a href='https://carc.unm.edu/'>Center for Advanced Research Computing</a>. <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>. Course developed at the University of Arizona (<a href='https://responsibleai.arizona.edu/ai2s'>AI2S</a>) and released CC0."
 
-repo_url = "https://github.com/tyson-swetnam/AI-Automation-and-Agents"
-repo_name = "tyson-swetnam/AI-Automation-and-Agents"
+repo_url = "https://github.com/unm-cs/aiaa-s27"
+repo_name = "unm-cs/aiaa-s27"
 edit_uri = "edit/main/docs/"
 
 extra_css = ["stylesheets/extra.css"]
@@ -96,7 +96,6 @@ nav = [
     { "Contents" = "course-design/index.md" },
     "course-design/learning-design.md",
     "course-design/development-plan.md",
-    "course-design/instructor-materials.md",
     "course-design/course-review-2026-07.md",
   ] },
   { "About" = [

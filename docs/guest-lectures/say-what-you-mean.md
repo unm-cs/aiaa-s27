@@ -11,7 +11,7 @@ generated:
   at: "2026-11-13T00:00:00Z"
 sources:
   - id: lecture-html
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/guest-lectures/say-what-you-mean.html"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/guest-lectures/say-what-you-mean.html"
     title: "Say What You Mean: Vibe Coding, Voice Prompts and a Lakehouse Agents Can Read (interactive HTML slides)"
     author: "Tyson L. Swetnam"
   - id: cs-colloquium
@@ -23,7 +23,7 @@ sources:
     title: "MESA documentation llms.txt and the For AI agents guide"
     author: "team:idss-mesa"
   - id: agentic-ai-loops
-    resource: "https://tyson-swetnam.github.io/AI-Automation-and-Agents/guest-lectures/agentic-ai-loops/"
+    resource: "https://unm-cs.github.io/aiaa-s27/guest-lectures/agentic-ai-loops/"
     title: "Guest Lecture: Agentic AI Loops (this site)"
     author: "Tyson L. Swetnam"
   - id: gpt101-ethics

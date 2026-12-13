@@ -337,4 +337,4 @@ These are the artifacts that demonstrate accountability when regulators, auditor
 
 [Take the Chapter 5 quiz](chapter-quizzes.md#chapter-5-quiz){ .md-button }
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Foundational-Concepts){target=_blank} (wiki page last changed 2026-08-28). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-5/foundational-concepts.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Foundational-Concepts){target=_blank} (wiki page last changed 2026-08-28). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-5/foundational-concepts.md){target=_blank}.</p>

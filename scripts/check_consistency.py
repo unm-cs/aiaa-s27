@@ -4,8 +4,8 @@
 The validators (okf_validate, site_lint, check_site) check structure; none of
 them notices when two documents disagree. This script checks that they agree:
 
-  1. Submission filenames: each lab notebook (learner and instructor copies),
-     its activities page and the labs page all name ModuleN_Lab_[YourName].ipynb.
+  1. Submission filenames: each lab notebook, its activities page and the labs
+     page all name ModuleN_Lab_[YourName].ipynb.
   2. Time budgets: the labs-page table and each notebook header match the
      activities page's guided-lab and project estimates.
   3. Learning-objective labels: the Module 4 and 5 notebooks cite the
@@ -19,9 +19,13 @@ them notices when two documents disagree. This script checks that they agree:
   7. Answer keys: 25 collapsibles per quiz page, and feedback for every option
      of all 125 questions.
 
-Several expectations encode decisions recorded on
-docs/course-design/instructor-materials.md (2026-09-11). When an author changes
-one on purpose, update the check in the same commit. Not run in CI.
+Several expectations encode decisions the course owners made on 2026-09-11;
+docs/log.md records them under that date. When an author changes one on
+purpose, update the check in the same commit. Not run in CI.
+
+Only the learner notebooks under docs/materials/ are read. This repository
+holds no instructor solution notebooks (they were removed on 2026-12-13, with
+the checks that compared them to the learner copies), and none may be added.
 
 Usage: python3 scripts/check_consistency.py
 Exit code 1 if any check fails.
@@ -53,8 +57,6 @@ def code(nbpath):
 
 NB = {2: "docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb", 3: "docs/materials/module3/Module-3-Lab.ipynb",
       4: "docs/materials/module4/Module4_Learner_Starter.ipynb", 5: "docs/materials/module5/Module5_Learner_Starter.ipynb"}
-INB = {4: "instructor/materials/module4/Module4_Instructor_Solution.ipynb",
-       5: "instructor/materials/module5/Module5_Instructor_Solution.ipynb"}
 labs = (D / "start-here/labs-and-notebooks.md").read_text()
 FN = re.compile(r"Module\d_[A-Za-z0-9_]*\[YourName\]\.ipynb")
 
@@ -65,8 +67,6 @@ for m, nb in NB.items():
     check(f"M{m} notebook", set(FN.findall(md(nb))) == want, set(FN.findall(md(nb))))
     check(f"M{m} activities page", set(FN.findall(act)) == want, set(FN.findall(act)))
     check(f"M{m} labs-page list", f"`Module{m}_Lab_[YourName].ipynb`" in labs)
-    if m in INB:
-        check(f"M{m} instructor notebook", set(FN.findall(md(INB[m]))) == want, set(FN.findall(md(INB[m]))))
 
 print("== time budgets (activities page is the reference)")
 H = re.compile(r"~\s*(\d+)\s*(hrs?|hours?|minutes|min)\b")
@@ -105,8 +105,7 @@ for m, want in ((4, "**2, 3 and 4** in the Module 4 overview"), (5, "**2 and 3**
         los |= {int(x) for x in r.replace(" ", "").split(",")}
     check(f"M{m} overview maps lab+project to {sorted(los)}", want.startswith("**" + " and ".join(
         [", ".join(map(str, sorted(los)[:-1])), str(sorted(los)[-1])]) + "**"), sorted(los))
-    for p in [NB[m], INB[m]]:
-        check(f"M{m} {Path(p).name} cites them", want in md(p) and not re.search(r"LO \d\.\d", md(p)))
+    check(f"M{m} {Path(NB[m]).name} cites them", want in md(NB[m]) and not re.search(r"LO \d\.\d", md(NB[m])))
 
 print("== provider defaults")
 for m, prov, phrase in ((4, "huggingface", "Hugging Face Inference Providers (default"), (5, "nvidia", "NVIDIA API (default")):
@@ -134,13 +133,13 @@ check("M4 notebook sections 1-4 exist", all(f"## {i}. " in nb4 for i in range(1,
 check("M4 notebook: no stale Lab A/Lab B labels", not re.search(r"\bLab [AB]\b", nb4),
       re.findall(r".{30}\bLab [AB]\b.{20}", nb4))
 stale = [p for p in D.rglob("*.md") if "CI/CD Evaluation Pipeline" in p.read_text()
-         and p.name not in ("log.md", "instructor-materials.md")]
+         and p.name != "log.md"]
 check("no page still carries the old Module 5 title", not stale, stale)
 check("labs page M3 note describes the download", "downloads them" in labs and "upload cell the notebook" not in labs)
 
 print("== Module 1 and Claude Desktop")
 hits = [str(p.relative_to(D)) for p in D.rglob("*.md") if not str(p).startswith(str(D / "archive"))
-        and p.name not in ("log.md", "instructor-materials.md", "course-review-2026-07.md")
+        and p.name not in ("log.md", "course-review-2026-07.md")
         and re.search(r"Operate Claude Desktop|operating Claude Desktop|introducing \[?Claude Desktop|"
                       r"Guided Labs: Claude Desktop|interaction with Claude Desktop|no-code automation pipeline using",
                       p.read_text())]

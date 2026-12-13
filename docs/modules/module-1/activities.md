@@ -1,6 +1,6 @@
 ---
 title: Module 1 Activities
-description: 'Activity guide for Module 1: ungraded self-check prompts, two hands-on labs (running Llama 3.2 locally with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
+description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 locally with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
 type: Activity
 tags:
 - module-1
@@ -48,6 +48,10 @@ flowchart LR
     T --> N["Module 2 build"]
 ```
 
+!!! info "In CS 491 and CS 591"
+
+    Lab A, Lab B and the Workflow Audit on this page are homework, and the Workflow Audit is the main homework of Module 1. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. The self-check prompts are practice unless Canvas has an assignment for them. For every assignment and its due date, including the discussion post and peer reply, see Canvas.
+
 This Activity Guide contains the hands-on activities for Module 1. 
 
 - Self-check prompts (~10 min)
@@ -56,7 +60,7 @@ This Activity Guide contains the hands-on activities for Module 1.
 - Workflow Audit Project (~2.5 hrs)
 - Discussion Post + Reply (~30 min)
 
-## Self-Check Prompts (ungraded)
+## Self-Check Prompts
 
 *Estimated time: ~10 min*
 
@@ -208,7 +212,7 @@ The Workflow Audit Project is the primary deliverable of Module 1. The three wor
 
 *Estimated time: ~30 minutes*
 
-Identify two repetitive, multi-step processes from your own professional or academic practice.  Explain each workflow in 1 or two sentences.
+Identify three repetitive, multi-step processes from your own professional or academic practice.  Explain each workflow in 1 or two sentences.
 
 Guidance on choosing workflows:
 
@@ -230,11 +234,11 @@ Guidance on choosing workflows:
 | **Output** | The final deliverable or state change that signals the workflow is complete. Must be specific: 'a PDF report emailed to three recipients' not 'a report.' |
 | **Time Estimate** | How many minutes or hours this workflow currently takes per week, and how you derived that estimate (measurement, best estimate, or calculation). This becomes the ROI baseline for the automation assessment. |
 
-### Step 2 - Two Workflow Maps
+### Step 2 - Three Workflow Maps
 
 *Estimated time: ~60 minutes*
 
-Fill out the Workflow Mapping Template for each of the two workflows you identified in Step 1. Apply all five required fields to each workflow. 
+Fill out the Workflow Mapping Template for each of the three workflows you identified in Step 1. Apply all five required fields to each workflow. 
 
 The minimum level of specificity is: another person who has never done your job could follow your
 workflow map as a procedure and produce the same output without asking you a single clarifying
@@ -270,7 +274,7 @@ detection criterion is binary: invoice number appears more than once in column A
 consequence severity is 4 because an undetected duplicate payment is a financial error with external
 vendor impact that requires manual reversal and notification - reversibility exists but is costly.' - meet the standard.
 
-After completing scores for both workflows: Identify the lower-scoring workflow and write one sentence explaining why it is a poor automation candidate - what specific property of the workflow produces the low score?
+After completing scores for all three workflows: Identify the lowest-scoring workflow and write one sentence explaining why it is a poor automation candidate - what specific property of the workflow produces the low score?
 
 ### Step 4 - Paradigm Selection Reflection
 
@@ -289,12 +293,14 @@ automation potential score. Address the following question:
 
 **Workflow Audit Project - Rubric**
 
-| Criterion | Weight | 4 — Distinguished | 3 — Proficient | 2 — Developing |
-| --- | --- | --- | --- | --- |
-| Completeness (all required fields present for all 3 workflows) | 25% | All 15 fields complete with required specificity; all conditional branches identified | All 15 fields present; 1–2 missing conditional branches or incomplete time estimates | 1–2 fields missing or unacceptably vague ('uses email') across all workflows |
-| Accuracy and Specificity of Workflow Mapping | 25% | Each step specifies tool/system, input format, output format, and judgment indicator; workflows are from genuine practice and non-hypothetical | Steps specify tools but omit input/output format for 2–3 steps; one workflow may be partially generic | Steps name categories rather than specific tools; workflows appear hypothetical or generic |
-| Assessment Matrix Reasoning (Task 2) | 30% | Scores justified with ≥100 words each using ≥4 course terms; scoring formula applied correctly; lowest-ranked candidate identification persuasive | Justifications present but ≤80 words or missing ≥2 course terms; formula correct | Justifications vague or circular; formula misapplied; no lowest-candidate identification |
-| Paradigm Selection Reflection (Task 3) | 20% | 200-word reflection cites ≥2 diagram criteria by name; paradigm selection follows from workflow properties; one specific tool named with justification | Reflection present; ≥150 words; 1 criterion cited; tool named without justification | Reflection &lt;100 words; no diagram criteria cited; paradigm selection unsupported |
+The rubric describes what a strong Workflow Audit looks like. How the homework is graded in CS 491 and CS 591 is posted with its Canvas assignment.
+
+| Criterion | 4 — Distinguished | 3 — Proficient | 2 — Developing |
+| --- | --- | --- | --- |
+| Completeness (all required fields present for all 3 workflows) | All 15 fields complete with required specificity; all conditional branches identified | All 15 fields present; 1–2 missing conditional branches or incomplete time estimates | 1–2 fields missing or unacceptably vague ('uses email') across all workflows |
+| Accuracy and Specificity of Workflow Mapping | Each step specifies tool/system, input format, output format, and judgment indicator; workflows are from genuine practice and non-hypothetical | Steps specify tools but omit input/output format for 2–3 steps; one workflow may be partially generic | Steps name categories rather than specific tools; workflows appear hypothetical or generic |
+| Assessment Matrix Reasoning (Task 2) | Scores justified with ≥100 words each using ≥4 course terms; scoring formula applied correctly; lowest-ranked candidate identification persuasive | Justifications present but ≤80 words or missing ≥2 course terms; formula correct | Justifications vague or circular; formula misapplied; no lowest-candidate identification |
+| Paradigm Selection Reflection (Task 3) | 200-word reflection cites ≥2 diagram criteria by name; paradigm selection follows from workflow properties; one specific tool named with justification | Reflection present; ≥150 words; 1 criterion cited; tool named without justification | Reflection &lt;100 words; no diagram criteria cited; paradigm selection unsupported |
 
 ## Peer Discussion
 
@@ -339,4 +345,4 @@ framework.
 
     Module 2 moves from mapping workflows to building agents: you will build a tool-using agent in LangChain, and its hands-on project asks you to add a tool that could support a workflow from your own work. Your top-ranked workflow from the Workflow Audit is the natural candidate, so make sure the audit is complete before you start — it is the anchor for all subsequent module projects.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Activities){target=_blank} (wiki page last changed 2026-07-22). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-1/activities.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Activities){target=_blank} (wiki page last changed 2026-07-22). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/activities.md){target=_blank}.</p>

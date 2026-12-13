@@ -7,7 +7,7 @@ draws it from the site's own palette and writes it to
 docs/assets/social-card.png. The output is deterministic: re-running it on an
 unchanged configuration produces an identical file, so CI sees no drift.
 
-Run it after changing site_name, the tagline, or the palette:
+Run it after changing site_name, the tagline, the badge, or the palette:
 
     python3 scripts/make_social_card.py [--check]
 
@@ -37,8 +37,8 @@ MIST = (236, 233, 234)
 
 TITLE = "AI Automation and Agents"
 TAGLINE = "From prompts to pipelines: agents, RAG, multi-agent systems,\nand responsible agentic AI"
-FOOTER = "Center for Advanced Research Computing  ·  University of New Mexico"
-BADGE = "Five modules  ·  40 hours  ·  CC BY 4.0"
+FOOTER = "Department of Computer Science  ·  University of New Mexico"
+BADGE = "CS 491 / CS 591  ·  Spring 2027  ·  CC BY 4.0"
 
 BOLD_FONTS = ["/System/Library/Fonts/Supplemental/Arial Bold.ttf",
               "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",

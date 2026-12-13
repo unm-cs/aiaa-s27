@@ -1,6 +1,6 @@
 ---
 title: 'Module 5 Overview: Responsible Agentic AI'
-description: 'Overview of Module 5 (8 hours) on taking agents from prototype to production: evaluation, LangSmith observability, OWASP Top 10 for LLM applications, and EU AI Act / NIST AI RMF governance.'
+description: 'Overview of Module 5 on taking agents from prototype to production: evaluation, LangSmith observability, OWASP Top 10 for LLM applications, EU AI Act / NIST AI RMF governance, and what is homework and what is practice in CS 491 / CS 591.'
 type: Overview
 tags:
 - module-5
@@ -13,7 +13,6 @@ tags:
 - eu-ai-act
 - nist-ai-rmf
 module: 5
-time_estimate: 8 hours
 status: stable
 stale_after: '2027-09-01T00:00:00Z'
 generated:
@@ -34,8 +33,6 @@ authorship:
 wiki_page: Module-5:-Overview
 ---
 # Module 5 Overview: Responsible Agentic AI
-
-**Time:** 8 hours
 
 Module 5 adds four areas to the notebook agents built earlier in the course, and the capstone folds all four into a single deployment plan.
 
@@ -93,12 +90,13 @@ You will instrument a research agent with LangSmith, run a controlled experiment
 | **Project** | Hands-On Project | LO 2, 3 | Comparative Observability Study: controlled experiment + deployment recommendation |
 | **Discussion** | **Course Capstone:** Responsible Deployment Plan for your own agent system | LO 1–5 | Discussion Post + Peer Reply |
 
-## Grade Weight Summary
+## Homework and practice in CS 491 and CS 591
 
-!!! info "Grade weight summary"
+- **Homework:** the guided lab (LangSmith tracing) and the hands-on project (the comparative observability study). The hands-on project is this module's main homework. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date.
+- **Module quiz:** the graded Module 5 quiz is in Canvas. The chapter quizzes on this site are ungraded practice for self-study.
+- **Discussion post and peer reply:** see Canvas for the assignment and its due date. This page calls the Module 5 post the course capstone. It is this module's discussion post, which you write on your own. It is not the group midterm project or the group final project. It is where the design you carried through the earlier posts comes together, so give it and your classmates' posts real attention.
+- An item on this site that has no Canvas assignment is practice.
 
-    Chapter Quizzes (Units 1–5): 100% of module grade — 20% each
+The syllabus of record is in Canvas, and Canvas governs. [How this course works](../../start-here/how-this-course-works.md) explains how homework is turned in.
 
-    Capstone Discussion Post + Peer Reply: required for certificate — completion only, but this is where the whole course comes together, so give it and your classmates' posts real attention
-
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Overview){target=_blank} (wiki page last changed 2026-08-28). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-5/overview.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Overview){target=_blank} (wiki page last changed 2026-08-28). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-5/overview.md){target=_blank}.</p>

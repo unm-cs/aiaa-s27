@@ -623,8 +623,8 @@ def check_target(page: Page, raw: str, base_dir: Path, kind: str, lineno: int,
 
     if not resolved.is_relative_to(docs):
         if "instructor" in resolved.parts:
-            report.error(page.rel, f"link {target!r} points into instructor/ (instructor materials are never "
-                                   "learner-facing)", line=lineno)
+            report.error(page.rel, f"link {target!r} points into instructor/ (this repository holds no "
+                                   "instructor materials, and none may be linked)", line=lineno)
         else:
             report.error(page.rel, f"link {target!r} escapes {docs.name}/", line=lineno)
         return

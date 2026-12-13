@@ -23,7 +23,8 @@ Usage:
 
 Environment: WIKI_DIR (default .sources/wiki-v2), ASSETS_DIR (default .sources/repo-v2),
 SKIP_REF_CHECK=1 to bypass the pinned-commit assertion.
-Hand-curated pages are marked frozen=True and are never overwritten once they exist.
+Hand-curated pages are marked frozen=True and are never overwritten once they exist
+(start-here/github-portfolio-setup.md since 2026-12-13).
 """
 
 from __future__ import annotations
@@ -60,7 +61,7 @@ STALE_TOOLS = "2027-09-01T00:00:00Z"      # framework/tool-version-sensitive pag
 STALE_PRICING = "2027-04-30T00:00:00Z"    # vendor pricing claims
 
 WIKI_BASE = "https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/"
-REPO_SLUG = "tyson-swetnam/AI-Automation-and-Agents"
+REPO_SLUG = "unm-cs/aiaa-s27"
 REPO_URL = f"https://github.com/{REPO_SLUG}"
 EDIT_BASE = f"{REPO_URL}/edit/main/docs/"
 
@@ -105,6 +106,7 @@ class Page:
     audience: str = "student-facing"
     extra_sources: list[dict] = field(default_factory=list)
     frozen: bool = False
+    origin_note: bool = False     # open with ORIGIN_NOTE: the page documents the original course
 
     @property
     def wiki_name(self) -> str:
@@ -120,11 +122,11 @@ MODULE_TITLES = {
 }
 
 OVERVIEW_DESC = {
-    1: "Introduction to Module 1 (8 hours): what an AI agent is, the perceive-plan-act-observe loop, the no-code/low-code/code-first automation landscape, learning objectives, unit checklist, grade weights, and the diagnostic self-survey.",
-    2: "Overview of Module 2 (8 hours): agent reasoning paradigms (Chain-of-Thought, ReAct, Tree of Thoughts, LATS), LangChain tool integration, prompt design, reasoning-trace evaluation, chapter checklist, and grade weights.",
-    3: "Overview of Module 3 (8 hours) on agent memory and Retrieval-Augmented Generation: introduction, topics, learning objectives, chapter and deliverable checklist, and grade weights.",
-    4: "Overview of Module 4 (8 hours): designing, implementing, and evaluating multi-agent systems with LangGraph and CrewAI, with learning objectives, checklist, and grade weights.",
-    5: "Overview of Module 5 (8 hours) on taking agents from prototype to production: evaluation, LangSmith observability, OWASP Top 10 for LLM applications, and EU AI Act / NIST AI RMF governance.",
+    1: "Introduction to Module 1: what an AI agent is, the perceive-plan-act-observe loop, the no-code/low-code/code-first automation landscape, learning objectives, unit checklist, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey.",
+    2: "Overview of Module 2: agent reasoning paradigms (Chain-of-Thought, ReAct, Tree of Thoughts, LATS), LangChain tool integration, prompt design, reasoning-trace evaluation, the chapter checklist, and what is homework and what is practice in CS 491 / CS 591.",
+    3: "Overview of Module 3 on agent memory and Retrieval-Augmented Generation: introduction, topics, learning objectives, the chapter and deliverable checklist, and what is homework and what is practice in CS 491 / CS 591.",
+    4: "Overview of Module 4: designing, implementing, and evaluating multi-agent systems with LangGraph and CrewAI, with learning objectives, the checklist, and what is homework and what is practice in CS 491 / CS 591.",
+    5: "Overview of Module 5 on taking agents from prototype to production: evaluation, LangSmith observability, OWASP Top 10 for LLM applications, EU AI Act / NIST AI RMF governance, and what is homework and what is practice in CS 491 / CS 591.",
 }
 FC_DESC = {
     1: "Five-chapter conceptual lesson for Module 1: what AI agents are, the no-code/low-code/code-first automation spectrum, AI literacy frameworks, workflow decomposition and two-dimensional automation assessment, and responsible AI governance.",
@@ -141,11 +143,11 @@ RG_DESC = {
     5: "Chapter-by-chapter reading guides (focus points and active reading tasks) for the Module 5 chapters on production deployment, evaluation, observability, LLM security, and responsible AI.",
 }
 QUIZ_DESC = {
-    n: f"Five self-evaluating five-question chapter quizzes with collapsed answer keys and per-option feedback for Module {n}, {MODULE_TITLES[n]}."
+    n: f"Five ungraded practice quizzes of five questions each, with collapsed answer keys and per-option feedback, for Module {n}, {MODULE_TITLES[n]}. The graded module quiz is in Canvas."
     for n in range(1, 6)
 }
 ACT_DESC = {
-    1: "Activity guide for Module 1: ungraded self-check prompts, two hands-on labs (running Llama 3.2 locally with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.",
+    1: "Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 locally with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.",
     2: "Module 2 activity guide: self-check prompts on reasoning paradigms, a guided Colab lab building a multi-tool LangChain ReAct agent, a hands-on project adding a custom tool, and a project-proposal discussion with peer review.",
     3: "Step-by-step activity guide for Module 3: self-check prompts, the guided LangChain RAG lab in Colab, a chunking and retrieval optimization project, and a domain-focused peer discussion.",
     4: "Self-check prompts, the LangGraph Researcher-Analyst-Critic lab, a CrewAI framework-comparison project, and the peer-discussion assignment for Module 4 on multi-agent systems.",
@@ -271,22 +273,26 @@ PAGES += [
          "Five ungraded five-question self-assessment quizzes with answer keys for the Module 2 chapters; retired in favor of the chapter quizzes.",
          "Assessment", _tags(2, "quiz", "answer-key", "superseded"), module=2, status="deprecated", drop_title=1,
          superseded_by="modules/module-2/chapter-quizzes.md"),
-    Page("Github-Portfolio-Tutorial.md", "start-here/github-portfolio-setup.md", "GitHub Portfolio Setup Guide",
-         "Step-by-step guide for students to open a GitHub account, create the course portfolio repository, structure it by module, write README and learning-log templates, and maintain it with regular commits.",
-         "Tutorial", _tags(None, "tutorial", "github", "portfolio"), drop_title=2, gdocs=True),
+    # Frozen on 2026-12-13. CS 491 / CS 591 students create their course repository from the
+    # unm-cs/aiaa-s27-portfolio template, so the wiki tutorial's repository steps no longer
+    # apply. The page in docs/ is hand-written and this entry only keeps it in the link map,
+    # the crosswalk and the section index; title and description mirror its frontmatter.
+    Page("Github-Portfolio-Tutorial.md", "start-here/github-portfolio-setup.md", "GitHub and your course repository",
+         "What GitHub is for in CS 491 / CS 591: creating an account, keeping your email private, creating your course repository from the course template, turning in homework on GitHub and in Canvas, what never to commit, and the team project template.",
+         "Tutorial", _tags(None, "tutorial", "github", "course-repository"), drop_title=2, gdocs=True, frozen=True),
     Page("Formal-Learning-Design-Information.md", "course-design/learning-design.md", "Formal Learning Design",
          "Course-level instructional design document mapping the standard per-module activity structure to Bloom's Taxonomy and defining the general course competencies and the module-specific skills for Modules 1-5.",
          "Course Design", _tags(None, "course-design", "blooms-taxonomy", "learning-outcomes", audience="instructor-facing"),
-         audience="instructor-facing"),
+         audience="instructor-facing", origin_note=True),
     Page("Development-Plan.md", "course-design/development-plan.md", "Course Development Plan",
          "Pointer to the Google Sheets milestone tracker used to plan and track development of the course.",
          "Course Design", _tags(None, "course-design", "milestones", audience="instructor-facing"), status="draft",
-         audience="instructor-facing",
+         audience="instructor-facing", origin_note=True,
          lead="The course team tracks development milestones in a shared spreadsheet (an institutional login may be required)."),
     Page("Course-Review-Analysis-v1.md", "course-design/course-review-2026-07.md", "Course Review Analysis (July 2026)",
          "Internal pedagogical review of the five-module course written from a graduate student's perspective, flagging overview/content mismatches, prerequisite escalation, and writing-load imbalance as of July 2026.",
          "Course Design", _tags(None, "course-design", "review", audience="instructor-facing"), status="deprecated",
-         drop_title=1, audience="instructor-facing", superseded_by="course-design/development-plan.md",
+         drop_title=1, audience="instructor-facing", superseded_by="course-design/development-plan.md", origin_note=True,
          note="This review reflects the course as of 2026-07-31. Several findings (overview rewrites, Module 2 alternative frameworks) have since been addressed; see the development plan for current status."),
 ]
 
@@ -351,20 +357,116 @@ IMAGE_TABLES: dict[str, str] = {
 # written from that page's own text; where it does not, the poster simply goes. Node labels
 # stay short on purpose: long labels make the boxes overlap, and the explanation belongs in
 # the sentence above the figure.
+def drop_table_column(table: str, col: int) -> str:
+    """Remove one column (0-based) from a pipe table that has no escaped pipes."""
+    rows = []
+    for row in table.split("\n"):
+        cells = row.strip().strip("|").split("|")
+        del cells[col]
+        rows.append("|" + "|".join(cells) + "|")
+    return "\n".join(rows)
+
+
 PAGE_DIAGRAMS: dict[str, str] = {
     'AI_Automation_Ecosystem|modules/module-1/readings/automation-and-multi-agent-frameworks.md': 'The page\'s roadmap runs Zapier to Make to n8n or CrewAI — Zapier\'s costs are the stated reason to leave it, and Stage 5+ is where data control and deep customization are mandatory.\n\n```mermaid\nflowchart LR\n  A["Stage 3 Zapier"] -- costs prohibitive --> B["Stage 4 Make"]\n  B -- need data control --> C["Stage 5+ Advanced"]\n  C --> D["n8n self-hosted"]\n  C --> E["CrewAI crews and flows"]\n```',
     'AI_Professional_Portfolio_Guide|start-here/github-portfolio-setup.md': 'Everything from the account through the module directories is the one-time Day 1 setup checklist; once the repository URL goes to the instructor, the loop at the bottom is the ongoing routine — at least one learning-log entry and at least two commits a week.\n\n```mermaid\nflowchart TD\n  A["GitHub account"] -- enable 2FA --> B["Public course repo"]\n  B --> C["Root README.md"]\n  C --> D["LEARNING_LOG.md"]\n  D --> E["Module directories"]\n  E -- share URL with instructor --> F["Add deliverables"]\n  F -- update module README --> G["Weekly log entry"]\n  G --> H["Commit changes"]\n  H -- at least twice weekly --> F\n```',
     'Architects-Guide-to-Agents|modules/module-2/foundational-concepts.md': 'Each paradigm answers a limitation of the one before it, gaining capability and cost together; ReAct remains the production default and LATS the high-cost frontier.\n\n```mermaid\nflowchart LR\n    COT["CoT"] -- no external information --> REACT["ReAct"]\n    REACT -- no backtracking --> TOT["Tree of Thoughts"]\n    TOT -- internal evaluation only --> LATS["LATS"]\n```',
     'Automation-Designers-LP|modules/module-1/activities.md': 'The Workflow Audit project runs as a pipeline: each mapped workflow is scored on two dimensions, and its automation potential is the rule-based score divided by (consequence severity + 1).\n\n```mermaid\nflowchart LR\n    W["Candidate workflows"] --> M["Workflow map"]\n    M --> R["Rule-based score"]\n    M --> C["Consequence severity"]\n    R --> P["Automation potential"]\n    C --> P\n    P -- highest score --> T["Top-ranked workflow"]\n    T --> D["Paradigm choice"]\n    T --> N["Module 2 build"]\n```',
     'Decoding_AI_Agents|modules/module-1/readings/what-is-an-agent.md': 'Section 1.3\'s ReAct loop runs Thought, Action and Observation until the model judges the observation sufficient to answer; the page maps those three phases onto deliberation, pro-activeness and perceiving the environment in classical agent theory.\n\n```mermaid\nflowchart TD\n    A["User query"] --> B["Thought"]\n    B -- selects a tool --> C["Action"]\n    C -- tool executes --> D["Observation"]\n    D -- model evaluates --> E{"Observation sufficient?"}\n    E -- no, new thought --> B\n    E -- yes --> F["Final answer"]\n```',
-    'Mastering-Responsible-AgenticAI|modules/module-5/activities.md': 'The Module 5 activities in order, and the two channels their work is submitted through — note that the guided lab and the comparative study share one notebook, submitted to GitHub under the same filename.\n\n```mermaid\nflowchart TD\n    A["Self-check prompts"] -- ungraded --> B["Guided lab"]\n    B -- same notebook --> C["Comparative study"]\n    B --> G["One .ipynb to GitHub"]\n    C --> G\n    C --> D["Capstone post"]\n    D --> E["Peer reply"]\n    D --> L["LMS discussion thread"]\n    E --> L\n```',
+    'Mastering-Responsible-AgenticAI|modules/module-5/activities.md': 'The Module 5 activities in order. The guided lab and the comparative study share one notebook, which you commit to your course GitHub repository and turn in through Canvas under the same filename.\n\n```mermaid\nflowchart TD\n    A["Self-check prompts"] --> B["Guided lab"]\n    B -- same notebook --> C["Comparative study"]\n    B --> G["GitHub and Canvas"]\n    C --> G\n    C --> D["Capstone post"]\n    D --> E["Peer reply"]\n    D --> L["Canvas discussion"]\n    E --> L\n```',
     'Multi-Agent-Orchestration-Map|modules/module-4/activities.md': 'The guided lab builds this three-role pipeline in LangGraph; the hands-on project then rebuilds the same Researcher → Analyst → Critic roles in CrewAI, with the same topic, model, and quality criteria.\n\n```mermaid\nflowchart TD\n    TOPIC["Complex topic"] --> R["Researcher"]\n    R --> A["Analyst"]\n    A --> C["Critic"]\n    C --> GATE{"Quality gate"}\n    GATE -- pass --> OUT["Final output"]\n    GATE -- reject --> LIM{"Revision limit"}\n    LIM -- under cap --> A\n    LIM -- cap reached --> OUT\n```',
-    'Path-to-AI-Memory|modules/module-3/activities.md': 'The four activities run in sequence — self-check prompts (~30 min), the guided RAG lab (~2 hrs), the four-run chunking experiment (~2 hrs), and the peer discussion (~60 min) — with the lab and experiment sharing one notebook and the experiment\'s results feeding the discussion post.\n\n```mermaid\nflowchart TD\n  A["Self-check prompts"] --> B["Guided RAG lab"]\n  B -- same notebook --> C["Four-run chunking experiment"]\n  C -- cite a run result --> D["Discussion post"]\n  D --> E["Peer reply"]\n  C -- completed notebook --> F["Submit to GitHub"]\n  D --> G["Submit to LMS"]\n  E --> G\n```',
+    'Path-to-AI-Memory|modules/module-3/activities.md': 'The four activities run in sequence — self-check prompts (~30 min), the guided RAG lab (~2 hrs), the four-run chunking experiment (~2 hrs), and the peer discussion (~60 min) — with the lab and experiment sharing one notebook and the experiment\'s results feeding the discussion post.\n\n```mermaid\nflowchart TD\n  A["Self-check prompts"] --> B["Guided RAG lab"]\n  B -- same notebook --> C["Four-run chunking experiment"]\n  C -- cite a run result --> D["Discussion post"]\n  D --> E["Peer reply"]\n  C -- completed notebook --> F["GitHub and Canvas"]\n  D --> G["Canvas discussion"]\n  E --> G\n```',
     'Path-to-AI-Memory|modules/module-3/foundational-concepts.md': 'The six-stage RAG pipeline of Chapter 2, with three of Chapter 5\'s RAGAS metrics pointing back at the pipeline components each low score implicates.\n\n```mermaid\nflowchart TD\n    ING["Document ingestion"] --> SPL["Text splitting"]\n    SPL --> EMB["Embedding generation"]\n    EMB --> IDX["Vector store indexing"]\n    IDX --> RET["Similarity retrieval"]\n    QRY["User query"] --> RET\n    RET --> GEN["Augmented generation"]\n    GEN --> EVAL["RAGAS evaluation"]\n    EVAL -- low faithfulness --> GEN\n    EVAL -- low context precision --> RET\n    EVAL -- low context recall --> RET\n    EVAL -- low context recall --> SPL\n```',
     'ResponsibleAgenticAIControl|modules/module-5/overview.md': 'Module 5 adds four areas to the notebook agents built earlier in the course, and the capstone folds all four into a single deployment plan.\n\n```mermaid\nflowchart TD\n  P["Notebook prototype"] --> E["Evaluation"]\n  P --> O["Observability"]\n  P --> S["Security"]\n  P --> G["Governance"]\n  E --> C["Responsible deployment plan"]\n  O --> C\n  S --> C\n  G --> C\n```',
     'The_New_Frontier|modules/module-1/foundational-concepts.md': 'The four-stage agent loop that Chapter 1 defines, and the point at which the agent exits it.\n\n```mermaid\nflowchart TD\n    A["Perceive"] -- environment state --> B["Plan"]\n    B -- chosen action --> C["Act"]\n    C -- tool output --> D["Observe"]\n    D -- updated state --> E{"Task complete?"}\n    E -- no --> A\n    E -- yes --> F["Conclude"]\n```',
     'Visual_vs_Programmatic|modules/module-1/resources.md': 'n8n and LangChain sit one step apart on the same spectrum, which runs from visual builders to fully programmable environments and trades accessibility away for flexibility, cost efficiency at scale, and data governance as you move right.\n\n```mermaid\nflowchart LR\n    NC["No-code: n8n"] -- more flexibility and lower cost --> LC["Low-code: LangChain, CrewAI"]\n    LC -- full control and data governance --> CF["Code-first: Claude Code"]\n```',
 }
+
+# ---------------------------------------------------------------------------
+# CS 491 / CS 591 (Spring 2027) framing
+# ---------------------------------------------------------------------------
+# The wiki was written for a self-paced, non-credit course: an eight-hour budget per module,
+# grade weights inside each module, a certificate rule, an LMS it never names and a free
+# alternative for every lab. This site now serves the for-credit UNM course, whose syllabus of
+# record is in Canvas. The constants below replace those statements with what each item is in
+# CS 491 and CS 591 (homework, or ungraded practice) and send the reader to Canvas for the
+# assignment and its due date. They state no weight, no point value and no policy, and they
+# name no required model provider: that is announced in Canvas.
+
+SEE_CANVAS = "See Canvas for the assignment and its due date."
+TWO_PLACES = ("Commit each one to your course GitHub repository and turn it in through its Canvas assignment. "
+              "The Canvas copy is the graded one.")
+MODEL_ACCESS = "Model access and any paid tools for the labs are announced in Canvas."
+NOT_A_GROUP_PROJECT = "which you write on your own. It is not the group midterm project or the group final project."
+
+# Lead of the "What to submit" boxes for a lab or a hands-on project (replaces "**Add to github**:").
+TURN_IN = ("**GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course "
+           "GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. "
+           f"{SEE_CANVAS}")
+COLAB_OLD = "All lab work runs in Google Colab (free tier). You do not need a paid subscription."
+COLAB_NEW = "All lab work runs in Google Colab."
+
+# The Module 1 checklist, transcribed from Module1_Units_Plan.png (see IMAGE_TABLES). The image's
+# last column, "Graded", and its "TOTAL 8.0 hours" row described the non-credit course; the column
+# now says what each unit is in CS 491 and CS 591, and the per-unit estimates stay as guidance.
+M1_CHECKLIST = (
+    "| Unit | Activity Type | Est. Time | Learning Objectives | In CS 491 and CS 591 |\n"
+    "| --- | --- | --- | --- | --- |\n"
+    "| 1 | Reading + Video Content | 1.5 hours | LO 1, LO 2 | Reading |\n"
+    "| 2 | Concept Quiz / Retrieval Check | 0.5 hours | LO 1, LO 2 | Ungraded practice; the graded Module 1 quiz is in Canvas |\n"
+    "| 3 | Guided Lab Exercise | 2.0 hours | LO 3, LO 4 | Homework |\n"
+    "| 4 | Hands-On Project — Workflow Audit | 2.5 hours | LO 5, LO 6 | Homework (the main homework of Module 1) |\n"
+    "| 5 | Case Study / Comparative Analysis | 1.0 hour | LO 7 | See Canvas |\n"
+    "| 6 | Peer Discussion + Reflection | 0.5 hours | LO 8 | See Canvas |"
+)
+assert IMAGE_TABLES['Module1_Units_Plan'].split("\n")[2:8] == [
+    row.rsplit(" | ", 1)[0] + " | " + old + " |" for row, old in zip(
+        M1_CHECKLIST.split("\n")[2:], ("No", "No", "No*", "**YES**", "No*", "Completion"))
+], "M1_CHECKLIST no longer matches the transcribed image table"
+
+
+def cs_overview_section(n: int, lab: str, main: str, practice: str = "The chapter quizzes on this site are",
+                        survey: bool = False, discussion: str = "") -> str:
+    """Replacement for an overview's "Grade Weight Summary" section."""
+    bullets = [
+        f"- **Homework:** {lab} and the hands-on project ({main}). The hands-on project is this module's main "
+        f"homework. {TWO_PLACES} {SEE_CANVAS}",
+        f"- **Module quiz:** the graded Module {n} quiz is in Canvas. {practice} ungraded practice for self-study.",
+    ]
+    if survey:
+        bullets.append("- **Diagnostic survey:** ungraded. You take it in Canvas in week 1.")
+    bullets.append("- **Discussion post and peer reply:** see Canvas for the assignment and its due date."
+                   + (f" {discussion}" if discussion else ""))
+    bullets.append("- An item on this site that has no Canvas assignment is practice.")
+    return ("## e. Homework and practice in CS 491 and CS 591\n\n" + "\n".join(bullets) + "\n\n"
+            "The syllabus of record is in Canvas, and Canvas governs. "
+            "[How this course works](../../start-here/how-this-course-works.md) explains how homework is turned in.")
+
+
+def cs_activities_note(homework: str, extra: str = "") -> str:
+    """Admonition that opens an activities page."""
+    return ('!!! info "In CS 491 and CS 591"\n\n'
+            f"    {homework} {TWO_PLACES} The self-check prompts are practice unless Canvas has an assignment for them. For every assignment "
+            "and its due date, including the discussion post and peer reply, see Canvas."
+            + (f" {extra}" if extra else ""))
+
+
+def quiz_practice(n: int) -> str:
+    return ("In CS 491 and CS 591 these chapter quizzes are ungraded practice for self-study. "
+            f"The graded Module {n} quiz is in Canvas: see Canvas for the assignment and its due date.")
+
+
+GRADE_TABLE_OLD = ("| Grade Weight Summary |\n| :-- |\n"
+                   "| Chapter Quizzes (Units 1–5): 100% of module grade — 20% each |\n")
+DISCUSSION_OLD = ("| Discussion Post + Peer Reply: required for certificate — completion only, but please give "
+                  "meaningful responses to your fellow learners |")
+
+# Opens the three course-design pages (Page.origin_note).
+ORIGIN_NOTE = ('!!! info "Design of the original course"\n\n'
+               "    This page documents the design of the original course, developed at the University of Arizona "
+               "and at the Center for Advanced Research Computing (CARC) at the University of New Mexico. It is "
+               "kept as a record of how the course material was designed. The requirements for CS 491 and CS 591 "
+               "are in Canvas.\n\n")
 
 PATCHES: dict[str, list[tuple[str, str]]] = {
     "modules/module-3/foundational-concepts.md": [
@@ -401,24 +503,57 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
         ("* Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59 (**👁️‍🗨️ 👁️‍🗨️ 👁️‍🗨️ Remove this source - not related to course**)\n", ""),
         ("* Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd (**👁️‍🗨️ 👁️‍🗨️ 👁️‍🗨️ Remove this source - not related to course**)\n", ""),
         ("### Three Automation Paradigms:", "**Three automation paradigms**\n"),
+        # CS 491 / CS 591: the Workflow Audit is the main homework of Module 1; the wiki said it
+        # "is not a homework exercise".
+        ("Audit Project you produce in this module is not a homework exercise — it is the\n"
+         "foundational portfolio artifact that every subsequent module will build upon.",
+         "Audit you produce in this module is the main homework of Module 1, and it is the\n"
+         "foundation that every subsequent module builds on."),
     ],
     "modules/module-1/activities.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Automation-Designers-LP.png" width=900>',
          PAGE_DIAGRAMS['Automation-Designers-LP|modules/module-1/activities.md']),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/2D-Automation-AssessmentMatrix.png" width=700>',
          IMAGE_TABLES['2D-Automation-AssessmentMatrix']),
-        ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>',
-         IMAGE_TABLES['WorkflowAuditProject-Rubric']),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowMapping-Template.png" width=700>',
          IMAGE_TABLES['WorkflowMapping-Template']),
-        ("### a. Self-Check Prompts", "## a. Self-Check Prompts"),
+        # "(ungraded)" described the non-credit course; in CS 491 / CS 591 Canvas decides, item by item.
+        ("### a. Self-Check Prompts (ungraded)", "## a. Self-Check Prompts"),
+        # CS 491 / CS 591: what on this page is homework, and where it is turned in.
+        ("This Activity Guide contains the hands-on activities for Module 1. ",
+         cs_activities_note("Lab A, Lab B and the Workflow Audit on this page are homework, and the Workflow Audit "
+                            "is the main homework of Module 1.")
+         + "\n\nThis Activity Guide contains the hands-on activities for Module 1. "),
+        # The rubric's Weight column gave grade weights; the criteria and levels stay as guidance.
+        ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>',
+         "The rubric describes what a strong Workflow Audit looks like. How the homework is graded in CS 491 and "
+         "CS 591 is posted with its Canvas assignment.\n\n" + drop_table_column(IMAGE_TABLES['WorkflowAuditProject-Rubric'], 1)),
+        # The Workflow Audit covers three workflows (the overview, Step 3, the rubric and the Canvas
+        # syllabus); the wiki's Steps 1 and 2 still said two.
+        ("Identify two repetitive, multi-step processes", "Identify three repetitive, multi-step processes"),
+        ("### Step 2 - Two Workflow Maps", "### Step 2 - Three Workflow Maps"),
+        ("for each of the two workflows you identified in Step 1",
+         "for each of the three workflows you identified in Step 1"),
+        ("After completing scores for both workflows: Identify the lower-scoring workflow",
+         "After completing scores for all three workflows: Identify the lowest-scoring workflow"),
         # Module 2 builds a LangChain agent, not a no-code Openwork or n8n pipeline.
         ('Module 2 begins with your top-ranked workflow from the Workflow Audit. You will build your first no-code automation pipeline using Openwork or n8n applied to that workflow. Ensure your Workflow Audit document is complete before starting — it is the anchor for all subsequent module projects.',
          'Module 2 moves from mapping workflows to building agents: you will build a tool-using agent in LangChain, and its hands-on project asks you to add a tool that could support a workflow from your own work. Your top-ranked workflow from the Workflow Audit is the natural candidate, so make sure the audit is complete before you start — it is the anchor for all subsequent module projects.'),
     ],
     "modules/module-2/activities.md": [
+        # The retired poster's slot carries the CS 491 / CS 591 note.
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Journey-to-AI-Agency.png" width=900>',
-         ''),
+         cs_activities_note("The guided lab and the hands-on project (Add your own tool) on this page are homework, "
+                            "and the hands-on project is the main homework of Module 2.",
+                            "The project proposal on this page is this module's discussion post, " + NOT_A_GROUP_PROJECT)),
+        (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook).",
+         COLAB_NEW + " You will need: (1) a Google account to access Colab; (2) access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+        ("**Add to github**:", TURN_IN),
+        ("**Add to github**:", TURN_IN),
+        ("| **Discussion Initial Post**: submitted in LMS Peer Discussion thread. 150–200 words. Due before the reply deadline. |",
+         "| **Discussion Initial Post**: 150–200 words. See Canvas for where to post it and for its due date. |"),
+        ("| **Two Peer Replies**: each ≥100 words, substantive engagement as specified above. Due by the module deadline. |",
+         "| **Two Peer Replies**: each ≥100 words, substantive engagement as specified above. See Canvas for the due date. |"),
         ("👁️‍🗨️ (Write language about providing thoughtful feedback to two peers on their proposals)",
          "!!! warning \"Under construction\"\n\n    Guidance on giving thoughtful feedback to two peers on their proposals is still being written."),
         # A 2026-08-03 wiki edit turned Module2_Project_[YourName] into Module2__[YourName] and left the lab box's
@@ -427,6 +562,8 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          'Submit the lab notebook with your new tool added: its definition and description, the three test prompts run with output visible, and your before-and-after comparison. The project has its own section at the end of the lab notebook, so the filename is the same: `Module2_Lab_[YourName].ipynb`.'),
     ],
     "modules/module-2/chapter-quizzes.md": [
+        # CS 491 / CS 591: the on-site quizzes are practice; attempts and scores were LMS rules.
+        ("Two attempts are permitted; your best score is retained.", quiz_practice(2)),
         ("C. The student is partially correct — in LangChain's AgentExecutor implementation, the LLM generates both the Action and the Observation, while the tool executor only validates that the Action is syntactically correct.",
          "C. The student is partially correct — in LangChain's `create_agent` runtime, the model generates both the Action and the Observation, and the runtime only checks that the tool name the model asked for exists in the tool registry."),
         ("> ❌ **C is incorrect.** In LangChain's AgentExecutor, the LLM generates the `Action:` and `Action Input:` (the tool name and arguments), and the tool executor invokes the actual tool and returns its output as the `Observation:`. The LLM does not generate the Observation content. The output parser converts the LLM's text to a structured tool call — it does not validate the Action alone and leave Observation generation to the LLM.",
@@ -589,7 +726,16 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
     ],
     "modules/module-3/activities.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>',
-         PAGE_DIAGRAMS['Path-to-AI-Memory|modules/module-3/activities.md']),
+         PAGE_DIAGRAMS['Path-to-AI-Memory|modules/module-3/activities.md'] + "\n\n"
+         + cs_activities_note("The guided lab and the hands-on project (the retrieval optimization experiment) on this "
+                              "page are homework, and the hands-on project is the main homework of Module 3.")),
+        (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted embedding model as a free alternative — setup instructions are included in the notebook).",
+         COLAB_NEW + " You will need: (1) a Google account to access Colab; (2) access to an embedding model and a language model. The notebook is written for an OpenAI API key or for models that run locally, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+        ("**Add to github**:", TURN_IN),
+        ("| **Discussion Initial Post**: submitted in LMS Discussion thread. Addresses all three sections. Due before the reply deadline. |",
+         "| **Discussion Initial Post**: Addresses all three sections. See Canvas for where to post it and for its due date. |"),
+        ("| **Peer Reply**: substantive engagement (≥100 words) identifying a risk or suggesting an alternative. Due by the module deadline. |",
+         "| **Peer Reply**: substantive engagement (≥100 words) identifying a risk or suggesting an alternative. See Canvas for the due date. |"),
         ('3. RetrievalQA chain configuration with k=4 retrieval and testing across five evaluation queries.',
          '3. Retrieval and generation composed with LangChain Expression Language — a `k=4` retriever whose chunks are formatted into a prompt for a chat model, returning the answer and its source chunks together — then tested across five evaluation queries.'),
         ("### Notebook Flow Summary", "### Guided lab notebook flow"),
@@ -607,13 +753,32 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
     ],
     "modules/module-4/activities.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>',
-         PAGE_DIAGRAMS['Multi-Agent-Orchestration-Map|modules/module-4/activities.md']),
+         PAGE_DIAGRAMS['Multi-Agent-Orchestration-Map|modules/module-4/activities.md'] + "\n\n"
+         + cs_activities_note("The guided lab and the hands-on project (the framework comparison) on this page are "
+                              "homework, and the hands-on project is the main homework of Module 4.")),
+        (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) a Hugging Face token for inference providers (free tier available), or an OpenAI/Groq API key, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook.",
+         COLAB_NEW + " You will need: (1) a Google account to access Colab; (2) access to a language model. The notebook is written for a Hugging Face token for inference providers, an OpenAI or Groq API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+        ("**Add to github**:", TURN_IN),
+        ("**Add to github**:", TURN_IN),
+        # "Summative" was a grading label of the non-credit course.
+        ("| SUMMATIVE SUBMISSION |", "| WHAT TO SUBMIT |"),
+        ("| * Forum post: MAS Architecture Outline. Post directly in LMS Discussion Forum - no file attachment needed for the post itself.|",
+         "| * Forum post: MAS Architecture Outline. No file attachment is needed for the post itself. See Canvas for where to post it and for its due date.|"),
         ("### Notebook Flow Summary", "### Guided lab notebook flow"),
         ("### Notebook Flow Summary", "### Project notebook flow"),
     ],
     "modules/module-5/activities.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>',
-         PAGE_DIAGRAMS['Mastering-Responsible-AgenticAI|modules/module-5/activities.md']),
+         PAGE_DIAGRAMS['Mastering-Responsible-AgenticAI|modules/module-5/activities.md'] + "\n\n"
+         + cs_activities_note("The guided lab and the hands-on project (the comparative observability study) on this "
+                              "page are homework, and the hands-on project is the main homework of Module 5.",
+                              "The capstone on this page is this module's discussion post, " + NOT_A_GROUP_PROJECT)),
+        (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) a free LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) an Nvidia, Groq, or OpenAI API key for the LLM provider, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook.",
+         COLAB_NEW + " You will need: (1) a Google account to access Colab; (2) a LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+        ("**Add to github**:", TURN_IN),
+        ("**Add to github**:", TURN_IN),
+        ("| **Discussion Initial Post**: submitted in the LMS Discussion thread. Addresses all four sections. No file attachment needed. |",
+         "| **Discussion Initial Post**: Addresses all four sections. No file attachment needed. See Canvas for where to post it and for its due date. |"),
         ("### Notebook Flow Summary", "### Guided lab notebook flow"),
         ("### Notebook Flow Summary", "### Project notebook flow"),
         # The notebook's agent has a simulated search tool and a calculator (live DuckDuckGo is optional) and runs
@@ -632,6 +797,9 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          '3. Compute comparative metrics (average latency, p90 latency, average output length, success rate) across conditions.'),
     ],
     "modules/module-3/chapter-quizzes.md": [
+        # CS 491 / CS 591: the on-site quizzes are practice; attempts, scores and gating were LMS rules.
+        ("Two attempts are permitted; your best score is retained. An 80% threshold (4/5) on the Chapter 2 quiz gates access to Unit 3.",
+         quiz_practice(3)),
         ('**Question 4.** A LangChain RAG chain is configured with `RetrievalQA.from_chain_type(llm=llm, retriever=retriever, return_source_documents=True)`. A practitioner runs a test query and observes that the generated answer contains a specific factual claim that does not appear in any of the returned `source_documents`. What failure mode does this observation most precisely identify?',
          '**Question 4.** A LangChain RAG chain composes the retriever and the generator with LCEL, so that a single invocation returns both the generated `result` and the `source_documents` the retriever supplied for that query. A practitioner runs a test query and observes that the generated answer contains a specific factual claim that does not appear in any of the returned `source_documents`. What failure mode does this observation most precisely identify?'),
         ('> ✅ **B is correct.** The `return_source_documents=True` parameter enables direct inspection of the retrieval stage output. When the practitioner confirms that the factual claim in the generated answer is absent from all returned source documents, they have identified a faithfulness violation: the LLM generated a claim that is not supported by the retrieved context. This is precisely what the RAGAS faithfulness metric measures. The LLM "filled the gap" using parametric memory — a dangerous behavior in any application where answers must be attributable to verified sources. The diagnostic value of `return_source_documents=True` is exactly this: it makes faithfulness violations visible without requiring RAGAS instrumentation.',
@@ -789,10 +957,33 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
         ('<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Modern_AI_Stack.png" width=900>',
          ''),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1_Units_Plan.png" width=700>',
-         IMAGE_TABLES['Module1_Units_Plan']),
+         M1_CHECKLIST),
         # The labs moved from Claude Desktop to Ollama + Openwork on 2026-07-21; this objective predates that.
         ('3. Operate Claude Desktop on a basic agentic task.',
          "3. Operate a local agent interface (Openwork, or Claude Desktop's Cowork tab) on a basic agentic task."),
+        # CS 491 / CS 591: the grade-weight list becomes what is homework and what is practice.
+        ("## e. Grade Weight Summary (~1 min)\n"
+         "+ Workflow Audit Project : PRIMARY MODULE GRADE — see rubric\n"
+         "+ Discussion Forum Post + Peer Reply : Completion grade (graded for participation, not\ncontent quality)\n"
+         "+ Lab Submissions (Units 3, 5, 6): Formative only — required for portfolio, not graded\nnumerically\n"
+         "+ Concept Quiz : Formative only — two attempts; best score retained",
+         cs_overview_section(1, "Lab A, Lab B", "the Workflow Audit",
+                             practice="The chapter quizzes and the [Module 1 concept quiz](concept-quiz.md) on this site are",
+                             survey=True)),
+        # In CS 491 / CS 591 the Workflow Audit is one homework; the group projects are the projects.
+        ("most important deliverable in the course: the Workflow Audit Project .",
+         "main homework of Module 1: the Workflow Audit."),
+        # The survey is taken in Canvas in week 1; the copy on this site is a preview.
+        (" in the LMS before opening any\nreadings.", " in Canvas in week 1, before opening any\nreadings."),
+        ("Your responses are visible to the instructor before Module 2 begins. Immediately after\n"
+         "submission, you receive anonymized cohort summary feedback comparing your prior\n"
+         "experience profile to the rest of the class. This comparison is genuinely informative:\n"
+         "learners consistently misjudge their relative experience level before seeing peer data. Read\n"
+         "the feedback carefully - it calibrates your expectations for how much technical detail will be\n"
+         "assumed versus explicitly taught.",
+         "You take the survey in Canvas, where the instructor can see your answers. The copy on this site is a "
+         "preview: it saves your answers only in your own browser. If your answers show a gap in Python, or if you "
+         "have never used a Jupyter notebook, talk with the instructor in the first week."),
     ],
     "modules/module-4/foundational-concepts.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-Orchestration-Frameworks.png" width=700>',
@@ -816,12 +1007,19 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
     "modules/module-2/overview.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BuildingAIAutomationPipelines.png" width=900>',
          ''),
+        ("## e. Grade Weight Summary\n\n" + GRADE_TABLE_OLD + DISCUSSION_OLD,
+         cs_overview_section(2, "the guided lab (a multi-tool LangChain agent)", "Add your own tool",
+                             discussion="The checklist calls this post a project proposal. It is this module's "
+                                        "discussion post, " + NOT_A_GROUP_PROJECT)),
     ],
     "modules/module-3/overview.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Agent_Memory_Integration.png" width=900>',
          ''),
         ('| **Project** | Hands-On Project | Optimization Experiment Log + Token Budget Report + Brief Outline |',
          '| **Project** | Hands-On Project | Optimization Experiment Log + RAGAS interpretation, in the lab notebook |'),
+        ("## e. Grade Weight Summary (~2 min)\n\n" + GRADE_TABLE_OLD
+         + "| Guided Lab Submission: Colab Notebook: Add to github repository |\n" + DISCUSSION_OLD,
+         cs_overview_section(3, "the guided lab (a RAG pipeline in LangChain)", "the retrieval optimization experiment")),
     ],
     "modules/module-5/foundational-concepts.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/From-Prototype-to-Production.png" width=900>',
@@ -830,6 +1028,24 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
     "modules/module-5/overview.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ResponsibleAgenticAIControl.png" width=900>',
          PAGE_DIAGRAMS['ResponsibleAgenticAIControl|modules/module-5/overview.md']),
+        ("## e. Grade Weight Summary\n\n" + GRADE_TABLE_OLD
+         + "| Capstone Discussion Post + Peer Reply: required for certificate — completion only, but this is where the "
+           "whole course comes together, so give it and your classmates' posts real attention |",
+         cs_overview_section(5, "the guided lab (LangSmith tracing)", "the comparative observability study",
+                             discussion="This page calls the Module 5 post the course capstone. It is this module's "
+                                        "discussion post, " + NOT_A_GROUP_PROJECT
+                                        + " It is where the design you carried through the earlier posts comes together, "
+                                          "so give it and your classmates' posts real attention.")),
+    ],
+    "modules/module-4/overview.md": [
+        ("## e. Grade Weight Summary\n\n" + GRADE_TABLE_OLD + DISCUSSION_OLD,
+         cs_overview_section(4, "the guided lab (a three-role pipeline in LangGraph)", "the framework comparison")),
+    ],
+    "modules/module-5/chapter-quizzes.md": [
+        # CS 491 / CS 591: the on-site quizzes are practice.
+        ("**Instructions:** Select the single best answer for each question. After selecting, reveal the feedback for your chosen option.",
+         "**Instructions:** Select the single best answer for each question. After selecting, reveal the feedback for your chosen option. "
+         + quiz_practice(5)),
     ],
     "start-here/github-portfolio-setup.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Professional_Portfolio_Guide.png" width=1000>',
@@ -840,6 +1056,8 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          ''),
     ],
     "modules/module-1/chapter-quizzes.md": [
+        # CS 491 / CS 591: the on-site quizzes are practice; attempts and scores were LMS rules.
+        ("Two attempts are permitted; your best score is retained.", quiz_practice(1)),
         # Four distractors were marked wrong while their feedback called them partially correct. Each option now
         # makes a claim that is wrong on its own terms, and its feedback says why. Keys are unchanged.
         # Chapter 1 Q1: a scheduled script also lacks pro-activeness, so the stem now shows the reactivity evidence
@@ -866,6 +1084,9 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          '> ❌ **B is incorrect.** Its premise is wrong: the Audit scores candidate workflows before anything is automated, so there is no running system whose performance could be measured. Its two scores record properties of each workflow — how rule-based it is and how severe its errors would be — and that is identifying context and risk, which is Map. In the AI RMF, Measure "uses knowledge relevant to AI risks identified in the MAP function" to analyze, assess, benchmark and monitor those risks, including by testing AI systems before deployment and regularly while in operation.'),
     ],
     "modules/module-4/chapter-quizzes.md": [
+        # CS 491 / CS 591: the on-site quizzes are practice and carry no weight.
+        (" Each quiz counts 20% of the Module 4 grade.", ""),
+        ("Two attempts are permitted; your best score is retained.", quiz_practice(4)),
         # Three distractors were marked wrong while their feedback called them partially applicable or valid. Each
         # now rests on a false premise or proposes a fix that would not fix the problem. Keys are unchanged.
         ('A. Task specialization — because reading papers and synthesizing across papers require different cognitive skills, justifying separate specialist agents for each sub-task.',
@@ -935,8 +1156,8 @@ CALLOUT_MAP = [
 ]
 
 SECTION_META: dict[str, tuple[str, str]] = {
-    "start-here": ("Start here", "How the course works, the syllabus, your GitHub portfolio, and how to run the labs."),
-    "modules": ("Modules", "The five course modules, each budgeted at eight hours: overview, foundational concepts, reading guides, activities, labs, chapter quizzes, and resources."),
+    "start-here": ("Start here", "How the course works, course information and the syllabus, your course GitHub repository, and how to run the labs."),
+    "modules": ("Modules", "The five course modules: overview, foundational concepts, reading guides, activities, labs, chapter quizzes, and resources."),
     "modules/module-1": ("Module 1: From Prompts to Pipelines", "Thinking like an automation designer: what agents are, the automation spectrum, hands-on agent labs, and your Workflow Audit."),
     "modules/module-1/readings": ("Module 1 Readings", "Course reading packages for Module 1."),
     "modules/module-1/worksheets": ("Module 1 Worksheets", "Fill-in worksheets used in the Module 1 activities (drafts under construction)."),
@@ -945,7 +1166,7 @@ SECTION_META: dict[str, tuple[str, str]] = {
     "modules/module-4": ("Module 4: Multi-Agent Systems", "Coordination architectures, LangGraph and CrewAI implementation, the three-role pipeline, and coordination-failure diagnosis."),
     "modules/module-5": ("Module 5: Responsible Agentic AI", "Production deployment, multi-dimensional evaluation, observability with LangSmith, OWASP Top 10 for LLM applications, and EU AI Act / NIST AI RMF governance."),
     "guest-lectures": ("Guest lectures", "Standalone lectures the course team gives to other programs, each published with interactive slides, a PDF and numbered references."),
-    "course-design": ("Course design", "Instructor-facing design documents: the formal learning design, development plan, instructor materials, and the July 2026 course review."),
+    "course-design": ("Course design", "Design documents of the original course at the University of Arizona and CARC: the formal learning design, development plan, and the July 2026 course review. The requirements for CS 491 and CS 591 are in Canvas."),
     "about": ("About", "License and attribution, how to contribute, how AI agents should consume this site, and the wiki-to-site crosswalk."),
     "archive": ("Archive", "Superseded wiki pages kept for history. Each page names the live page that replaced it."),
 }
@@ -1870,7 +2091,11 @@ def convert_page(page: Page, raw_full: str) -> str:
         page.status = "draft"
     tm = TIME_LINE_RE.search(text)
     if tm and page.type == "Overview":
-        page.time_estimate = tm.group("t").strip()
+        # The wiki budgets every module at "8 hours". That was the workload of the self-paced,
+        # non-credit course; CS 491 / CS 591 states its workload in the Canvas syllabus. The line
+        # is dropped from the live overviews and kept, as history, on the archived draft.
+        if page.status == "deprecated":
+            page.time_estimate = tm.group("t").strip()
         text = TIME_LINE_RE.sub("", text, count=1)
     if page.gdocs:
         text = fix_gdocs(text)
@@ -1885,6 +2110,8 @@ def convert_page(page: Page, raw_full: str) -> str:
     text = unmask_fences(text, fences, default_lang="text")
     authors, last_modified = git_provenance(page.src)
     parts = [frontmatter(page, meta, authors, last_modified), f"# {page.title}\n\n"]
+    if page.origin_note:
+        parts.append(ORIGIN_NOTE)
     if page.lead:
         parts.append(f"*{page.lead}*\n\n")
     if page.time_estimate:
@@ -2002,7 +2229,8 @@ def write_crosswalk(out_root: Path) -> str:
         pages = [p for p in PAGES if p.wiki_name == name]
         if pages:
             targets = ", ".join(f"[{p.title}]({relpath(p.dest, 'about/wiki-crosswalk.md')})" for p in pages)
-            disp = "split into two pages" if len(pages) > 1 else ("archived (deprecated)" if pages[0].status == "deprecated" else "migrated")
+            disp = ("split into two pages" if len(pages) > 1 else "archived (deprecated)" if pages[0].status == "deprecated"
+                    else "replaced by a hand-written page for CS 491 / CS 591 (frozen)" if pages[0].frozen else "migrated")
         elif name in DROPPED:
             dest = DROPPED[name]
             if name == "_Sidebar":

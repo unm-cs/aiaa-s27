@@ -271,4 +271,4 @@ As discussed in Chapter 1, multi-agent is not always the right choice. The decis
 
 [Take the Chapter 5 quiz](chapter-quizzes.md#chapter-5-quiz){ .md-button }
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Foundational-Concepts){target=_blank} (wiki page last changed 2026-08-12). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-4/foundational-concepts.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Foundational-Concepts){target=_blank} (wiki page last changed 2026-08-12). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-4/foundational-concepts.md){target=_blank}.</p>

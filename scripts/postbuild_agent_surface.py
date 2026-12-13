@@ -21,8 +21,10 @@ Run AFTER `zensical build`. It:
              | okf:generated-by | okf:stale-after | okf:superseded-by>
    plus Open Graph and Twitter card tags (title, description, type, url,
    image, site_name, locale) and a schema.org JSON-LD record: an
-   EducationalOrganization and a Course on the landing page, and a
-   LearningResource tied to that Course on every typed content page. Link
+   EducationalOrganization and a Course on the landing page (the for-credit
+   CS 491 / CS 591 course: course code, credit hours, in-person delivery and
+   the meeting pattern), and a LearningResource tied to that Course on every
+   typed content page. Link
    previews, search engines and site scanners read those rather than the
    OKF frontmatter.
    okf:superseded-by is emitted only for deprecated pages whose frontmatter
@@ -120,7 +122,36 @@ def superseded_url(value, rel: Path, base: str) -> str:
 
 
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
-PROVIDER_NAME = "Center for Advanced Research Computing, University of New Mexico"
+# The course is offered by the Department of Computer Science; the instructor's
+# unit, and the unit named in the copyright line, is CARC.
+PROVIDER_NAME = "Department of Computer Science, School of Engineering, University of New Mexico"
+PROVIDER_URL = "https://www.cs.unm.edu/"
+INSTRUCTOR_UNIT = {"@type": "Organization",
+                   "name": "Center for Advanced Research Computing, University of New Mexico",
+                   "url": "https://carc.unm.edu/"}
+
+# The for-credit offering. These are the settled facts of the Spring 2027
+# sections; the syllabus of record (grading, policies, room) is in UNM Canvas
+# and nothing from it is restated here.
+COURSE_CODE = "CS 491 / CS 591"
+COURSE_CREDITS = 3                      # schema.org numberOfCredits (Integer)
+COURSE_TERM = "Spring 2027"
+COURSE_AUDIENCE = ("University of New Mexico students: undergraduates in CS 491 "
+                   "and graduate students in CS 591")
+COURSE_SCHEDULE = {"@type": "Schedule", "repeatFrequency": "P1W",
+                   "byDay": ["https://schema.org/Tuesday", "https://schema.org/Thursday"],
+                   "startTime": "11:00:00", "endTime": "12:15:00",
+                   "startDate": "2027-01-19", "endDate": "2027-05-06",
+                   # Spring Break (March 14 to 21): no class on these two days, which
+                   # leaves the 30 regular meetings the syllabus counts.
+                   "exceptDate": ["2027-03-16", "2027-03-18"],
+                   "scheduleTimezone": "America/Denver"}
+# Module overviews once carried an eight-hour budget from the self-paced
+# course. It is not a workload statement for CS 491 / CS 591, so pages of
+# these types publish no timeRequired; per-activity estimates (labs, the
+# practice quiz) still do.
+NO_TIME_REQUIRED_TYPES = {"Overview"}
+
 INSTRUCTOR = "Tyson Swetnam"
 # Published on the syllabus page already; schema.org consumers expect a contact point.
 CONTACT_EMAIL = "tswetnam@unm.edu"
@@ -167,9 +198,7 @@ def jsonld(fm: dict, rel: Path, base: str, title: str, description: str) -> str:
         "@type": "EducationalOrganization",
         "@id": base + "#provider",
         "name": PROVIDER_NAME,
-        "alternateName": "UNM CARC",
-        "url": "https://carc.unm.edu/",
-        "sameAs": ["https://github.com/UNM-CARC"],
+        "url": PROVIDER_URL,
         "parentOrganization": {"@type": "CollegeOrUniversity",
                                "name": "University of New Mexico",
                                "url": "https://www.unm.edu/"},
@@ -185,15 +214,21 @@ def jsonld(fm: dict, rel: Path, base: str, title: str, description: str) -> str:
             "url": base,
             "description": config_value("site_description"),
             "inLanguage": "en",
-            "isAccessibleForFree": True,
+            # The materials on this site are openly licensed; enrolling in the
+            # course is not free, so the Course carries no isAccessibleForFree.
             "license": LICENSE_URL,
-            "educationalLevel": "professional development (non-credit)",
+            "courseCode": COURSE_CODE,
+            "numberOfCredits": COURSE_CREDITS,
+            "educationalLevel": "undergraduate (CS 491) and graduate (CS 591)",
+            "audience": {"@type": "EducationalAudience", "educationalRole": "student",
+                         "audienceType": COURSE_AUDIENCE},
             "provider": {"@id": base + "#provider"},
             "teaches": module_titles(),
-            "timeRequired": "PT40H",
-            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online",
-                                  "courseWorkload": "PT40H",
-                                  "instructor": {"@type": "Person", "name": INSTRUCTOR}},
+            "hasCourseInstance": {"@type": "CourseInstance", "name": COURSE_TERM,
+                                  "courseMode": "onsite",
+                                  "courseSchedule": COURSE_SCHEDULE,
+                                  "instructor": {"@type": "Person", "name": INSTRUCTOR,
+                                                 "affiliation": INSTRUCTOR_UNIT}},
         }
         graph = {"@context": "https://schema.org", "@graph": [provider, course]}
     else:
@@ -217,7 +252,7 @@ def jsonld(fm: dict, rel: Path, base: str, title: str, description: str) -> str:
         if fm.get("type"):
             node["learningResourceType"] = str(fm["type"])
         duration = iso_duration(fm.get("time_estimate", ""))
-        if duration:
+        if duration and str(fm.get("type", "")) not in NO_TIME_REQUIRED_TYPES:
             node["timeRequired"] = duration
         gen = fm.get("generated") or {}
         if isinstance(gen, dict) and gen.get("at"):
@@ -414,7 +449,7 @@ def main():
                  "Amazonbot", "DuckAssistBot", "MistralAI-User"]
     ai_block = "".join(f"User-agent: {a}\nAllow: /\n\n" for a in ai_agents)
     (site / "robots.txt").write_text(
-        "# AI Automation and Agents — University of New Mexico (CARC) course site\n"
+        "# AI Automation and Agents (CS 491 / CS 591) — University of New Mexico course site\n"
         f"# {base}\n"
         "# This course is published for people AND for AI agents.\n"
         "User-agent: *\n"

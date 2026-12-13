@@ -61,4 +61,4 @@ D. Obligation
 
 *Questions 2-15 were never authored in this wiki draft; the complete quiz is the live [Module 1 Concept Quiz](../../modules/module-1/concept-quiz.md).*
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-8:-Module-1-Concept-Quiz){target=_blank} (wiki page last changed 2026-05-07). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/archive/module-1/concept-quiz-spec-draft.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-8:-Module-1-Concept-Quiz){target=_blank} (wiki page last changed 2026-05-07). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/archive/module-1/concept-quiz-spec-draft.md){target=_blank}.</p>

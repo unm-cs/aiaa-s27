@@ -1,16 +1,20 @@
 ---
-title: "Course syllabus"
-description: "Course information, description, learning outcomes and the five-module overview for AI Automation and Agents, with the instructor of record and the downloadable syllabus PDF to read online or save."
+title: "Course information and syllabus"
+description: "The settled facts about CS 491 / CS 591 AI Automation and Agents, Spring 2027: sections, meeting times, instructor, prerequisites, learning outcomes, required accounts, graded work, module weeks and key dates. The full syllabus is in UNM Canvas."
 type: Reference
-tags: [course, student-facing, syllabus, learning-outcomes, certificate]
+tags: [course, student-facing, syllabus, course-information, learning-outcomes, schedule, key-dates]
 status: stable
 generated:
-  by: "claude/fable-5-1"
-  at: "2026-09-09T00:00:00Z"
+  by: "claude/fable-5-2"
+  at: "2026-12-13T00:00:00Z"
 sources:
+  - id: canvas-syllabus
+    resource: "https://canvas.unm.edu/courses/78449"
+    title: "CS 491 / CS 591 AI Automation and Agents, Spring 2027: the syllabus of record in UNM Canvas (not public; UNM sign-in required; the CS 591 course is canvas.unm.edu/courses/78448)"
+    author: "Tyson Swetnam"
   - id: syllabus-v2
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/assets/files/AI_Automation_Agents_Syllabus_v2.pdf"
-    title: "AI Automation & Agents — Course Syllabus v2.0 (revised April 2026)"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/assets/files/AI_Automation_Agents_Syllabus_v2.pdf"
+    title: "AI Automation & Agents — Course Syllabus v2.0 (revised April 2026), the origin document"
     author: "University of Arizona Online; Arizona Institute for Artificial Intelligence (AI2S)"
   - id: wiki-home
     resource: "https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki"
@@ -19,14 +23,43 @@ sources:
     last_modified: "2026-08-28T19:24:31-07:00"
 ---
 
-# Course syllabus
+# Course information and syllabus
 
-*AI Automation & Agents - Build Workflows. Deploy Agents. Work Smarter.*
-Non-credit professional development from the Center for Advanced Research
-Computing at the University of New Mexico. Five modules, 40 hours, self-paced.
+*AI Automation and Agents* is taught in Spring 2027 as CS 491 for
+undergraduate students and CS 591 for graduate students, in the Department of
+Computer Science at the University of New Mexico. The two sections meet
+together.
 
-[:material-file-pdf-box: Download the syllabus (PDF)](../assets/files/AI-Automation-and-Agents-Syllabus-UNM.pdf){ .md-button .md-button--primary target=_blank }
+!!! info "The full syllabus is in Canvas, and Canvas governs"
+
+    This page carries only the settled facts about the course. The syllabus
+    of record is in UNM Canvas. It has the grading weights, the grade scale,
+    the late-work and attendance policies, office hours, the classroom and
+    the University statements. Use the Canvas course for the section you are
+    registered in. Where this site and Canvas disagree, Canvas governs.
+
+    [:material-school: CS 491 in Canvas](https://canvas.unm.edu/courses/78449){ .md-button target=_blank }
+    [:material-school: CS 591 in Canvas](https://canvas.unm.edu/courses/78448){ .md-button target=_blank }
+
 [:material-map-marker-path: How this course works](how-this-course-works.md){ .md-button }
+
+## Course information
+
+| Item | Details |
+| :-- | :-- |
+| Title | AI Automation and Agents |
+| Course | CS 491-002 (CRN 85293, undergraduate) and CS 591-005 (CRN 85292, graduate), cross-listed |
+| Department | Department of Computer Science, School of Engineering, University of New Mexico |
+| Term | Spring 2027 |
+| Credit | 3 credit hours |
+| Format | In person |
+| Meetings | Tuesday and Thursday, 11:00 a.m. to 12:15 p.m. |
+| First meeting | Tuesday, January 19, 2027 |
+| Last regular meeting | Thursday, May 6, 2027 |
+| Location | See Canvas |
+| Office hours | See Canvas |
+| Canvas | [CS 491](https://canvas.unm.edu/courses/78449){target=_blank}; [CS 591](https://canvas.unm.edu/courses/78448){target=_blank} |
+| Course materials | This site. There is no required textbook |
 
 ## Instructor of record
 
@@ -34,47 +67,62 @@ Computing at the University of New Mexico. Five modules, 40 hours, self-paced.
 Center for Advanced Research Computing (CARC), University of New Mexico
 <tswetnam@unm.edu>
 
-## Course information
-
-| Parameter | Details |
-| :-- | :-- |
-| Format | 5 modules, self-paced online, rolling enrollment, with optional instructor-led cohort sessions |
-| Total hours | 40 hours (8 hours per module) |
-| Level | Intermediate |
-| Audience | Workforce professionals and graduate students seeking applied AI skills |
-| Time commitment | About 8 hours per module |
-| Tools used | Claude Desktop (Cowork + Code), n8n, LangChain, LangGraph, CrewAI, LangSmith, Ollama, Openwork, Google Colab |
-| Assessment | Concept quizzes, guided lab exercises, one hands-on project per module, case study analyses, peer reviews, and a capstone deployment policy |
-| Prerequisites | Basic Python knowledge |
-| Credit | Non-credit professional development; a digital certificate of completion is awarded |
-| Free-tier path | A no-cost alternative track is available using Ollama, n8n Community Edition, and Google Colab |
-
 ## Course description
 
-This course moves beyond individual AI prompts into the world of AI agents and
-automated workflows: systems that can take actions, use tools, manage files,
-and complete multi-step tasks on your behalf. Learners progress from
-foundational agent theory through to structured agent frameworks used in
-industry, gaining transferable skills applicable to any organization or
-platform.
+This course moves from single AI prompts to AI agents and automated
+workflows: systems that take actions, use tools, manage files and complete
+multi-step tasks for you. You start with the theory of agents and finish with
+the structured agent frameworks that are used in industry.
 
 The course follows a layered progression. Module 1 builds the conceptual
-foundation: defining what agents are, surveying the no-code, low-code and
-code-first automation spectrum, and introducing hands-on agent interaction
-through a local model (Ollama) and agent interface (Openwork). Subsequent modules introduce the leading open-source agent
-frameworks (LangChain, LangGraph and CrewAI) through guided Jupyter Notebook
-labs on Google Colab, covering reasoning architectures, tool integration,
-memory, retrieval-augmented generation, and multi-agent coordination.
-Throughout, the emphasis remains practical and workforce-relevant.
+foundation: it defines what agents are, surveys the no-code, low-code and
+code-first automation spectrum, and introduces hands-on agent interaction
+through a local model (Ollama) and an agent interface (Openwork). The next
+three modules introduce three widely used open-source agent frameworks
+(LangChain, LangGraph and CrewAI) through guided Jupyter Notebook labs on
+Google Colab. They cover reasoning architectures, tool integration, memory,
+retrieval-augmented generation (RAG) and multi-agent coordination.
+Throughout, the emphasis is practical: you build working systems and test
+them.
 
-The course closes with a dedicated module on responsible agentic AI, covering
+The course closes with a module on responsible agentic AI. It covers
 production deployment, evaluation, observability, security (the OWASP Top 10
 for LLM Applications), and governance grounded in the EU AI Act and the NIST
 AI Risk Management Framework (AI RMF 1.0).
 
-## Course learning outcomes
+The term is organized as five modules across 15 weeks, with homework for
+nearly every class meeting, a group midterm project before Spring Break and a
+group final project at the end of the term.
 
-Upon successful completion of this course, learners will be able to:
+## Prerequisites and expected background
+
+There is no course prerequisite. Students outside Computer Science are
+welcome, including students in other engineering and science programs.
+
+You should arrive with basic Python programming skills. That means you can:
+
+- write and run a script or a notebook;
+- use functions, lists and dictionaries;
+- install a package.
+
+Experience with the command line, Git and GitHub is helpful, and these are
+taught as they are needed. You do not need a prior course in machine learning
+or AI.
+
+- **CS 591** requires graduate standing. If you cannot register for CS 591,
+  email the instructor.
+- **CS 491** registration is restricted to students admitted to the School of
+  Engineering. If you are an undergraduate in another college and want to
+  take the course, email the instructor about a registration override.
+
+To check your readiness, take the ungraded
+[diagnostic survey](../modules/module-1/diagnostic-survey.md) in Canvas in
+week 1. If your answers show a gap in Python, or if you have never used a
+Jupyter notebook, talk with the instructor in the first week.
+
+## Learning outcomes
+
+Upon successful completion of this course, students will be able to:
 
 1. **Design** an AI agent system specification that selects and justifies the
    reasoning architecture, memory configuration, retrieval pipeline, and
@@ -92,48 +140,117 @@ Upon successful completion of this course, learners will be able to:
    classify risk, specify mitigations and human oversight checkpoints, and
    produce accountability documentation.
 
-## Course overview
+In addition, students in CS 591 will be able to:
 
-| # | Module | Key topics | Hours |
-| :--: | :-- | :-- | :--: |
-| 1 | [**From Prompts to Pipelines:** Thinking Like an Automation Designer](../modules/module-1/overview.md) | Agent loop; no-code/low-code/code-first spectrum; workflow decomposition; Ollama and Openwork; key vocabulary | 8 |
-| 2 | [**Agent Reasoning Architectures and Tool Integration**](../modules/module-2/overview.md) | Chain-of-Thought, ReAct, Tree of Thoughts, LATS; tool integration with LangChain; prompt engineering; trace evaluation; architectural trade-offs | 8 |
-| 3 | [**Total Recall:** Memory Architectures and Retrieval-Augmented Generation](../modules/module-3/overview.md) | Parametric vs. non-parametric memory; six-stage RAG pipeline; conversational memory types; retrieval optimization; RAGAS evaluation | 8 |
-| 4 | [**Multi-Agent Systems**](../modules/module-4/overview.md) | Coordination architectures; LangGraph multi-agent implementation; three-role pipeline design; CrewAI vs. LangGraph comparison; coordination failure diagnosis | 8 |
-| 5 | [**Responsible Agentic AI:** Production Deployment, Evaluation, and Responsible AI](../modules/module-5/overview.md) | Technical debt and production infrastructure; multi-dimensional evaluation and CI/CD; observability with LangSmith; OWASP Top 10; EU AI Act, NIST AI RMF, human-in-the-loop | 8 |
+6. **Critically evaluate** primary research literature on agent systems and
+   lead a technical discussion of it.
+7. **Lead** a project team and mentor less experienced teammates through the
+   design, building and evaluation of an agentic system for a research
+   partner using real data, and communicate that work in writing with
+   reference to the literature.
 
-??? note "Where this syllabus came from"
+## What you need
 
-    This syllabus is generated from the page you are reading by
-    `scripts/build_syllabus_pdf.py`, so the PDF and the site cannot drift
-    apart. It supersedes the original
-    [University of Arizona syllabus (v2.0, April 2026)](../assets/files/AI_Automation_Agents_Syllabus_v2.pdf){target=_blank},
-    which is kept in this repository as the source document. That earlier PDF
-    describes Modules 2-5 under their original titles, centred on Claude
-    Cowork, n8n, MCP and Claude Code; the module pages on this site are the
-    current course. Where the two disagree, the module pages and your LMS take
-    precedence.
+**A laptop.** You need a laptop that you can bring to every class and install
+software on. The Module 1 labs install Ollama and Openwork on your own
+computer, and the language model used in the first lab needs about 2.5
+gigabytes of free disk space. The labs in Modules 2 to 5 run in Google Colab
+in a web browser.
 
-## Completion and certification
+**Accounts.** You need:
 
-This course is **non-credit professional development**. It does not carry
-university credit, and completing it does not enrol you in a degree program.
+- a UNM NetID, for Canvas;
+- a GitHub account, for your course repository and your group's project
+  repositories (see the [GitHub setup page](github-portfolio-setup.md));
+- a Google account, for Google Colab;
+- a LangSmith account, for the Module 5 labs.
 
-- Complete all five module projects and pass all five concept quizzes (70% or
-  above) to earn a digital certificate of completion.
-- A free-tier completion path is supported: learners who complete all
-  activities using Ollama, n8n, and Google Colab in lieu of paid Claude tools
-  are eligible for the same certificate.
-- Bring your own work: apply course projects to real tasks from your job or
-  studies. The Workflow Audit and the capstone deployment plan are
-  portfolio-quality artifacts.
+**Model access.** Model access and any paid tools for the labs are announced
+in Canvas. [Labs, Colab, and API keys](labs-and-notebooks.md) explains how
+the lab notebooks run and how to keep API keys out of your work.
 
-Grade weights for each module are stated in that module's overview; see
-[How this course works](how-this-course-works.md) for the pattern.
+## Graded work
 
-## Read the syllabus online
+The work below is what the course grades. This page gives no weights: how
+much each item counts, the grade scale and the late-work policy are in the
+Canvas syllabus. There is no midterm examination and no final examination.
 
-<iframe class="course-pdf" src="../assets/files/AI-Automation-and-Agents-Syllabus-UNM.pdf" title="AI Automation and Agents course syllabus (PDF)" loading="lazy"></iframe>
+- **Homework.** Homework is assigned for nearly every class meeting: the
+  module labs, activities and worksheets on this site, plus a short quiz in
+  Canvas at the end of each module.
+- **Midterm project.** A group project on Modules 1 to 3: your group builds a
+  working agent or automated workflow on a real dataset, delivers it as a
+  GitHub repository, and demonstrates it in class in week 8.
+- **Final project.** A group project that uses what Modules 4 and 5 teach,
+  delivered as a GitHub repository built on real datasets and demonstrated at
+  the end of the term.
+- **Class participation.** Your attendance and participation in class; your
+  comments, issues and reviews on classmates' repositories and your posts in
+  Canvas discussions; the help you give other students; and how often other
+  students credit your homework.
+- **Teammate evaluations.** After each project you evaluate the contribution
+  of every teammate in a short, private Canvas form; the Canvas syllabus says
+  how the evaluations are used.
+- **Graduate component (CS 591 only).** An additional paper that you write on
+  your own, mentoring the undergraduates in your group, and project
+  leadership.
+- **Graduate-level work inside the shared components (CS 591 only).** As part
+  of homework, you write a short critique of a research paper for each
+  module. You choose each paper from a list posted in Canvas, you write the
+  critique on your own, and you turn it in through its Canvas assignment. As
+  part of class participation, you lead one paper discussion in class during
+  weeks 3 to 14. The schedule of paper discussions is posted in Canvas.
 
-If your browser cannot display the PDF above,
-[download the syllabus (PDF)](../assets/files/AI-Automation-and-Agents-Syllabus-UNM.pdf){target=_blank} instead.
+[How this course works](how-this-course-works.md) describes how homework is
+turned in, how the project groups work, and what the quizzes on this site are
+for.
+
+## Modules and weeks
+
+| Weeks | Dates (Tuesday to Thursday) | Module | Key topics |
+| :--: | :-- | :-- | :-- |
+| 1-2 | January 19 to January 28 | [**Module 1: From Prompts to Pipelines**](../modules/module-1/overview.md) | The agent loop; no-code, low-code and code-first automation; workflow decomposition; labs with Ollama and Openwork |
+| 3-5 | February 2 to February 18 | [**Module 2: Agent Reasoning Architectures and Tool Integration**](../modules/module-2/overview.md) | Chain-of-Thought, ReAct, Tree of Thoughts and LATS; tool integration with LangChain; prompt engineering; reading reasoning traces; architectural trade-offs |
+| 6-8 | February 23 to March 11 | [**Module 3: Memory Architectures and Retrieval-Augmented Generation**](../modules/module-3/overview.md) | Parametric and non-parametric memory; the six-stage RAG pipeline; conversational memory; retrieval optimization; RAGAS evaluation. Midterm project demonstrations in week 8 |
+| - | March 14 to March 21 | Spring Break | No class |
+| 9-11 | March 23 to April 8 | [**Module 4: Multi-Agent Systems**](../modules/module-4/overview.md) | Coordination patterns; LangGraph, AutoGen and CrewAI; a three-role pipeline in LangGraph; coordination failures; when multi-agent systems add value |
+| 12-14 | April 13 to April 29 | [**Module 5: Responsible Agentic AI**](../modules/module-5/overview.md) | From prototype to production; evaluating agents; observability with LangSmith; the OWASP Top 10 for LLM Applications; the EU AI Act and the NIST AI RMF; human oversight |
+| 15 | May 4 and May 6 | Final project demonstrations | Demonstrations begin on Tuesday, May 4 and continue on Thursday, May 6 |
+
+## Key dates
+
+These dates come from the schedule in the Canvas syllabus. The schedule may
+change, and changes are announced in class and in Canvas. Canvas has the due
+date and time of every assignment, including the weekly homework that this
+table does not list.
+
+| Date | What happens or is due |
+| :-- | :-- |
+| Week 1 (January 19 and 21) | Diagnostic survey, taken in Canvas (ungraded). The address of your course repository and of your course website, turned in through its Canvas assignment |
+| Friday, January 29 | Project interest statement; Module 1 quiz. CS 591: critique 1 |
+| Week 3 (February 2 and 4) | Project groups and leads announced. CS 591: paper discussions begin and run through week 14 |
+| Friday, February 12 | Midterm project proposal |
+| Friday, February 19 | Module 2 quiz. CS 591: critique 2 |
+| Tuesday, March 9 and Thursday, March 11 | Midterm project demonstrations, in class |
+| Friday, March 12 | Midterm project repository; teammate evaluations; Module 3 quiz. CS 591: critique 3 |
+| March 14 to March 21 | Spring Break, no class |
+| Friday, March 26 | Final project proposal |
+| Friday, April 9 | Module 4 quiz. CS 591: critique 4 |
+| Friday, April 16 | Final project progress check-in |
+| Friday, April 30 | Module 5 quiz. CS 591: critique 5 |
+| Tuesday, May 4 and Thursday, May 6 | Final project demonstrations begin |
+| Final meeting: expected Tuesday, May 11, 2027, 12:30 to 2:30 p.m.; confirm in Canvas | Remaining final project demonstrations. The final project repository, the teammate evaluations and the CS 591 additional paper are due that day |
+
+??? note "Where this course came from"
+
+    This course grew out of *AI Automation & Agents*, a course developed at
+    the University of Arizona. The
+    [University of Arizona syllabus (v2.0, April 2026)](../assets/files/AI_Automation_Agents_Syllabus_v2.pdf){target=_blank}
+    is kept in this repository as the origin document. It describes the
+    original non-credit, self-paced course, with Modules 2 to 5 under their
+    original titles, centred on Claude Cowork, n8n, MCP and Claude Code.
+    Nothing in it sets a requirement for CS 491 or CS 591. The module pages
+    on this site are the current course content, and the syllabus in Canvas
+    governs. See
+    [License and attribution](../about/license-and-attribution.md) for the
+    full history.

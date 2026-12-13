@@ -1,6 +1,6 @@
 ---
 title: 'Module 1 Overview: From Prompts to Pipelines'
-description: 'Introduction to Module 1 (8 hours): what an AI agent is, the perceive-plan-act-observe loop, the no-code/low-code/code-first automation landscape, learning objectives, unit checklist, grade weights, and the diagnostic self-survey.'
+description: 'Introduction to Module 1: what an AI agent is, the perceive-plan-act-observe loop, the no-code/low-code/code-first automation landscape, learning objectives, unit checklist, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey.'
 type: Overview
 tags:
 - module-1
@@ -11,7 +11,6 @@ tags:
 - automation-paradigms
 - workflow-audit
 module: 1
-time_estimate: 8 hours
 status: stable
 generated:
   by: process:scripts/migrate_wiki.py
@@ -31,8 +30,6 @@ authorship:
 wiki_page: Module-1:-Overview
 ---
 # Module 1 Overview: From Prompts to Pipelines
-
-**Time:** 8 hours
 
 ## Introduction
 
@@ -95,28 +92,24 @@ dimensions.
 
 *Estimated time: ~2 min*
 
-| Unit | Activity Type | Est. Time | Learning Objectives | Graded |
+| Unit | Activity Type | Est. Time | Learning Objectives | In CS 491 and CS 591 |
 | --- | --- | --- | --- | --- |
-| 1 | Reading + Video Content | 1.5 hours | LO 1, LO 2 | No |
-| 2 | Concept Quiz / Retrieval Check | 0.5 hours | LO 1, LO 2 | No |
-| 3 | Guided Lab Exercise | 2.0 hours | LO 3, LO 4 | No* |
-| 4 | Hands-On Project — Workflow Audit | 2.5 hours | LO 5, LO 6 | **YES** |
-| 5 | Case Study / Comparative Analysis | 1.0 hour | LO 7 | No* |
-| 6 | Peer Discussion + Reflection | 0.5 hours | LO 8 | Completion |
-| — | TOTAL | 8.0 hours | LO 1–8 | |
+| 1 | Reading + Video Content | 1.5 hours | LO 1, LO 2 | Reading |
+| 2 | Concept Quiz / Retrieval Check | 0.5 hours | LO 1, LO 2 | Ungraded practice; the graded Module 1 quiz is in Canvas |
+| 3 | Guided Lab Exercise | 2.0 hours | LO 3, LO 4 | Homework |
+| 4 | Hands-On Project — Workflow Audit | 2.5 hours | LO 5, LO 6 | Homework (the main homework of Module 1) |
+| 5 | Case Study / Comparative Analysis | 1.0 hour | LO 7 | See Canvas |
+| 6 | Peer Discussion + Reflection | 0.5 hours | LO 8 | See Canvas |
 
-## Grade Weight Summary
+## Homework and practice in CS 491 and CS 591
 
-*Estimated time: ~1 min*
+- **Homework:** Lab A, Lab B and the hands-on project (the Workflow Audit). The hands-on project is this module's main homework. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date.
+- **Module quiz:** the graded Module 1 quiz is in Canvas. The chapter quizzes and the [Module 1 concept quiz](concept-quiz.md) on this site are ungraded practice for self-study.
+- **Diagnostic survey:** ungraded. You take it in Canvas in week 1.
+- **Discussion post and peer reply:** see Canvas for the assignment and its due date.
+- An item on this site that has no Canvas assignment is practice.
 
-- Workflow Audit Project : PRIMARY MODULE GRADE — see rubric
-- Discussion Forum Post + Peer Reply : Completion grade (graded for participation, not
-content quality)
-
-- Lab Submissions (Units 3, 5, 6): Formative only — required for portfolio, not graded
-numerically
-
-- Concept Quiz : Formative only — two attempts; best score retained
+The syllabus of record is in Canvas, and Canvas governs. [How this course works](../../start-here/how-this-course-works.md) explains how homework is turned in.
 
 ## Diagnostic Self-survey
 
@@ -127,7 +120,7 @@ accurate mental representations of three constructs that every subsequent module
 for granted: the agent loop, the automation paradigm taxonomy, and the difference
 between an AI agent and a chatbot, script, or pipeline.
 
-Complete the 12-question [Diagnostic Knowledge Survey](diagnostic-survey.md) in the LMS before opening any
+Complete the 12-question [Diagnostic Knowledge Survey](diagnostic-survey.md) in Canvas in week 1, before opening any
 readings. This is ungraded and takes approximately 10 minutes. The survey covers: prior
 experience with automation tools, your current working definition of 'AI agent,' comfort
 level with Python, and one open- ended prompt - 'Name one repetitive task at work or
@@ -135,17 +128,12 @@ school that you wish you could hand off.' Do not look up answers before completi
 survey's purpose is to capture your current mental models before instruction begins, which
 is the baseline the course uses to measure growth.
 
-Your responses are visible to the instructor before Module 2 begins. Immediately after
-submission, you receive anonymized cohort summary feedback comparing your prior
-experience profile to the rest of the class. This comparison is genuinely informative:
-learners consistently misjudge their relative experience level before seeing peer data. Read
-the feedback carefully - it calibrates your expectations for how much technical detail will be
-assumed versus explicitly taught.
+You take the survey in Canvas, where the instructor can see your answers. The copy on this site is a preview: it saves your answers only in your own browser. If your answers show a gap in Python, or if you have never used a Jupyter notebook, talk with the instructor in the first week.
 
 The open-ended prompt ('Name one repetitive task you wish you could hand off') seeds the
-most important deliverable in the course: the Workflow Audit Project . Write something
+main homework of Module 1: the Workflow Audit. Write something
 real. The quality of your Workflow Audit Project submission depends entirely on choosing
 genuine workflows from your practice, not generic examples. The survey is your first
 opportunity to start identifying those workflows.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Overview){target=_blank} (wiki page last changed 2026-07-22). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-1/overview.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Overview){target=_blank} (wiki page last changed 2026-07-22). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/overview.md){target=_blank}.</p>

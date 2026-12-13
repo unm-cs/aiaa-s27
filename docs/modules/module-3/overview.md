@@ -1,6 +1,6 @@
 ---
 title: 'Module 3 Overview: Memory Architectures and RAG'
-description: 'Overview of Module 3 (8 hours) on agent memory and Retrieval-Augmented Generation: introduction, topics, learning objectives, chapter and deliverable checklist, and grade weights.'
+description: 'Overview of Module 3 on agent memory and Retrieval-Augmented Generation: introduction, topics, learning objectives, the chapter and deliverable checklist, and what is homework and what is practice in CS 491 / CS 591.'
 type: Overview
 tags:
 - module-3
@@ -12,7 +12,6 @@ tags:
 - chroma
 - ragas
 module: 3
-time_estimate: 8 hours
 status: stable
 stale_after: '2027-09-01T00:00:00Z'
 generated:
@@ -32,8 +31,6 @@ authorship:
 wiki_page: Module-3:-Overview
 ---
 # Module 3 Overview: Memory Architectures and RAG
-
-**Time:** 8 hours
 
 ## Introduction
 
@@ -83,16 +80,13 @@ criteria.
 | **Project** | Hands-On Project | Optimization Experiment Log + RAGAS interpretation, in the lab notebook |
 | **Discussion** | Peer Discussion | Discussion Post + Response |
 
-## Grade Weight Summary
+## Homework and practice in CS 491 and CS 591
 
-*Estimated time: ~2 min*
+- **Homework:** the guided lab (a RAG pipeline in LangChain) and the hands-on project (the retrieval optimization experiment). The hands-on project is this module's main homework. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date.
+- **Module quiz:** the graded Module 3 quiz is in Canvas. The chapter quizzes on this site are ungraded practice for self-study.
+- **Discussion post and peer reply:** see Canvas for the assignment and its due date.
+- An item on this site that has no Canvas assignment is practice.
 
-!!! info "Grade weight summary"
+The syllabus of record is in Canvas, and Canvas governs. [How this course works](../../start-here/how-this-course-works.md) explains how homework is turned in.
 
-    Chapter Quizzes (Units 1–5): 100% of module grade — 20% each
-
-    Guided Lab Submission: Colab Notebook: Add to github repository
-
-    Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners
-
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Overview){target=_blank} (wiki page last changed 2026-08-06). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-3/overview.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Overview){target=_blank} (wiki page last changed 2026-08-06). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-3/overview.md){target=_blank}.</p>

@@ -1,8 +1,8 @@
 # Start here
 
-How the course works, the syllabus, your GitHub portfolio, and how to run the labs.
+How the course works, course information and the syllabus, your course GitHub repository, and how to run the labs.
 
-* [How this course works](how-this-course-works.md) - The fixed learner path inside every module, the eight-hour time budget, how assessments are weighted, the Workflow Audit you return to in every module, and the tools and free-tier path.
-* [Course syllabus](syllabus.md) - Course information, description, learning outcomes and the five-module overview for AI Automation and Agents, with the instructor of record and the downloadable syllabus PDF to read online or save.
-* [GitHub Portfolio Setup Guide](github-portfolio-setup.md) - Step-by-step guide for students to open a GitHub account, create the course portfolio repository, structure it by module, write README and learning-log templates, and maintain it with regular commits.
-* [Labs, Colab, and API keys](labs-and-notebooks.md) - How the four guided lab notebooks run in Google Colab, which model providers each one supports, how to keep API keys out of your notebooks with Colab Secrets or getpass, what the labs cost, and how to save your work to your portfolio.
+* [How this course works](how-this-course-works.md) - How CS 491 / CS 591 runs in Spring 2027: fifteen weeks and five modules, two meetings a week, homework turned in on GitHub and in Canvas, the two group projects, what the quizzes on this site are for, and how each module's pages are laid out.
+* [Course information and syllabus](syllabus.md) - The settled facts about CS 491 / CS 591 AI Automation and Agents, Spring 2027: sections, meeting times, instructor, prerequisites, learning outcomes, required accounts, graded work, module weeks and key dates. The full syllabus is in UNM Canvas.
+* [GitHub and your course repository](github-portfolio-setup.md) - What GitHub is for in CS 491 / CS 591: creating an account, keeping your email private, creating your course repository from the course template, turning in homework on GitHub and in Canvas, what never to commit, and the team project template.
+* [Labs, Colab, and API keys](labs-and-notebooks.md) - How the four guided lab notebooks run in Google Colab, which model providers each notebook can be set to, how to keep API keys out of your notebooks with Colab Secrets or getpass, where model access is announced, and how to turn in a finished lab.

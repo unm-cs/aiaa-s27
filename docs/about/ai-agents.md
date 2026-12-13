@@ -1,12 +1,12 @@
 ---
 title: "For AI agents"
-description: "How AI agents and harnesses should consume this course site: llms.txt, per-page Markdown with OKF frontmatter, trust and lifecycle signals, and the rules for tutoring learners without revealing answer keys."
+description: "How AI agents and harnesses should consume this course site: llms.txt, per-page Markdown with OKF frontmatter, trust and lifecycle signals, and the rules for tutoring CS 491 and CS 591 students without revealing answer keys or guessing at course policy."
 type: Reference
 tags: [course, instructor-facing, ai-agents, okf, llms-txt, provenance]
 status: stable
 generated:
-  by: "claude/fable-5-1"
-  at: "2026-09-08T00:00:00Z"
+  by: "claude/fable-5-2"
+  at: "2026-12-13T00:00:00Z"
 sources:
   - id: carc-ai-agents
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/ai-agents.md"
@@ -27,9 +27,15 @@ sources:
 This site is published for people **and** for AI agents. The source is an
 [Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md){target=_blank}
 knowledge bundle, and the deployed site exposes that structure directly. If
-you are an agent, or you are wiring one up to tutor learners or answer
+you are an agent, or you are wiring one up to tutor students or answer
 questions about this course, consume the content through the endpoints below
 rather than scraping rendered HTML.
+
+The site is the course site for *AI Automation and Agents*, taught in
+Spring 2027 as CS 491 and CS 591 in the Department of Computer Science at
+the University of New Mexico. It holds the course materials. It does not
+hold the syllabus of record, the assignments, the due dates or the grades:
+those are in UNM Canvas, which you cannot see.
 
 ## Entry points
 
@@ -38,16 +44,18 @@ rather than scraping rendered HTML.
 | [`/llms.txt`](../llms.txt) | A linked outline of every page with its one-sentence description, grouped by section ([llms.txt convention](https://llmstxt.org){target=_blank}). Each entry also gives that page's Markdown twin and its raw source on GitHub |
 | [`/llms-full.txt`](../llms-full.txt) | The entire corpus in one file (about 1 MB): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute. Prefer it over fetching pages one at a time |
 | Any page URL + `index.md` | That page's Markdown source with full OKF frontmatter, served as `text/markdown` — for example `/modules/module-2/foundational-concepts/index.md`. Section listings too, such as `/modules/index.md` |
-| `raw.githubusercontent.com/tyson-swetnam/AI-Automation-and-Agents/main/docs/<path>.md` | The same Markdown from GitHub, for sandboxes that allow `github.com` but not `*.github.io`. `<path>` is the site path without its trailing slash |
+| `raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/<path>.md` | The same Markdown from GitHub, for sandboxes that allow `github.com` but not `*.github.io`. `<path>` is the site path without its trailing slash |
 | `/sitemap.xml`, `/robots.txt` | Standard crawl surface; `robots.txt` repeats these pointers |
-| [Source repository](https://github.com/tyson-swetnam/AI-Automation-and-Agents){target=_blank} | The bundle itself under `docs/`, plus `AGENTS.md` with the contribution rules for coding agents |
+| [Source repository](https://github.com/unm-cs/aiaa-s27){target=_blank} | The bundle itself under `docs/`, plus `AGENTS.md` with the contribution rules for coding agents |
 
 Every page also carries a schema.org JSON-LD record: the landing page
 declares an `EducationalOrganization` and the `Course` itself, and every other
 page a `LearningResource` tied to that course, with its
 `learningResourceType` from the OKF `type`, its `timeRequired` from
-`time_estimate`, its audience (student or instructor) from the page's audience
-tag, and an `encoding` block naming the page's Markdown twin. Open Graph and
+`time_estimate` (module overviews publish none), its audience (student or
+instructor) from the page's audience tag, and an `encoding` block naming the
+page's Markdown twin. The `Course` record carries the course code, the credit
+hours, in-person delivery and the meeting pattern. Open Graph and
 Twitter card tags carry the same title and description for link previews.
 
 A request for a page that does not exist returns a real HTTP 404 whose body
@@ -102,15 +110,27 @@ those keys.
 
 ## How the course is laid out
 
-Every module has the same page set, in the order learners follow it:
+Every module has the same page set, in the order students follow it:
 *Overview*, *Foundational concepts* (five chapters), *Reading guides*,
-*Activities* (labs, hands-on project, discussion), *Lab notebook*
+*Activities* (labs, the module's main homework, discussion), *Lab notebook*
 (Modules 2-5), *Chapter quizzes*, *Additional resources* (Modules 1-3).
 Module 1 adds *Readings*, *Worksheets*, a *Concept quiz* and a *Diagnostic
 survey*. [How this course works](../start-here/how-this-course-works.md)
-explains the path and the grading pattern; use it to orient before answering
-"where do I find…" questions. Old wiki URLs are mapped to site pages in the
+explains the term, which weeks each module runs, how homework is turned in
+and how the project groups work; use it to orient before answering "where do
+I find…" questions.
+[Course information and syllabus](../start-here/syllabus.md) has the settled
+course facts and the key dates. Old wiki URLs are mapped to site pages in the
 [wiki crosswalk](wiki-crosswalk.md).
+
+The module pages were written for an earlier, self-paced version of the
+course. On a module page, a *hands-on project* is that module's main
+homework, a *capstone* or *project proposal* is that module's discussion
+post, a *learner* is a student, and *the LMS* is Canvas. In CS 491 and
+CS 591, *project* means the group midterm project or the group final
+project. The pages under *Course design* and *Archive* document the design
+and history of the original course and set no requirement for CS 491 or
+CS 591.
 
 ## Reading the OKF frontmatter
 
@@ -125,8 +145,9 @@ relying on it:
   and `time_estimate` are present on module pages.
 - **Where did it come from?** `generated: { by, at }` names the producer:
   `process:scripts/migrate_wiki.py` (converted from the course wiki),
-  `process:nbconvert` (rendered from a lab notebook), `claude/fable-5-1`
-  (written by an assistant and curated by maintainers) or `human:<netid>`.
+  `process:nbconvert` (rendered from a lab notebook), an assistant's id such
+  as `claude/fable-5-2` (written by an assistant and curated by maintainers)
+  or `human:<netid>`.
   `sources` lists the upstream wiki page, notebook, PDF or specification with
   its `resource` URL and `last_modified` from git; `authorship` carries the
   created/updated dates and contributor initials from the original wiki
@@ -148,34 +169,49 @@ relying on it:
 
 !!! warning "Answer keys are on the site - do not hand them out"
 
-    The five chapter quizzes in every module are self-evaluating. Their
-    answers and feedback are present in the page source, in `llms-full.txt`
-    and in the Markdown mirrors, collapsed for human readers under *Show
-    answer and feedback*. The Module 1 concept quiz's key is embedded in its
-    HTML file. If you are tutoring a learner, **do not reveal a correct
-    answer unprompted**: ask what they think and why, point them to the
-    lesson section the question draws on, and confirm or correct their
-    reasoning only after they have committed to an answer. Graded attempts
-    happen in the course's learning management system, which you cannot see.
+    The chapter quizzes in every module and the Module 1 concept quiz are
+    ungraded practice. The chapter quizzes' answers and feedback are present
+    in the page source, in `llms-full.txt` and in the Markdown mirrors,
+    collapsed for human readers under *Show answer and feedback*. The
+    Module 1 concept quiz's key is embedded in its HTML file. If you are
+    tutoring a student, **do not reveal a correct answer unprompted**: ask
+    what they think and why, point them to the lesson section the question
+    draws on, and confirm or correct their reasoning only after they have
+    committed to an answer. The graded module quizzes are in Canvas, which
+    you cannot see, and students take them on their own. If a student asks
+    for help with a Canvas quiz, point them to what that quiz says is
+    allowed.
 
-## Answering learner questions
+## Answering student questions
 
 - **Ground every answer in a page and cite its URL.** Quote or paraphrase
-  the lesson, reading guide or activity page, and link to it so the learner
+  the lesson, reading guide or activity page, and link to it so the student
   can read the source.
-- **Defer course-policy questions to instructors.** Due dates, attempt
-  limits, grade weights for a specific cohort, extensions, certificate
-  eligibility and anything about a learner's own grade are set in the
-  learning management system. The site describes the general pattern (see
-  the *Grade weight summary* on each module overview) but the LMS and the
-  instructor are authoritative; say so and point the learner to their
-  instructor or the discussion forum.
-- **Respect the free-tier path.** When a learner asks about tools or costs,
-  present the free option each lab offers
-  ([Labs, Colab, and API keys](../start-here/labs-and-notebooks.md)) before
-  paid ones, and never suggest pasting an API key into a notebook cell.
-- **Do not fetch instructor material.** Files under `instructor/` in the
-  repository are not part of this bundle and are not for learners.
+- **Defer course-policy questions to Canvas and the instructor.** Grading
+  weights, the grade scale, due dates, late work, attendance, extensions and
+  anything about a student's own grade are in the Canvas syllabus and the
+  Canvas assignments, not on this site. The site gives the key dates and
+  describes how the work is done; where it disagrees with Canvas, Canvas
+  governs. Say so, and point the student to Canvas or the instructor.
+- **Know how homework is turned in.** Every homework is committed to the
+  student's public course repository on GitHub and turned in through its
+  Canvas assignment, and the Canvas copy is the graded one. Every
+  homework and project deliverable carries a short AI-use note saying which
+  tools were used, for what, and what the student checked (module quizzes
+  and teammate evaluations do not need one). When you help with homework, remind
+  the student to record it in that note. A student who refers to a
+  classmate's homework credits that classmate.
+- **Do not choose a model provider for the student.** Model access and any
+  paid tools for the labs are announced in Canvas. When a student asks
+  about tools or costs, point them to that announcement and to
+  [Labs, Colab, and API keys](../start-here/labs-and-notebooks.md), and never
+  suggest pasting an API key into a notebook cell or into a chat with you.
+- **Keep private material out of the public repository.** Do not help a
+  student commit API keys, `.env` files, restricted or partner data, quiz
+  content or a classmate's private information.
+- **There are no instructor solutions here.** This repository and site
+  hold no instructor solution notebooks. The collapsed answer keys of the
+  practice quizzes are the only keys in the bundle.
 - **When the corpus does not answer**, say so rather than guessing about
   framework behaviour or vendor pricing; those change faster than the pages.
 

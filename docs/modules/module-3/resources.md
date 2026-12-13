@@ -63,4 +63,4 @@ You choose a text splitting strategy based on your data's structure and how you 
 *   **Sentence-window chunking:** Best when you want to pinpoint a specific sentence for an answer but need to feed the LLM the surrounding text so it understands the broader context.
 *   **Semantic chunking:** Ideal for complex documents because it analyzes the meaning of the text to keep closely related ideas together.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Additional-Suggested-Resources){target=_blank} (wiki page last changed 2026-06-25). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-3/resources.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Additional-Suggested-Resources){target=_blank} (wiki page last changed 2026-06-25). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-3/resources.md){target=_blank}.</p>

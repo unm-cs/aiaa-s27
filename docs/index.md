@@ -1,7 +1,7 @@
 ---
 okf_version: "0.2"
 title: "AI Automation and Agents"
-description: "A five-module University of New Mexico course that takes learners from AI prompts to AI agents and automated workflows: agent theory, reasoning architectures, memory and RAG, multi-agent systems, and responsible agentic AI."
+description: "Course site for AI Automation and Agents, CS 491 / CS 591, Spring 2027, in the Department of Computer Science at the University of New Mexico: agent theory, reasoning architectures, memory and RAG, multi-agent systems, and responsible agentic AI."
 license: "CC-BY-4.0"
 hide:
   - navigation
@@ -12,17 +12,45 @@ hide:
 
 # AI Automation and Agents { .course-hero__title }
 
-Move beyond individual prompts into the world of AI agents and automated workflows: systems that take actions, use tools, manage files, and complete multi-step tasks on your behalf. Five modules, about 40 hours, from foundational agent theory to the open-source frameworks used in industry.
+CS 491 / CS 591, Spring 2027, Department of Computer Science, University of New Mexico. You design, build, evaluate and responsibly deploy AI agents: systems that use a language model to plan, call tools and complete multi-step tasks. Five modules across fifteen weeks, in person, Tuesday and Thursday, 11:00 a.m. to 12:15 p.m.
 { .course-hero__tagline }
 
 <div class="course-actions" markdown>
 [:material-rocket-launch: Start Module 1](modules/module-1/overview.md){ .md-button .md-button--primary }
-[:material-file-pdf-box: Syllabus (PDF)](assets/files/AI-Automation-and-Agents-Syllabus-UNM.pdf){ .md-button target=_blank }
-[:material-source-branch: Set up your portfolio](start-here/github-portfolio-setup.md){ .md-button }
-[:material-github: Source on GitHub](https://github.com/tyson-swetnam/AI-Automation-and-Agents){ .md-button target=_blank }
+[:material-file-document-outline: Course information](start-here/syllabus.md){ .md-button }
+[:material-source-branch: Set up your course repository](start-here/github-portfolio-setup.md){ .md-button }
+[:material-github: Source on GitHub](https://github.com/unm-cs/aiaa-s27){ .md-button target=_blank }
 </div>
 
 </div>
+
+## Your first week
+
+The first class meeting is Tuesday, January 19, 2027. If you are registered
+for CS 491 or CS 591, do these four things in week 1.
+
+1. **Open Canvas for your section**:
+   [CS 491](https://canvas.unm.edu/courses/78449){target=_blank} or
+   [CS 591](https://canvas.unm.edu/courses/78448){target=_blank}. Your
+   assignments, due dates, grades and announcements are there.
+2. **Read the syllabus in Canvas.** It is the syllabus of record, and it
+   governs the course.
+   [Course information and syllabus](start-here/syllabus.md) on this site
+   lists the settled facts and the key dates.
+3. **Create your course repository** on your own GitHub account from the
+   [course portfolio template](https://github.com/unm-cs/aiaa-s27-portfolio){target=_blank}.
+   The template's README has the steps, and the
+   [GitHub setup page](start-here/github-portfolio-setup.md) explains what the
+   repository is for.
+4. **Take the diagnostic survey in Canvas.** It is ungraded, has 12 questions
+   and takes about 10 minutes. Take it before you start the Module 1
+   readings. The [copy on this site](modules/module-1/diagnostic-survey.md)
+   is a preview.
+
+Then read [How this course works](start-here/how-this-course-works.md) and
+start [Module 1](modules/module-1/overview.md).
+
+## The course
 
 <div class="grid cards" markdown>
 
@@ -30,10 +58,10 @@ Move beyond individual prompts into the world of AI agents and automated workflo
 
     ---
 
-    *Thinking Like an Automation Designer* (8 hours). The agent loop; the
+    *Thinking Like an Automation Designer.* Weeks 1-2. The agent loop; the
     no-code, low-code, and code-first automation spectrum; workflow
     decomposition; hands-on agent interaction with Ollama and Openwork; key
-    vocabulary. Anchor deliverable: the Workflow Audit.
+    vocabulary. Main homework: the Workflow Audit.
 
     [:octicons-arrow-right-24: Module 1](modules/module-1/index.md)
 
@@ -41,7 +69,7 @@ Move beyond individual prompts into the world of AI agents and automated workflo
 
     ---
 
-    8 hours. Chain-of-Thought, ReAct, Tree of Thoughts, and LATS; tool
+    Weeks 3-5. Chain-of-Thought, ReAct, Tree of Thoughts, and LATS; tool
     integration with LangChain; prompt engineering for agents; reading
     reasoning traces; architectural trade-offs.
 
@@ -51,9 +79,10 @@ Move beyond individual prompts into the world of AI agents and automated workflo
 
     ---
 
-    8 hours. Parametric vs. non-parametric memory; the six-stage
+    Weeks 6-8. Parametric vs. non-parametric memory; the six-stage
     retrieval-augmented generation pipeline; conversational memory types;
-    retrieval optimization; RAGAS evaluation.
+    retrieval optimization; RAGAS evaluation. Midterm project
+    demonstrations in week 8.
 
     [:octicons-arrow-right-24: Module 3](modules/module-3/index.md)
 
@@ -61,7 +90,7 @@ Move beyond individual prompts into the world of AI agents and automated workflo
 
     ---
 
-    8 hours. Coordination architectures; multi-agent implementation with
+    Weeks 9-11. Coordination architectures; multi-agent implementation with
     LangGraph; three-role pipeline design; CrewAI vs. LangGraph; diagnosing
     coordination failures.
 
@@ -71,7 +100,7 @@ Move beyond individual prompts into the world of AI agents and automated workflo
 
     ---
 
-    *Production Deployment, Evaluation, and Responsible AI* (8 hours).
+    *Production Deployment, Evaluation, and Responsible AI.* Weeks 12-14.
     Technical debt and production infrastructure; multi-dimensional
     evaluation and CI/CD; observability with LangSmith; the OWASP Top 10 for
     LLM applications; EU AI Act, NIST AI RMF, and human-in-the-loop
@@ -79,26 +108,37 @@ Move beyond individual prompts into the world of AI agents and automated workflo
 
     [:octicons-arrow-right-24: Module 5](modules/module-5/index.md)
 
+-   :material-account-multiple-check:{ .lg .middle } __Two group projects__
+
+    ---
+
+    A midterm project before Spring Break and a final project at the end of
+    the term, each built by a group of three to five students as a GitHub
+    repository on real datasets.
+
+    [:octicons-arrow-right-24: How this course works](start-here/how-this-course-works.md)
+
 -   :material-presentation-play:{ .lg .middle } __Guest lectures__
 
     ---
 
-    Standalone lectures from the course team, with interactive slides, a PDF
-    and numbered references: *Agentic AI Loops*, the agent loop read through
-    sequence, selection and iteration; *Say What You Mean*, AI ethics,
-    agentic AI and CARC's resources for UNM's CS 491/591 Introduction to
-    HCI; and *Agentic AI for Engineering Research*, agents, watermarks and a
-    hands-on Mars hazard-assessment agent for UNM's Introduction to
-    Reliability Engineering.
+    Standalone lectures from the course team to other UNM courses, with
+    interactive slides, a PDF and numbered references: *Agentic AI Loops*,
+    the agent loop read through sequence, selection and iteration; *Say What
+    You Mean*, AI ethics, agentic AI and CARC's resources, given to
+    Introduction to HCI; and *Agentic AI for Engineering Research*, agents,
+    watermarks and a hands-on Mars hazard-assessment agent, given to
+    Introduction to Reliability Engineering.
 
     [:octicons-arrow-right-24: Guest lectures](guest-lectures/index.md)
 
--   :material-school:{ .lg .middle } __Course design (for instructors)__
+-   :material-school:{ .lg .middle } __Course design__
 
     ---
 
-    Formal learning design, the development plan, instructor materials, and
-    the July 2026 course review.
+    The formal learning design, the development plan and the July 2026
+    course review. They document the design of the original course, not the
+    requirements of CS 491 and CS 591.
 
     [:octicons-arrow-right-24: Course design](course-design/index.md)
 
@@ -116,8 +156,8 @@ Move beyond individual prompts into the world of AI agents and automated workflo
 ## Course map
 
 Each module builds on the one before it. The Workflow Audit you produce in
-Module 1 (three real workflows from your own professional context) is the
-anchor artifact you return to when building automations in Modules 2 through 5.
+Module 1 (three real workflows from your own work or studies) is the artifact
+you return to when you build automations in Modules 2 through 5.
 
 ```mermaid
 flowchart LR
@@ -143,25 +183,27 @@ flowchart LR
 
 ## Course description
 
-This course moves beyond individual [AI prompts](https://en.wikipedia.org/wiki/Prompt_engineering){target=_blank} into the world of [AI agents](https://en.wikipedia.org/wiki/AI_agent){target=_blank} and [automated workflows](https://en.wikipedia.org/wiki/Workflow){target=_blank}: systems
-that can take actions, use tools, manage files, and complete multi-step tasks on your behalf. Learners will
-progress from foundational agent theory through to structured agent frameworks used in industry, gaining
-transferable skills applicable to any organization or platform.
+This course moves from single [AI prompts](https://en.wikipedia.org/wiki/Prompt_engineering){target=_blank} to [AI agents](https://en.wikipedia.org/wiki/AI_agent){target=_blank} and [automated workflows](https://en.wikipedia.org/wiki/Workflow){target=_blank}: systems
+that take actions, use tools, manage files and complete multi-step tasks for you. You start with the theory
+of agents and finish with the structured agent frameworks that are used in industry.
 
-The course follows a layered progression. Module 1 builds the conceptual foundation: defining what agents are,
-surveying the [no-code](https://en.wikipedia.org/wiki/No-code_development_platform){target=_blank}/low-code/code-first automation spectrum, and introducing hands-on agent
-interaction with a local model ([Ollama](https://ollama.com/){target=_blank}) and agent interface ([Openwork](https://openworklabs.com/){target=_blank}). Subsequent modules introduce the leading open-source agent frameworks ([LangChain](https://www.langchain.com/){target=_blank},
-[LangGraph](https://www.langchain.com/langgraph){target=_blank}, and [CrewAI](https://crewai.com/){target=_blank}) through guided [Jupyter Notebook labs](https://jupyter.org/){target=_blank} on [Google Colab](https://colab.research.google.com/){target=_blank}, covering reasoning
-architectures, tool integration, memory, retrieval-augmented generation, and multi-agent coordination.
-Throughout, the emphasis remains practical and workforce-relevant.
+The course follows a layered progression. Module 1 builds the conceptual foundation: it defines what agents are,
+surveys the [no-code](https://en.wikipedia.org/wiki/No-code_development_platform){target=_blank}, low-code and code-first automation spectrum, and introduces hands-on agent
+interaction through a local model ([Ollama](https://ollama.com/){target=_blank}) and an agent interface ([Openwork](https://openworklabs.com/){target=_blank}). The next three modules introduce three widely used open-source agent frameworks ([LangChain](https://www.langchain.com/){target=_blank},
+[LangGraph](https://www.langchain.com/langgraph){target=_blank} and [CrewAI](https://crewai.com/){target=_blank}) through guided [Jupyter Notebook labs](https://jupyter.org/){target=_blank} on [Google Colab](https://colab.research.google.com/){target=_blank}. They cover reasoning
+architectures, tool integration, memory, retrieval-augmented generation and multi-agent coordination.
+Throughout, the emphasis is practical: you build working systems and test them.
 
-The course closes with a dedicated module on responsible agentic AI, covering production deployment,
+The course closes with a module on responsible agentic AI. It covers production deployment,
 evaluation, observability, security (the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/){target=_blank}), and governance grounded in the
 [EU AI Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689){target=_blank} and the [NIST AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework){target=_blank}.
 
+The term is organized as five modules across 15 weeks, with homework for nearly every class meeting, a group
+midterm project before Spring Break and a group final project at the end of the term.
+
 ## Course learning outcomes
 
-Upon successful completion of this course, learners will be able to:
+Upon successful completion of this course, students will be able to:
 
 1. Design an AI agent system specification that selects and justifies the reasoning architecture, memory configuration, retrieval pipeline, and multi-agent coordination pattern for a given task and deployment context.
 2. Implement end-to-end AI agent pipelines integrating tool use, vector retrieval, conversational memory, multi-agent workflows, and observability instrumentation using current industry frameworks.
@@ -169,21 +211,29 @@ Upon successful completion of this course, learners will be able to:
 4. Evaluate an AI agent system's production readiness across accuracy, cost, latency, safety, and coordination efficiency, and determine when multi-agent complexity is warranted.
 5. Apply responsible AI governance frameworks (EU AI Act, NIST AI RMF) to classify risk, specify mitigations and human oversight checkpoints, and produce accountability documentation.
 
+CS 591 has two additional outcomes; see
+[Course information and syllabus](start-here/syllabus.md).
+
 ## Course overview
 
-| # | Module | Key Topics | Hours |
-| :--: | :-- | :-- | :--: |
-| 1 | [**From Prompts to Pipelines:** Thinking Like an Automation Designer](modules/module-1/overview.md) | Agent loop; no-code/low-code/code-first spectrum; workflow decomposition; Ollama and Openwork; key vocabulary | 8 hours |
-| 2 | [**Agent Reasoning Architectures and Tool Integration**](modules/module-2/overview.md) | Chain-of-Thought, ReAct, Tree of Thoughts, LATS; tool integration with LangChain; prompt engineering; trace evaluation; architectural trade-offs | 8 hours |
-| 3 | [**Total Recall:** Memory Architectures and Retrieval-Augmented Generation](modules/module-3/overview.md) | Parametric vs. non-parametric memory; six-stage RAG pipeline; conversational memory types; retrieval optimization; RAGAS evaluation | 8 hours |
-| 4 | [**Multi-Agent Systems**](modules/module-4/overview.md) | Coordination architectures; LangGraph multi-agent implementation; three-role pipeline design; CrewAI vs. LangGraph comparison; coordination failure diagnosis | 8 hours |
-| 5 | [**Responsible Agentic AI:** Production Deployment, Evaluation, and Responsible AI](modules/module-5/overview.md) | Technical debt and production infrastructure; multi-dimensional evaluation and CI/CD; observability with LangSmith; OWASP Top 10; EU AI Act, NIST AI RMF, human-in-the-loop | 8 hours |
+| # | Module | Key topics | Weeks | Dates |
+| :--: | :-- | :-- | :--: | :-- |
+| 1 | [**From Prompts to Pipelines:** Thinking Like an Automation Designer](modules/module-1/overview.md) | Agent loop; no-code/low-code/code-first spectrum; workflow decomposition; Ollama and Openwork; key vocabulary | 1-2 | January 19 to January 28 |
+| 2 | [**Agent Reasoning Architectures and Tool Integration**](modules/module-2/overview.md) | Chain-of-Thought, ReAct, Tree of Thoughts, LATS; tool integration with LangChain; prompt engineering; trace evaluation; architectural trade-offs | 3-5 | February 2 to February 18 |
+| 3 | [**Total Recall:** Memory Architectures and Retrieval-Augmented Generation](modules/module-3/overview.md) | Parametric vs. non-parametric memory; six-stage RAG pipeline; conversational memory types; retrieval optimization; RAGAS evaluation | 6-8 | February 23 to March 11 |
+| 4 | [**Multi-Agent Systems**](modules/module-4/overview.md) | Coordination architectures; LangGraph multi-agent implementation; three-role pipeline design; CrewAI vs. LangGraph comparison; coordination failure diagnosis | 9-11 | March 23 to April 8 |
+| 5 | [**Responsible Agentic AI:** Production Deployment, Evaluation, and Responsible AI](modules/module-5/overview.md) | Technical debt and production infrastructure; multi-dimensional evaluation and CI/CD; observability with LangSmith; OWASP Top 10; EU AI Act, NIST AI RMF, human-in-the-loop | 12-14 | April 13 to April 29 |
+
+Spring Break is March 14 to March 21. Final project demonstrations begin in
+week 15, on May 4 and May 6. The syllabus of record, with grading, due dates
+and course policies, is in Canvas.
 
 ## Browse the course
 
-* [Start here](start-here/index.md) - How the course works, the syllabus, setting up your GitHub portfolio, and running the Colab labs.
-* [Modules](modules/index.md) - The five modules: overviews, foundational concepts, reading guides, activities, lab notebooks, and chapter quizzes.
-* [Course design](course-design/index.md) - Formal learning design, development plan, instructor materials, and the course review, for instructors and designers.
+* [Start here](start-here/index.md) - How the course works, course information and key dates, your course repository, and running the Colab labs.
+* [Modules](modules/index.md) - The five modules: overviews, foundational concepts, reading guides, activities, lab notebooks, and practice quizzes.
+* [Guest lectures](guest-lectures/index.md) - Lectures the course team gave to other UNM courses, with slides and references.
+* [Course design](course-design/index.md) - The learning design, development plan and course review of the original course.
 * [About](about/index.md) - License and attribution, how to contribute, the agent-facing surface, the wiki crosswalk, and the archive.
 * [Update log](log.md) - Dated record of every change to the course site.
 

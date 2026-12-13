@@ -1,6 +1,6 @@
 ---
 title: Module 1 Chapter Quizzes
-description: Five self-evaluating five-question chapter quizzes with collapsed answer keys and per-option feedback for Module 1, From Prompts to Pipelines.
+description: Five ungraded practice quizzes of five questions each, with collapsed answer keys and per-option feedback, for Module 1, From Prompts to Pipelines. The graded module quiz is in Canvas.
 type: Assessment
 tags:
 - module-1
@@ -33,7 +33,7 @@ wiki_page: Module-1.2-Addendum
 
 These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option — including why incorrect options are wrong — so you can diagnose your reasoning, not just check your answer.
 
-Each quiz has **5 questions**. Two attempts are permitted; your best score is retained.
+Each quiz has **5 questions**. In CS 491 and CS 591 these chapter quizzes are ungraded practice for self-study. The graded Module 1 quiz is in Canvas: see Canvas for the assignment and its due date.
 
 ## Chapter 1 Quiz — Redefining Intelligence: What AI Agents Actually Are { #chapter-1-quiz }
 
@@ -655,4 +655,4 @@ D. Secure and Reliable — because the email delivery infrastructure must be pro
 
     ❌ **D is incorrect** as the best answer. Security (protecting the system from unauthorized access) and reliability (consistent operation) are baseline infrastructure concerns for all deployed systems, not characteristics that are specifically elevated by the autonomous outreach use case. The characteristics that are specifically heightened by this application — personal data handling, autonomous contact decisions, organizational accountability for communications — are privacy, fairness, and accountability.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum){target=_blank} (wiki page last changed 2026-08-05). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-1/chapter-quizzes.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum){target=_blank} (wiki page last changed 2026-08-05). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/chapter-quizzes.md){target=_blank}.</p>

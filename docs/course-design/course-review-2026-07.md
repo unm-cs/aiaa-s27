@@ -22,6 +22,10 @@ wiki_page: Course-Review-Analysis-v1
 ---
 # Course Review Analysis (July 2026)
 
+!!! info "Design of the original course"
+
+    This page documents the design of the original course, developed at the University of Arizona and at the Center for Advanced Research Computing (CARC) at the University of New Mexico. It is kept as a record of how the course material was designed. The requirements for CS 491 and CS 591 are in Canvas.
+
 !!! warning "Historical document"
 
     This review reflects the course as of 2026-07-31. Several findings (overview rewrites, Module 2 alternative frameworks) have since been addressed; see the development plan for current status.
@@ -576,4 +580,4 @@ PHASE 3: SYNTHESIZE (2 hours)
 *Review scope: All Overview, Foundational Concepts, and Activities pages across 5 modules*
 *Perspective: Sequential graduate student experience, non-CS background*
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Course-Review-Analysis-v1){target=_blank} (wiki page last changed 2026-08-19). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/course-design/course-review-2026-07.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Course-Review-Analysis-v1){target=_blank} (wiki page last changed 2026-08-19). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/course-design/course-review-2026-07.md){target=_blank}.</p>

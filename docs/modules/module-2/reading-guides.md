@@ -364,4 +364,4 @@ Complete a six-row Architectural Specification Brief in your notes:
 
 Use this table as your primary study artifact for Chapter 5 quiz preparation. Verify that your paradigm recommendations are consistent with the four-paradigm comparative table from Reading Guide 1.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum){target=_blank} (wiki page last changed 2026-08-06). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-2/reading-guides.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum){target=_blank} (wiki page last changed 2026-08-06). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-2/reading-guides.md){target=_blank}.</p>

@@ -19,7 +19,7 @@ generated:
   at: "2026-09-08T00:00:00Z"
 sources:
   - id: notebook
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb"
     title: "Module-2-Guided-Lab-Notebook.ipynb"
     author: "team:ua-ai2s"
     last_modified: "2026-09-02T10:27:43-07:00"
@@ -27,10 +27,10 @@ sources:
 
 # Module 2 Lab: Building a Multi-Tool Agent
 
-[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb){ target=_blank }
+[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb){ target=_blank }
 
 [:material-download: Download the notebook (.ipynb)](../../materials/module2/Module-2-Guided-Lab-Notebook.ipynb){ .md-button }
-[:fontawesome-brands-github: View on GitHub](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb){ .md-button target=_blank }
+[:fontawesome-brands-github: View on GitHub](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb){ .md-button target=_blank }
 
 !!! warning "API keys"
 
@@ -102,8 +102,8 @@ The information is all still there, and it is now easier to inspect. `create_age
 The `show_trace` helper below prints exactly those fields, so you can still watch the loop turn by turn.
 
 #### Platform requirements
-- Google account (for Colab — free tier is sufficient)
-- **OpenAI API key**, OR a locally hosted **Ollama** model (free alternative; see Section 1B below)
+- Google account (for Colab)
+- **OpenAI API key**, OR a locally hosted **Ollama** model (see Section 1B below). Model access for the labs is announced in Canvas.
 
 ```python
 # Install required packages. Run this cell once and wait for it to finish.
@@ -121,7 +121,7 @@ Paste your OpenAI API key in the cell below. The key starts with `sk-`.
 
 > **Security note:** Never share a notebook with your key visible. In Colab, use the Secrets panel (🔑 icon in the left sidebar) and reference it as `userdata.get('OPENAI_API_KEY')` for a safer alternative.
 
-#### Section 1B — Ollama Alternative (free, no API key needed)
+#### Section 1B — Ollama Alternative (no API key needed)
 
 If you do not have an OpenAI key, skip to the **Ollama Setup** cell below and follow those instructions instead. Skip the OpenAI cell.
 
@@ -855,7 +855,7 @@ Before submitting, confirm each check:
 - [ ] The project section defines your own tool, not the example, and its failure case returns a message
 - [ ] The three project prompts ran on both agents, with the tools each one called visible
 
-**Submit to GitHub:**
+**Turn it in in two places, your course GitHub repository and the Canvas assignment:**
 
 - File: `Module2_Lab_[YourName].ipynb`
 - All cells must be executed with visible output
@@ -911,4 +911,4 @@ Action 8 result:
 print(AGENT_INSTRUCTION_LOG)
 ```
 
-<p class="course-provenance" markdown>Rendered by nbconvert from the notebook [Module-2-Guided-Lab-Notebook.ipynb](../../materials/module2/Module-2-Guided-Lab-Notebook.ipynb) (`docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb` in the [course repository](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb){target=_blank}); outputs cleared. Spotted a problem? Fix the notebook, not this page.</p>
+<p class="course-provenance" markdown>Rendered by nbconvert from the notebook [Module-2-Guided-Lab-Notebook.ipynb](../../materials/module2/Module-2-Guided-Lab-Notebook.ipynb) (`docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb` in the [course repository](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb){target=_blank}); outputs cleared. Spotted a problem? Fix the notebook, not this page.</p>

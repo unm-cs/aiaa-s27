@@ -5,8 +5,8 @@ type: Policy
 tags: [course, student-facing, license, attribution, creative-commons, open-educational-resources, unm-carc]
 status: stable
 generated:
-  by: "claude/fable-5-1"
-  at: "2026-09-09T00:00:00Z"
+  by: "claude/fable-5-2"
+  at: "2026-12-13T00:00:00Z"
 sources:
   - id: wiki-footer
     resource: "https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/_Footer"
@@ -14,7 +14,7 @@ sources:
     author: "Carlos Lizárraga-Celaya"
     last_modified: "2026-04-20T17:21:32-07:00"
   - id: repo-license
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/LICENSE"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/LICENSE"
     title: "Repository LICENSE file (CC BY 4.0)"
     author: "UNM CARC"
 ---
@@ -67,7 +67,7 @@ A suggested attribution line:
 > *AI Automation and Agents*, Center for Advanced Research Computing,
 > University of New Mexico, 2026. Developed at the Arizona Institute for
 > Artificial Intelligence, University of Arizona. Licensed under CC BY 4.0.
-> https://tyson-swetnam.github.io/AI-Automation-and-Agents/
+> https://unm-cs.github.io/aiaa-s27/
 
 When you reuse a single page, cite that page's URL; every page on this site
 has a stable address and a Markdown source you can link to (append
@@ -76,7 +76,7 @@ has a stable address and a Markdown source you can link to (append
 ## Code is licensed separately
 
 Creative Commons licenses are not designed for software, so the site's own
-code carries the [BSD 3-Clause License](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/LICENSE-CODE){target=_blank}
+code carries the [BSD 3-Clause License](https://github.com/unm-cs/aiaa-s27/blob/main/LICENSE-CODE){target=_blank}
 instead, copyright The Regents of the University of New Mexico. That covers
 the migration and validation scripts in `scripts/`, the site configuration and
 the stylesheet.
@@ -102,6 +102,16 @@ Lizárraga-Celaya**, **Michelle Yung**, **Michele Cosi** and **Tyson Swetnam**.
 Every page migrated from the wiki names its source page, its authors and the
 date of its last change in the `sources` and `authorship` keys of its
 frontmatter, so the provenance travels with the content.
+
+The course was first published at the University of New Mexico as a
+non-credit, self-paced course site. This repository,
+[unm-cs/aiaa-s27](https://github.com/unm-cs/aiaa-s27){target=_blank}, was
+imported from that one,
+[tyson-swetnam/AI-Automation-and-Agents](https://github.com/tyson-swetnam/AI-Automation-and-Agents){target=_blank},
+on 2026-12-13 for the Spring 2027 sections of CS 491 and CS 591. The earlier
+repository and
+[its site](https://tyson-swetnam.github.io/AI-Automation-and-Agents/){target=_blank}
+remain online as the non-credit version.
 
 ## Material this license does not cover
 

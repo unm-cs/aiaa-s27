@@ -20,7 +20,7 @@ generated:
   at: "2026-09-08T00:00:00Z"
 sources:
   - id: notebook
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb"
     title: "Module4_Learner_Starter.ipynb"
     author: "team:ua-ai2s"
     last_modified: "2026-09-02T10:27:43-07:00"
@@ -28,10 +28,10 @@ sources:
 
 # Module 4 Lab: Three-Role Pipeline in LangGraph and CrewAI
 
-[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb){ target=_blank }
+[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/unm-cs/aiaa-s27/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb){ target=_blank }
 
 [:material-download: Download the notebook (.ipynb)](../../materials/module4/Module4_Learner_Starter.ipynb){ .md-button }
-[:fontawesome-brands-github: View on GitHub](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb){ .md-button target=_blank }
+[:fontawesome-brands-github: View on GitHub](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb){ .md-button target=_blank }
 
 !!! warning "API keys"
 
@@ -60,7 +60,7 @@ The base lab does **not** give the researcher a live web-search tool. Its output
 ### How to use this notebook
 
 1. In Google Colab, choose **Runtime → Run all** after completing each `TODO`.
-2. Use the default **Hugging Face Inference Providers** route for the capable open-weight model (a Hugging Face token is required; free credits and quotas can change).
+2. Use the default **Hugging Face Inference Providers** route for the capable open-weight model (a Hugging Face token is required; credits and quotas can change).
 3. Alternatively choose OpenAI or Groq, or use Ollama locally without an API key.
 4. Never paste a key directly into a saved code cell. The setup cell uses a masked prompt.
 5. Run **both frameworks on exactly the same topic and model** for a fair comparison.
@@ -491,4 +491,4 @@ Use evidence from **your own code and execution**. Count only implementation lin
 [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers/en/index) ·
 [LiteLLM providers](https://docs.litellm.ai/)
 
-<p class="course-provenance" markdown>Rendered by nbconvert from the notebook [Module4_Learner_Starter.ipynb](../../materials/module4/Module4_Learner_Starter.ipynb) (`docs/materials/module4/Module4_Learner_Starter.ipynb` in the [course repository](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb){target=_blank}); outputs cleared. Spotted a problem? Fix the notebook, not this page.</p>
+<p class="course-provenance" markdown>Rendered by nbconvert from the notebook [Module4_Learner_Starter.ipynb](../../materials/module4/Module4_Learner_Starter.ipynb) (`docs/materials/module4/Module4_Learner_Starter.ipynb` in the [course repository](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb){target=_blank}); outputs cleared. Spotted a problem? Fix the notebook, not this page.</p>

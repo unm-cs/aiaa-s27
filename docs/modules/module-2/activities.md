@@ -38,6 +38,10 @@ wiki_page: Module-2:-Activities
 
     This page is still being written; content may change.
 
+!!! info "In CS 491 and CS 591"
+
+    The guided lab and the hands-on project (Add your own tool) on this page are homework, and the hands-on project is the main homework of Module 2. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. The self-check prompts are practice unless Canvas has an assignment for them. For every assignment and its due date, including the discussion post and peer reply, see Canvas. The project proposal on this page is this module's discussion post, which you write on your own. It is not the group midterm project or the group final project.
+
 ## Self-Check Prompts
 
 *Estimated time: ~30 min*
@@ -54,7 +58,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 !!! warning "Platform setup — read before starting"
 
-    All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook).
+    All lab work runs in Google Colab. You will need: (1) a Google account to access Colab; (2) access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
 
 In this lab, you will build a working multi-tool
 LangChain ReAct agent from the provided skeleton code.
@@ -79,7 +83,7 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 !!! info "What to submit"
 
-    **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Lab_[YourName].ipynb`.
+    **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Lab_[YourName].ipynb`.
 
 ## Hands-on Project: Add Your Own Tool
 
@@ -101,7 +105,7 @@ This project is designed to help you transfer the lab from the sample workflow t
 
 !!! info "What to submit"
 
-    **Add to github**: Submit the lab notebook with your new tool added: its definition and description, the three test prompts run with output visible, and your before-and-after comparison. The project has its own section at the end of the lab notebook, so the filename is the same: `Module2_Lab_[YourName].ipynb`.
+    **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the lab notebook with your new tool added: its definition and description, the three test prompts run with output visible, and your before-and-after comparison. The project has its own section at the end of the lab notebook, so the filename is the same: `Module2_Lab_[YourName].ipynb`.
 
 ## Project proposal and peer review
 
@@ -161,8 +165,8 @@ inference cost is a primary constraint.'
 
 !!! info "What to submit"
 
-    **Discussion Initial Post**: submitted in LMS Peer Discussion thread. 150–200 words. Due before the reply deadline.
+    **Discussion Initial Post**: 150–200 words. See Canvas for where to post it and for its due date.
 
-    **Two Peer Replies**: each ≥100 words, substantive engagement as specified above. Due by the module deadline.
+    **Two Peer Replies**: each ≥100 words, substantive engagement as specified above. See Canvas for the due date.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Activities){target=_blank} (wiki page last changed 2026-08-03). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-2/activities.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Activities){target=_blank} (wiki page last changed 2026-08-03). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-2/activities.md){target=_blank}.</p>

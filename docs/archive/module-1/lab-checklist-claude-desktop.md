@@ -47,4 +47,4 @@ Provide screenshots of each completed step is pasted into a Lab Log document to 
 - [ ] grant folder access to the sample folder in the **Cowork** tab, 
     - [ ] submit a **pre-written** test instruction to **Cowork** (e.g., create a text document in said folder containing the work you have carried out).
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Unit-3-Lab-A){target=_blank} (wiki page last changed 2026-05-18). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/archive/module-1/lab-checklist-claude-desktop.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Unit-3-Lab-A){target=_blank} (wiki page last changed 2026-05-18). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/archive/module-1/lab-checklist-claude-desktop.md){target=_blank}.</p>

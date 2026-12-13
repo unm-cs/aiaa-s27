@@ -35,19 +35,23 @@ wiki_page: Module-5:-Activities
 ---
 # Module 5 Activities
 
-The Module 5 activities in order, and the two channels their work is submitted through — note that the guided lab and the comparative study share one notebook, submitted to GitHub under the same filename.
+The Module 5 activities in order. The guided lab and the comparative study share one notebook, which you commit to your course GitHub repository and turn in through Canvas under the same filename.
 
 ```mermaid
 flowchart TD
-    A["Self-check prompts"] -- ungraded --> B["Guided lab"]
+    A["Self-check prompts"] --> B["Guided lab"]
     B -- same notebook --> C["Comparative study"]
-    B --> G["One .ipynb to GitHub"]
+    B --> G["GitHub and Canvas"]
     C --> G
     C --> D["Capstone post"]
     D --> E["Peer reply"]
-    D --> L["LMS discussion thread"]
+    D --> L["Canvas discussion"]
     E --> L
 ```
+
+!!! info "In CS 491 and CS 591"
+
+    The guided lab and the hands-on project (the comparative observability study) on this page are homework, and the hands-on project is the main homework of Module 5. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. The self-check prompts are practice unless Canvas has an assignment for them. For every assignment and its due date, including the discussion post and peer reply, see Canvas. The capstone on this page is this module's discussion post, which you write on your own. It is not the group midterm project or the group final project.
 
 ## Self-Check Prompts
 
@@ -73,7 +77,7 @@ Describe a change to an agent that would improve one evaluation dimension while 
 
 !!! warning "Platform setup — read before starting"
 
-    All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a free LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} for observability tracing; (3) an Nvidia, Groq, or OpenAI API key for the LLM provider, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook.
+    All lab work runs in Google Colab. You will need: (1) a Google account to access Colab; (2) a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} for observability tracing; (3) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
 
 In this lab, you will instrument a two-tool agent with LangSmith tracing, run it on 10 test prompts spanning five categories (factual, calculation, multi-step, format and safety), and explore what the resulting traces reveal about how your agent actually behaves. The agent's search tool returns simulated results so that every run is reproducible; the notebook shows how to switch to a live DuckDuckGo search if you want one.
 
@@ -93,7 +97,7 @@ All detailed instructions, code scaffolding, and reflection questions are embedd
 
 !!! info "What to submit"
 
-    **Add to github**: Submit the `.ipynb` file with Lab A complete — all cells executed with output visible, and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`.
+    **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the `.ipynb` file with Lab A complete — all cells executed with output visible, and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`.
 
 ## Hands-On Project: Comparative Observability Study
 
@@ -114,7 +118,7 @@ Detailed instructions are embedded directly in the notebook.
 
 !!! info "What to submit"
 
-    **Add to github**: Submit the completed `.ipynb` file (guided lab + hands-on project) with all cells executed and output visible. Your Comparative Observability Report must include: hypothesis, results table, analysis (minimum 200 words), and a deployment recommendation with trade-off matrix. Filename: `Module5_Lab_[YourName].ipynb`.
+    **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the completed `.ipynb` file (guided lab + hands-on project) with all cells executed and output visible. Your Comparative Observability Report must include: hypothesis, results table, analysis (minimum 200 words), and a deployment recommendation with trade-off matrix. Filename: `Module5_Lab_[YourName].ipynb`.
 
 ## Peer Discussion: Capstone — Responsible Deployment Plan
 
@@ -158,8 +162,8 @@ A useful reply gives them something specific to think about. "Great post, I agre
 
 !!! info "What to submit"
 
-    **Discussion Initial Post**: submitted in the LMS Discussion thread. Addresses all four sections. No file attachment needed.
+    **Discussion Initial Post**: Addresses all four sections. No file attachment needed. See Canvas for where to post it and for its due date.
 
     **Peer Reply**: substantive engagement (≥100 words) with at least one classmate's system design, governance analysis, or oversight plan.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Activities){target=_blank} (wiki page last changed 2026-08-19). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-5/activities.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Activities){target=_blank} (wiki page last changed 2026-08-19). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-5/activities.md){target=_blank}.</p>

@@ -134,4 +134,4 @@ before proceeding to lab activities.
 * [What is the Model Context Protocol (MCP)?](https://modelcontextprotocol.io/docs/getting-started/intro){target=_blank}. Anthropic.
 * [YouTube: Guide to Agentic AI – Build a Python Coding Agent with Gemini](https://youtu.be/YtHdaXuOAks?si=056lozHd73-2RbIS){target=_blank}. freeCodeCamp.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Overview2){target=_blank} (wiki page last changed 2026-07-14). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/archive/module-1/overview-draft-2026-06.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Overview2){target=_blank} (wiki page last changed 2026-07-14). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/archive/module-1/overview-draft-2026-06.md){target=_blank}.</p>

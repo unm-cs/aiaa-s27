@@ -1,6 +1,6 @@
 ---
 title: 'Module 4 Overview: Multi-Agent Systems'
-description: 'Overview of Module 4 (8 hours): designing, implementing, and evaluating multi-agent systems with LangGraph and CrewAI, with learning objectives, checklist, and grade weights.'
+description: 'Overview of Module 4: designing, implementing, and evaluating multi-agent systems with LangGraph and CrewAI, with learning objectives, the checklist, and what is homework and what is practice in CS 491 / CS 591.'
 type: Overview
 tags:
 - module-4
@@ -11,7 +11,6 @@ tags:
 - crewai
 - orchestration
 module: 4
-time_estimate: 8 hours
 status: stable
 stale_after: '2027-09-01T00:00:00Z'
 generated:
@@ -31,8 +30,6 @@ authorship:
 wiki_page: Module-4:-Overview
 ---
 # Module 4 Overview: Multi-Agent Systems
-
-**Time:** 8 hours
 
 ## Introduction
 
@@ -71,12 +68,13 @@ While multi-agent systems offer several advantages over single-agent designs (in
 | **Project** | Hands-On Project | LO 3, 4 | CrewAI vs. LangGraph for 3-agent system |
 | **Discussion** | Multi-agent system outline for your domain | LO 5 | Discussion Post + Peer Reply |
 
-## Grade Weight Summary
+## Homework and practice in CS 491 and CS 591
 
-!!! info "Grade weight summary"
+- **Homework:** the guided lab (a three-role pipeline in LangGraph) and the hands-on project (the framework comparison). The hands-on project is this module's main homework. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date.
+- **Module quiz:** the graded Module 4 quiz is in Canvas. The chapter quizzes on this site are ungraded practice for self-study.
+- **Discussion post and peer reply:** see Canvas for the assignment and its due date.
+- An item on this site that has no Canvas assignment is practice.
 
-    Chapter Quizzes (Units 1–5): 100% of module grade — 20% each
+The syllabus of record is in Canvas, and Canvas governs. [How this course works](../../start-here/how-this-course-works.md) explains how homework is turned in.
 
-    Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners
-
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Overview){target=_blank} (wiki page last changed 2026-08-12). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-4/overview.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Overview){target=_blank} (wiki page last changed 2026-08-12). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-4/overview.md){target=_blank}.</p>

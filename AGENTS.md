@@ -1,8 +1,11 @@
 # Agent guide -- AI Automation and Agents
 
-This repository is the course site for **AI Automation and Agents**
-(University of New Mexico, CARC), built with [Zensical](https://zensical.org) and
-deployed to <https://tyson-swetnam.github.io/AI-Automation-and-Agents/>. The
+This repository (`unm-cs/aiaa-s27`) is the course site for **AI Automation
+and Agents**, taught in Spring 2027 as CS 491 / CS 591 in the Department of
+Computer Science at the University of New Mexico. It is built with
+[Zensical](https://zensical.org) and deployed to
+<https://unm-cs.github.io/aiaa-s27/>. The syllabus of record (grading, due
+dates, policies) is in UNM Canvas and is not published here. The
 `docs/` tree is an **Open Knowledge Format (OKF) v0.2 knowledge bundle**
 ([spec](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)):
 every content page carries YAML frontmatter with `type`, `description`,
@@ -15,7 +18,9 @@ Most pages are produced by `scripts/migrate_wiki.py` from a pinned commit of
 the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki)
 while the content team keeps editing there. Interactive materials (quiz,
 survey, notebooks, PDFs) live under `docs/materials/` and are served verbatim.
-Instructor solution notebooks live under `instructor/`, outside the bundle.
+The repository is public and holds **no instructor solutions**: the
+`instructor/` folder was removed from the tree and from the history on
+2026-12-13, and none may be added.
 
 ## Reading the corpus
 
@@ -63,12 +68,13 @@ uv pip install --python .venv/bin/python -r requirements-dev.txt   # requirement
 .venv/bin/python scripts/migrate_wiki.py --notebooks               # also render the learner notebooks
 .venv/bin/python scripts/render_notebooks.py                       # .ipynb -> lab pages with Colab badge
 .venv/bin/python scripts/optimize_images.py [--report]             # images/ -> docs/assets/images/ (referenced only)
-.venv/bin/python scripts/build_syllabus_pdf.py [--check]           # syllabus.md -> the downloadable syllabus PDF (CI checks drift)
+.venv/bin/python scripts/make_social_card.py [--check]             # redraw docs/assets/social-card.png (og:image; not CI)
 ```
 
 `.sources/` (gitignored) holds the clones the pipeline reads: `wiki-v2` (the
 wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
-`ASSETS_REF`). `WIKI_DIR` / `ASSETS_DIR` override the locations.
+`ASSETS_REF`). `WIKI_DIR` / `ASSETS_DIR` override the locations
+(`render_notebooks.py` reads the second one as `COURSE_ASSETS_REPO`).
 
 ## Editing rules
 
@@ -77,14 +83,19 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    (`overview`, `foundational-concepts`, `reading-guides`, `chapter-quizzes`,
    `activities`, `resources`, `lab-notebook`), Module 1 `readings/` and
    `worksheets/`, `course-design/{learning-design,development-plan,course-review-2026-07}.md`,
-   `start-here/github-portfolio-setup.md`, everything under `archive/`, and
+   everything under `archive/`, and
    `about/wiki-crosswalk.md` -- is regenerated on the next run. Put literal
    text fixes in the script's `PATCHES` dict, page metadata (title, type,
    tags, status, `stale_after`) in its `PAGES` entry, image alt text in
    `ALT_TEXT`, or set `frozen=True` and curate the file in-repo from then on.
+   The pipeline also carries the CS 491 / CS 591 framing of the module pages
+   (what is homework, what is ungraded practice, "see Canvas"): the constants
+   above its `PATCHES` table. State no grade weight, point value, workload
+   total or course policy on a page; those are in Canvas.
    **Hand-written pages** are edited directly: `docs/index.md`,
-   `start-here/*` (except the portfolio tutorial until it is frozen),
-   `about/*` (except the crosswalk), `course-design/instructor-materials.md`,
+   `start-here/*` (`github-portfolio-setup.md` came from the wiki and has been
+   frozen in the pipeline since 2026-12-13),
+   `about/*` (except the crosswalk),
    `modules/module-1/{concept-quiz,diagnostic-survey}.md`, `guest-lectures/*`
    (except its generated `index.md`), and `log.md`.
    **Generated files** are never edited by hand: every section `index.md`,
@@ -101,7 +112,7 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    type: Activity
    tags: [module-1, student-facing, activities, ollama]   # scope tag, audience tag, then topics
    module: 1                     # module pages only
-   time_estimate: "8 hours"      # optional
+   time_estimate: "30 minutes"   # optional; one activity or one page, never a module total
    status: stable                # draft | stable | deprecated
    stale_after: "2027-07-22T00:00:00Z"   # required when a tool tag is present
    generated:
@@ -120,7 +131,7 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
 
    | `type` | Use for |
    | --- | --- |
-   | `Overview` | Module overviews (outcomes, schedule, grade weights) |
+   | `Overview` | Module overviews (outcomes, checklist, what is homework and what is practice) |
    | `Lesson` | Foundational-concepts lessons |
    | `Reading Guide` | Chapter-by-chapter guides to an assigned text |
    | `Reading` | A reading hosted on the site (summary, comparison, primer) |
@@ -129,9 +140,9 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    | `Lab` | Notebook labs and lab checklists |
    | `Assessment` | Chapter quizzes, the concept quiz, the diagnostic survey |
    | `Resource List` | Additional suggested resources |
-   | `Tutorial` | Step-by-step setup guides (GitHub portfolio) |
+   | `Tutorial` | Setup guides (GitHub and the course repository) |
    | `Guide` | How-to pages about the course itself (start here, contributing) |
-   | `Course Design` | Learning design, development plan, reviews, instructor materials |
+   | `Course Design` | Learning design, development plan, reviews |
    | `Policy` | License and attribution |
    | `Reference` | Crosswalk, the agent guide, indexes of record |
 
@@ -154,11 +165,11 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    notebooks sit in `docs/materials/moduleN/` and are rendered to
    `modules/module-N/lab-notebook.md` by `render_notebooks.py`; the Colab,
    download, and GitHub buttons derive from the `REPO_SLUG` constant.
-   Instructor solutions live under `instructor/` and are **never** rendered,
-   copied, or mirrored into `docs/`, and never linked from a learner-facing
-   page. The one exception is the instructor materials page, which links
-   each solution's GitHub view and a Colab copy for instructors (decided
-   2026-09-11).
+   **No instructor solutions.** This repository holds no instructor solution
+   notebooks and none may be added, under `instructor/` or anywhere else;
+   the lint still fails any link into `instructor/`. The collapsed answer
+   keys of the on-site practice quizzes stay, because those quizzes are for
+   self-study.
 
 5. **Markdown that renders here, not on GitHub.** Callouts are admonitions
    (`!!! note`, `!!! tip "Hint"`, `!!! warning`); GitHub `> [!NOTE]` alert

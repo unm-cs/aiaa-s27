@@ -67,8 +67,8 @@ and organizational requirements. Exercising professional judgment about which
 paradigm to select for a given workflow is a high-value skill.
 
 - Your own professional practice is the course’s primary raw material. The Workflow
-Audit Project you produce in this module is not a homework exercise — it is the
-foundational portfolio artifact that every subsequent module will build upon. The
+Audit you produce in this module is the main homework of Module 1, and it is the
+foundation that every subsequent module builds on. The
 quality and specificity of your workflow documentation here determines the quality of
 your subsequent applied work.
 
@@ -352,4 +352,4 @@ permission scoping, and audit logging for production AI systems.
 
 [Take the Chapter 5 Quiz](chapter-quizzes.md#chapter-5-quiz){ .md-button }
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Foundational-Concepts){target=_blank} (wiki page last changed 2026-07-23). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-1/foundational-concepts.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Foundational-Concepts){target=_blank} (wiki page last changed 2026-07-23). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/foundational-concepts.md){target=_blank}.</p>

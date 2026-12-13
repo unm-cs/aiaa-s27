@@ -58,7 +58,8 @@ External links open in a new tab: [LangChain](https://www.langchain.com/){target
 !!! info "What to submit"
 
     State the deliverable, the file name pattern and where it goes
-    (the learner's GitHub portfolio, the LMS, or both).
+    (the student's course GitHub repository and its Canvas assignment).
+    Send the reader to Canvas for the due date; state no grade weight.
 
 ## Second section
 
@@ -68,7 +69,8 @@ print("hello")
 ```
 
 Download a material relatively: [Lab notebook](../materials/module2/Module-2-Guided-Lab-Notebook.ipynb).
-Never link into `instructor/`.
+Never link into `instructor/`: this repository holds no instructor solutions,
+and none may be added.
 
 ### Question 1
 

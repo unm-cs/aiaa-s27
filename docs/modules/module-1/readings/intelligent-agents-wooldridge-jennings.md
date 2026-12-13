@@ -116,4 +116,4 @@ The transition to agent-based computing is one of the most significant shifts in
 
 The future of technology belongs to those who can build systems that don't just compute, but *act*. Welcome to the age of the intelligent agent.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)){target=_blank} (wiki page last changed 2026-04-30). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-1/readings/intelligent-agents-wooldridge-jennings.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)){target=_blank} (wiki page last changed 2026-04-30). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/readings/intelligent-agents-wooldridge-jennings.md){target=_blank}.</p>

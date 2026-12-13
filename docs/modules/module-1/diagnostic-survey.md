@@ -1,17 +1,17 @@
 ---
 title: "Module 1 Diagnostic Knowledge Survey"
-description: "The 12-question, ungraded pre-instruction survey that captures your current mental models of agents, automation paradigms and Python comfort before Module 1 begins, and whose final question seeds the Workflow Audit."
+description: "A preview copy of the 12-question, ungraded diagnostic survey on agents, automation paradigms and Python comfort. In CS 491 and CS 591 you take the survey itself in Canvas in week 1, and its final question seeds the Workflow Audit."
 type: Assessment
 tags: [module-1, student-facing, survey, diagnostic, ungraded, workflow-audit]
 module: 1
 time_estimate: "10 minutes"
 status: stable
 generated:
-  by: "claude/fable-5-1"
-  at: "2026-09-08T00:00:00Z"
+  by: "claude/fable-5-2"
+  at: "2026-12-13T00:00:00Z"
 sources:
   - id: survey-html
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module1/diagnostic_survey.html"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module1/diagnostic_survey.html"
     title: "Diagnostic Knowledge Survey — AI Automation & Agents (interactive HTML)"
     author: "UA-AI2S course team"
   - id: wiki-m1-overview
@@ -19,6 +19,10 @@ sources:
     title: "AI Automation and Agents v2 wiki: Module-1:-Overview (section f, Diagnostic Self-survey)"
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
     last_modified: "2026-07-22T16:32:11-07:00"
+  - id: canvas-syllabus
+    resource: "https://canvas.unm.edu/courses/78449"
+    title: "CS 491 / CS 591 AI Automation and Agents, Spring 2027: the syllabus of record in UNM Canvas (not public; UNM sign-in required; the CS 591 course is canvas.unm.edu/courses/78448)"
+    author: "Tyson Swetnam"
 ---
 
 # Module 1 Diagnostic Knowledge Survey
@@ -30,23 +34,26 @@ taxonomy**, and the difference between an **AI agent** and a chatbot, script
 or pipeline. This 12-question survey captures your current mental models of
 them. It is **ungraded** and takes about **10 minutes**.
 
+!!! info "Take the survey in Canvas in week 1"
+
+    In CS 491 and CS 591 you take the diagnostic survey in Canvas, in the
+    course for your section, during week 1. The instructor can see your
+    answers there. The copy on this page is a preview: it saves your answers
+    only in your own browser, and the instructor cannot see them.
+
 ## When and how to take it
 
 - **Complete it before opening any readings.** Its purpose is to record what
-  you think *now*, which is the baseline the course uses to measure growth.
-  Do not look up answers.
-- **Take it in the LMS.** Your responses there are visible to the instructor
-  before Module 2 begins, and immediately after submitting you receive an
-  anonymised cohort summary comparing your prior-experience profile with the
-  rest of the class. Read that feedback carefully: learners consistently
-  misjudge their relative experience before seeing peer data, and it
-  calibrates how much technical detail will be assumed rather than taught.
+  you think *now*, before the course changes it. Do not look up answers.
+- **Take it in Canvas.** Four of its questions are about your comfort with
+  Python. If your answers show a gap in Python, or if you have never used a
+  Jupyter notebook, talk with the instructor in the first week.
 - **Write something real in the last question.** The open-ended prompt -
   *"Name one repetitive task at work or school that you wish you could hand
-  off"* - seeds the most important deliverable in the course, the
-  [Workflow Audit Project](activities.md). The quality of that project
-  depends on choosing genuine workflows from your own practice, not generic
-  examples; this is your first chance to start identifying them.
+  off"* - seeds the Module 1 main homework, the
+  [Workflow Audit](activities.md). The quality of that homework depends on
+  choosing genuine workflows from your own practice, not generic examples;
+  this is your first chance to start identifying them.
 
 ## What it asks
 
@@ -69,11 +76,11 @@ them. It is **ungraded** and takes about **10 minutes**.
     browser** (in `localStorage`). Nothing is sent to the course, and the
     instructor cannot see it. Use it to preview the questions or to revisit
     your answers at the end of the course - the survey invites you to compare
-    how your thinking has evolved - but **the LMS copy is the authoritative
-    one**: complete it there so your baseline is recorded.
+    how your thinking has evolved - but **the Canvas copy is the one the
+    instructor sees**: complete it there in week 1.
 
 ## Next
 
-Once you have submitted the survey in the LMS, read the
+Once you have submitted the survey in Canvas, read the
 [Module 1 overview](overview.md) if you have not already, then start the
 [foundational concepts](foundational-concepts.md).

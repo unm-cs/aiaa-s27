@@ -27,6 +27,10 @@ wiki_page: Formal-Learning-Design-Information
 ---
 # Formal Learning Design
 
+!!! info "Design of the original course"
+
+    This page documents the design of the original course, developed at the University of Arizona and at the Center for Advanced Research Computing (CARC) at the University of New Mexico. It is kept as a record of how the course material was designed. The requirements for CS 491 and CS 591 are in Canvas.
+
 ## Standard Activity Structure per Module (Bloom's Taxonomy)
 
 Each module is structured to develop cognitive competencies across Bloom's Taxonomy Levels 1–4, from
@@ -232,4 +236,4 @@ https://doi.org/10.1145/1118178.1118215
 * Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. Theory Into Practice, 41(2), 64–70.
 https://doi.org/10.1207/s15430421tip4102_2
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Formal-Learning-Design-Information){target=_blank} (wiki page last changed 2026-07-14). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/course-design/learning-design.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Formal-Learning-Design-Information){target=_blank} (wiki page last changed 2026-07-14). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/course-design/learning-design.md){target=_blank}.</p>

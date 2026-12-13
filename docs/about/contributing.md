@@ -5,8 +5,8 @@ type: Reference
 tags: [course, instructor-facing, contributing, okf, frontmatter, ci, style-guide]
 status: stable
 generated:
-  by: "claude/fable-5-1"
-  at: "2026-09-08T00:00:00Z"
+  by: "claude/fable-5-2"
+  at: "2026-12-13T00:00:00Z"
 sources:
   - id: carc-contributing
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/contributing.md"
@@ -46,10 +46,10 @@ Before you do, check the page's frontmatter:
   file itself is overwritten.
 - `generated.by: "process:nbconvert"` means a lab page rendered from a
   notebook; edit the `.ipynb` under `docs/materials/` and re-run the render.
-- `generated.by: "claude/fable-5-1"` or `"human:<netid>"` means a
-  hand-written, **frozen** page (the landing page, everything under
-  *Start here* and *About*, the instructor materials page, the two
-  interactive Module 1 pages, and the update log). Edit it directly.
+- `generated.by` naming an assistant (`"claude/fable-5-2"`, for example) or
+  `"human:<netid>"` means a hand-written, **frozen** page (the landing page,
+  everything under *Start here* and *About*, the two interactive Module 1
+  pages, the guest lectures, and the update log). Edit it directly.
 
 ## The frontmatter contract
 
@@ -65,11 +65,11 @@ type: Activity                 # closed set, lint-warned: Overview | Lesson | Re
                                # Worksheet | Lab | Assessment | Resource List | Tutorial | Guide | Course Design | Policy | Reference
 tags: [module-1, student-facing, activities, ollama, openwork, workflow-audit]   # scope tag + audience tag + topics
 module: 1                      # custom keys are tolerated by OKF consumers
-time_estimate: "8 hours"
+time_estimate: "30 minutes"    # optional; per-activity guidance only, never a module or course total
 status: stable                 # draft | stable | deprecated (default stable)
 stale_after: "2027-07-22T00:00:00Z"   # required when a tool tag (langchain, langgraph, crewai, langsmith, ollama, openwork, n8n, colab…) is present: last_modified + 12 months
 generated:
-  by: "process:scripts/migrate_wiki.py"     # hand-written pages: "claude/fable-5-1" or "human:<netid>"; notebook pages: "process:nbconvert"
+  by: "process:scripts/migrate_wiki.py"     # hand-written pages: an assistant id such as "claude/fable-5-2", or "human:<netid>"; notebook pages: "process:nbconvert"
   at: "2026-09-08T00:00:00Z"                # constant per migration run, never now() (reproducible diffs)
 sources:
   - id: wiki-v2
@@ -107,8 +107,9 @@ Key by key:
   taken from git.
 - **Never write `verified`.** Only an instructor adds
   `verified: { by: "human:<netid>", at: … }` after reviewing a page; the
-  linter rejects anything else. How and when is described in
-  [Instructor materials](../course-design/instructor-materials.md).
+  linter rejects anything else. `at` must not be earlier than the page's
+  `generated.at`, and a page the pipeline regenerates loses the key unless
+  it is marked `frozen` in the script's page table first.
 
 Section `index.md` files are OKF directory listings and carry **no
 frontmatter**; the pipeline generates them, so do not hand-edit them. The
@@ -138,8 +139,8 @@ repository uses [uv](https://docs.astral.sh/uv/){target=_blank} to create the
 environment; a `uv`-created venv has no `pip`, so install with `uv pip`.
 
 ```bash
-git clone https://github.com/tyson-swetnam/AI-Automation-and-Agents.git
-cd AI-Automation-and-Agents
+git clone https://github.com/unm-cs/aiaa-s27.git
+cd aiaa-s27
 uv venv --python 3.12 .venv
 uv pip install -r requirements-dev.txt     # zensical, pyyaml + nbconvert, markdownify, bs4, pillow
 source .venv/bin/activate
@@ -172,7 +173,8 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   wiki edits, move `WIKI_REF` forward, run the script, review the diff.
 - **`scripts/render_notebooks.py`** - converts each learner `.ipynb` under
   `docs/materials/` to a lab page with the *Open in Colab* / download / view
-  buttons and the API-key warning. Instructor solutions are never rendered.
+  buttons and the API-key warning. Only the learner notebooks are
+  rendered; the repository holds no instructor solutions.
 - **`scripts/optimize_images.py`** - copies exactly the referenced images
   from `images/` (full-resolution originals) into `docs/assets/images/`,
   downscaled to at most 1600 px wide, keeping byte-exact file names.
@@ -196,7 +198,7 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   `postbuild_agent_surface.py` when it mirrors a page and by
   `gen_llms_txt.py` when it builds `llms-full.txt`; the sources under `docs/`
   keep their relative links.
-- **`scripts/check_consistency.py`** - checks that the lab notebooks, the
+- **`scripts/check_consistency.py`** - checks that the learner lab notebooks, the
   activities pages, the module overviews and *Labs, Colab, and API keys*
   agree on submission filenames, time budgets, learning-objective labels,
   provider defaults and what each lab contains, and that every quiz
@@ -228,9 +230,9 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   never link to a GitHub `blob` URL.
 - **Downloadable materials** (notebooks, PDFs, HTML activities, the glossary
   `.docx`) live in `docs/materials/moduleN/` and are linked relatively.
-  Anything only instructors should have goes in `instructor/`, outside
-  `docs/`. It is never rendered on the site, and only the instructor
-  materials page links to it, by its GitHub URL.
+  This repository is public and holds no instructor solutions, and none
+  may be added. The collapsed answer keys of the practice quizzes stay,
+  because those quizzes are for self-study.
 - **Links**: internal links are relative (`../modules/module-2/overview.md`)
   and plain; external links get `{target=_blank}`. Raw HTML `src`/`href`
   attributes are not rewritten by the build, so compute them from the

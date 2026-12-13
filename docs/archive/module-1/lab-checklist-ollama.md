@@ -52,4 +52,4 @@ Report exercise outcomes in a Lab Log document to be submitted.
     - [ ] a multi-step reasoning question
     - [ ] a question where the model should acknowledge uncertainty
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Unit-3-Lab-B){target=_blank} (wiki page last changed 2026-05-18). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/archive/module-1/lab-checklist-ollama.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Unit-3-Lab-B){target=_blank} (wiki page last changed 2026-05-18). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/archive/module-1/lab-checklist-ollama.md){target=_blank}.</p>

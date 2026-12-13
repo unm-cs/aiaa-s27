@@ -16,7 +16,8 @@ docs/modules/module-N/lab-notebook.md with:
 
 Output is deterministic: no timestamps other than the constants below and the
 notebook's last git commit date, so reruns produce byte-identical pages.
-Instructor-solution notebooks live under instructor/ and are never rendered.
+Only the learner notebooks listed in NOTEBOOKS are rendered. This repository
+holds no instructor solution notebooks, and none may be added.
 
 Usage:
   python scripts/render_notebooks.py            # write the lab pages
@@ -52,7 +53,7 @@ DOCS = ROOT / "docs"
 # build cache. migrate_wiki.py reads the same clones from .sources/.
 ASSETS_REPO = Path(os.environ.get("COURSE_ASSETS_REPO", ROOT / ".sources" / "repo-v2"))
 
-REPO_SLUG = "tyson-swetnam/AI-Automation-and-Agents"
+REPO_SLUG = "unm-cs/aiaa-s27"
 BRANCH = "main"
 GENERATED_AT = "2026-09-08T00:00:00Z"
 GENERATED_BY = "process:nbconvert"

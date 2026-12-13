@@ -1,6 +1,6 @@
 ---
 title: Module 2 Chapter Quizzes
-description: Five self-evaluating five-question chapter quizzes with collapsed answer keys and per-option feedback for Module 2, Agent Reasoning Architectures and Tool Integration.
+description: Five ungraded practice quizzes of five questions each, with collapsed answer keys and per-option feedback, for Module 2, Agent Reasoning Architectures and Tool Integration. The graded module quiz is in Canvas.
 type: Assessment
 tags:
 - module-2
@@ -33,7 +33,7 @@ wiki_page: Module-2.2-Addendum
 ---
 # Module 2 Chapter Quizzes
 
-These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option so you can diagnose your reasoning, not just verify your answer. Two attempts are permitted; your best score is retained.
+These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option so you can diagnose your reasoning, not just verify your answer. In CS 491 and CS 591 these chapter quizzes are ungraded practice for self-study. The graded Module 2 quiz is in Canvas: see Canvas for the assignment and its due date.
 
 Each quiz has **5 questions**. Questions are derived exclusively from the Reading Guides for this module.
 
@@ -686,4 +686,4 @@ D. No — LATS deployments in high-risk domains are exempt from Article 13 if th
 
     ❌ **D is incorrect.** The EU AI Act's Article 13 transparency requirement applies to high-risk AI systems regardless of whether a human-in-the-loop step is present. Human oversight (Article 14) is a separate requirement from transparency (Article 13); satisfying one does not exempt the system from the other. A LATS system with a human approval step but without interpretable trace logging does not satisfy Article 13's transparency requirement.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum){target=_blank} (wiki page last changed 2026-08-06). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-2/chapter-quizzes.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum){target=_blank} (wiki page last changed 2026-08-06). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-2/chapter-quizzes.md){target=_blank}.</p>

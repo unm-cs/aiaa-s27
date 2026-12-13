@@ -145,7 +145,7 @@ code{background:#f1f5f9;border:1px solid var(--border);border-radius:4px;
 <!-- ═══ HEADER ═══════════════════════════════════════════════════════ -->
 <div class="hdr">
   <h1>Module 1 Quiz — AI Automation &amp; Agents</h1>
-  <p>Graded Assessment · Learning Outcomes 1.1 &amp; 1.2</p>
+  <p>Ungraded practice · Learning Outcomes 1.1 &amp; 1.2</p>
   <div class="chips">
     <span class="chip">15 Questions</span>
     <span class="chip">6 MC Definitions</span>
@@ -385,7 +385,7 @@ code{background:#f1f5f9;border:1px solid var(--border);border-radius:4px;
 </div>
 
 <div class="sub-wrap">
-  <button type="submit" class="sub" id="sub-btn">Submit &amp; Grade</button>
+  <button type="submit" class="sub" id="sub-btn">Submit &amp; Score</button>
 </div>
 </form>
 
@@ -409,7 +409,7 @@ code{background:#f1f5f9;border:1px solid var(--border);border-radius:4px;
      ANSWER KEY TABLE
 ════════════════════════════════════════════════════════════════════ -->
 <div id="key-section">
-<div class="key-hdr">Instructor Answer Key &amp; Rationale</div>
+<div class="key-hdr">Answer key and rationale</div>
 <table>
   <thead>
     <tr>
@@ -638,14 +638,13 @@ document.getElementById('quiz').addEventListener('submit',e=>{
   res.style.display='block';
   res.scrollIntoView({behavior:'smooth'});
 
-  const grade=pct>=93?'A':pct>=83?'B':pct>=73?'C':pct>=60?'D':'F';
   const desc=pct>=93?'Excellent — mastery demonstrated':pct>=83?'Proficient — solid understanding':pct>=73?'Developing — review flagged items':pct>=60?'Needs review — re-study Module 1':'Re-study Module 1 before continuing';
   setTimeout(()=>{
     const circ=351.9;
     document.getElementById('sarc').style.strokeDashoffset=circ-(circ*pct/100);
     document.getElementById('spct').textContent=pct+'%';
   },200);
-  document.getElementById('slbl').textContent=`${total} / 15 — Grade ${grade}`;
+  document.getElementById('slbl').textContent=`${total} / 15 — practice score`;
   document.getElementById('ssub').textContent=desc;
 
   const mcA6=Object.entries(MC).filter(([q])=>parseInt(q.replace('q',''))<=6)

@@ -47,6 +47,10 @@ flowchart TD
     LIM -- cap reached --> OUT
 ```
 
+!!! info "In CS 491 and CS 591"
+
+    The guided lab and the hands-on project (the framework comparison) on this page are homework, and the hands-on project is the main homework of Module 4. Commit each one to your course GitHub repository and turn it in through its Canvas assignment. The Canvas copy is the graded one. The self-check prompts are practice unless Canvas has an assignment for them. For every assignment and its due date, including the discussion post and peer reply, see Canvas.
+
 ## Self-Check Prompts
 
 *Estimated time: ~30 minutes*
@@ -71,7 +75,7 @@ A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: th
 
 !!! warning "Platform setup — read before starting"
 
-    All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a Hugging Face token for inference providers (free tier available), or an OpenAI/Groq API key, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook.
+    All lab work runs in Google Colab. You will need: (1) a Google account to access Colab; (2) access to a language model. The notebook is written for a Hugging Face token for inference providers, an OpenAI or Groq API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
 
 In this lab, you will specify, implement, and run a three-role multi-agent pipeline (Researcher → Analyst → Critic) in LangGraph, with a deterministic quality gate and critic-triggered revision cycles capped at two iterations.
 
@@ -88,7 +92,7 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 !!! info "What to submit"
 
-    **Add to github**: Submit the `.ipynb` file with your completed LangGraph implementation (sections 1–2), all cells executed with output visible, and all three debrief questions answered (minimum two sentences each). Filename: `Module4_Lab_[YourName].ipynb`.
+    **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the `.ipynb` file with your completed LangGraph implementation (sections 1–2), all cells executed with output visible, and all three debrief questions answered (minimum two sentences each). Filename: `Module4_Lab_[YourName].ipynb`.
 
 ## Hands-On Project: Framework Comparison
 
@@ -107,7 +111,7 @@ Detailed instructions are embedded directly in the notebook.
 
 !!! info "What to submit"
 
-    **Add to github**: Submit the completed `.ipynb` file (guided lab + hands-on project, sections 1–4) with all cells executed and output visible. Both frameworks must use the same topic and model. Filename: `Module4_Lab_[YourName].ipynb`.
+    **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the completed `.ipynb` file (guided lab + hands-on project, sections 1–4) with all cells executed and output visible. Both frameworks must use the same topic and model. Filename: `Module4_Lab_[YourName].ipynb`.
 
 ## Peer Discussion
 
@@ -131,10 +135,10 @@ Optional: Feel free to mention anything surprising or unexpected about the multi
 
 Reply to at least one classmate's post with substantive feedback to their proposal. Consider: does their mitigation strategy actually prevent the failure they described, or does a structural gap remain? Would a different agent division or coordination pattern serve their workflow better, and why?
 
-!!! example "Summative submission"
+!!! info "What to submit"
 
-    * Forum post: MAS Architecture Outline. Post directly in LMS Discussion Forum - no file attachment needed for the post itself.
+    * Forum post: MAS Architecture Outline. No file attachment is needed for the post itself. See Canvas for where to post it and for its due date.
 
     * Forum reply: substantive critique of one classmate's outline - failure mode gap or alternative architecture argument.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Activities){target=_blank} (wiki page last changed 2026-08-12). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-4/activities.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Activities){target=_blank} (wiki page last changed 2026-08-12). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-4/activities.md){target=_blank}.</p>

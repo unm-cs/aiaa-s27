@@ -11,7 +11,7 @@ generated:
   at: "2026-09-22T00:00:00Z"
 sources:
   - id: lecture-html
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/guest-lectures/agentic-ai-loops.html"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/guest-lectures/agentic-ai-loops.html"
     title: "Agentic AI Loops: Sequence, Selection, Iteration (interactive HTML slides)"
     author: "Tyson L. Swetnam"
   - id: raise

@@ -1,6 +1,6 @@
 ---
 title: Module 4 Chapter Quizzes
-description: Five self-evaluating five-question chapter quizzes with collapsed answer keys and per-option feedback for Module 4, Multi-Agent Systems.
+description: Five ungraded practice quizzes of five questions each, with collapsed answer keys and per-option feedback, for Module 4, Multi-Agent Systems. The graded module quiz is in Canvas.
 type: Assessment
 tags:
 - module-4
@@ -32,9 +32,9 @@ wiki_page: Module-4.2-Addendum
 ---
 # Module 4 Chapter Quizzes
 
-These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option so you can diagnose your reasoning, not just verify your answer. Each quiz counts 20% of the Module 4 grade.
+These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option so you can diagnose your reasoning, not just verify your answer.
 
-Each quiz has **5 questions**. Two attempts are permitted; your best score is retained.
+Each quiz has **5 questions**. In CS 491 and CS 591 these chapter quizzes are ungraded practice for self-study. The graded Module 4 quiz is in Canvas: see Canvas for the assignment and its due date.
 
 ## Chapter 1 Quiz — Why Multi-Agent Systems Exist { #chapter-1-quiz }
 
@@ -656,4 +656,4 @@ D. The benchmark is insufficient — at least 30 trials are needed before any re
 
     ❌ **D is incorrect.** Statistical limitations should be noted as a qualifying condition, but "no recommendation possible" is too strong. A qualified recommendation can be made while acknowledging limited sample size.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4.2-Addendum){target=_blank} (wiki page last changed 2026-08-12). Spotted a problem? [Edit this page](https://github.com/tyson-swetnam/AI-Automation-and-Agents/edit/main/docs/modules/module-4/chapter-quizzes.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4.2-Addendum){target=_blank} (wiki page last changed 2026-08-12). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-4/chapter-quizzes.md){target=_blank}.</p>

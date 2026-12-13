@@ -20,7 +20,7 @@ generated:
   at: "2026-09-08T00:00:00Z"
 sources:
   - id: notebook
-    resource: "https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb"
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb"
     title: "Module5_Learner_Starter.ipynb"
     author: "team:ua-ai2s"
     last_modified: "2026-09-02T10:27:43-07:00"
@@ -28,10 +28,10 @@ sources:
 
 # Module 5 Lab: LangSmith Tracing and a Comparative Observability Study
 
-[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb){ target=_blank }
+[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/unm-cs/aiaa-s27/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb){ target=_blank }
 
 [:material-download: Download the notebook (.ipynb)](../../materials/module5/Module5_Learner_Starter.ipynb){ .md-button }
-[:fontawesome-brands-github: View on GitHub](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb){ .md-button target=_blank }
+[:fontawesome-brands-github: View on GitHub](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb){ .md-button target=_blank }
 
 !!! warning "API keys"
 
@@ -60,7 +60,7 @@ By the end, you'll have hands-on experience with production observability and wi
 
 1. Open in Google Colab (recommended) or run locally with Python 3.10+.
 2. Run cells **top to bottom** — later cells depend on earlier ones.
-3. You'll need a **LangSmith API key** (free at [smith.langchain.com](https://smith.langchain.com)) and an LLM provider key.
+3. You'll need a **LangSmith API key** (from [smith.langchain.com](https://smith.langchain.com)) and an LLM provider key.
 4. Keys are entered via masked prompts — never paste them into saved cells.
 5. Look for `TODO` markers — those are the cells where you write code.
 6. Before submission, keep all outputs visible and rename to `Module5_Lab_[YourName].ipynb`.
@@ -96,7 +96,7 @@ print("Imports ready.")
 
 ### Provider and Model Configuration
 
-We use LiteLLM so you can switch between providers without rewriting code. Pick whichever provider you have a key for. The default is the NVIDIA API (`NVIDIA_API_KEY`); Hugging Face (free tier available), Groq, OpenAI and a local Ollama model also work.
+We use LiteLLM so you can switch between providers without rewriting code. Pick whichever provider you have a key for. The default is the NVIDIA API (`NVIDIA_API_KEY`); Hugging Face, Groq, OpenAI and a local Ollama model also work.
 
 ```python
 from litellm import completion
@@ -272,7 +272,7 @@ LangSmith is an observability platform that records every step your agent takes 
 >
 > The value is also compared as the literal lowercase string `"true"`. Setting `True`, `TRUE` or `1` disables tracing without any error — you simply get an empty project.
 
-Get your free API key at [smith.langchain.com](https://smith.langchain.com) → Settings → API Keys.
+Get your API key at [smith.langchain.com](https://smith.langchain.com) → Settings → API Keys.
 
 ```python
 # LangSmith tracing config.
@@ -716,4 +716,4 @@ TODO
 
 [LangSmith Docs](https://docs.langchain.com/langsmith/home) · [LangChain Agents](https://docs.langchain.com/oss/python/langchain/agents) · [LiteLLM Providers](https://docs.litellm.ai/)
 
-<p class="course-provenance" markdown>Rendered by nbconvert from the notebook [Module5_Learner_Starter.ipynb](../../materials/module5/Module5_Learner_Starter.ipynb) (`docs/materials/module5/Module5_Learner_Starter.ipynb` in the [course repository](https://github.com/tyson-swetnam/AI-Automation-and-Agents/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb){target=_blank}); outputs cleared. Spotted a problem? Fix the notebook, not this page.</p>
+<p class="course-provenance" markdown>Rendered by nbconvert from the notebook [Module5_Learner_Starter.ipynb](../../materials/module5/Module5_Learner_Starter.ipynb) (`docs/materials/module5/Module5_Learner_Starter.ipynb` in the [course repository](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb){target=_blank}); outputs cleared. Spotted a problem? Fix the notebook, not this page.</p>

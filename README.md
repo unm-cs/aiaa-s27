@@ -1,12 +1,17 @@
 # AI Automation and Agents
 
-Course site for **AI Automation and Agents**, a five-module course from the
-[Center for Advanced Research Computing (CARC)](https://carc.unm.edu/) at the
-University of New Mexico. The course moves beyond individual AI prompts into AI agents and
+Course site for **AI Automation and Agents**, taught in Spring 2027 as
+CS 491-002 and CS 591-005 (cross-listed, 3 credit hours, in person) in the
+Department of Computer Science at the University of New Mexico. The syllabus
+of record, with grading, due dates and course policies, is in UNM Canvas and
+is not published here; this repository holds the course materials.
+
+The course moves beyond individual AI prompts into AI agents and
 automated workflows: systems that take actions, use tools, manage files, and
-complete multi-step tasks on a learner's behalf. Module 1 builds the
+complete multi-step tasks on a student's behalf. Module 1 builds the
 conceptual foundation (what agents are, the no-code / low-code / code-first
-automation spectrum, hands-on work with Claude Desktop); Modules 2-4 introduce
+automation spectrum, hands-on work with a local model in Ollama and the
+Openwork agent interface); Modules 2-4 introduce
 LangChain, LangGraph, and CrewAI through guided Jupyter notebook labs on Google
 Colab, covering reasoning architectures, tool integration, memory,
 retrieval-augmented generation, and multi-agent coordination; Module 5 closes
@@ -20,13 +25,18 @@ knowledge bundle, so the content is first-class for both people and AI agents.
 The implementation follows the
 [UNM CARC documentation](https://github.com/UNM-CARC/docs) model.
 
-**Live site:** <https://tyson-swetnam.github.io/AI-Automation-and-Agents/>
+**Live site:** <https://unm-cs.github.io/aiaa-s27/>
 
-The site deploys from this fork (`tyson-swetnam/AI-Automation-and-Agents`).
-The upstream course repository is
+The site deploys from this repository (`unm-cs/aiaa-s27`). The course was
+developed at the University of Arizona in
 [UA-AI2S/AI-Automation-and-Agents](https://github.com/UA-AI2S/AI-Automation-and-Agents);
 the course text is migrated from the
 [AI-Automation-and-Agents-v2 wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki).
+`docs/about/license-and-attribution.md` records where this repository was
+imported from.
+
+This repository is public and holds **no instructor solutions**; none may be
+added.
 
 ## Quick start
 
@@ -50,19 +60,12 @@ Before committing content changes:
 .venv/bin/python scripts/check_consistency.py             # labs agree with the pages describing them (not in CI)
 ```
 
-If you edited `docs/start-here/syllabus.md`, re-render the downloadable PDF as
-well; CI fails if the two disagree:
-
-```bash
-.venv/bin/python scripts/build_syllabus_pdf.py
-```
-
 ## Repository layout
 
 ```
 ├── zensical.toml                 # Site configuration: nav, UNM theme, Markdown extensions
 ├── requirements.txt              # zensical + pyyaml (build / CI)
-├── requirements-dev.txt          # + nbconvert, markdownify, beautifulsoup4, pillow, reportlab, pypdf
+├── requirements-dev.txt          # + nbconvert, ipykernel, markdownify, beautifulsoup4, pillow
 ├── AGENTS.md                     # Contributor contract for people and coding agents
 ├── CLAUDE.md                     # Claude Code entry point (points at AGENTS.md)
 ├── templates/page.md             # Frontmatter template for hand-written pages
@@ -71,29 +74,27 @@ well; CI fails if the two disagree:
 │   ├── migrate_wiki.py             # Reproducible wiki -> docs/ pipeline (PAGES, PATCHES, ALT_TEXT, ...)
 │   ├── render_notebooks.py         # .ipynb -> lab pages with Open-in-Colab badge
 │   ├── optimize_images.py          # images/ originals -> docs/assets/images/ (referenced only, <=1600 px)
-│   ├── build_syllabus_pdf.py       # start-here/syllabus.md -> docs/assets/files/...-Syllabus-UNM.pdf
 │   ├── okf_validate.py             # OKF v0.2 conformance checker
 │   ├── site_lint.py                # Course rules on top of OKF (links, answer keys, nav, stale_after)
 │   ├── gen_llms_txt.py             # Builds docs/llms.txt + docs/llms-full.txt
 │   ├── postbuild_agent_surface.py  # After build: Markdown mirror, okf:* meta, robots.txt
 │   ├── check_site.py               # Post-build assertions on site/
-│   ├── check_consistency.py        # Lab notebooks agree with the pages that describe them
+│   ├── check_consistency.py        # Learner lab notebooks agree with the pages that describe them
 │   ├── okf_links.py                # Relative links -> absolute twin URLs (mirror, llms-full.txt)
 │   ├── make_social_card.py         # Draws docs/assets/social-card.png (og:image); --check for drift
 │   └── externalize_links.py        # Appends {target=_blank} to external links
 ├── images/                       # Full-resolution PNG originals (not served)
-├── instructor/materials/         # Instructor solution notebooks (outside docs/, never rendered; GitHub only)
 └── docs/                         # The OKF bundle == Zensical docs_dir
     ├── index.md                  # Landing page; the only index.md with frontmatter (okf_version "0.2")
     ├── log.md                    # OKF dated change log
     ├── llms.txt, llms-full.txt   # Generated by scripts/gen_llms_txt.py
     ├── stylesheets/extra.css     # University of New Mexico palette
-    ├── assets/                   # Logos, images/ (optimized PNGs), files/ (syllabus PDF)
+    ├── assets/                   # Logos, images/ (optimized PNGs), files/ (guest-lecture PDFs, the Arizona origin syllabus)
     ├── materials/module{1..5}/   # Quiz + survey HTML and PDFs, glossary, learner notebooks (served verbatim)
-    ├── start-here/               # How the course works, syllabus, GitHub portfolio setup, labs and Colab
+    ├── start-here/               # How the course works, course information, GitHub setup, labs and Colab
     ├── modules/module-{1..5}/    # overview, foundational-concepts, reading-guides, activities,
     │                             # lab-notebook, chapter-quizzes, resources (+ Module 1 readings/, worksheets/)
-    ├── course-design/            # Learning design, development plan, instructor materials, course review
+    ├── course-design/            # Learning design, development plan, course review (the original course)
     ├── about/                    # License, contributing, for AI agents, wiki crosswalk
     └── archive/                  # Deprecated pages kept for history (built, listed, never in nav)
 ```
@@ -155,12 +156,13 @@ run the agent-surface step after every build:
   `scripts/migrate_wiki.py` from a pinned wiki commit.
 - [UA-AI2S/AI-Automation-and-Agents-v2](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2)
   -- `images/` (figure originals) and `materials/` (the four learner
-  notebooks and two instructor solution notebooks).
+  notebooks).
 - [UA-AI2S/website-home](https://github.com/UA-AI2S/website-home) -- the
   canonical Module 1 concept quiz HTML (`module1_quiz_v2.html`, newer than
   the copy in either course repository) and the UA logo assets.
-- This repository's own history -- the syllabus PDF, the diagnostic survey,
-  the quiz and survey PDFs, and the illustrated glossary.
+- This repository's own history -- the University of Arizona syllabus PDF,
+  the diagnostic survey, the quiz and survey PDFs, and the illustrated
+  glossary.
 
 `docs/about/wiki-crosswalk.md` maps every wiki page to its site page (or
 records why it was dropped) and is the redirect table for people and agents
@@ -181,10 +183,17 @@ silently going missing.
   error); `ALT_TEXT` has one entry per referenced image; `CALLOUT_MAP` and
   `ANCHOR_MAP` translate the wiki's one-column callout tables and GitHub
   heading slugs.
-- Pages marked `frozen=True` were hand-curated after the first conversion and
-  are never overwritten (landing page, `start-here/*`, `about/*`, the
-  interactive-activity pages, `course-design/instructor-materials.md`, the
-  portfolio tutorial, and the log).
+- A wiki page marked `frozen=True` in `PAGES` is hand-curated from then on and
+  is never overwritten: today that is `start-here/github-portfolio-setup.md`,
+  which CS 491 / CS 591 replaced with a page about the course repository
+  template. The other hand-written pages (landing page, the rest of
+  `start-here/*`, `about/*`, the interactive-activity pages, the guest
+  lectures, and the log) never came from the wiki, so the script does not
+  write them at all.
+- The constants above the `PATCHES` table carry the CS 491 / CS 591 framing of
+  the module pages: what is homework, what is ungraded practice, and "see
+  Canvas" in place of the wiki's grade weights, certificate rule, eight-hour
+  module budget and free alternative.
 - `--check` writes to a temporary directory and diffs against `docs/` (CI can
   run it to prove `docs/` matches the pinned wiki); `--only <page>` converts
   one page; `--notebooks` renders the learner notebooks into lab pages via
@@ -194,9 +203,12 @@ silently going missing.
 - Section `index.md` files, `about/wiki-crosswalk.md`, and the image manifest
   are derived outputs; edit the script, not those files.
 
-If the site ever moves to another repository, `site_url`, `repo_url`,
-`edit_uri`, and the `REPO_SLUG` constant change together, every page flips to
-`frozen`, and `docs/` becomes the source of truth.
+If the site moves to another repository, `site_url`, `repo_url`,
+`repo_name`, `edit_uri`, and the two `REPO_SLUG` constants
+(`scripts/migrate_wiki.py`, `scripts/render_notebooks.py`) change together,
+and the pipeline and `render_notebooks.py` are re-run so the edit links and
+the Colab, download and GitHub buttons follow. That is how this copy moved
+to `unm-cs/aiaa-s27` on 2026-12-13.
 
 The Module 3 lab notebook also fetches its corpus from this site first: the `COURSE_MATERIALS` URL in `docs/materials/module3/Module-3-Lab.ipynb` changes with them. It falls back to NIST's copies, so a stale URL degrades the download rather than breaking it.
 
@@ -205,7 +217,7 @@ The Module 3 lab notebook also fetches its corpus from this site first: the `COU
 Pushing to `main` runs `.github/workflows/docs.yml`: OKF validation, the
 course lint, the llms.txt drift check, a strict Zensical build, the
 agent-surface post-processing, post-build assertions, and a deploy to GitHub
-Pages at <https://tyson-swetnam.github.io/AI-Automation-and-Agents/>. Pull
+Pages at <https://unm-cs.github.io/aiaa-s27/>. Pull
 requests get the validation and build jobs without the deploy; a monthly
 scheduled run surfaces `stale_after` warnings. The workflow enables Pages
 automatically (`configure-pages` with `enablement: true`); if the first

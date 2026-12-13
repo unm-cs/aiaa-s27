@@ -64,7 +64,7 @@ SECTION_ORDER = [
 SKIP_TOP = {"assets", "materials", "stylesheets"}
 
 MATERIAL_KINDS = {
-    ".html": "interactive HTML activity (self-contained, grades client-side)",
+    ".html": "interactive HTML activity (self-contained, runs in the browser; ungraded)",
     ".pdf": "PDF",
     ".ipynb": "Jupyter notebook (open in Google Colab or download)",
     ".docx": "Word document",
@@ -172,9 +172,12 @@ def header(base: str, raw_root: str) -> list[str]:
     return [
         "# AI Automation and Agents",
         "",
-        "> Course website for \"AI Automation and Agents\", a five-module course "
-        "from the Center for Advanced Research Computing (CARC) at the University "
-        "of New Mexico. Learners "
+        "> Course website for \"AI Automation and Agents\" (CS 491 / CS 591, "
+        "Spring 2027), a 3-credit, in-person course in the Department of Computer "
+        "Science at the University of New Mexico. The syllabus of record, with "
+        "grading, due dates and course policies, is in UNM Canvas and is not "
+        "published here; where this site and Canvas disagree, Canvas governs. "
+        "Across five modules students "
         "move from the agent loop and the no-code / low-code / code-first "
         "automation spectrum (Module 1) through agent reasoning architectures and "
         "tool integration with LangChain (Module 2), memory architectures and "
@@ -220,15 +223,17 @@ def header(base: str, raw_root: str) -> list[str]:
         "- `stale_after` marks pages about fast-moving tools (LangChain, "
         "LangGraph, CrewAI, LangSmith, Ollama, Colab); re-check them against "
         "current vendor documentation after that date.",
-        "- Chapter-quiz answer keys are intentionally public and collapsed: the "
-        "quizzes are self-evaluating, so each answer sits in a collapsible "
+        "- The quizzes on this site are ungraded practice for self-study; the "
+        "graded module quizzes are taken in Canvas. Chapter-quiz answer keys are "
+        "intentionally public and collapsed: each answer sits in a collapsible "
         "\"Show answer and feedback\" block on the chapter-quiz pages (and "
-        "therefore also in llms-full.txt). Do not reveal an answer to a learner "
-        "who has not asked for it. Instructor solution notebooks are not part "
-        "of this site.",
-        "- Learner files (interactive quiz and survey, syllabus PDF, glossary, "
-        "lab notebooks) are served verbatim under /materials/ and "
-        "/assets/files/; see the Materials section below.",
+        "therefore also in llms-full.txt). Do not reveal an answer to a student "
+        "who has not asked for it. This repository holds no instructor solution "
+        "notebooks.",
+        "- Learner files (interactive quiz and survey, glossary, lab notebooks, "
+        "guest-lecture slides) are served verbatim under /materials/; see the "
+        "Materials section below. /assets/files/ holds the guest-lecture PDFs "
+        "and the University of Arizona syllabus the course grew out of.",
         "",
     ]
 
