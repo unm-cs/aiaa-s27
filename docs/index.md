@@ -27,7 +27,7 @@ CS 491 / CS 591, Spring 2027, Department of Computer Science, University of New 
 ## Your first week
 
 The first class meeting is Tuesday, January 19, 2027. If you are registered
-for CS 491 or CS 591, do these four things in week 1.
+for CS 491 or CS 591, do these five things in week 1.
 
 1. **Open Canvas for your section**:
    [CS 491](https://canvas.unm.edu/courses/78449){target=_blank} or
@@ -42,7 +42,19 @@ for CS 491 or CS 591, do these four things in week 1.
    The template's README has the steps, and the
    [GitHub setup page](start-here/github-portfolio-setup.md) explains what the
    repository is for.
-4. **Take the diagnostic survey in Canvas.** It is ungraded, has 12 questions
+4. **Create a CyVerse account and request app access.** The account is free:
+   create it at [user.cyverse.org](https://user.cyverse.org){target=_blank}
+   with your UNM email address. Then sign in to the
+   [MESA Portal](https://mesa.cyverse.org){target=_blank} with it and send
+   the one-time request that lets a new account start interactive apps,
+   following the
+   [request app access tutorial](https://idss-mesa.github.io/trainings/tutorials/request-app-access/){target=_blank}.
+   CyVerse says it answers within one to two days, and longer if it needs to
+   know more about your work, so send it early this week. You do the Module 1
+   labs with this account, through the MESA Portal, and you are not required
+   to install software on your own computer. See
+   [What you need](start-here/syllabus.md#what-you-need).
+5. **Take the diagnostic survey in Canvas.** It is ungraded, has 12 questions
    and takes about 10 minutes. Take it before you start the Module 1
    readings. The [copy on this site](modules/module-1/diagnostic-survey.md)
    is a preview.
@@ -189,7 +201,7 @@ of agents and finish with the structured agent frameworks that are used in indus
 
 The course follows a layered progression. Module 1 builds the conceptual foundation: it defines what agents are,
 surveys the [no-code](https://en.wikipedia.org/wiki/No-code_development_platform){target=_blank}, low-code and code-first automation spectrum, and introduces hands-on agent
-interaction through a local model ([Ollama](https://ollama.com/){target=_blank}) and an agent interface ([Openwork](https://openworklabs.com/){target=_blank}). The next three modules introduce three widely used open-source agent frameworks ([LangChain](https://www.langchain.com/){target=_blank},
+interaction through a language model run with [Ollama](https://ollama.com/){target=_blank} and an agent interface ([Openwork](https://openworklabs.com/){target=_blank}). The next three modules introduce three widely used open-source agent frameworks ([LangChain](https://www.langchain.com/){target=_blank},
 [LangGraph](https://www.langchain.com/langgraph){target=_blank} and [CrewAI](https://crewai.com/){target=_blank}) through guided [Jupyter Notebook labs](https://jupyter.org/){target=_blank} on [Google Colab](https://colab.research.google.com/){target=_blank}. They cover reasoning
 architectures, tool integration, memory, retrieval-augmented generation and multi-agent coordination.
 Throughout, the emphasis is practical: you build working systems and test them.

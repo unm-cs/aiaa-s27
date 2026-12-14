@@ -1,6 +1,6 @@
 ---
 title: Module 1 Activities
-description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 locally with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
+description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
 type: Activity
 tags:
 - module-1
@@ -55,8 +55,8 @@ flowchart LR
 This Activity Guide contains the hands-on activities for Module 1. 
 
 - Self-check prompts (~10 min)
-- Lab A: Set up Ollama and run LLM models on your own computer (~45 min)
-- Lab B: Set up Openwork as your local agent interface (~45 min)
+- Lab A: Run LLM models with Ollama (~45 min)
+- Lab B: Use Openwork as your agent interface (~45 min)
 - Workflow Audit Project (~2.5 hrs)
 - Discussion Post + Reply (~30 min)
 
@@ -90,7 +90,11 @@ If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent lo
 
 *Estimated time: ~2 hrs*
 
-In these two labs you will set up a free, private AI agent system that runs entirely on your own computer using Ollama and Openwork, an open-source alternative to Claude Cowork.
+!!! info "No install is required in CS 491 and CS 591"
+
+    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The steps for doing the Module 1 labs with your CyVerse account are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](../../start-here/syllabus.md#what-you-need) says how to create a CyVerse account.
+
+As written, these two labs set up a free, private AI agent system that runs entirely on your own computer using Ollama and Openwork, an open-source alternative to Claude Cowork.
 
 - **Lab A** installs Ollama and a local LLM, then walks you through three interactions designed to reveal what a capable language model can and cannot do without tool access.
 - **Lab B** sets up [Openwork](https://openworklabs.com/){target=_blank}, a free local agent interface, pointed at your Ollama model — giving you experience delegating a structured task to an AI agent.

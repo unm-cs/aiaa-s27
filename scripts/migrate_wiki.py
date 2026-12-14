@@ -147,7 +147,7 @@ QUIZ_DESC = {
     for n in range(1, 6)
 }
 ACT_DESC = {
-    1: "Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 locally with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.",
+    1: "Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.",
     2: "Module 2 activity guide: self-check prompts on reasoning paradigms, a guided Colab lab building a multi-tool LangChain ReAct agent, a hands-on project adding a custom tool, and a project-proposal discussion with peer review.",
     3: "Step-by-step activity guide for Module 3: self-check prompts, the guided LangChain RAG lab in Colab, a chunking and retrieval optimization project, and a domain-focused peer discussion.",
     4: "Self-check prompts, the LangGraph Researcher-Analyst-Critic lab, a CrewAI framework-comparison project, and the peer-discussion assignment for Module 4 on multi-agent systems.",
@@ -403,6 +403,21 @@ NOT_A_GROUP_PROJECT = "which you write on your own. It is not the group midterm 
 TURN_IN = ("**GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course "
            "GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. "
            f"{SEE_CANVAS}")
+# Opens the "Guided Lab Exercise" section of the Module 1 activities page. The wiki's Lab A and Lab B
+# install Ollama and Openwork on the learner's own computer. In CS 491 / CS 591 no student is required
+# to install software on a personal device (instructor's decision, 2026-12-13): the two labs are done
+# with a CyVerse account, through MESA, and a local install is optional. Which MESA app the labs use
+# and the steps for it are not on this site: they are given in class and posted in Canvas. The lab
+# steps themselves are left as the wiki wrote them.
+M1_LABS_NO_INSTALL = (
+    '!!! info "No install is required in CS 491 and CS 591"\n\n'
+    "    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with "
+    "your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The "
+    "steps for doing the Module 1 labs with your CyVerse account are given in class and posted in Canvas. The "
+    "install steps on this page are for students who choose to run the labs on their own computer. "
+    "[Course information and syllabus](../../start-here/syllabus.md#what-you-need) says how to create a "
+    "CyVerse account."
+)
 COLAB_OLD = "All lab work runs in Google Colab (free tier). You do not need a paid subscription."
 COLAB_NEW = "All lab work runs in Google Colab."
 
@@ -524,6 +539,16 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          cs_activities_note("Lab A, Lab B and the Workflow Audit on this page are homework, and the Workflow Audit "
                             "is the main homework of Module 1.")
          + "\n\nThis Activity Guide contains the hands-on activities for Module 1. "),
+        # CS 491 / CS 591: no student is required to install Ollama or Openwork on a personal device;
+        # the two labs are done with a CyVerse account, through MESA. The contents list stops saying
+        # "on your own computer", and a note opens the Guided Lab Exercise section. The lab steps stay.
+        ("+ Lab A: Set up Ollama and run LLM models on your own computer (~45 min)",
+         "+ Lab A: Run LLM models with Ollama (~45 min)"),
+        ("+ Lab B: Set up Openwork as your local agent interface (~45 min)",
+         "+ Lab B: Use Openwork as your agent interface (~45 min)"),
+        ("In these two labs you will set up a free, private AI agent system that runs entirely on your own computer",
+         M1_LABS_NO_INSTALL + "\n\nAs written, these two labs set up a free, private AI agent system that runs "
+         "entirely on your own computer"),
         # The rubric's Weight column gave grade weights; the criteria and levels stay as guidance.
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>',
          "The rubric describes what a strong Workflow Audit looks like. How the homework is graded in CS 491 and "

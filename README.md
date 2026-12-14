@@ -10,7 +10,7 @@ The course moves beyond individual AI prompts into AI agents and
 automated workflows: systems that take actions, use tools, manage files, and
 complete multi-step tasks on a student's behalf. Module 1 builds the
 conceptual foundation (what agents are, the no-code / low-code / code-first
-automation spectrum, hands-on work with a local model in Ollama and the
+automation spectrum, hands-on work with a language model in Ollama and the
 Openwork agent interface); Modules 2-4 introduce
 LangChain, LangGraph, and CrewAI through guided Jupyter notebook labs on Google
 Colab, covering reasoning architectures, tool integration, memory,

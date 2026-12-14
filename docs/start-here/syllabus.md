@@ -21,6 +21,10 @@ sources:
     title: "AI Automation and Agents v2 wiki: Home (course description, learning outcomes, course overview table)"
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
     last_modified: "2026-08-28T19:24:31-07:00"
+  - id: idss-mesa
+    resource: "https://idss-mesa.github.io/"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access)"
+    author: "team:idss-mesa"
 ---
 
 # Course information and syllabus
@@ -77,7 +81,8 @@ the structured agent frameworks that are used in industry.
 The course follows a layered progression. Module 1 builds the conceptual
 foundation: it defines what agents are, surveys the no-code, low-code and
 code-first automation spectrum, and introduces hands-on agent interaction
-through a local model (Ollama) and an agent interface (Openwork). The next
+through a language model run with Ollama and an agent interface (Openwork).
+The next
 three modules introduce three widely used open-source agent frameworks
 (LangChain, LangGraph and CrewAI) through guided Jupyter Notebook labs on
 Google Colab. They cover reasoning architectures, tool integration, memory,
@@ -151,19 +156,52 @@ In addition, students in CS 591 will be able to:
 
 ## What you need
 
-**A laptop.** You need a laptop that you can bring to every class and install
-software on. The Module 1 labs install Ollama and Openwork on your own
-computer, and the language model used in the first lab needs about 2.5
-gigabytes of free disk space. The labs in Modules 2 to 5 run in Google Colab
-in a web browser.
+**A laptop.** Bring a laptop to every class. A laptop with a current web
+browser is enough. You are not required to install Ollama, Openwork or any
+other software on your own computer. You do the Module 1 labs with your
+CyVerse account, through MESA, and the labs in Modules 2 to 5 run in Google
+Colab in a web browser.
 
 **Accounts.** You need:
 
 - a UNM NetID, for Canvas;
 - a GitHub account, for your course repository and your group's project
   repositories (see the [GitHub setup page](github-portfolio-setup.md));
+- a CyVerse account, for the Module 1 labs. The account is free. Create it
+  at [user.cyverse.org](https://user.cyverse.org){target=_blank}. Register
+  with your UNM email address: CyVerse does not give access to interactive
+  apps to an account registered with a commercial address such as Gmail.
+  Your CyVerse account signs you in to the
+  [MESA Portal](https://mesa.cyverse.org){target=_blank}. A new CyVerse
+  account must send a one-time request before it can start interactive apps.
+  CyVerse says it answers a request within one to two days, and longer if it
+  needs to know more about your work, so send it early in week 1: follow the
+  [request app access tutorial](https://idss-mesa.github.io/trainings/tutorials/request-app-access/){target=_blank};
 - a Google account, for Google Colab;
 - a LangSmith account, for the Module 5 labs.
+
+**CyVerse and MESA.** [MESA](https://idss-mesa.github.io/){target=_blank} is
+the Multidisciplinary Environment for Scientific Advancement, an open-source,
+agentic AI platform for research data. It is supported by the U.S. National
+Science Foundation, with teams at UNM, the University of Arizona and
+UNC-Chapel Hill / RENCI. You sign in to the MESA Portal with your CyVerse
+account (see the
+[sign-in tutorial](https://idss-mesa.github.io/trainings/tutorials/sign-in/){target=_blank}).
+The portal's featured apps run in a web browser on CyVerse, with AI
+coding-agent command-line tools already installed, so there is nothing to
+install on your computer. The steps for doing the Module 1 labs with your
+CyVerse account are given in class and posted in Canvas.
+
+**Optional software on your own computer.** You may install Ollama, Paseo or
+Openwork on your own computer. This is optional, and nothing graded requires
+it. [Ollama](https://ollama.com/){target=_blank} runs language models on your
+own computer; the Llama 3.2 model used in Module 1 Lab A needs about 2.5
+gigabytes of free disk space. [Paseo](https://paseo.sh/){target=_blank} is an
+open-source app that runs coding agents such as Claude Code, Codex and
+OpenCode behind one interface. [Openwork](https://openworklabs.com/){target=_blank}
+is an open-source agent interface that you can point at an Ollama model. The
+[Module 1 activities page](../modules/module-1/activities.md) has the install
+steps for Ollama and Openwork.
 
 **Model access.** Model access and any paid tools for the labs are announced
 in Canvas. [Labs, Colab, and API keys](labs-and-notebooks.md) explains how

@@ -33,6 +33,10 @@ sources:
     resource: "https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview"
     title: "AI Automation and Agents v2 wiki: Module-2:-Overview (module checklist)"
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
+  - id: idss-mesa
+    resource: "https://idss-mesa.github.io/"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access)"
+    author: "team:idss-mesa"
 ---
 
 # How this course works
@@ -91,7 +95,8 @@ final meeting for project demonstrations.
 
 Homework builds the skills that the projects need. It is made up of:
 
-- the module labs: two labs in Module 1 that run on your own computer, and
+- the module labs: two labs in Module 1 that you do with your CyVerse
+  account, through MESA (see [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need)), and
   one lab in a Google Colab notebook in each of Modules 2 to 5;
 - the activities and worksheets on this site;
 - a short quiz in Canvas at the end of each module.
@@ -232,9 +237,12 @@ The navigation sidebar lists the pages in this order.
 5. **Lab notebook** (Modules 2-5) - the Colab notebook for the guided lab,
    rendered as a page with an *Open in Colab* button and a download link. See
    [Labs, Colab, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) before your first lab.
-   Module 1's two labs (Ollama and Openwork) run on your own computer and are
-   described in full on the
-   [Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md).
+   Module 1's two labs (Ollama and Openwork) have no notebook. You do them
+   with your CyVerse account, through MESA, and the steps for that are given
+   in class and posted in Canvas. The
+   [Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md) describes
+   the labs. Its install steps are for students who choose to run the labs on
+   their own computer.
 6. **Chapter quizzes** - five practice quizzes for the module. Commit to an
    answer before you open *Show answer and feedback*.
 7. **Additional resources** (Modules 1-3) - optional further reading and
@@ -288,14 +296,23 @@ a time afterwards.
 | Tool | Where you use it |
 | :-- | :-- |
 | [GitHub](https://github.com/){target=_blank} | Your course repository and your group's project repositories, all term |
-| [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A: you run a language model on your own computer (the model needs about 2.5 GB of free disk space) |
-| [Openwork](https://openworklabs.com/){target=_blank} | Module 1 Lab B: an open-source agent interface on your own computer, pointed at your Ollama model |
+| A [CyVerse account](https://user.cyverse.org){target=_blank} and the [MESA Portal](https://mesa.cyverse.org){target=_blank} | The Module 1 labs: you sign in to the MESA Portal with your CyVerse account and work in a web browser, with nothing to install |
+| [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A, as the lab page is written: you run a language model and observe what it can and cannot do without tools. Installing Ollama on your own computer is optional |
+| [Openwork](https://openworklabs.com/){target=_blank} | Module 1 Lab B, as the lab page is written: an open-source agent interface, pointed at an Ollama model. Installing Openwork on your own computer is optional |
 | [Claude Desktop](https://claude.ai/download){target=_blank} (Cowork and Code) and n8n | Introduced and compared in Module 1 |
 | [Google Colab](https://colab.research.google.com/){target=_blank} | The guided lab notebooks in Modules 2-5; needs a Google account |
 | [LangChain](https://www.langchain.com/){target=_blank} | Module 2 (an agent with tools) and Module 3 (a RAG pipeline with Chroma) |
 | [LangGraph](https://www.langchain.com/langgraph){target=_blank} | Module 4 (three-role pipeline) and Module 5 (instrumented agent) |
 | [CrewAI](https://crewai.com/){target=_blank} | Module 4 (the same pipeline, for a framework comparison) |
 | [LangSmith](https://smith.langchain.com){target=_blank} | Module 5 (tracing and evaluation); needs a LangSmith account |
+
+You are not required to install Ollama, Openwork or any other software on
+your own computer: a laptop with a current web browser is enough. Installing
+Ollama, Openwork or [Paseo](https://paseo.sh/){target=_blank} on your own
+computer is optional, and nothing graded requires it. Paseo is an open-source
+app that runs coding agents such as Claude Code, Codex and OpenCode behind
+one interface. If you install Ollama, the Llama 3.2 model used in Module 1
+Lab A needs about 2.5 GB of free disk space.
 
 Model access and any paid tools for the labs are announced in Canvas.
 [Labs, Colab, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) explains how the lab
@@ -308,6 +325,8 @@ notebooks run and how to handle API keys safely.
   the key dates.
 - Create your course repository: see the
   [GitHub setup page](https://unm-cs.github.io/aiaa-s27/start-here/github-portfolio-setup/index.md).
+- Create your CyVerse account and send the one-time request to use
+  interactive apps: see [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need).
 - Start with the [Module 1 overview](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md).
 - Module overviews: [Module 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md) -
   [Module 2](https://unm-cs.github.io/aiaa-s27/modules/module-2/overview/index.md) -
@@ -341,6 +360,10 @@ sources:
     title: "AI Automation and Agents v2 wiki: Home (course description, learning outcomes, course overview table)"
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
     last_modified: "2026-08-28T19:24:31-07:00"
+  - id: idss-mesa
+    resource: "https://idss-mesa.github.io/"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access)"
+    author: "team:idss-mesa"
 ---
 
 # Course information and syllabus
@@ -397,7 +420,8 @@ the structured agent frameworks that are used in industry.
 The course follows a layered progression. Module 1 builds the conceptual
 foundation: it defines what agents are, surveys the no-code, low-code and
 code-first automation spectrum, and introduces hands-on agent interaction
-through a local model (Ollama) and an agent interface (Openwork). The next
+through a language model run with Ollama and an agent interface (Openwork).
+The next
 three modules introduce three widely used open-source agent frameworks
 (LangChain, LangGraph and CrewAI) through guided Jupyter Notebook labs on
 Google Colab. They cover reasoning architectures, tool integration, memory,
@@ -471,19 +495,52 @@ In addition, students in CS 591 will be able to:
 
 ## What you need
 
-**A laptop.** You need a laptop that you can bring to every class and install
-software on. The Module 1 labs install Ollama and Openwork on your own
-computer, and the language model used in the first lab needs about 2.5
-gigabytes of free disk space. The labs in Modules 2 to 5 run in Google Colab
-in a web browser.
+**A laptop.** Bring a laptop to every class. A laptop with a current web
+browser is enough. You are not required to install Ollama, Openwork or any
+other software on your own computer. You do the Module 1 labs with your
+CyVerse account, through MESA, and the labs in Modules 2 to 5 run in Google
+Colab in a web browser.
 
 **Accounts.** You need:
 
 - a UNM NetID, for Canvas;
 - a GitHub account, for your course repository and your group's project
   repositories (see the [GitHub setup page](https://unm-cs.github.io/aiaa-s27/start-here/github-portfolio-setup/index.md));
+- a CyVerse account, for the Module 1 labs. The account is free. Create it
+  at [user.cyverse.org](https://user.cyverse.org){target=_blank}. Register
+  with your UNM email address: CyVerse does not give access to interactive
+  apps to an account registered with a commercial address such as Gmail.
+  Your CyVerse account signs you in to the
+  [MESA Portal](https://mesa.cyverse.org){target=_blank}. A new CyVerse
+  account must send a one-time request before it can start interactive apps.
+  CyVerse says it answers a request within one to two days, and longer if it
+  needs to know more about your work, so send it early in week 1: follow the
+  [request app access tutorial](https://idss-mesa.github.io/trainings/tutorials/request-app-access/){target=_blank};
 - a Google account, for Google Colab;
 - a LangSmith account, for the Module 5 labs.
+
+**CyVerse and MESA.** [MESA](https://idss-mesa.github.io/){target=_blank} is
+the Multidisciplinary Environment for Scientific Advancement, an open-source,
+agentic AI platform for research data. It is supported by the U.S. National
+Science Foundation, with teams at UNM, the University of Arizona and
+UNC-Chapel Hill / RENCI. You sign in to the MESA Portal with your CyVerse
+account (see the
+[sign-in tutorial](https://idss-mesa.github.io/trainings/tutorials/sign-in/){target=_blank}).
+The portal's featured apps run in a web browser on CyVerse, with AI
+coding-agent command-line tools already installed, so there is nothing to
+install on your computer. The steps for doing the Module 1 labs with your
+CyVerse account are given in class and posted in Canvas.
+
+**Optional software on your own computer.** You may install Ollama, Paseo or
+Openwork on your own computer. This is optional, and nothing graded requires
+it. [Ollama](https://ollama.com/){target=_blank} runs language models on your
+own computer; the Llama 3.2 model used in Module 1 Lab A needs about 2.5
+gigabytes of free disk space. [Paseo](https://paseo.sh/){target=_blank} is an
+open-source app that runs coding agents such as Claude Code, Codex and
+OpenCode behind one interface. [Openwork](https://openworklabs.com/){target=_blank}
+is an open-source agent interface that you can point at an Ollama model. The
+[Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md) has the install
+steps for Ollama and Openwork.
 
 **Model access.** Model access and any paid tools for the labs are announced
 in Canvas. [Labs, Colab, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) explains how
@@ -808,11 +865,18 @@ access is announced, and how to turn in a finished lab.
     Wait for that announcement before you pay for a model provider or a
     tool.
 
-Module 1's two labs are different: they install
+Module 1's two labs are different: they are written for
 [Ollama](https://ollama.com/){target=_blank} and
-[Openwork](https://openworklabs.com/){target=_blank} on your own computer and
-need no notebook. They are described on the
-[Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md).
+[Openwork](https://openworklabs.com/){target=_blank} and need no notebook.
+You do them with your CyVerse account, through
+[MESA](https://idss-mesa.github.io/){target=_blank}, the Multidisciplinary
+Environment for Scientific Advancement. You are not required to install
+Ollama or Openwork on your own computer. The steps for doing the Module 1
+labs with your CyVerse account are given in class and posted in Canvas, and
+[Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to
+create the account. The labs are described on the
+[Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md). Its install
+steps are for students who choose to run the labs on their own computer.
 
 ## The four lab notebooks
 
@@ -835,7 +899,8 @@ See Canvas for each assignment and its due date.
 
 Each notebook has a configuration cell where the model provider is chosen.
 The table lists what each notebook's code supports. It does not say which
-option the class uses: that is announced in Canvas.
+option the class uses: that is announced in Canvas. You are not required to
+run a model on your own computer.
 
 | Module | Hosted providers (each needs an API key) | Models that run on your own computer |
 | :-- | :-- | :-- |
@@ -932,9 +997,9 @@ quote prices because they change.
 - **Hugging Face Inference Providers**: the default in Module 4 and an option
   in Module 5, whose default is the NVIDIA API. The notebooks note that a
   token's credits and quotas can change.
-- **Ollama**: it runs on your own machine. Models are 2-5 GB downloads and
-  need a reasonably recent computer; small models are slower and less
-  capable than hosted ones.
+- **Ollama**: an optional install that runs on your own machine. Models are
+  2-5 GB downloads and need a reasonably recent computer; small models are
+  slower and less capable than hosted ones.
 - **LangSmith**: the Module 5 traces need a LangSmith account and its API
   key.
 
@@ -1825,7 +1890,7 @@ Floridi et al.'s AI4People framework synthesizes ethical AI principles from majo
 
 ---
 title: Module 1 Activities
-description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 locally with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
+description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
 type: Activity
 tags:
 - module-1
@@ -1880,8 +1945,8 @@ flowchart LR
 This Activity Guide contains the hands-on activities for Module 1. 
 
 - Self-check prompts (~10 min)
-- Lab A: Set up Ollama and run LLM models on your own computer (~45 min)
-- Lab B: Set up Openwork as your local agent interface (~45 min)
+- Lab A: Run LLM models with Ollama (~45 min)
+- Lab B: Use Openwork as your agent interface (~45 min)
 - Workflow Audit Project (~2.5 hrs)
 - Discussion Post + Reply (~30 min)
 
@@ -1915,7 +1980,11 @@ If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent lo
 
 *Estimated time: ~2 hrs*
 
-In these two labs you will set up a free, private AI agent system that runs entirely on your own computer using Ollama and Openwork, an open-source alternative to Claude Cowork.
+!!! info "No install is required in CS 491 and CS 591"
+
+    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The steps for doing the Module 1 labs with your CyVerse account are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to create a CyVerse account.
+
+As written, these two labs set up a free, private AI agent system that runs entirely on your own computer using Ollama and Openwork, an open-source alternative to Claude Cowork.
 
 - **Lab A** installs Ollama and a local LLM, then walks you through three interactions designed to reveal what a capable language model can and cannot do without tool access.
 - **Lab B** sets up [Openwork](https://openworklabs.com/){target=_blank}, a free local agent interface, pointed at your Ollama model — giving you experience delegating a structured task to an AI agent.
@@ -17309,6 +17378,7 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 * **Update**: The two interactive Module 1 activities and their PDF twins. The quiz (`materials/module1/module1_quiz.html`) read "Graded Assessment" under its title and now reads "Ungraded practice"; on submit it shows a practice score out of 15 and no longer a letter grade from its own A to F scale; its button reads "Submit & Score"; and the key table at the bottom is headed "Answer key and rationale" where it said "Instructor Answer Key & Rationale". The survey (`materials/module1/diagnostic_survey.html`) said its responses "form the baseline the course uses" and, on submit, "Baseline Captured"; it now says that it is a preview copy, that the survey itself is taken in Canvas in week 1, and that answers are saved only in the browser. Both PDF twins were reprinted from the edited files with headless Chrome. The earlier `Module_1_Quiz.pdf` was a June 2026 print of an older quiz (it read "Graded Assessment" and had a short-answer Part D); the new one matches the three-part quiz and ends with the answer key (9 pages). The [quiz page](https://unm-cs.github.io/aiaa-s27/modules/module-1/concept-quiz/index.md) follows.
 * **Update**: The Workflow Audit on the [Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md) asks for three workflows throughout. The wiki's Steps 1 and 2 said two while Step 3, the rubric, the module overview and the Canvas syllabus said three; four `PATCHES` entries make Steps 1 to 3 agree. On the [Module 1 overview](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md) the diagnostic survey's open-ended prompt seeds "the main homework of Module 1: the Workflow Audit", where the wiki called it "the most important deliverable in the course".
 * **Note**: Known gap, not changed here. Heading levels skip on some pipeline and notebook pages, as they did before this change set: the self-check prompts on the Module 1, 3, 4 and 5 activities pages are level 4 headings under a level 2 heading, and the four lab pages and the [What Is an AI Agent?](https://unm-cs.github.io/aiaa-s27/modules/module-1/readings/what-is-an-agent/index.md) reading go from the page title to a level 3 or 4 heading. The hand-written pages have ordered heading levels.
+* **Update**: No student is required to install software on a personal device. The instructor decided today that CS 491 / CS 591 does not require installing Ollama or Openwork: the two Module 1 labs are done with a CyVerse account, through [MESA](https://idss-mesa.github.io/){target=_blank} (the Multidisciplinary Environment for Scientific Advancement), and installing Ollama, Paseo or Openwork on your own computer is optional, with nothing graded depending on it. *What you need* on the [syllabus page](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md) now asks for a laptop with a current web browser where it asked for one "you can install software on", adds a free CyVerse account to the required accounts (created at `user.cyverse.org` with a UNM email address, because CyVerse does not give access to interactive apps to an account on a commercial address such as Gmail; it signs you in to the MESA Portal at `mesa.cyverse.org`; a new account must send a one-time request before it can start interactive apps, which CyVerse says it answers within one to two days, so the page says to send it early in week 1), explains MESA in one paragraph, and moves the 2.5 GB disk note into a new paragraph on optional software. [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md) and [Labs, Colab, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) no longer say the Module 1 labs run on your own computer; the tools table gains a row for the CyVerse account and the MESA Portal, and its Ollama and Openwork rows describe the labs "as the lab page is written" and mark a local install as optional. The course description on the syllabus page and the landing page says "a language model run with Ollama" where it said "a local model", as the Canvas syllabus does, and the README follows. The [landing page](https://unm-cs.github.io/aiaa-s27/index.md) lists five things to do in week 1 where it listed four: the new one is to create the CyVerse account, sign in to the MESA Portal and send the request. On the [Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md), through three `PATCHES` entries and the `M1_LABS_NO_INSTALL` constant in `scripts/migrate_wiki.py`, a note opens the *Guided Lab Exercise* section, the contents list no longer says "on your own computer", and the section's first sentence begins "As written"; the page description (`ACT_DESC`) no longer says the model runs "locally"; the lab steps are unchanged and now serve students who choose a local install. Not decided, and so not stated anywhere on the site: which MESA app the labs use, whether Openwork runs there, and the steps for doing Lab A and Lab B there. Every page that describes the labs says those steps are given in class and posted in Canvas. Modules 2 to 5 are unchanged: their labs run in Google Colab, Module 5 needs a LangSmith account, and model access is announced in Canvas.
 
 ## 2026-11-28
 

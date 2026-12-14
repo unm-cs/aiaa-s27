@@ -51,11 +51,18 @@ access is announced, and how to turn in a finished lab.
     Wait for that announcement before you pay for a model provider or a
     tool.
 
-Module 1's two labs are different: they install
+Module 1's two labs are different: they are written for
 [Ollama](https://ollama.com/){target=_blank} and
-[Openwork](https://openworklabs.com/){target=_blank} on your own computer and
-need no notebook. They are described on the
-[Module 1 activities page](../modules/module-1/activities.md).
+[Openwork](https://openworklabs.com/){target=_blank} and need no notebook.
+You do them with your CyVerse account, through
+[MESA](https://idss-mesa.github.io/){target=_blank}, the Multidisciplinary
+Environment for Scientific Advancement. You are not required to install
+Ollama or Openwork on your own computer. The steps for doing the Module 1
+labs with your CyVerse account are given in class and posted in Canvas, and
+[Course information and syllabus](syllabus.md#what-you-need) says how to
+create the account. The labs are described on the
+[Module 1 activities page](../modules/module-1/activities.md). Its install
+steps are for students who choose to run the labs on their own computer.
 
 ## The four lab notebooks
 
@@ -78,7 +85,8 @@ See Canvas for each assignment and its due date.
 
 Each notebook has a configuration cell where the model provider is chosen.
 The table lists what each notebook's code supports. It does not say which
-option the class uses: that is announced in Canvas.
+option the class uses: that is announced in Canvas. You are not required to
+run a model on your own computer.
 
 | Module | Hosted providers (each needs an API key) | Models that run on your own computer |
 | :-- | :-- | :-- |
@@ -175,9 +183,9 @@ quote prices because they change.
 - **Hugging Face Inference Providers**: the default in Module 4 and an option
   in Module 5, whose default is the NVIDIA API. The notebooks note that a
   token's credits and quotas can change.
-- **Ollama**: it runs on your own machine. Models are 2-5 GB downloads and
-  need a reasonably recent computer; small models are slower and less
-  capable than hosted ones.
+- **Ollama**: an optional install that runs on your own machine. Models are
+  2-5 GB downloads and need a reasonably recent computer; small models are
+  slower and less capable than hosted ones.
 - **LangSmith**: the Module 5 traces need a LangSmith account and its API
   key.
 
