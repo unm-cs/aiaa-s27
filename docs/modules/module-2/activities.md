@@ -1,6 +1,6 @@
 ---
 title: Module 2 Activities
-description: 'Module 2 activity guide: self-check prompts on reasoning paradigms, a guided Colab lab building a multi-tool LangChain ReAct agent, a hands-on project adding a custom tool, and a project-proposal discussion with peer review.'
+description: 'Module 2 activity guide: self-check prompts on reasoning paradigms, a guided Jupyter notebook lab building a multi-tool LangChain ReAct agent, a hands-on project adding a custom tool, and a project-proposal discussion with peer review.'
 type: Activity
 tags:
 - module-2
@@ -11,7 +11,7 @@ tags:
 - langchain
 - tool-use
 - prompt-engineering
-- colab
+- jupyter
 module: 2
 status: draft
 stale_after: '2027-09-01T00:00:00Z'
@@ -58,7 +58,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 !!! warning "Platform setup — read before starting"
 
-    All lab work runs in Google Colab. You will need: (1) a Google account to access Colab; (2) access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps. You will need access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
 
 In this lab, you will build a working multi-tool
 LangChain ReAct agent from the provided skeleton code.

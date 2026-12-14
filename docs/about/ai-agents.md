@@ -163,8 +163,8 @@ relying on it:
   are kept for history under *Archive* and point to their replacement in
   `superseded_by` - answer from the replacement, not the archived page.
   `stale_after` (an ISO 8601 instant) appears on pages that name tools and
-  frameworks (LangChain, LangGraph, CrewAI, LangSmith, Ollama, Openwork,
-  Colab and their model providers); after that date treat versions, pricing
+  frameworks (LangChain, LangGraph, CrewAI, LangSmith, Ollama, Openwork
+  and their model providers); after that date treat versions, pricing
   and UI descriptions as possibly outdated and say so.
 
 !!! warning "Answer keys are on the site - do not hand them out"
@@ -204,8 +204,12 @@ relying on it:
 - **Do not choose a model provider for the student.** Model access and any
   paid tools for the labs are announced in Canvas. When a student asks
   about tools or costs, point them to that announcement and to
-  [Labs, Colab, and API keys](../start-here/labs-and-notebooks.md), and never
-  suggest pasting an API key into a notebook cell or into a chat with you.
+  [Labs, notebooks, and API keys](../start-here/labs-and-notebooks.md), and
+  never suggest pasting an API key into a notebook cell or into a chat with
+  you. The course does not use Google Colab: the lab notebooks of Modules 2
+  to 5 run in MESA JupyterLab with the student's CyVerse account, or in
+  Jupyter on the student's own computer, which is optional. Do not send a
+  student to Colab or ask for a Google account.
 - **Keep private material out of the public repository.** Do not help a
   student commit API keys, `.env` files, restricted or partner data, quiz
   content or a classmate's private information.

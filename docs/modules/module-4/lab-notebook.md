@@ -1,12 +1,12 @@
 ---
 title: "Module 4 Lab: Three-Role Pipeline in LangGraph and CrewAI"
-description: "Read-only rendering of the Module 4 lab notebook, Three-Role Pipeline in LangGraph and CrewAI, with links to open it in Google Colab or download the .ipynb file."
+description: "Read-only rendering of the Module 4 lab notebook, Three-Role Pipeline in LangGraph and CrewAI, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-4
   - student-facing
   - lab
-  - colab
+  - jupyter
   - langchain
   - langgraph
   - crewai
@@ -28,23 +28,23 @@ sources:
 
 # Module 4 Lab: Three-Role Pipeline in LangGraph and CrewAI
 
-[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/unm-cs/aiaa-s27/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb){ target=_blank }
-
 [:material-download: Download the notebook (.ipynb)](../../materials/module4/Module4_Learner_Starter.ipynb){ .md-button }
 [:fontawesome-brands-github: View on GitHub](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module4/Module4_Learner_Starter.ipynb){ .md-button target=_blank }
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. In Colab store them as **Secrets** (the key
-    icon in the left sidebar) or enter them through the `getpass` prompt the setup
-    cell provides; never paste a key into a code cell, and clear outputs before you
-    submit. See [Labs, Colab, and API keys](../../start-here/labs-and-notebooks.md) for the full checklist.
+    Keep API keys out of the notebook. The setup cell uses the key's environment
+    variable if it is already set, and otherwise asks for the key with a hidden
+    `getpass` prompt; never paste a key into a code cell or print one. Turn the
+    notebook in with its outputs visible, and check first that no output shows a key. See
+    [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) for the full checklist.
 
 !!! note "Read-only rendering"
 
     This page is a static rendering of the notebook with all outputs cleared. To
-    run the cells, open it in Google Colab with the badge above or download the
-    `.ipynb` and run it in Jupyter.
+    run the cells, download the `.ipynb` file with the button above, then open it
+    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Researcher → Analyst → Critic**  
 Estimated time: **about 4 hours** (guided lab, sections 1–2: about 2 hours; hands-on project, sections 3–4: about 2 hours) · Learning objectives: **2, 3 and 4** in the Module 4 overview
@@ -59,12 +59,14 @@ The base lab does **not** give the researcher a live web-search tool. Its output
 
 ### How to use this notebook
 
-1. In Google Colab, choose **Runtime → Run all** after completing each `TODO`.
+1. Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). After completing each `TODO`, choose **Run > Run All Cells**.
 2. Use the default **Hugging Face Inference Providers** route for the capable open-weight model (a Hugging Face token is required; credits and quotas can change).
 3. Alternatively choose OpenAI or Groq, or use Ollama locally without an API key.
 4. Never paste a key directly into a saved code cell. The setup cell uses a masked prompt.
 5. Run **both frameworks on exactly the same topic and model** for a fair comparison.
 6. Before submission, keep outputs visible and rename the file to `Module4_Lab_[YourName].ipynb`.
+
+In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 
 #### Required notebook evidence
 
@@ -75,7 +77,8 @@ The base lab does **not** give the researcher a live web-search tool. Its output
 - A framework comparison of at least 200 words covering all four required dimensions
 
 ```python
-# Colab setup (usually 1–3 minutes). Restart the runtime only if Colab asks.
+# Install the packages (this can take a few minutes). Restart the kernel
+# (Kernel > Restart Kernel...) only if an import in the next cell fails.
 %pip install -q "langgraph>=1.0,<2" "litellm>=1.75,<2" \
     "crewai[litellm]>=1.15,<1.16"
 
@@ -392,7 +395,7 @@ critic = None
 
 async def run_crewai_task(agent: Agent, description: str, expected_output: str, role: str) -> str:
     # TODO: construct one Task and sequential Crew, await kickoff_async(), log, and return text.
-    # Colab already runs an event loop: do not replace kickoff_async() with kickoff().
+    # Jupyter already runs an event loop: do not replace kickoff_async() with kickoff().
     # Hint: result text can be normalized with str(result).strip().
     raise NotImplementedError
 
@@ -413,7 +416,7 @@ async def run_crewai_pipeline(topic: str, max_revisions: int = MAX_REVISIONS) ->
 
 ```python
 # Run this cell only after completing the CrewAI TODOs.
-# Top-level await is supported by Colab/Jupyter and is required by the async pipeline.
+# Top-level await is supported by Jupyter and is required by the async pipeline.
 crewai_result = await run_crewai_pipeline(TOPIC)
 # TODO: display the final output, stop reason, and number of analysis versions.
 
@@ -477,7 +480,7 @@ Use evidence from **your own code and execution**. Count only implementation lin
 
 **Common issues**
 
-- `401`/authentication error: rerun the provider cell and enter the correct provider token.
+- `401`/authentication error: the token you entered is wrong. Restart the kernel (`Kernel > Restart Kernel...`), run the notebook again from the top, and enter the correct provider token at the prompt.
 - Rate limit: wait for the provider window to reset or select another provider/model.
 - Model not found: providers retire model IDs; choose a current model and update `MODEL_CONFIGS`.
 - Hugging Face routing error: confirm the token permits Inference Providers and try another routing suffix or supported model.

@@ -1,12 +1,12 @@
 ---
 title: "Module 2 Lab: Building a Multi-Tool Agent"
-description: "Read-only rendering of the Module 2 lab notebook, Building a Multi-Tool Agent, with links to open it in Google Colab or download the .ipynb file."
+description: "Read-only rendering of the Module 2 lab notebook, Building a Multi-Tool Agent, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-2
   - student-facing
   - lab
-  - colab
+  - jupyter
   - langchain
   - langgraph
   - ollama
@@ -27,23 +27,23 @@ sources:
 
 # Module 2 Lab: Building a Multi-Tool Agent
 
-[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb){ target=_blank }
-
 [:material-download: Download the notebook (.ipynb)](../../materials/module2/Module-2-Guided-Lab-Notebook.ipynb){ .md-button }
 [:fontawesome-brands-github: View on GitHub](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb){ .md-button target=_blank }
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. In Colab store them as **Secrets** (the key
-    icon in the left sidebar) or enter them through the `getpass` prompt the setup
-    cell provides; never paste a key into a code cell, and clear outputs before you
-    submit. See [Labs, Colab, and API keys](../../start-here/labs-and-notebooks.md) for the full checklist.
+    Keep API keys out of the notebook. The setup cell uses the key's environment
+    variable if it is already set, and otherwise asks for the key with a hidden
+    `getpass` prompt; never paste a key into a code cell or print one. Turn the
+    notebook in with its outputs visible, and check first that no output shows a key. See
+    [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) for the full checklist.
 
 !!! note "Read-only rendering"
 
     This page is a static rendering of the notebook with all outputs cleared. To
-    run the cells, open it in Google Colab with the badge above or download the
-    `.ipynb` and run it in Jupyter.
+    run the cells, download the `.ipynb` file with the button above, then open it
+    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Estimated time:** ~2 hours for the four steps, plus ~2 hours for the hands-on project
 **What you'll build:** A LangChain agent that can search the web and run Python code — then harden it with error handling and prompt engineering, and give it a tool of your own.
@@ -102,7 +102,8 @@ The information is all still there, and it is now easier to inspect. `create_age
 The `show_trace` helper below prints exactly those fields, so you can still watch the loop turn by turn.
 
 #### Platform requirements
-- Google account (for Colab)
+- **Jupyter.** Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
+- In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends.
 - **OpenAI API key**, OR a locally hosted **Ollama** model (see Section 1B below). Model access for the labs is announced in Canvas.
 
 ```python
@@ -117,19 +118,26 @@ The `show_trace` helper below prints exactly those fields, so you can still watc
 
 #### Section 1A — OpenAI API Key Setup
 
-Paste your OpenAI API key in the cell below. The key starts with `sk-`.
+Run the cell below. It uses the `OPENAI_API_KEY` environment variable if that is already set. Otherwise it asks for your key with a hidden prompt: paste the key there and press Enter. The key starts with `sk-`.
 
-> **Security note:** Never share a notebook with your key visible. In Colab, use the Secrets panel (🔑 icon in the left sidebar) and reference it as `userdata.get('OPENAI_API_KEY')` for a safer alternative.
+> **Security note:** Never type or paste a key into a code cell, and never print it. Whatever is in a cell or its output is saved in the notebook file, and you submit that file.
 
 #### Section 1B — Ollama Alternative (no API key needed)
 
-If you do not have an OpenAI key, skip to the **Ollama Setup** cell below and follow those instructions instead. Skip the OpenAI cell.
+If you do not have an OpenAI key, skip to the **Ollama Setup** cell below and follow those instructions instead. Skip the OpenAI cell. If you use **Run > Run All Cells**, the OpenAI cell still asks for a key. Press Enter to leave it empty.
 
 ```python
 import os
+from getpass import getpass
 
-# STUDENT EXTENSION POINT — Step 1: Add your API key here
-os.environ["OPENAI_API_KEY"] = "sk-YOUR-KEY-HERE"
+# Step 1: load your OpenAI API key. Do not type the key into this cell.
+# If the OPENAI_API_KEY environment variable is already set, it is used as it is.
+# Otherwise you are asked for the key with a hidden prompt, so the key is never saved
+# in the notebook file. To enter a different key, restart the kernel
+# (Kernel > Restart Kernel...) and run the notebook again from the top.
+# If you use Ollama instead (Section 1B), press Enter at the prompt to leave the key empty.
+if not os.environ.get("OPENAI_API_KEY"):
+    os.environ["OPENAI_API_KEY"] = getpass("Enter OPENAI_API_KEY (input is hidden): ").strip()
 
 # Verify the key is set (prints True if it starts with 'sk-')
 print("API key set:", os.environ.get("OPENAI_API_KEY", "").startswith("sk-"))
@@ -299,7 +307,7 @@ Answer these four questions:
 ## Step 2 — Multi-Tool Extension: Adding a Python Tool
 **Time:** ~40 minutes
 
-A search-only agent cannot compute. In this step you add a **Python execution tool** — a tool that lets the agent write and run Python code inside Colab and observe the result. This makes the agent capable of combining retrieval (search) with computation.
+A search-only agent cannot compute. In this step you add a **Python execution tool** — a tool that lets the agent write and run Python code in this notebook's kernel, on the machine where the notebook is running, and observe the result. This makes the agent capable of combining retrieval (search) with computation.
 
 #### Why tool descriptions matter
 The model has no inherent knowledge of when to use search vs. Python. It infers the right tool entirely from the **description text**, which for a `@tool` function is its docstring. A vague description leads to wrong tool selection. You will see this directly in Action 8 below.

@@ -86,7 +86,7 @@ You will instrument a research agent with LangSmith, run a controlled experiment
 | **3** | Observability — Seeing Inside Your Running Agent | LO 3 | Chapter 3 Quiz |
 | **4** | Security Risks for LLM Applications — The OWASP Top 10 | LO 4 | Chapter 4 Quiz |
 | **5** | Responsible AI — Governance, Compliance, and Accountability | LO 5 | Chapter 5 Quiz |
-| **Lab** | Guided Lab Exercise | LO 3 | Colab Notebook: Instrument a research agent with LangSmith + Observability Report |
+| **Lab** | Guided Lab Exercise | LO 3 | Jupyter notebook: Instrument a research agent with LangSmith + Observability Report |
 | **Project** | Hands-On Project | LO 2, 3 | Comparative Observability Study: controlled experiment + deployment recommendation |
 | **Discussion** | **Course Capstone:** Responsible Deployment Plan for your own agent system | LO 1–5 | Discussion Post + Peer Reply |
 

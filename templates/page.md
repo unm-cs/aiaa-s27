@@ -13,7 +13,7 @@ tags: [module-N, student-facing, topic-one, topic-two]
                                         # 1st: scope tag  -> course | module-1 … module-5
                                         # 2nd: audience   -> student-facing | instructor-facing
                                         # then topics; tool names (langchain, langgraph, crewai, langsmith,
-                                        # ollama, openwork, n8n, colab, …) are tags too and REQUIRE stale_after
+                                        # ollama, openwork, n8n, chroma, …) are tags too and REQUIRE stale_after
 module: 1                               # module pages only; delete for course-wide pages
 time_estimate: "30 minutes"             # optional; how long a learner should budget
 status: stable                          # draft | stable | deprecated  (default stable)

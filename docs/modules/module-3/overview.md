@@ -76,7 +76,7 @@ criteria.
 | **3** | Conversational Memory Management | Chapter 3 Quiz |
 | **4** | Retrieval Optimization and Context Window Management | Chapter 4 Quiz |
 | **5** | RAGAS Evaluation | Chapter 5 Quiz |
-| **Lab** | Guided Lab Exercise | Colab Notebook |
+| **Lab** | Guided Lab Exercise | Jupyter notebook |
 | **Project** | Hands-On Project | Optimization Experiment Log + RAGAS interpretation, in the lab notebook |
 | **Discussion** | Peer Discussion | Discussion Post + Response |
 

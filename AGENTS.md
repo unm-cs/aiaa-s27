@@ -39,7 +39,7 @@ The repository is public and holds **no instructor solutions**: the
   admonition sits at the top); `deprecated` means the page is history and
   points at its replacement through `superseded_by`.
 - **`stale_after`**: pages tagged with a fast-moving tool (LangChain,
-  LangGraph, CrewAI, LangSmith, Ollama, OpenWork, n8n, Colab, vendor pricing)
+  LangGraph, CrewAI, LangSmith, Ollama, OpenWork, n8n, vendor pricing)
   carry an ISO 8601 horizon of last wiki change + 12 months; after it, treat
   version numbers, menus, and prices as suspect.
 - **`docs/archive/`** is history: superseded drafts, the reversed lab
@@ -66,7 +66,7 @@ uv pip install --python .venv/bin/python -r requirements-dev.txt   # requirement
 .venv/bin/python scripts/migrate_wiki.py --check                   # prove docs/ matches the pinned wiki (no writes)
 .venv/bin/python scripts/migrate_wiki.py --only <wiki-page>        # convert a single page
 .venv/bin/python scripts/migrate_wiki.py --notebooks               # also render the learner notebooks
-.venv/bin/python scripts/render_notebooks.py                       # .ipynb -> lab pages with Colab badge
+.venv/bin/python scripts/render_notebooks.py                       # .ipynb -> lab pages with download and GitHub buttons
 .venv/bin/python scripts/optimize_images.py [--report]             # images/ -> docs/assets/images/ (referenced only)
 .venv/bin/python scripts/make_social_card.py [--check]             # redraw docs/assets/social-card.png (og:image; not CI)
 ```
@@ -163,8 +163,13 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    activities make no `http(s)://` requests (the lint checks `src=`, `href=`
    and CSS `url()`; an `<a href>` hyperlink a reader may click is allowed). Learner
    notebooks sit in `docs/materials/moduleN/` and are rendered to
-   `modules/module-N/lab-notebook.md` by `render_notebooks.py`; the Colab,
-   download, and GitHub buttons derive from the `REPO_SLUG` constant.
+   `modules/module-N/lab-notebook.md` by `render_notebooks.py`; the
+   download and GitHub buttons derive from the `REPO_SLUG` constant. The
+   course does not use Google Colab: the notebooks run in MESA JupyterLab
+   with a CyVerse account or in Jupyter on the student's own computer, no
+   lab page carries an Open-in-Colab badge, and no page may send a student
+   to Colab or ask for a Google account. The steps are on
+   `start-here/labs-and-notebooks.md` (*Labs, notebooks, and API keys*).
    **No instructor solutions.** This repository holds no instructor solution
    notebooks and none may be added, under `instructor/` or anywhere else;
    the lint still fails any link into `instructor/`. The collapsed answer

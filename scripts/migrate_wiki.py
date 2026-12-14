@@ -148,8 +148,8 @@ QUIZ_DESC = {
 }
 ACT_DESC = {
     1: "Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.",
-    2: "Module 2 activity guide: self-check prompts on reasoning paradigms, a guided Colab lab building a multi-tool LangChain ReAct agent, a hands-on project adding a custom tool, and a project-proposal discussion with peer review.",
-    3: "Step-by-step activity guide for Module 3: self-check prompts, the guided LangChain RAG lab in Colab, a chunking and retrieval optimization project, and a domain-focused peer discussion.",
+    2: "Module 2 activity guide: self-check prompts on reasoning paradigms, a guided Jupyter notebook lab building a multi-tool LangChain ReAct agent, a hands-on project adding a custom tool, and a project-proposal discussion with peer review.",
+    3: "Step-by-step activity guide for Module 3: self-check prompts, the guided LangChain RAG lab in a Jupyter notebook, a chunking and retrieval optimization project, and a domain-focused peer discussion.",
     4: "Self-check prompts, the LangGraph Researcher-Analyst-Critic lab, a CrewAI framework-comparison project, and the peer-discussion assignment for Module 4 on multi-agent systems.",
     5: "Self-check prompts, the LangSmith observability guided lab and comparative observability project, and the capstone Responsible Deployment Plan peer discussion for Module 5.",
 }
@@ -200,7 +200,7 @@ for n in range(1, 6):
                       "Assessment", _tags(n, "quiz", "self-assessment", "answer-key"), module=n, part="B",
                       drop_title=1 if n == 5 else 2, stale_after="" if n == 1 else STALE_TOOLS))
     PAGES.append(Page(f"Module-{n}:-Activities.md", f"modules/module-{n}/activities.md", f"Module {n} Activities",
-                      ACT_DESC[n], "Activity", _tags(n, "activities", *(["ollama", "openwork"] if n == 1 else ["colab"])),
+                      ACT_DESC[n], "Activity", _tags(n, "activities", *(["ollama", "openwork"] if n == 1 else ["jupyter"])),
                       module=n, drop_title=1 if n in (3, 5) else 0, status="draft" if n == 2 else "",
                       stale_after=STALE_TOOLS))
     if n <= 3:
@@ -418,8 +418,16 @@ M1_LABS_NO_INSTALL = (
     "[Course information and syllabus](../../start-here/syllabus.md#what-you-need) says how to create a "
     "CyVerse account."
 )
+# The "Platform setup" boxes of the Module 2 to 5 activities pages. The wiki ran every lab in Google
+# Colab and listed a Google account first. CS 491 / CS 591 does not use Google Colab (instructor's
+# decision, 2026-12-13): the lab notebooks run in MESA JupyterLab with the CyVerse account a student
+# creates in week 1, or in Jupyter on the student's own computer, which is optional. COLAB_OLD is the
+# wiki's wording, kept only so the patches below can find it; LAB_PLATFORM replaces it, and the Google
+# account leaves the list of what a student needs.
 COLAB_OLD = "All lab work runs in Google Colab (free tier). You do not need a paid subscription."
-COLAB_NEW = "All lab work runs in Google Colab."
+LAB_PLATFORM = ("The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your "
+                "CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is "
+                "optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.")
 
 # The Module 1 checklist, transcribed from Module1_Units_Plan.png (see IMAGE_TABLES). The image's
 # last column, "Graded", and its "TOTAL 8.0 hours" row described the non-credit course; the column
@@ -572,7 +580,7 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
                             "and the hands-on project is the main homework of Module 2.",
                             "The project proposal on this page is this module's discussion post, " + NOT_A_GROUP_PROJECT)),
         (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook).",
-         COLAB_NEW + " You will need: (1) a Google account to access Colab; (2) access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+         LAB_PLATFORM + " You will need access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
         ("**Add to github**:", TURN_IN),
         ("**Add to github**:", TURN_IN),
         ("| **Discussion Initial Post**: submitted in LMS Peer Discussion thread. 150–200 words. Due before the reply deadline. |",
@@ -755,7 +763,7 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          + cs_activities_note("The guided lab and the hands-on project (the retrieval optimization experiment) on this "
                               "page are homework, and the hands-on project is the main homework of Module 3.")),
         (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted embedding model as a free alternative — setup instructions are included in the notebook).",
-         COLAB_NEW + " You will need: (1) a Google account to access Colab; (2) access to an embedding model and a language model. The notebook is written for an OpenAI API key or for models that run locally, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+         LAB_PLATFORM + " You will need access to an embedding model and a language model. The notebook is written for an OpenAI API key or for models that run locally, and its setup instructions are in the notebook. " + MODEL_ACCESS),
         ("**Add to github**:", TURN_IN),
         ("| **Discussion Initial Post**: submitted in LMS Discussion thread. Addresses all three sections. Due before the reply deadline. |",
          "| **Discussion Initial Post**: Addresses all three sections. See Canvas for where to post it and for its due date. |"),
@@ -782,7 +790,7 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          + cs_activities_note("The guided lab and the hands-on project (the framework comparison) on this page are "
                               "homework, and the hands-on project is the main homework of Module 4.")),
         (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) a Hugging Face token for inference providers (free tier available), or an OpenAI/Groq API key, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook.",
-         COLAB_NEW + " You will need: (1) a Google account to access Colab; (2) access to a language model. The notebook is written for a Hugging Face token for inference providers, an OpenAI or Groq API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+         LAB_PLATFORM + " You will need access to a language model. The notebook is written for a Hugging Face token for inference providers, an OpenAI or Groq API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
         ("**Add to github**:", TURN_IN),
         ("**Add to github**:", TURN_IN),
         # "Summative" was a grading label of the non-credit course.
@@ -799,7 +807,7 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
                               "page are homework, and the hands-on project is the main homework of Module 5.",
                               "The capstone on this page is this module's discussion post, " + NOT_A_GROUP_PROJECT)),
         (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) a free LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) an Nvidia, Groq, or OpenAI API key for the LLM provider, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook.",
-         COLAB_NEW + " You will need: (1) a Google account to access Colab; (2) a LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+         LAB_PLATFORM + " You will need: (1) a LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (2) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
         ("**Add to github**:", TURN_IN),
         ("**Add to github**:", TURN_IN),
         ("| **Discussion Initial Post**: submitted in the LMS Discussion thread. Addresses all four sections. No file attachment needed. |",
@@ -1030,6 +1038,9 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          PAGE_DIAGRAMS['Visual_vs_Programmatic|modules/module-1/resources.md']),
     ],
     "modules/module-2/overview.md": [
+        # CS 491 / CS 591 does not use Google Colab: the lab is a Jupyter notebook (see LAB_PLATFORM).
+        ("| **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Colab Notebook + Agent Instruction Log |",
+         "| **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Jupyter notebook + Agent Instruction Log |"),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BuildingAIAutomationPipelines.png" width=900>',
          ''),
         ("## e. Grade Weight Summary\n\n" + GRADE_TABLE_OLD + DISCUSSION_OLD,
@@ -1038,6 +1049,9 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
                                         "discussion post, " + NOT_A_GROUP_PROJECT)),
     ],
     "modules/module-3/overview.md": [
+        # CS 491 / CS 591 does not use Google Colab: the lab is a Jupyter notebook (see LAB_PLATFORM).
+        ("| **Lab** | Guided Lab Exercise | Colab Notebook |",
+         "| **Lab** | Guided Lab Exercise | Jupyter notebook |"),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Agent_Memory_Integration.png" width=900>',
          ''),
         ('| **Project** | Hands-On Project | Optimization Experiment Log + Token Budget Report + Brief Outline |',
@@ -1051,6 +1065,9 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          ''),
     ],
     "modules/module-5/overview.md": [
+        # CS 491 / CS 591 does not use Google Colab: the lab is a Jupyter notebook (see LAB_PLATFORM).
+        ("| **Lab** | Guided Lab Exercise | LO 3 | Colab Notebook: Instrument a research agent with LangSmith + Observability Report |",
+         "| **Lab** | Guided Lab Exercise | LO 3 | Jupyter notebook: Instrument a research agent with LangSmith + Observability Report |"),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ResponsibleAgenticAIControl.png" width=900>',
          PAGE_DIAGRAMS['ResponsibleAgenticAIControl|modules/module-5/overview.md']),
         ("## e. Grade Weight Summary\n\n" + GRADE_TABLE_OLD
@@ -1063,6 +1080,11 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
                                           "so give it and your classmates' posts real attention.")),
     ],
     "modules/module-4/overview.md": [
+        # CS 491 / CS 591 does not use Google Colab: the lab is a Jupyter notebook (see LAB_PLATFORM).
+        ("systems using LangGraph and CrewAI through guided Jupyter Notebook on Google Colab.",
+         "systems using LangGraph and CrewAI in a guided Jupyter notebook lab."),
+        ("| **Lab** | Guided Lab Exercise | LO 2, 3 | Colab Notebook: Build 3-agent system with LangGraph |",
+         "| **Lab** | Guided Lab Exercise | LO 2, 3 | Jupyter notebook: Build 3-agent system with LangGraph |"),
         ("## e. Grade Weight Summary\n\n" + GRADE_TABLE_OLD + DISCUSSION_OLD,
          cs_overview_section(4, "the guided lab (a three-role pipeline in LangGraph)", "the framework comparison")),
     ],

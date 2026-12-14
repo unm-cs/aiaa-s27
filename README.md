@@ -12,8 +12,10 @@ complete multi-step tasks on a student's behalf. Module 1 builds the
 conceptual foundation (what agents are, the no-code / low-code / code-first
 automation spectrum, hands-on work with a language model in Ollama and the
 Openwork agent interface); Modules 2-4 introduce
-LangChain, LangGraph, and CrewAI through guided Jupyter notebook labs on Google
-Colab, covering reasoning architectures, tool integration, memory,
+LangChain, LangGraph, and CrewAI through guided Jupyter notebook labs (run in
+MESA JupyterLab with a CyVerse account, or in Jupyter on the student's own
+computer; the course does not use Google Colab), covering reasoning
+architectures, tool integration, memory,
 retrieval-augmented generation, and multi-agent coordination; Module 5 closes
 with responsible agentic AI: production deployment, evaluation, observability,
 security (OWASP Top 10 for LLM Applications), and governance grounded in the EU
@@ -72,7 +74,7 @@ Before committing content changes:
 ├── .github/workflows/docs.yml    # validate -> build -> deploy (GitHub Pages)
 ├── scripts/
 │   ├── migrate_wiki.py             # Reproducible wiki -> docs/ pipeline (PAGES, PATCHES, ALT_TEXT, ...)
-│   ├── render_notebooks.py         # .ipynb -> lab pages with Open-in-Colab badge
+│   ├── render_notebooks.py         # .ipynb -> lab pages with download and GitHub buttons
 │   ├── optimize_images.py          # images/ originals -> docs/assets/images/ (referenced only, <=1600 px)
 │   ├── okf_validate.py             # OKF v0.2 conformance checker
 │   ├── site_lint.py                # Course rules on top of OKF (links, answer keys, nav, stale_after)
@@ -91,7 +93,7 @@ Before committing content changes:
     ├── stylesheets/extra.css     # University of New Mexico palette
     ├── assets/                   # Logos, images/ (optimized PNGs), files/ (guest-lecture PDFs, the Arizona origin syllabus)
     ├── materials/module{1..5}/   # Quiz + survey HTML and PDFs, glossary, learner notebooks (served verbatim)
-    ├── start-here/               # How the course works, course information, GitHub setup, labs and Colab
+    ├── start-here/               # How the course works, course information, GitHub setup, labs and notebooks
     ├── modules/module-{1..5}/    # overview, foundational-concepts, reading-guides, activities,
     │                             # lab-notebook, chapter-quizzes, resources (+ Module 1 readings/, worksheets/)
     ├── course-design/            # Learning design, development plan, course review (the original course)
@@ -115,7 +117,7 @@ Every content page carries YAML frontmatter with:
   with `author` and `last_modified` taken from the wiki's git history, and
   `authorship` (created / updated / contributors) from the wiki page footers
 - `status` (`draft` | `stable` | `deprecated`), `stale_after` on pages tagged
-  with a fast-moving tool (LangChain, LangGraph, CrewAI, Ollama, Colab, ...),
+  with a fast-moving tool (LangChain, LangGraph, CrewAI, Ollama, ...),
   and `superseded_by` on deprecated pages
 
 Trust tiers follow OKF §5.3: a page with no `verified` key is **unverified**.
@@ -207,7 +209,7 @@ If the site moves to another repository, `site_url`, `repo_url`,
 `repo_name`, `edit_uri`, and the two `REPO_SLUG` constants
 (`scripts/migrate_wiki.py`, `scripts/render_notebooks.py`) change together,
 and the pipeline and `render_notebooks.py` are re-run so the edit links and
-the Colab, download and GitHub buttons follow. That is how this copy moved
+the download and GitHub buttons follow. That is how this copy moved
 to `unm-cs/aiaa-s27` on 2026-12-13.
 
 The Module 3 lab notebook also fetches its corpus from this site first: the `COURSE_MATERIALS` URL in `docs/materials/module3/Module-3-Lab.ipynb` changes with them. It falls back to NIST's copies, so a stale URL degrades the download rather than breaking it.

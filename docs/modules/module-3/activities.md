@@ -1,6 +1,6 @@
 ---
 title: Module 3 Activities
-description: 'Step-by-step activity guide for Module 3: self-check prompts, the guided LangChain RAG lab in Colab, a chunking and retrieval optimization project, and a domain-focused peer discussion.'
+description: 'Step-by-step activity guide for Module 3: self-check prompts, the guided LangChain RAG lab in a Jupyter notebook, a chunking and retrieval optimization project, and a domain-focused peer discussion.'
 type: Activity
 tags:
 - module-3
@@ -11,7 +11,7 @@ tags:
 - langchain
 - chroma
 - ragas
-- colab
+- jupyter
 module: 3
 status: stable
 stale_after: '2027-09-01T00:00:00Z'
@@ -75,7 +75,7 @@ Your RAG system scores high on context recall but low on faithfulness. Is the pr
 
 !!! warning "Platform setup — read before starting"
 
-    All lab work runs in Google Colab. You will need: (1) a Google account to access Colab; (2) access to an embedding model and a language model. The notebook is written for an OpenAI API key or for models that run locally, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps. You will need access to an embedding model and a language model. The notebook is written for an OpenAI API key or for models that run locally, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
 
 In this lab, you will build a working RAG pipeline using LangChain, from document loading through retrieval-augmented question answering over a multi-document corpus.
 

@@ -7,12 +7,16 @@ docs/modules/module-N/lab-notebook.md with:
 
   * a single H1 "Module N Lab: <notebook title>" (every heading from the
     notebook is demoted one level; the notebook's own H1 becomes the title);
-  * an Open-in-Colab badge plus Download / View-on-GitHub buttons, all built
-    from the REPO_SLUG and BRANCH constants so a fork change is one edit;
-  * an "API keys" warning and a "Read-only rendering" note;
-  * frontmatter (type Lab, module tags, framework tags detected from the
-    notebook text, time estimate, stale_after = GENERATED_AT + STALE_MONTHS,
-    provenance pointing at the .ipynb blob in the repository).
+  * Download / View-on-GitHub buttons, built from the REPO_SLUG and BRANCH
+    constants so a fork change is one edit (the course does not use Google
+    Colab, so there is no Open-in-Colab badge);
+  * an "API keys" warning (environment variable or hidden prompt) and a
+    "Read-only rendering" note that says where the notebook runs: MESA
+    JupyterLab with a CyVerse account, or Jupyter on the student's own
+    computer, with a link to the labs guide for the steps;
+  * frontmatter (type Lab, module and `jupyter` tags, framework tags detected
+    from the notebook text, time estimate, stale_after = GENERATED_AT +
+    STALE_MONTHS, provenance pointing at the .ipynb blob in the repository).
 
 Output is deterministic: no timestamps other than the constants below and the
 notebook's last git commit date, so reruns produce byte-identical pages.
@@ -292,40 +296,44 @@ def render(nb_rel: str, page_rel: str, module: int) -> str:
     title = page_title(module, heading)
     subtitle = title.split(": ", 1)[1] if ": " in title else heading
     description = (f"Read-only rendering of the Module {module} lab notebook, {subtitle}, "
-                   "with links to open it in Google Colab or download the .ipynb file.")
+                   "with a link to download the .ipynb file, which runs in MESA JupyterLab "
+                   "or in Jupyter on your own computer.")
 
     frameworks = detect_frameworks(nb)
-    tags = [f"module-{module}", "student-facing", "lab", "colab", *frameworks]
+    # "jupyter" is a plain topic tag: it is not in site_lint's TOOL_TAGS, so it needs no
+    # field of its own (the page carries stale_after for its framework tags anyway).
+    tags = [f"module-{module}", "student-facing", "lab", "jupyter", *frameworks]
     estimate = time_estimate(md)
 
     nb_name = Path(nb_rel).name
     docs_path_of_nb = nb_rel  # e.g. docs/materials/module2/X.ipynb
     blob_url = f"https://github.com/{REPO_SLUG}/blob/{BRANCH}/{docs_path_of_nb}"
-    colab_url = f"https://colab.research.google.com/github/{REPO_SLUG}/blob/{BRANCH}/{docs_path_of_nb}"
     nb_docs_rel = nb_rel.split("/", 1)[1]                 # materials/module2/X.ipynb
     nb_href = rel_href(page_rel, nb_docs_rel)             # ../../materials/module2/X.ipynb
-    badge_href = rel_href(page_rel, "assets/colab-badge.svg")
-    keys_href = rel_href(page_rel, "start-here/labs-and-notebooks.md")
+    # The labs guide: how to run a notebook in MESA JupyterLab or in local Jupyter, and the
+    # API-key checklist. Linked without a #fragment so a heading change there cannot break it.
+    guide_href = rel_href(page_rel, "start-here/labs-and-notebooks.md")
 
     body = transform_body(md)
 
     parts = [
         frontmatter(title, description, module, tags, estimate, nb_rel, blob_url),
         f"# {title}\n",
-        f"[![Open in Colab]({badge_href})]({colab_url}){{ target=_blank }}\n",
         f"[:material-download: Download the notebook (.ipynb)]({nb_href}){{ .md-button }}\n"
         f"[:fontawesome-brands-github: View on GitHub]({blob_url}){{ .md-button target=_blank }}\n",
         '!!! warning "API keys"\n'
         "\n"
-        "    Keep API keys out of the notebook. In Colab store them as **Secrets** (the key\n"
-        "    icon in the left sidebar) or enter them through the `getpass` prompt the setup\n"
-        "    cell provides; never paste a key into a code cell, and clear outputs before you\n"
-        f"    submit. See [Labs, Colab, and API keys]({keys_href}) for the full checklist.\n",
+        "    Keep API keys out of the notebook. The setup cell uses the key's environment\n"
+        "    variable if it is already set, and otherwise asks for the key with a hidden\n"
+        "    `getpass` prompt; never paste a key into a code cell or print one. Turn the\n"
+        "    notebook in with its outputs visible, and check first that no output shows a key. See\n"
+        f"    [Labs, notebooks, and API keys]({guide_href}) for the full checklist.\n",
         '!!! note "Read-only rendering"\n'
         "\n"
         "    This page is a static rendering of the notebook with all outputs cleared. To\n"
-        "    run the cells, open it in Google Colab with the badge above or download the\n"
-        "    `.ipynb` and run it in Jupyter.\n",
+        "    run the cells, download the `.ipynb` file with the button above, then open it\n"
+        "    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.\n"
+        f"    [Labs, notebooks, and API keys]({guide_href}) has the steps.\n",
         body,
         f'<p class="course-provenance" markdown>Rendered by nbconvert from the notebook '
         f"[{nb_name}]({nb_href}) (`{docs_path_of_nb}` in the "

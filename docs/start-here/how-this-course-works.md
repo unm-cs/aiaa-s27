@@ -91,7 +91,8 @@ Homework builds the skills that the projects need. It is made up of:
 
 - the module labs: two labs in Module 1 that you do with your CyVerse
   account, through MESA (see [What you need](syllabus.md#what-you-need)), and
-  one lab in a Google Colab notebook in each of Modules 2 to 5;
+  one lab in a Jupyter notebook in each of Modules 2 to 5, which you run in
+  MESA JupyterLab with the same account;
 - the activities and worksheets on this site;
 - a short quiz in Canvas at the end of each module.
 
@@ -228,9 +229,11 @@ The navigation sidebar lists the pages in this order.
 4. **Activities** - self-check prompts, the guided lab instructions, the
    module's main homework with its rubric, and the discussion post and peer
    reply.
-5. **Lab notebook** (Modules 2-5) - the Colab notebook for the guided lab,
-   rendered as a page with an *Open in Colab* button and a download link. See
-   [Labs, Colab, and API keys](labs-and-notebooks.md) before your first lab.
+5. **Lab notebook** (Modules 2-5) - the Jupyter notebook for the guided lab,
+   rendered as a page with a download button and a link to the file on
+   GitHub. You run it in MESA JupyterLab or in Jupyter on your own computer.
+   See [Labs, notebooks, and API keys](labs-and-notebooks.md) before your
+   first lab.
    Module 1's two labs (Ollama and Openwork) have no notebook. You do them
    with your CyVerse account, through MESA, and the steps for that are given
    in class and posted in Canvas. The
@@ -290,26 +293,27 @@ a time afterwards.
 | Tool | Where you use it |
 | :-- | :-- |
 | [GitHub](https://github.com/){target=_blank} | Your course repository and your group's project repositories, all term |
-| A [CyVerse account](https://user.cyverse.org){target=_blank} and the [MESA Portal](https://mesa.cyverse.org){target=_blank} | The Module 1 labs: you sign in to the MESA Portal with your CyVerse account and work in a web browser, with nothing to install |
+| A [CyVerse account](https://user.cyverse.org){target=_blank} and the [MESA Portal](https://mesa.cyverse.org){target=_blank} | The Module 1 labs and the lab notebooks of Modules 2-5: you sign in to the MESA Portal with your CyVerse account and work in a web browser, with nothing to install |
 | [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A, as the lab page is written: you run a language model and observe what it can and cannot do without tools. Installing Ollama on your own computer is optional |
 | [Openwork](https://openworklabs.com/){target=_blank} | Module 1 Lab B, as the lab page is written: an open-source agent interface, pointed at an Ollama model. Installing Openwork on your own computer is optional |
 | [Claude Desktop](https://claude.ai/download){target=_blank} (Cowork and Code) and n8n | Introduced and compared in Module 1 |
-| [Google Colab](https://colab.research.google.com/){target=_blank} | The guided lab notebooks in Modules 2-5; needs a Google account |
+| [Jupyter](https://jupyter.org/){target=_blank} notebooks | The guided labs in Modules 2-5: you run each notebook in MESA JupyterLab with your CyVerse account, or in Jupyter on your own computer, which is optional |
 | [LangChain](https://www.langchain.com/){target=_blank} | Module 2 (an agent with tools) and Module 3 (a RAG pipeline with Chroma) |
 | [LangGraph](https://www.langchain.com/langgraph){target=_blank} | Module 4 (three-role pipeline) and Module 5 (instrumented agent) |
 | [CrewAI](https://crewai.com/){target=_blank} | Module 4 (the same pipeline, for a framework comparison) |
 | [LangSmith](https://smith.langchain.com){target=_blank} | Module 5 (tracing and evaluation); needs a LangSmith account |
 
-You are not required to install Ollama, Openwork or any other software on
-your own computer: a laptop with a current web browser is enough. Installing
-Ollama, Openwork or [Paseo](https://paseo.sh/){target=_blank} on your own
-computer is optional, and nothing graded requires it. Paseo is an open-source
+You are not required to install Ollama, Openwork, Jupyter or any other
+software on your own computer: a laptop with a current web browser is enough.
+Installing Ollama, Openwork, Jupyter or
+[Paseo](https://paseo.sh/){target=_blank} on your own computer is optional,
+and nothing graded requires it. Paseo is an open-source
 app that runs coding agents such as Claude Code, Codex and OpenCode behind
 one interface. If you install Ollama, the Llama 3.2 model used in Module 1
 Lab A needs about 2.5 GB of free disk space.
 
 Model access and any paid tools for the labs are announced in Canvas.
-[Labs, Colab, and API keys](labs-and-notebooks.md) explains how the lab
+[Labs, notebooks, and API keys](labs-and-notebooks.md) explains how the lab
 notebooks run and how to handle API keys safely.
 
 ## Where to go next
@@ -327,4 +331,5 @@ notebooks run and how to handle API keys safely.
   [Module 3](../modules/module-3/overview.md) -
   [Module 4](../modules/module-4/overview.md) -
   [Module 5](../modules/module-5/overview.md).
-- Before Module 2, read [Labs, Colab, and API keys](labs-and-notebooks.md).
+- Before Module 2, read
+  [Labs, notebooks, and API keys](labs-and-notebooks.md).

@@ -1,12 +1,12 @@
 ---
 title: "Module 5 Lab: LangSmith Tracing and a Comparative Observability Study"
-description: "Read-only rendering of the Module 5 lab notebook, LangSmith Tracing and a Comparative Observability Study, with links to open it in Google Colab or download the .ipynb file."
+description: "Read-only rendering of the Module 5 lab notebook, LangSmith Tracing and a Comparative Observability Study, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-5
   - student-facing
   - lab
-  - colab
+  - jupyter
   - langchain
   - langgraph
   - langsmith
@@ -28,23 +28,23 @@ sources:
 
 # Module 5 Lab: LangSmith Tracing and a Comparative Observability Study
 
-[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/unm-cs/aiaa-s27/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb){ target=_blank }
-
 [:material-download: Download the notebook (.ipynb)](../../materials/module5/Module5_Learner_Starter.ipynb){ .md-button }
 [:fontawesome-brands-github: View on GitHub](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module5/Module5_Learner_Starter.ipynb){ .md-button target=_blank }
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. In Colab store them as **Secrets** (the key
-    icon in the left sidebar) or enter them through the `getpass` prompt the setup
-    cell provides; never paste a key into a code cell, and clear outputs before you
-    submit. See [Labs, Colab, and API keys](../../start-here/labs-and-notebooks.md) for the full checklist.
+    Keep API keys out of the notebook. The setup cell uses the key's environment
+    variable if it is already set, and otherwise asks for the key with a hidden
+    `getpass` prompt; never paste a key into a code cell or print one. Turn the
+    notebook in with its outputs visible, and check first that no output shows a key. See
+    [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) for the full checklist.
 
 !!! note "Read-only rendering"
 
     This page is a static rendering of the notebook with all outputs cleared. To
-    run the cells, open it in Google Colab with the badge above or download the
-    `.ipynb` and run it in Jupyter.
+    run the cells, download the `.ipynb` file with the button above, then open it
+    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Lab A: Observability Instrumentation → Lab B: Comparative Observability Study**  
 Estimated time: **about 3 hours** (Lab A, the guided lab: about 1 hour; Lab B, the hands-on project: about 2 hours) · Learning objectives: **2 and 3** in the Module 5 overview
@@ -58,12 +58,14 @@ By the end, you'll have hands-on experience with production observability and wi
 
 ### How to use this notebook
 
-1. Open in Google Colab (recommended) or run locally with Python 3.10+.
+1. Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13).
 2. Run cells **top to bottom** — later cells depend on earlier ones.
 3. You'll need a **LangSmith API key** (from [smith.langchain.com](https://smith.langchain.com)) and an LLM provider key.
 4. Keys are entered via masked prompts — never paste them into saved cells.
 5. Look for `TODO` markers — those are the cells where you write code.
 6. Before submission, keep all outputs visible and rename to `Module5_Lab_[YourName].ipynb`.
+
+In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 
 #### Required notebook evidence
 
@@ -75,7 +77,7 @@ By the end, you'll have hands-on experience with production observability and wi
 - Answers to all three debrief questions
 
 ```python
-# Install required packages (1-2 minutes in Colab)
+# Install required packages (this can take a few minutes)
 %pip install -q "langchain==1.4.0" "langgraph==1.2.11" "langsmith==0.12.4" \
     "langchain-openai>=1.6.2,<2" "litellm>=1.97,<2"
 ```
@@ -342,7 +344,7 @@ Before running all 10, let's confirm tracing works. After running this cell:
 2. Open the `module5-observability-lab` project
 3. Verify you see one trace
 
-If no trace appears, double-check that `LANGSMITH_TRACING` was set *before* the agent was created (restart runtime if needed).
+If no trace appears, double-check that `LANGSMITH_TRACING` was set *before* the agent was created (restart the kernel if needed).
 
 ```python
 # Single test run to verify LangSmith tracing
@@ -705,8 +707,8 @@ TODO
 
 #### Troubleshooting
 
-- **LangSmith traces don't appear**: Check that `LANGSMITH_TRACING` is set to the lowercase string `"true"` *before* the first agent invocation, and that no `LANGCHAIN_TRACING_V2` is left set — the older name overrides the newer one. Restart the runtime and re-run from the top.
-- **401 / auth error**: Re-run the provider cell and re-enter your key.
+- **LangSmith traces don't appear**: Check that `LANGSMITH_TRACING` is set to the lowercase string `"true"` *before* the first agent invocation, and that no `LANGCHAIN_TRACING_V2` is left set — the older name overrides the newer one. Restart the kernel (`Kernel > Restart Kernel...`) and re-run from the top.
+- **401 / auth error**: The key you entered is wrong. Restart the kernel (`Kernel > Restart Kernel...`), run the notebook again from the top, and enter the correct key at the prompt.
 - **Rate limit**: Wait for the provider window to reset, increase DELAY_BETWEEN_RUNS, or switch to a different provider.
 - **Agent doesn't use tools**: Check that the tools list is passed to `create_agent`.
 - **Conditions look identical**: Make sure you're actually changing the variable — print the system prompts to verify they differ.

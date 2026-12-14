@@ -67,7 +67,7 @@ tags: [module-1, student-facing, activities, ollama, openwork, workflow-audit]  
 module: 1                      # custom keys are tolerated by OKF consumers
 time_estimate: "30 minutes"    # optional; per-activity guidance only, never a module or course total
 status: stable                 # draft | stable | deprecated (default stable)
-stale_after: "2027-07-22T00:00:00Z"   # required when a tool tag (langchain, langgraph, crewai, langsmith, ollama, openwork, n8n, colab…) is present: last_modified + 12 months
+stale_after: "2027-07-22T00:00:00Z"   # required when a tool tag (langchain, langgraph, crewai, langsmith, ollama, openwork, n8n, chroma…) is present: last_modified + 12 months
 generated:
   by: "process:scripts/migrate_wiki.py"     # hand-written pages: an assistant id such as "claude/fable-5-2", or "human:<netid>"; notebook pages: "process:nbconvert"
   at: "2026-09-08T00:00:00Z"                # constant per migration run, never now() (reproducible diffs)
@@ -172,9 +172,12 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   the script fails until you add it to `PAGES` or `DROPPED`. To adopt new
   wiki edits, move `WIKI_REF` forward, run the script, review the diff.
 - **`scripts/render_notebooks.py`** - converts each learner `.ipynb` under
-  `docs/materials/` to a lab page with the *Open in Colab* / download / view
-  buttons and the API-key warning. Only the learner notebooks are
-  rendered; the repository holds no instructor solutions.
+  `docs/materials/` to a lab page with the download and view-on-GitHub
+  buttons, the API-key warning and a note that says where the notebook runs
+  (MESA JupyterLab, or Jupyter on the student's own computer). The course
+  does not use Google Colab, so a lab page has no *Open in Colab* button.
+  Only the learner notebooks are rendered; the repository holds no instructor
+  solutions.
 - **`scripts/optimize_images.py`** - copies exactly the referenced images
   from `images/` (full-resolution originals) into `docs/assets/images/`,
   downscaled to at most 1600 px wide, keeping byte-exact file names.
@@ -199,7 +202,7 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   `gen_llms_txt.py` when it builds `llms-full.txt`; the sources under `docs/`
   keep their relative links.
 - **`scripts/check_consistency.py`** - checks that the learner lab notebooks, the
-  activities pages, the module overviews and *Labs, Colab, and API keys*
+  activities pages, the module overviews and *Labs, notebooks, and API keys*
   agree on submission filenames, time budgets, learning-objective labels,
   provider defaults and what each lab contains, and that every quiz
   question has feedback for every option. Run it after changing any of

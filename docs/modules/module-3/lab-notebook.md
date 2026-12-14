@@ -1,12 +1,12 @@
 ---
 title: "Module 3 Lab: Building a RAG Pipeline with LangChain + Chroma"
-description: "Read-only rendering of the Module 3 lab notebook, Building a RAG Pipeline with LangChain + Chroma, with links to open it in Google Colab or download the .ipynb file."
+description: "Read-only rendering of the Module 3 lab notebook, Building a RAG Pipeline with LangChain + Chroma, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-3
   - student-facing
   - lab
-  - colab
+  - jupyter
   - langchain
   - ollama
   - chroma
@@ -27,23 +27,23 @@ sources:
 
 # Module 3 Lab: Building a RAG Pipeline with LangChain + Chroma
 
-[![Open in Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/unm-cs/aiaa-s27/blob/main/docs/materials/module3/Module-3-Lab.ipynb){ target=_blank }
-
 [:material-download: Download the notebook (.ipynb)](../../materials/module3/Module-3-Lab.ipynb){ .md-button }
 [:fontawesome-brands-github: View on GitHub](https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module3/Module-3-Lab.ipynb){ .md-button target=_blank }
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. In Colab store them as **Secrets** (the key
-    icon in the left sidebar) or enter them through the `getpass` prompt the setup
-    cell provides; never paste a key into a code cell, and clear outputs before you
-    submit. See [Labs, Colab, and API keys](../../start-here/labs-and-notebooks.md) for the full checklist.
+    Keep API keys out of the notebook. The setup cell uses the key's environment
+    variable if it is already set, and otherwise asks for the key with a hidden
+    `getpass` prompt; never paste a key into a code cell or print one. Turn the
+    notebook in with its outputs visible, and check first that no output shows a key. See
+    [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) for the full checklist.
 
 !!! note "Read-only rendering"
 
     This page is a static rendering of the notebook with all outputs cleared. To
-    run the cells, open it in Google Colab with the badge above or download the
-    `.ipynb` and run it in Jupyter.
+    run the cells, download the `.ipynb` file with the button above, then open it
+    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Time:** Part A about 2 hours, Part B about 2 hours | **Deliverable:** this notebook, run top to bottom, with your answers typed into the *Lab Notebook* cells
 
@@ -70,7 +70,9 @@ This notebook runs on **LangChain 1.4.0**. The install cell pins that version an
 
 ### Setup
 
-Run the next cell once. It pins `langchain==1.4.0` and installs the integration packages this lab needs. On Colab this takes 2–4 minutes.
+This notebook runs in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
+
+Run the next cell once. It pins `langchain==1.4.0` and installs the integration packages this lab needs. This can take a few minutes. On Linux, which includes MESA JupyterLab, it can take much longer: unless PyTorch is already installed, the local-path packages bring PyTorch and its GPU libraries, about 3 GB of downloads.
 
 Pick your path before running. Model access for the labs is announced in Canvas.
 
@@ -116,10 +118,10 @@ for pkg in [
 assert version("langchain").startswith("1."), "This lab requires LangChain 1.4.0. Re-run the install cell."
 ```
 
-**Troubleshooting.** If an import below fails with a version or dependency conflict, uncomment and run the cell that follows, then restart the runtime (`Runtime > Restart session` in Colab) and re-run from the top. Do not skip the restart — Python keeps the already-imported module in memory.
+**Troubleshooting.** If an import below fails with a version or dependency conflict, uncomment and run the cell that follows, then restart the kernel (`Kernel > Restart Kernel...`) and re-run from the top. Do not skip the restart — Python keeps the already-imported module in memory.
 
 ```python
-# TROUBLESHOOTING ONLY - uncomment and run if you hit a package conflict, then restart the runtime.
+# TROUBLESHOOTING ONLY - uncomment and run if you hit a package conflict, then restart the kernel.
 # %pip install -q --force-reinstall "langchain==1.4.0" "langchain-core" "langchain-community" "langchain-chroma"
 ```
 
@@ -128,7 +130,7 @@ assert version("langchain").startswith("1."), "This lab requires LangChain 1.4.0
 Set your options here. Everything downstream reads these variables, so this is the only cell you need to edit for path/model choices.
 
 - `EMBEDDING_PATH` — `"openai"` or `"local"`
-- `LLM_PROVIDER` — `"openai"`, `"local"`, `"ollama"`, or `"none"`. `"local"` downloads a small model that runs on the Colab CPU, so the local path can still generate answers. Use `"none"` only if you have no model access at all: retrieval still runs and Steps A1–A2 and A4's retrieval comparison still work, but the generated answers in A3 are stubs and you will not be able to observe the faithfulness behavior the lab asks about.
+- `LLM_PROVIDER` — `"openai"`, `"local"`, `"ollama"`, or `"none"`. `"local"` downloads a small model that runs on the CPU, so the local path can still generate answers. Use `"none"` only if you have no model access at all: retrieval still runs and Steps A1–A2 and A4's retrieval comparison still work, but the generated answers in A3 are stubs and you will not be able to observe the faithfulness behavior the lab asks about.
 - `CORPUS_1` / `CORPUS_2` — where the two lab PDFs are saved. The cell after the API key cell downloads them if they are not already there, so there is nothing to upload.
 
 ```python
@@ -163,18 +165,14 @@ print(f"Embeddings: {EMBEDDING_PATH} | LLM: {LLM_PROVIDER} | chunk_size={CHUNK_S
 
 ```python
 # API key. Only needed if EMBEDDING_PATH or LLM_PROVIDER is "openai".
-# On Colab, prefer the key manager (key icon in the left sidebar, name the secret OPENAI_API_KEY).
+# Uses the OPENAI_API_KEY environment variable if it is already set; otherwise asks with a
+# hidden prompt. Do not type the key into a cell: it would be saved in the notebook file.
 import os
 from getpass import getpass
 
 if "openai" in (EMBEDDING_PATH, LLM_PROVIDER) and not os.environ.get("OPENAI_API_KEY"):
-    try:
-        from google.colab import userdata
-        os.environ["OPENAI_API_KEY"] = userdata.get("OPENAI_API_KEY")
-        print("Key loaded from Colab secrets.")
-    except Exception:
-        os.environ["OPENAI_API_KEY"] = getpass("OPENAI_API_KEY: ")
-        print("Key set for this session.")
+    os.environ["OPENAI_API_KEY"] = getpass("Enter OPENAI_API_KEY (input is hidden): ").strip()
+    print("Key set for this session.")
 else:
     print("No key needed, or key already set.")
 ```
@@ -445,7 +443,7 @@ if LLM_PROVIDER == "openai":
     print(f"Chat model: openai:{OPENAI_CHAT_MODEL}")
 elif LLM_PROVIDER == "local":
     # Local path: a small instruction-tuned model pulled from Hugging Face. No account or
-    # token needed - this model is public. Uses the GPU if the runtime has one, else CPU.
+    # token needed - this model is public. Uses the GPU if the machine has one, else CPU.
     # First run downloads ~1 GB. It is deliberately small, so expect short, plain answers.
     from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
 

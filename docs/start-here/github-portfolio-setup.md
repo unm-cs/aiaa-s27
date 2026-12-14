@@ -133,8 +133,8 @@ commit:
 
 - **API keys, tokens and passwords**, including `.env` files and notebook
   cells or outputs that show a key.
-  [Labs, Colab, and API keys](labs-and-notebooks.md) explains how to keep a
-  key out of a notebook.
+  [Labs, notebooks, and API keys](labs-and-notebooks.md) explains how to
+  keep a key out of a notebook.
 - **Restricted data**: student records, health data, export-controlled data
   and any other confidential data.
 - **Partner data** that your partner has not permitted you to publish.

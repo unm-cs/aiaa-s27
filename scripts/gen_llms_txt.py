@@ -66,7 +66,7 @@ SKIP_TOP = {"assets", "materials", "stylesheets"}
 MATERIAL_KINDS = {
     ".html": "interactive HTML activity (self-contained, runs in the browser; ungraded)",
     ".pdf": "PDF",
-    ".ipynb": "Jupyter notebook (open in Google Colab or download)",
+    ".ipynb": "Jupyter notebook (download it; it runs in MESA JupyterLab or in Jupyter on your own computer)",
     ".docx": "Word document",
 }
 # Materials whose kind depends on where they live, not on their extension.
@@ -221,7 +221,7 @@ def header(base: str, raw_root: str) -> list[str]:
         "learner path (/archive/, /course-design/), and name their replacement "
         "in `superseded_by`.",
         "- `stale_after` marks pages about fast-moving tools (LangChain, "
-        "LangGraph, CrewAI, LangSmith, Ollama, Colab); re-check them against "
+        "LangGraph, CrewAI, LangSmith, Ollama); re-check them against "
         "current vendor documentation after that date.",
         "- The quizzes on this site are ungraded practice for self-study; the "
         "graded module quizzes are taken in Canvas. Chapter-quiz answer keys are "

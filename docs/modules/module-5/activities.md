@@ -12,7 +12,7 @@ tags:
 - owasp
 - eu-ai-act
 - nist-ai-rmf
-- colab
+- jupyter
 module: 5
 status: stable
 stale_after: '2027-09-01T00:00:00Z'
@@ -77,7 +77,7 @@ Describe a change to an agent that would improve one evaluation dimension while 
 
 !!! warning "Platform setup — read before starting"
 
-    All lab work runs in Google Colab. You will need: (1) a Google account to access Colab; (2) a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} for observability tracing; (3) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps. You will need: (1) a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} for observability tracing; (2) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
 
 In this lab, you will instrument a two-tool agent with LangSmith tracing, run it on 10 test prompts spanning five categories (factual, calculation, multi-step, format and safety), and explore what the resulting traces reveal about how your agent actually behaves. The agent's search tool returns simulated results so that every run is reproducible; the notebook shows how to switch to a live DuckDuckGo search if you want one.
 

@@ -50,9 +50,10 @@ for CS 491 or CS 591, do these five things in week 1.
    following the
    [request app access tutorial](https://idss-mesa.github.io/trainings/tutorials/request-app-access/){target=_blank}.
    CyVerse says it answers within one to two days, and longer if it needs to
-   know more about your work, so send it early this week. You do the Module 1
-   labs with this account, through the MESA Portal, and you are not required
-   to install software on your own computer. See
+   know more about your work, so send it early this week. You do the labs in
+   all five modules with this account, through the MESA Portal: the two
+   Module 1 labs, and the lab notebooks of Modules 2 to 5 in MESA JupyterLab.
+   You are not required to install software on your own computer. See
    [What you need](start-here/syllabus.md#what-you-need).
 5. **Take the diagnostic survey in Canvas.** It is ungraded, has 12 questions
    and takes about 10 minutes. Take it before you start the Module 1
@@ -202,7 +203,7 @@ of agents and finish with the structured agent frameworks that are used in indus
 The course follows a layered progression. Module 1 builds the conceptual foundation: it defines what agents are,
 surveys the [no-code](https://en.wikipedia.org/wiki/No-code_development_platform){target=_blank}, low-code and code-first automation spectrum, and introduces hands-on agent
 interaction through a language model run with [Ollama](https://ollama.com/){target=_blank} and an agent interface ([Openwork](https://openworklabs.com/){target=_blank}). The next three modules introduce three widely used open-source agent frameworks ([LangChain](https://www.langchain.com/){target=_blank},
-[LangGraph](https://www.langchain.com/langgraph){target=_blank} and [CrewAI](https://crewai.com/){target=_blank}) through guided [Jupyter Notebook labs](https://jupyter.org/){target=_blank} on [Google Colab](https://colab.research.google.com/){target=_blank}. They cover reasoning
+[LangGraph](https://www.langchain.com/langgraph){target=_blank} and [CrewAI](https://crewai.com/){target=_blank}) through guided [Jupyter Notebook labs](https://jupyter.org/){target=_blank}. They cover reasoning
 architectures, tool integration, memory, retrieval-augmented generation and multi-agent coordination.
 Throughout, the emphasis is practical: you build working systems and test them.
 
@@ -242,7 +243,7 @@ and course policies, is in Canvas.
 
 ## Browse the course
 
-* [Start here](start-here/index.md) - How the course works, course information and key dates, your course repository, and running the Colab labs.
+* [Start here](start-here/index.md) - How the course works, course information and key dates, your course repository, and running the lab notebooks.
 * [Modules](modules/index.md) - The five modules: overviews, foundational concepts, reading guides, activities, lab notebooks, and practice quizzes.
 * [Guest lectures](guest-lectures/index.md) - Lectures the course team gave to other UNM courses, with slides and references.
 * [Course design](course-design/index.md) - The learning design, development plan and course review of the original course.

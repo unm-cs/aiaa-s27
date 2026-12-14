@@ -84,8 +84,8 @@ code-first automation spectrum, and introduces hands-on agent interaction
 through a language model run with Ollama and an agent interface (Openwork).
 The next
 three modules introduce three widely used open-source agent frameworks
-(LangChain, LangGraph and CrewAI) through guided Jupyter Notebook labs on
-Google Colab. They cover reasoning architectures, tool integration, memory,
+(LangChain, LangGraph and CrewAI) through guided Jupyter Notebook labs.
+They cover reasoning architectures, tool integration, memory,
 retrieval-augmented generation (RAG) and multi-agent coordination.
 Throughout, the emphasis is practical: you build working systems and test
 them.
@@ -157,18 +157,19 @@ In addition, students in CS 591 will be able to:
 ## What you need
 
 **A laptop.** Bring a laptop to every class. A laptop with a current web
-browser is enough. You are not required to install Ollama, Openwork or any
-other software on your own computer. You do the Module 1 labs with your
-CyVerse account, through MESA, and the labs in Modules 2 to 5 run in Google
-Colab in a web browser.
+browser is enough. You are not required to install Ollama, Openwork, Jupyter
+or any other software on your own computer. You do the labs with your CyVerse
+account, through MESA: the two Module 1 labs, and the lab notebooks of
+Modules 2 to 5, which run in MESA JupyterLab in a web browser.
 
 **Accounts.** You need:
 
 - a UNM NetID, for Canvas;
 - a GitHub account, for your course repository and your group's project
   repositories (see the [GitHub setup page](github-portfolio-setup.md));
-- a CyVerse account, for the Module 1 labs. The account is free. Create it
-  at [user.cyverse.org](https://user.cyverse.org){target=_blank}. Register
+- a CyVerse account, for the Module 1 labs and for the lab notebooks of
+  Modules 2 to 5, which you run in MESA JupyterLab. The account is free.
+  Create it at [user.cyverse.org](https://user.cyverse.org){target=_blank}. Register
   with your UNM email address: CyVerse does not give access to interactive
   apps to an account registered with a commercial address such as Gmail.
   Your CyVerse account signs you in to the
@@ -177,7 +178,6 @@ Colab in a web browser.
   CyVerse says it answers a request within one to two days, and longer if it
   needs to know more about your work, so send it early in week 1: follow the
   [request app access tutorial](https://idss-mesa.github.io/trainings/tutorials/request-app-access/){target=_blank};
-- a Google account, for Google Colab;
 - a LangSmith account, for the Module 5 labs.
 
 **CyVerse and MESA.** [MESA](https://idss-mesa.github.io/){target=_blank} is
@@ -189,23 +189,29 @@ account (see the
 [sign-in tutorial](https://idss-mesa.github.io/trainings/tutorials/sign-in/){target=_blank}).
 The portal's featured apps run in a web browser on CyVerse, with AI
 coding-agent command-line tools already installed, so there is nothing to
-install on your computer. The steps for doing the Module 1 labs with your
-CyVerse account are given in class and posted in Canvas.
+install on your computer. One of the featured apps is MESA JupyterLab, where
+you run the lab notebooks of Modules 2 to 5:
+[Labs, notebooks, and API keys](labs-and-notebooks.md) has the steps. The
+steps for doing the Module 1 labs with your CyVerse account are given in
+class and posted in Canvas.
 
-**Optional software on your own computer.** You may install Ollama, Paseo or
-Openwork on your own computer. This is optional, and nothing graded requires
-it. [Ollama](https://ollama.com/){target=_blank} runs language models on your
+**Optional software on your own computer.** You may install Ollama, Paseo,
+Openwork or Jupyter on your own computer. This is optional, and nothing
+graded requires it. [Ollama](https://ollama.com/){target=_blank} runs language models on your
 own computer; the Llama 3.2 model used in Module 1 Lab A needs about 2.5
 gigabytes of free disk space. [Paseo](https://paseo.sh/){target=_blank} is an
 open-source app that runs coding agents such as Claude Code, Codex and
 OpenCode behind one interface. [Openwork](https://openworklabs.com/){target=_blank}
-is an open-source agent interface that you can point at an Ollama model. The
+is an open-source agent interface that you can point at an Ollama model.
+[Jupyter](https://jupyter.org/){target=_blank} on your own computer is a
+second way to run the lab notebooks of Modules 2 to 5. The
 [Module 1 activities page](../modules/module-1/activities.md) has the install
-steps for Ollama and Openwork.
+steps for Ollama and Openwork, and
+[Labs, notebooks, and API keys](labs-and-notebooks.md) has them for Jupyter.
 
 **Model access.** Model access and any paid tools for the labs are announced
-in Canvas. [Labs, Colab, and API keys](labs-and-notebooks.md) explains how
-the lab notebooks run and how to keep API keys out of your work.
+in Canvas. [Labs, notebooks, and API keys](labs-and-notebooks.md) explains
+how the lab notebooks run and how to keep API keys out of your work.
 
 ## Graded work
 
