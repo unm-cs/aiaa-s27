@@ -10,8 +10,9 @@ them notices when two documents disagree. This script checks that they agree:
      activities page's guided-lab and project estimates.
   3. Learning-objective labels: the Module 4 and 5 notebooks cite the
      objectives their overview's checklist maps to the lab and project.
-  4. Provider defaults: each notebook's PROVIDER line, its prose and the labs
-     page agree.
+  4. Provider defaults: every notebook defaults to the course model on Ollama
+     (qwen3.5:9b), the labs page says so module by module, and no notebook or
+     student-facing page still tells a student to use a retired model name.
   5. Lab contents: the pages describe the tools, sections and title the
      notebooks actually have.
   6. Module 1 no longer says learners operate Claude Desktop, and the Module 2
@@ -20,8 +21,11 @@ them notices when two documents disagree. This script checks that they agree:
      of all 125 questions.
 
 Several expectations encode decisions the course owners made on 2026-09-11;
-docs/log.md records them under that date. When an author changes one on
-purpose, update the check in the same commit. Not run in CI.
+docs/log.md records them under that date. The provider defaults encode the
+instructor's decision of 2026-12-14 (the course model is qwen3.5:9b on the
+Ollama server of the MESA GPU build; hosted providers are alternatives). When
+an author changes one on purpose, update the check in the same commit. Not
+run in CI.
 
 Only the learner notebooks under docs/materials/ are read. This repository
 holds no instructor solution notebooks (they were removed on 2026-12-13, with
@@ -108,15 +112,45 @@ for m, want in ((4, "**2, 3 and 4** in the Module 4 overview"), (5, "**2 and 3**
     check(f"M{m} {Path(NB[m]).name} cites them", want in md(NB[m]) and not re.search(r"LO \d\.\d", md(NB[m])))
 
 print("== provider defaults")
-for m, prov, phrase in ((4, "huggingface", "Hugging Face Inference Providers (default"), (5, "nvidia", "NVIDIA API (default")):
+COURSE_MODEL = "qwen3.5:9b"
+# Each notebook's configuration variable must default to Ollama, and its code must name the model.
+for m, pattern in ((2, r'^PROVIDER\s*=\s*"ollama"'), (3, r'^LLM_PROVIDER\s*=\s*"ollama"'),
+                   (4, r'^PROVIDER\s*=\s*"ollama"'), (5, r'^PROVIDER\s*=\s*"ollama"')):
     c = code(NB[m])
-    check(f"M{m} code default is {prov}", f'PROVIDER = "{prov}"' in c)
-    row = next(l for l in labs.split("\n") if l.startswith(f"| {m} | Hugging") or l.startswith(f"| {m} | NVIDIA"))
-    check(f"M{m} labs provider row", phrase in row, row[:60])
-check("M5 notebook prose names NVIDIA as default", "The default is the NVIDIA API" in md(NB[5])
-      and "The default is Hugging Face" not in md(NB[5]))
-check("labs cost section: HF default only in Module 4", "the default in Module 4 and an option\n  in Module 5" in labs
-      and "the default in Modules 4 and 5" not in labs)
+    check(f"M{m} code default is ollama", bool(re.search(pattern, c, re.M)), pattern)
+    check(f"M{m} notebook code names {COURSE_MODEL}", COURSE_MODEL in c)
+    row = next((l for l in labs.split("\n") if l.startswith(f"| {m} | ")
+                and not l.startswith(f"| {m} | [Module")), "")
+    default_cell = row.split(" | ")[1] if row.count(" | ") >= 2 else ""   # "| N | default | alternatives |"
+    check(f"M{m} labs provider row: default column is Ollama {COURSE_MODEL}",
+          f"Ollama (`{COURSE_MODEL}`)" in default_cell, row[:70])
+check("M3 code default embeddings are local", bool(re.search(r'^EMBEDDING_PATH\s*=\s*"local"', code(NB[3]), re.M)))
+check("M5 notebook prose no longer names a hosted default",
+      "The default is the NVIDIA API" not in md(NB[5]) and "The default is Hugging Face" not in md(NB[5]))
+check("M5 notebook says the LangSmith key is still needed", "LangSmith" in md(NB[5]) and "LANGSMITH_API_KEY" in code(NB[5]))
+# Model names the providers retired, or that the course replaced on 2026-12-14. A notebook or a
+# student-facing lab page that still names one is telling a student to use it. The two resources
+# pages keep `gpt-4o-mini` / `gpt-4o` in illustrative code, and the labs page names the retired
+# models once, in the sentence that says what replaced them; both are exempt.
+RETIRED = ("llama3.1", "llama3.2", "qwen3:8b", "meta/llama-3.1-70b-instruct", "gpt-4o-mini", "gpt-4.1-mini", "phi3:mini")
+for m in NB:
+    text = code(NB[m]) + "\n" + md(NB[m])
+    hits = [r for r in RETIRED if r in text]
+    check(f"M{m} notebook names no retired model", not hits, hits)
+pages = ["start-here/syllabus.md", "start-here/how-this-course-works.md", "index.md", "about/ai-agents.md",
+         "modules/module-1/activities.md"] + [f"modules/module-{m}/activities.md" for m in NB]
+hits = [(pg, r) for pg in pages for r in RETIRED if r in (D / pg).read_text()]
+check("no student-facing page outside the labs guide names a retired model", not hits, hits)
+note = labs.split("None of the hosted alternatives has been run")[-1].split("\n\n")[0] if \
+    "None of the hosted alternatives has been run" in labs else ""
+hits = [r for r in RETIRED if r in labs.replace(note, "")]
+check("labs guide names retired models only where it says what replaced them", bool(note) and not hits, hits)
+check("labs guide carries the GPU-access sentence",
+      "Launching a GPU build needs GPU access on your CyVerse account. How the\nclass gets it is announced in Canvas."
+      in labs or "Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas."
+      in " ".join(labs.split()))
+check("labs guide says the notebooks are not yet run with the model or in MESA",
+      "have not yet been run with `qwen3.5:9b`" in " ".join(labs.split()))
 
 print("== notebook content vs activities description")
 act5 = (D / "modules/module-5/activities.md").read_text()

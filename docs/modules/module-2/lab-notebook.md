@@ -1,6 +1,6 @@
 ---
 title: "Module 2 Lab: Building a Multi-Tool Agent"
-description: "Read-only rendering of the Module 2 lab notebook, Building a Multi-Tool Agent, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
+description: "Read-only rendering of the Module 2 lab notebook, Building a Multi-Tool Agent, with a link to download the .ipynb file, which runs in the GPU build of MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-2
@@ -32,7 +32,10 @@ sources:
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. The setup cell uses the key's environment
+    On the default path this notebook needs no API key for the model: it uses the course
+    model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab.
+    A hosted provider, if you choose one in the configuration cell, needs its own key.
+    Keep API keys out of the notebook. The notebook uses a key's environment
     variable if it is already set, and otherwise asks for the key with a hidden
     `getpass` prompt; never paste a key into a code cell or print one. Turn the
     notebook in with its outputs visible, and check first that no output shows a key. See
@@ -42,7 +45,8 @@ sources:
 
     This page is a static rendering of the notebook with all outputs cleared. To
     run the cells, download the `.ipynb` file with the button above, then open it
-    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your
+    own computer.
     [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Estimated time:** ~2 hours for the four steps, plus ~2 hours for the hands-on project
@@ -104,7 +108,11 @@ The `show_trace` helper below prints exactly those fields, so you can still watc
 #### Platform requirements
 - **Jupyter.** Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 - In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends.
-- **OpenAI API key**, OR a locally hosted **Ollama** model (see Section 1B below). Model access for the labs is announced in Canvas.
+- **The model.** This lab uses the open model `qwen3.5:9b`, served by Ollama. No API key is needed for the model.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
+- **On your own computer**, install Ollama 0.30.0 or later, start it, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The labs guide has the steps.
+- **Hosted alternative.** If you cannot use Ollama, set `PROVIDER = "openai"` in the configuration cell below. That path needs an OpenAI API key.
 
 ```python
 # Install required packages. Run this cell once and wait for it to finish.
@@ -112,66 +120,119 @@ The `show_trace` helper below prints exactly those fields, so you can still watc
 #
 # Versions are pinned so this lab behaves the same for everyone. LangChain 1.x removed
 # the older AgentExecutor API, so an unpinned install would silently change what runs.
-%pip install -q "langchain==1.4.0" "langchain-openai>=1.6.2,<2" "ddgs>=9.16,<10"
+%pip install -q "langchain==1.4.0" "langchain-ollama>=1.1,<2" "langchain-openai>=1.6.2,<2" "ddgs>=9.16,<10"
 
 ```
 
-#### Section 1A — OpenAI API Key Setup
+#### Choose your model provider
 
-Run the cell below. It uses the `OPENAI_API_KEY` environment variable if that is already set. Otherwise it asks for your key with a hidden prompt: paste the key there and press Enter. The key starts with `sk-`.
+The next cell is the configuration cell. It sets one variable, `PROVIDER`.
+
+- `"ollama"` (the default): the `qwen3.5:9b` model on the Ollama server in your MESA GPU session, or on your own computer. No API key is needed.
+- `"openai"`: the hosted model `gpt-6-luna`. This path needs an OpenAI API key. The cell uses the `OPENAI_API_KEY` environment variable if that is already set. Otherwise it asks for your key with a hidden prompt: paste the key there and press Enter. The key starts with `sk-`.
 
 > **Security note:** Never type or paste a key into a code cell, and never print it. Whatever is in a cell or its output is saved in the notebook file, and you submit that file.
 
-#### Section 1B — Ollama Alternative (no API key needed)
-
-If you do not have an OpenAI key, skip to the **Ollama Setup** cell below and follow those instructions instead. Skip the OpenAI cell. If you use **Run > Run All Cells**, the OpenAI cell still asks for a key. Press Enter to leave it empty.
+The cell after it checks that the Ollama server is running and has the model. If that cell stops with a message, do what the message says and run it again.
 
 ```python
 import os
 from getpass import getpass
 
-# Step 1: load your OpenAI API key. Do not type the key into this cell.
+# Configuration cell. Choose where the model runs. PROVIDER is the only line you need to change.
+#   "ollama"  qwen3.5:9b on the Ollama server (the default; no API key)
+#   "openai"  the hosted model gpt-6-luna (needs an OpenAI API key)
+PROVIDER = "ollama"
+
+OLLAMA_URL = "http://localhost:11434"
+OLLAMA_MODEL = "qwen3.5:9b"
+OPENAI_MODEL = "gpt-6-luna"
+
+if PROVIDER not in ("ollama", "openai"):
+    raise ValueError('PROVIDER must be "ollama" or "openai"')
+
+# The key is asked for only on the OpenAI path. Do not type the key into this cell.
 # If the OPENAI_API_KEY environment variable is already set, it is used as it is.
 # Otherwise you are asked for the key with a hidden prompt, so the key is never saved
 # in the notebook file. To enter a different key, restart the kernel
 # (Kernel > Restart Kernel...) and run the notebook again from the top.
-# If you use Ollama instead (Section 1B), press Enter at the prompt to leave the key empty.
-if not os.environ.get("OPENAI_API_KEY"):
-    os.environ["OPENAI_API_KEY"] = getpass("Enter OPENAI_API_KEY (input is hidden): ").strip()
-
-# Verify the key is set (prints True if it starts with 'sk-')
-print("API key set:", os.environ.get("OPENAI_API_KEY", "").startswith("sk-"))
+if PROVIDER == "openai":
+    if not os.environ.get("OPENAI_API_KEY"):
+        os.environ["OPENAI_API_KEY"] = getpass("Enter OPENAI_API_KEY (input is hidden): ").strip()
+    # Verify the key is set (prints True if it starts with 'sk-')
+    print("API key set:", os.environ.get("OPENAI_API_KEY", "").startswith("sk-"))
+else:
+    print("Provider: ollama. No API key is needed for the model.")
 ```
 
 ```python
-# SECTION 1B — Ollama Alternative
-# Only run this cell if you are NOT using OpenAI.
-# Skip entirely if you completed Section 1A.
-#
-# Steps:
-#   1. Install Ollama from https://ollama.com
-#   2. Run `ollama pull llama3.1` in your terminal
-#   3. Uncomment the lines below and run this cell
-#
-# Use ChatOllama, not OllamaLLM: an agent needs a model that can call tools, and only
-# the chat class supports that. The model must be tool-capable too — llama3.1 is,
-# plain llama3 is not, and a model that cannot call tools will simply answer from
-# memory and never touch your tools.
+# Check the Ollama server before the first model call. Skipped when PROVIDER is "openai".
+# The check asks the server which models it has. It uses only the Python standard library.
+import json
+import urllib.request
 
-# %pip install -q "langchain-ollama>=1.1,<2"
-# from langchain_ollama import ChatOllama
-# llm = ChatOllama(model="llama3.1", temperature=0)
-# print("Ollama model ready:", llm.invoke("Say hello in one word.").content)
+
+class OllamaNotReady(Exception):
+    """Stops the notebook at this cell. Jupyter prints only the message, with no traceback."""
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
+def check_ollama(base_url, model):
+    """Stop with a plain message if the Ollama server or the model is missing."""
+    try:
+        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=5) as reply:
+            pulled = [m.get("name", "") for m in json.load(reply).get("models", [])]
+    except Exception:
+        raise OllamaNotReady(
+            f"No Ollama server answered at {base_url}. In MESA, launch the GPU build of "
+            "the app (the CPU build has no Ollama). On your own computer, start Ollama. "
+            "Or choose a hosted provider in the configuration cell."
+        ) from None
+    if model not in pulled:
+        raise OllamaNotReady(
+            f"The model {model} is not on this Ollama server yet. In MESA, open a terminal "
+            f"and run: ollama-setup {model}   On your own computer run: ollama pull {model}"
+        )
+    print(f"Ollama is running at {base_url} and has {model}.")
+
+
+if PROVIDER == "ollama":
+    check_ollama(OLLAMA_URL, OLLAMA_MODEL)
+else:
+    print("Ollama check skipped: PROVIDER is", PROVIDER)
 
 ```
 
 ```python
-# Initialize the LLM (OpenAI path).
-# If using Ollama, comment out these two lines — the llm variable was set above.
-from langchain_openai import ChatOpenAI
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+# Initialize the LLM for the provider you chose in the configuration cell.
+if PROVIDER == "ollama":
+    # Use ChatOllama, not OllamaLLM: an agent needs a chat model that can call tools, and
+    # only the chat class supports that. The model must be able to call tools too.
+    # qwen3.5:9b can. A model that cannot call tools will simply answer from memory and
+    # never touch your tools.
+    from langchain_ollama import ChatOllama
+    llm = ChatOllama(
+        model=OLLAMA_MODEL,
+        base_url=OLLAMA_URL,
+        temperature=0,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # step slower, and this lab reads the reply text, so thinking is switched off.
+        reasoning=False,
+        # Context window in tokens: room for the question, the tool calls and the search results.
+        num_ctx=32768,
+    )
+else:
+    from langchain_openai import ChatOpenAI
+    # gpt-6-luna accepts a temperature, and calls tools on this endpoint, only when its
+    # reasoning is off. use_responses_api=False keeps the reply a plain text string.
+    llm = ChatOpenAI(
+        model=OPENAI_MODEL, temperature=0, reasoning_effort="none", use_responses_api=False
+    )
 
 # Quick connectivity test — should print a short reply
+# On the Ollama path the first reply is slower than later ones, because the model has to load.
 print(llm.invoke("Reply with exactly three words: model is ready.").content)
 ```
 
@@ -285,9 +346,9 @@ agent is misbehaving.
 **If `TOOL CALL` never appears:** the agent answered from memory instead of searching.
 Common causes:
 
-- Missing or invalid API key → re-check the key in Section 1A
+- On the OpenAI path, a missing or invalid API key → restart the kernel and enter the key again in the configuration cell
 - The system prompt text `'Always search for current information before making factual claims'` is missing — verify it above
-- On the Ollama path, the model is not tool-capable → use `llama3.1`, not `llama3`
+- On the Ollama path, the model cannot call tools → keep `qwen3.5:9b`, which can. If you changed `OLLAMA_MODEL`, choose a model that the Ollama library lists with the *tools* badge
 - DuckDuckGo returns an error → wait 30 seconds and re-run (free tier has rate limits)
 
 ---

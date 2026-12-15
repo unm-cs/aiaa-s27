@@ -1,6 +1,6 @@
 ---
 title: "Module 5 Lab: LangSmith Tracing and a Comparative Observability Study"
-description: "Read-only rendering of the Module 5 lab notebook, LangSmith Tracing and a Comparative Observability Study, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
+description: "Read-only rendering of the Module 5 lab notebook, LangSmith Tracing and a Comparative Observability Study, with a link to download the .ipynb file, which runs in the GPU build of MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-5
@@ -33,7 +33,12 @@ sources:
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. The setup cell uses the key's environment
+    On the default path this notebook needs no API key for the model: it uses the course
+    model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab.
+    This lab also traces its agent in LangSmith, which needs a LangSmith API key whichever
+    model you use.
+    A hosted provider, if you choose one in the configuration cell, needs its own key.
+    Keep API keys out of the notebook. The notebook uses a key's environment
     variable if it is already set, and otherwise asks for the key with a hidden
     `getpass` prompt; never paste a key into a code cell or print one. Turn the
     notebook in with its outputs visible, and check first that no output shows a key. See
@@ -43,7 +48,8 @@ sources:
 
     This page is a static rendering of the notebook with all outputs cleared. To
     run the cells, download the `.ipynb` file with the button above, then open it
-    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your
+    own computer.
     [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Lab A: Observability Instrumentation → Lab B: Comparative Observability Study**  
@@ -60,10 +66,16 @@ By the end, you'll have hands-on experience with production observability and wi
 
 1. Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13).
 2. Run cells **top to bottom** — later cells depend on earlier ones.
-3. You'll need a **LangSmith API key** (from [smith.langchain.com](https://smith.langchain.com)) and an LLM provider key.
+3. The default model is the open model `qwen3.5:9b`, served by Ollama. No key is needed for the model. The **LangSmith API key** (from [smith.langchain.com](https://smith.langchain.com)) is still required. A hosted provider, if you choose one, needs its own key too.
 4. Keys are entered via masked prompts — never paste them into saved cells.
 5. Look for `TODO` markers — those are the cells where you write code.
 6. Before submission, keep all outputs visible and rename to `Module5_Lab_[YourName].ipynb`.
+
+#### Get the default model ready
+
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
+- **On your own computer**, install Ollama 0.30.0 or later, start it with the setting `OLLAMA_CONTEXT_LENGTH=32768`, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The MESA server already has that setting. Without it, Ollama's default context window can be about 4,000 tokens, which is too small for agent work.
 
 In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 
@@ -98,14 +110,26 @@ print("Imports ready.")
 
 ### Provider and Model Configuration
 
-We use LiteLLM so you can switch between providers without rewriting code. Pick whichever provider you have a key for. The default is the NVIDIA API (`NVIDIA_API_KEY`); Hugging Face, Groq, OpenAI and a local Ollama model also work.
+The next cell is the configuration cell. `PROVIDER` is the only line you need to change.
+
+- `"ollama"` (the default): the `qwen3.5:9b` model on the Ollama server in your MESA GPU session, or on your own computer. No key is needed for the model. The LangSmith key is still required.
+- `"nvidia"`, `"huggingface"`, `"groq"` or `"openai"`: a hosted model. Each needs its own key (`NVIDIA_API_KEY`, `HF_TOKEN`, `GROQ_API_KEY` or `OPENAI_API_KEY`). The cell uses the environment variable if it is set. Otherwise it asks for the key with a hidden prompt.
+
+Every provider here offers an OpenAI-compatible API, so the agent in Step A1 reaches any of them with the same `ChatOpenAI` class and you can switch providers without rewriting code. `MODEL_CONFIGS` lists the same models under their LiteLLM names, in case you want to call a model directly with LiteLLM's `completion()`.
+
+The cell after the configuration cell checks that the Ollama server is running and has the model. If that cell stops with a message, do what the message says and run the cells again.
 
 ```python
 from litellm import completion
 
-# Choose: "nvidia" (default), "huggingface", "groq", "openai", or "ollama" (local, no key needed)
-PROVIDER = "nvidia"
+# Configuration cell. Choose: "ollama" (default; the Ollama server, no key for the model),
+# or a hosted provider that needs a key: "nvidia", "huggingface", "groq", or "openai".
+PROVIDER = "ollama"
 
+# These are LiteLLM model names. The agent in Step A1 is built with ChatOpenAI and does not
+# call LiteLLM. On the "ollama" and "openai" paths, Step A1 reads "reasoning_effort" from
+# here. If you call completion() yourself, also pass
+# reasoning_effort=MODEL_CONFIG.get("reasoning_effort").
 MODEL_CONFIGS = {
     "huggingface": {
         "model": "openai/openai/gpt-oss-120b:cheapest",
@@ -119,21 +143,27 @@ MODEL_CONFIGS = {
         "key_env": "GROQ_API_KEY",
     },
     "openai": {
-        "model": "openai/gpt-4.1-mini",
-        "display_model": "gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
+        "display_model": "gpt-6-luna",
         "key_env": "OPENAI_API_KEY",
+        # LiteLLM refuses a temperature other than 1 for this model unless reasoning is off.
+        "reasoning_effort": "none",
     },
     "nvidia": {
-        "model": "nvidia/meta/llama-3.1-70b-instruct",
-        "display_model": "meta/llama-3.1-70b-instruct",
+        "model": "nvidia_nim/qwen/qwen4-35b-a3b",
+        "display_model": "qwen/qwen4-35b-a3b",
         "api_base": "https://integrate.api.nvidia.com/v1",
         "key_env": "NVIDIA_API_KEY",
     },
     "ollama": {
-        "model": "ollama/qwen3:8b",
-        "display_model": "qwen3:8b",
+        "model": "ollama_chat/qwen3.5:9b",
+        # The check cell and the agent in Step A1 use "display_model" and "api_base".
+        "display_model": "qwen3.5:9b",
         "api_base": "http://localhost:11434",
         "key_env": None,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # step slower, and this lab reads the reply text, so thinking is switched off.
+        "reasoning_effort": "none",
     },
 }
 
@@ -150,6 +180,45 @@ if MODEL_CONFIG.get("key_env"):
     require_secret(MODEL_CONFIG["key_env"])
 
 print(f"Provider: {PROVIDER} | Model: {MODEL_CONFIG['display_model']}")
+```
+
+```python
+# Check the Ollama server before the first model call. Skipped unless PROVIDER is "ollama".
+# The check asks the server which models it has. It uses only the Python standard library.
+import json
+import urllib.request
+
+
+class OllamaNotReady(Exception):
+    """Stops the notebook at this cell. Jupyter prints only the message, with no traceback."""
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
+def check_ollama(base_url, model):
+    """Stop with a plain message if the Ollama server or the model is missing."""
+    try:
+        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=5) as reply:
+            pulled = [m.get("name", "") for m in json.load(reply).get("models", [])]
+    except Exception:
+        raise OllamaNotReady(
+            f"No Ollama server answered at {base_url}. In MESA, launch the GPU build of "
+            "the app (the CPU build has no Ollama). On your own computer, start Ollama. "
+            "Or choose a hosted provider in the configuration cell."
+        ) from None
+    if model not in pulled:
+        raise OllamaNotReady(
+            f"The model {model} is not on this Ollama server yet. In MESA, open a terminal "
+            f"and run: ollama-setup {model}   On your own computer run: ollama pull {model}"
+        )
+    print(f"Ollama is running at {base_url} and has {model}.")
+
+
+if PROVIDER == "ollama":
+    check_ollama(MODEL_CONFIG["api_base"], MODEL_CONFIG["display_model"])
+else:
+    print("Ollama check skipped: PROVIDER is", PROVIDER)
 ```
 
 ---
@@ -219,7 +288,15 @@ from langchain_openai import ChatOpenAI
 
 # Build the LLM connection (this works with any OpenAI-compatible API)
 if PROVIDER == "openai":
-    llm = ChatOpenAI(model="gpt-4.1-mini", temperature=0.2)
+    # reasoning_effort comes from the configuration cell. "none" keeps reasoning off, so
+    # temperature can be set for this model and it can call tools on this endpoint.
+    # use_responses_api=False keeps the reply a plain text string.
+    llm = ChatOpenAI(
+        model="gpt-6-luna",
+        temperature=0.2,
+        reasoning_effort=MODEL_CONFIG["reasoning_effort"],
+        use_responses_api=False,
+    )
 elif PROVIDER == "huggingface":
     llm = ChatOpenAI(
         model="openai/gpt-oss-120b:cheapest",
@@ -236,17 +313,26 @@ elif PROVIDER == "groq":
     )
 elif PROVIDER == "nvidia":
     llm = ChatOpenAI(
-        model="meta/llama-3.1-70b-instruct",
+        model="qwen/qwen4-35b-a3b",
         base_url="https://integrate.api.nvidia.com/v1",
         api_key=os.environ.get("NVIDIA_API_KEY"),
         temperature=0.2,
     )
 elif PROVIDER == "ollama":
+    # This endpoint cannot set the context window per request, so the lab relies on the
+    # server's setting: 32k tokens in MESA. On your own computer, start Ollama with
+    # OLLAMA_CONTEXT_LENGTH=32768.
+    # The model name and the server address come from the configuration cell, so this
+    # call and the check cell always use the same ones.
     llm = ChatOpenAI(
-        model="qwen3:8b",
-        base_url="http://localhost:11434/v1",
-        api_key="ollama",
+        model=MODEL_CONFIG["display_model"],
+        base_url=MODEL_CONFIG["api_base"] + "/v1",
+        api_key="ollama",  # a placeholder, not a secret: Ollama needs no key
         temperature=0.2,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # step slower, and this lab reads the reply text, so thinking is switched off.
+        # The value comes from the configuration cell, where it is "none".
+        reasoning_effort=MODEL_CONFIG["reasoning_effort"],
     )
 
 # System prompt — defines the agent's behavior and safety boundaries
@@ -430,7 +516,8 @@ output_text = result["messages"][-1].content
 # Hint: The agent response is in result["messages"][-1].content
 # Hint: Latency = time.time() - start_time
 
-DELAY_BETWEEN_RUNS = 15  # seconds between runs to avoid rate limits
+# Seconds between runs. Hosted providers have rate limits. On the Ollama path you can set 0.
+DELAY_BETWEEN_RUNS = 15
 
 results = []
 
@@ -570,6 +657,9 @@ Create one agent per condition. Everything else stays the same — same model, s
 # Hint: For a prompt length experiment, try:
 #   - Full prompt (AGENT_SYSTEM_PROMPT from Lab A)
 #   - Minimal: "You are a helpful assistant with search and calculator tools."
+# Hint: For a temperature experiment, build a second model the same way as in Step A1
+#   and change only `temperature`. Keep every other argument. On the Ollama path that
+#   includes reasoning_effort, which keeps thinking off.
 
 raise NotImplementedError("Define your experimental conditions")
 ```
@@ -709,7 +799,9 @@ TODO
 
 - **LangSmith traces don't appear**: Check that `LANGSMITH_TRACING` is set to the lowercase string `"true"` *before* the first agent invocation, and that no `LANGCHAIN_TRACING_V2` is left set — the older name overrides the newer one. Restart the kernel (`Kernel > Restart Kernel...`) and re-run from the top.
 - **401 / auth error**: The key you entered is wrong. Restart the kernel (`Kernel > Restart Kernel...`), run the notebook again from the top, and enter the correct key at the prompt.
-- **Rate limit**: Wait for the provider window to reset, increase DELAY_BETWEEN_RUNS, or switch to a different provider.
+- **The Ollama check cell stops with a message**: Do what the message says. In MESA that means launching the GPU build of the app and running `ollama-setup` in a terminal. On your own computer it means starting Ollama and running `ollama pull qwen3.5:9b`.
+- **The first reply is slow**: The model has to load first. Later replies are faster.
+- **Rate limit** (hosted providers): Wait for the provider window to reset, increase DELAY_BETWEEN_RUNS, or switch to a different provider.
 - **Agent doesn't use tools**: Check that the tools list is passed to `create_agent`.
 - **Conditions look identical**: Make sure you're actually changing the variable — print the system prompts to verify they differ.
 - **All conditions score the same**: Your variable might not affect the metrics you're measuring — try a more impactful change.

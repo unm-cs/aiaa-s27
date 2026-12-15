@@ -13,7 +13,7 @@ time_estimate: "10 minutes"
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-13T00:00:00Z"
+  at: "2026-12-14T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -237,9 +237,11 @@ The navigation sidebar lists the pages in this order.
    reply.
 5. **Lab notebook** (Modules 2-5) - the Jupyter notebook for the guided lab,
    rendered as a page with a download button and a link to the file on
-   GitHub. You run it in MESA JupyterLab or in Jupyter on your own computer.
-   See [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) before your
-   first lab.
+   GitHub. You run it in the GPU build of MESA JupyterLab or in Jupyter on
+   your own computer. By default the notebook uses the course model,
+   `qwen3.5:9b`, through the Ollama server in that build, with no API key
+   for the model. See [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md)
+   before your first lab.
    Module 1's two labs (Ollama and Openwork) have no notebook. You do them
    with your CyVerse account, through MESA, and the steps for that are given
    in class and posted in Canvas. The
@@ -300,14 +302,14 @@ a time afterwards.
 | :-- | :-- |
 | [GitHub](https://github.com/){target=_blank} | Your course repository and your group's project repositories, all term |
 | A [CyVerse account](https://user.cyverse.org){target=_blank} and the [MESA Portal](https://mesa.cyverse.org){target=_blank} | The Module 1 labs and the lab notebooks of Modules 2-5: you sign in to the MESA Portal with your CyVerse account and work in a web browser, with nothing to install |
-| [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A, as the lab page is written: you run a language model and observe what it can and cannot do without tools. Installing Ollama on your own computer is optional |
+| [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A: you run a language model and observe what it can and cannot do without tools. Modules 2-5: the Ollama server in the GPU build of a MESA app runs the course model, `qwen3.5:9b`, for the lab notebooks. Installing Ollama on your own computer is optional |
 | [Openwork](https://openworklabs.com/){target=_blank} | Module 1 Lab B, as the lab page is written: an open-source agent interface, pointed at an Ollama model. Installing Openwork on your own computer is optional |
 | [Claude Desktop](https://claude.ai/download){target=_blank} (Cowork and Code) and n8n | Introduced and compared in Module 1 |
-| [Jupyter](https://jupyter.org/){target=_blank} notebooks | The guided labs in Modules 2-5: you run each notebook in MESA JupyterLab with your CyVerse account, or in Jupyter on your own computer, which is optional |
+| [Jupyter](https://jupyter.org/){target=_blank} notebooks | The guided labs in Modules 2-5: you run each notebook in the GPU build of MESA JupyterLab with your CyVerse account, or in Jupyter on your own computer, which is optional |
 | [LangChain](https://www.langchain.com/){target=_blank} | Module 2 (an agent with tools) and Module 3 (a RAG pipeline with Chroma) |
 | [LangGraph](https://www.langchain.com/langgraph){target=_blank} | Module 4 (three-role pipeline) and Module 5 (instrumented agent) |
 | [CrewAI](https://crewai.com/){target=_blank} | Module 4 (the same pipeline, for a framework comparison) |
-| [LangSmith](https://smith.langchain.com){target=_blank} | Module 5 (tracing and evaluation); needs a LangSmith account |
+| [LangSmith](https://smith.langchain.com){target=_blank} | Module 5 (tracing and evaluation); needs a LangSmith account and its API key |
 
 You are not required to install Ollama, Openwork, Jupyter or any other
 software on your own computer: a laptop with a current web browser is enough.
@@ -315,10 +317,16 @@ Installing Ollama, Openwork, Jupyter or
 [Paseo](https://paseo.sh/){target=_blank} on your own computer is optional,
 and nothing graded requires it. Paseo is an open-source
 app that runs coding agents such as Claude Code, Codex and OpenCode behind
-one interface. If you install Ollama, the Llama 3.2 model used in Module 1
-Lab A needs about 2.5 GB of free disk space.
+one interface. If you install Ollama, the course model, `qwen3.5:9b`, is a
+download of about 6.6 to 7.6 GB, depending on the computer, and `qwen3.5:4b`
+is a smaller choice at about 3.3 to 4.0 GB.
 
-Model access and any paid tools for the labs are announced in Canvas.
+The labs use one open language model, `qwen3.5:9b`. In MESA, the Ollama
+server in the GPU build of an app runs it, so you need no API key for the
+model. Launching a GPU build needs GPU access on your CyVerse account. How
+the class gets it is announced in Canvas. A hosted model provider is an
+optional alternative in the lab notebooks and needs its own API key. Any
+paid tools for the labs are announced in Canvas.
 [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) explains how the lab
 notebooks run and how to handle API keys safely.
 
@@ -350,7 +358,7 @@ tags: [course, student-facing, syllabus, course-information, learning-outcomes, 
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-13T00:00:00Z"
+  at: "2026-12-14T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -367,7 +375,7 @@ sources:
     last_modified: "2026-08-28T19:24:31-07:00"
   - id: idss-mesa
     resource: "https://idss-mesa.github.io/"
-    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access)"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access, CPU and GPU builds of an app, local models on a GPU)"
     author: "team:idss-mesa"
 ---
 
@@ -535,15 +543,18 @@ The portal's featured apps run in a web browser on CyVerse, with AI
 coding-agent command-line tools already installed, so there is nothing to
 install on your computer. One of the featured apps is MESA JupyterLab, where
 you run the lab notebooks of Modules 2 to 5:
-[Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The
-steps for doing the Module 1 labs with your CyVerse account are given in
-class and posted in Canvas.
+[Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. Each
+featured app has a standard build and a GPU build, and the GPU build runs an
+[Ollama](https://ollama.com/){target=_blank} server that serves a language
+model. The labs use the GPU build. The steps for doing the Module 1 labs
+with your CyVerse account are given in class and posted in Canvas.
 
 **Optional software on your own computer.** You may install Ollama, Paseo,
 Openwork or Jupyter on your own computer. This is optional, and nothing
-graded requires it. [Ollama](https://ollama.com/){target=_blank} runs language models on your
-own computer; the Llama 3.2 model used in Module 1 Lab A needs about 2.5
-gigabytes of free disk space. [Paseo](https://paseo.sh/){target=_blank} is an
+graded requires it. Ollama runs language models on your own computer; the
+course model, `qwen3.5:9b`, is a download of about 6.6 to 7.6 gigabytes,
+depending on the computer, and `qwen3.5:4b` is a smaller choice at about 3.3
+to 4.0 gigabytes. [Paseo](https://paseo.sh/){target=_blank} is an
 open-source app that runs coding agents such as Claude Code, Codex and
 OpenCode behind one interface. [Openwork](https://openworklabs.com/){target=_blank}
 is an open-source agent interface that you can point at an Ollama model.
@@ -551,11 +562,22 @@ is an open-source agent interface that you can point at an Ollama model.
 second way to run the lab notebooks of Modules 2 to 5. The
 [Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md) has the install
 steps for Ollama and Openwork, and
-[Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has them for Jupyter.
+[Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has them for Jupyter
+and for the model.
 
-**Model access.** Model access and any paid tools for the labs are announced
-in Canvas. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) explains
-how the lab notebooks run and how to keep API keys out of your work.
+**Model access.** The labs use one open language model, `qwen3.5:9b`
+(Qwen3.5, 9 billion parameters). In MESA, the Ollama server in the GPU build
+of an app runs it, so you need no API key for the model. In a terminal in
+the app you run `ollama-setup` once per session, which downloads the model.
+Launching a GPU build needs GPU access on your CyVerse account.
+How the class gets it is announced in Canvas.
+The four lab notebooks can also be set to a hosted model provider, which
+needs that provider's API key. That is optional. The Module 5 lab needs a
+LangSmith API key for tracing, whichever model you use. Any paid tools for
+the labs are announced in Canvas. The labs have not yet been run with this
+model or in MESA. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md)
+explains how the lab notebooks run and how to keep API keys out of your
+work.
 
 ## Graded work
 
@@ -825,7 +847,7 @@ class as they are needed. Two references are worth keeping:
 
 ---
 title: "Labs, notebooks, and API keys"
-description: "How to run the four guided lab notebooks in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer, how to keep API keys out of a notebook, which model providers each notebook can be set to, where model access is announced, and how to turn in a finished lab."
+description: "How to run the four guided lab notebooks in the GPU build of MESA JupyterLab or in Jupyter on your own computer, how they reach the course model (qwen3.5:9b on Ollama, with no API key for the model), how to keep API keys out of a notebook, the hosted alternatives, and how to turn in a finished lab."
 type: Guide
 tags: [course, student-facing, labs, notebooks, jupyter, mesa, cyverse, langchain, langgraph, crewai, langsmith, ollama, api-keys, homework]
 time_estimate: "15 minutes"
@@ -833,7 +855,7 @@ status: stable
 stale_after: "2027-09-01T00:00:00Z"
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-13T00:00:00Z"
+  at: "2026-12-14T00:00:00Z"
 sources:
   - id: nb-module2
     resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb"
@@ -857,8 +879,16 @@ sources:
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
   - id: idss-mesa
     resource: "https://idss-mesa.github.io/"
-    title: "MESA: Multidisciplinary Environment for Scientific Advancement (trainings: launch MESA JupyterLab, upload a file, download a file, save your work, stop an app, keep tokens and passwords out of saved files; documentation: the MESA JupyterLab app)"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (trainings: launch MESA JupyterLab, upload a file, download a file, save your work, stop an app, keep tokens and passwords out of saved files; documentation: the MESA JupyterLab app, CPU and GPU builds of an app, local models on a GPU)"
     author: "team:idss-mesa"
+  - id: ollama-qwen35
+    resource: "https://ollama.com/library/qwen3.5"
+    title: "Ollama library: qwen3.5 (tags, download sizes, capabilities)"
+    author: "Ollama"
+  - id: ollama-docs
+    resource: "https://docs.ollama.com/context-length"
+    title: "Ollama documentation: context length (default sizes, OLLAMA_CONTEXT_LENGTH, ollama ps)"
+    author: "Ollama"
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
     title: "CS 491 / CS 591 AI Automation and Agents, Spring 2027: the syllabus of record in UNM Canvas (not public; UNM sign-in required; the CS 591 course is canvas.unm.edu/courses/78448)"
@@ -871,20 +901,38 @@ Modules 2 to 5 each have one guided lab that you complete in a Jupyter
 notebook. You run the notebook in **MESA JupyterLab**, in a web browser, with
 the CyVerse account you create in week 1, so there is nothing to install.
 Running it in Jupyter on your own computer is optional. This course does not
-use Google Colab. For most labs you also need access to a language model.
-This page says where the notebooks are, how to run one, how to handle API
-keys safely, where model access is announced, and how to turn in a finished
-lab.
+use Google Colab. Every lab also needs a language model. By default each
+notebook uses `qwen3.5:9b`, an open model that
+[Ollama](https://ollama.com/){target=_blank} runs inside the GPU build of
+MESA JupyterLab, so you need no API key for the model. This page says where
+the notebooks are, how to run one, how the notebooks reach a model, how to
+handle API keys safely, and how to turn in a finished lab.
 
-!!! info "Model access is announced in Canvas"
+!!! info "The course model is `qwen3.5:9b`, run by Ollama in MESA"
 
-    Model access and any paid tools for the labs are announced in Canvas.
-    Wait for that announcement before you pay for a model provider or a
-    tool.
+    All four lab notebooks use the same model by default: Qwen3.5 with 9
+    billion parameters, which Ollama names `qwen3.5:9b`. An Ollama server is
+    part of the GPU build of every MESA app, and the notebooks talk to that
+    server. You need no API key for the model. The hosted providers listed
+    under
+    [Model access and model providers](#model-access-and-model-providers) are
+    optional alternatives. Module 5 still needs a LangSmith API key, for
+    tracing.
 
-Module 1's two labs are different: they are written for
-[Ollama](https://ollama.com/){target=_blank} and
+    Launching a GPU build needs GPU access on your CyVerse account. How the
+    class gets it is announced in Canvas. Any paid tools for the labs are
+    also announced in Canvas.
+
+!!! warning "Not yet run with this model"
+
+    The course model was chosen on December 14, 2026. The four notebooks
+    have not yet been run with `qwen3.5:9b`, and they have not yet been run
+    in MESA. If a step on this page does not match what you see, ask in
+    class.
+
+Module 1's two labs are different: they are written for Ollama and
 [Openwork](https://openworklabs.com/){target=_blank} and need no notebook.
+Lab A runs the same model, `qwen3.5:9b`, from a terminal.
 You do them with your CyVerse account, through
 [MESA](https://idss-mesa.github.io/){target=_blank}, the Multidisciplinary
 Environment for Scientific Advancement. You are not required to install
@@ -911,16 +959,22 @@ lab instructions.
 
 The times are the activities pages' estimates for the guided lab and for the
 module's main homework, which the module pages call the *hands-on project*.
-See Canvas for each assignment and its due date.
+They were written when the notebooks used hosted models by default. They do
+not include the model download and the install cell at the start of each
+MESA session, and how fast the course model answers has not been measured,
+so allow extra time. See Canvas for each assignment and its due date.
 
 ## Run a lab in MESA JupyterLab
 
 MESA JupyterLab is one of the featured apps of the
-[MESA Portal](https://mesa.cyverse.org){target=_blank}. Your CyVerse account
-must already have access to interactive apps:
-[What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to send that one-time
-request. Any step that is specific to this class is given in class and
-posted in Canvas.
+[MESA Portal](https://mesa.cyverse.org){target=_blank}. It comes in two
+builds, a standard (CPU) build and a GPU build. The labs use the **GPU
+build**, because only the GPU build runs the Ollama server that the
+notebooks use by default. Your CyVerse account must already have access to
+interactive apps: [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to
+send that one-time request. Launching a GPU build needs GPU access on your
+CyVerse account. How the class gets it is announced in Canvas. Any step that
+is specific to this class is given in class and posted in Canvas.
 
 1. **Download the notebook** from its lab page with the *Download the
    notebook (.ipynb)* button.
@@ -930,37 +984,68 @@ posted in Canvas.
    [upload a file tutorial](https://idss-mesa.github.io/trainings/tutorials/upload-a-file/){target=_blank}
    shows each screen. Inside an app, the file is then under
    `~/data-store/home/<your CyVerse username>/`.
-3. **Launch MESA JupyterLab.** In the sidebar, click *Applications*, then
-   *Instant Launch* on the MESA JupyterLab card. Starting takes from half a
-   minute to about five minutes. JupyterLab opens in a browser tab with a
-   file browser and a Launcher. See the
-   [launch JupyterLab tutorial](https://idss-mesa.github.io/trainings/tutorials/launch-jupyterlab/){target=_blank}.
-4. **Open the notebook.** In the file browser, open `home`, then the folder
+3. **Launch the GPU build of MESA JupyterLab.** In the sidebar, click
+   *Applications* and find the MESA JupyterLab card. The card has a
+   *CPU | GPU* switch above its launch buttons. Pick **GPU**, then click
+   *Instant Launch*. MESA's tutorial gives half a minute to about five
+   minutes for the standard build to start. The GPU build has not been
+   timed. JupyterLab opens in a browser tab with a file browser and a
+   Launcher. See the
+   [launch JupyterLab tutorial](https://idss-mesa.github.io/trainings/tutorials/launch-jupyterlab/){target=_blank}
+   and the MESA page on
+   [CPU and GPU builds](https://idss-mesa.github.io/docs/portal/applications/){target=_blank}.
+   The tutorial shows the standard build and does not mention the switch,
+   so pick **GPU** on the card before you click *Instant Launch*. To check
+   which build is running, click *Analyses* in the sidebar: MESA's page
+   says the analysis is named after the build, for example *MESA JupyterLab
+   (GPU)*.
+4. **Pull the course model.** Open a terminal with *File > New > Terminal*
+   and run `ollama-setup`. It downloads `qwen3.5:9b`, which is 6.6 GB. Wait
+   for it to finish. Do this once in every session: a pulled model is kept
+   on the app's own disk, so it is deleted when the app ends.
+5. **Open the notebook.** In the file browser, open `home`, then the folder
    named after your CyVerse username, and double-click the notebook. If
    JupyterLab asks you to select a kernel, choose *Python 3 (ipykernel)*:
    the box starts on another language.
-5. **Read the top cells.** Each notebook explains its structure, its
+6. **Read the top cells.** Each notebook explains its structure, its
    deliverables and the cells you are expected to edit (`# STUDENT EXTENSION
    POINT` or `TODO` markers). Do not change the scaffolding outside those
    zones.
-6. **Run the install cell and wait.** The first code cell installs the
+7. **Run the install cell and wait.** The first code cell installs the
    packages the lab needs, which can take a few minutes. The Module 3
-   install is the largest. On Linux, which includes MESA JupyterLab, it
-   downloads PyTorch and its GPU libraries, about 3 GB, unless PyTorch is
-   already installed, so allow more time for it. If an import fails
-   afterwards, restart the kernel (*Kernel > Restart Kernel...*) and run
-   again from the top.
-7. **Work top to bottom.** Later cells depend on variables defined earlier.
+   install is the largest, because its embeddings need PyTorch. The GPU
+   build of MESA JupyterLab already has PyTorch. On a Linux machine that
+   does not have it, the install downloads PyTorch and its GPU libraries,
+   about 3 GB, so allow more time there. If an import fails afterwards,
+   restart the kernel (*Kernel > Restart Kernel...*) and run again from the
+   top.
+8. **Work top to bottom.** Later cells depend on variables defined earlier.
+   Before its first model call, each notebook checks that the Ollama server
+   answers and that the model is pulled, and it stops with a short message
+   if not. The first reply after the model loads is slower than later ones.
    Once your `TODO` cells are complete, *Run > Run All Cells* re-executes
    the whole notebook, which is how it must look when you turn it in.
-8. **Save, and keep outputs visible.** Save with *File > Save Notebook*.
+9. **Save, and keep outputs visible.** Save with *File > Save Notebook*.
    Several labs ask you to interpret the printed output, so turn in the
    notebook with its outputs.
-9. **Stop the app when you finish.** If the lab is complete, first do steps
-   1 to 3 of [Turning in a finished lab](#turning-in-a-finished-lab). Then
-   stop the app, as the
-   [stop an app tutorial](https://idss-mesa.github.io/trainings/tutorials/stop-app-find-results/){target=_blank}
-   shows. Your notebook stays in *My Files*.
+10. **Stop the app when you finish.** If the lab is complete, first do steps
+    1 to 3 of [Turning in a finished lab](#turning-in-a-finished-lab). Then
+    stop the app, as the
+    [stop an app tutorial](https://idss-mesa.github.io/trainings/tutorials/stop-app-find-results/){target=_blank}
+    shows. Your notebook stays in *My Files*.
+
+!!! tip "Check that the model runs on the GPU"
+
+    After a notebook's first model call, go back to the terminal and run
+    `ollama ps`. It lists the model that is loaded. The `PROCESSOR` column
+    should read `100% GPU`. The server unloads a model five minutes after
+    its last use, so run the command soon after a model call. If the column
+    reads anything else, ask in class.
+
+    If a notebook stops and says that no Ollama server answered, the app is
+    most likely the CPU build, which has no Ollama server: stop it and launch
+    the GPU build. If it says the model is not on the server yet, run
+    `ollama-setup` in a terminal and then run the cell again.
 
 !!! warning "Your work is kept only under `~/data-store`"
 
@@ -969,6 +1054,9 @@ posted in Canvas.
     CyVerse Data Store. Keep the notebook and every file a lab writes in
     your own folder, `~/data-store/home/<your CyVerse username>/`. See the
     [save your work tutorial](https://idss-mesa.github.io/trainings/tutorials/save-your-work/){target=_blank}.
+    The model you pulled and the packages a notebook installed are deleted
+    too. In a new session, run `ollama-setup` and the notebook's install
+    cell again.
 
 ## Run a lab in Jupyter on your own computer (optional)
 
@@ -1004,9 +1092,85 @@ is in that range, for example from
 go on. If `py` is not found on Windows, use `python`. On Debian or Ubuntu,
 install the `python3-venv` package first if the second command fails.
 
-JupyterLab opens in your browser. Open the notebook you downloaded and
-follow steps 5 to 8 above. The notebook's first code cell installs its own
+JupyterLab opens in your browser. Before you run the notebook, set up the
+model: [The model on your own computer](#the-model-on-your-own-computer),
+below, has the steps. Then open the notebook you downloaded and follow
+steps 6 to 9 above. The notebook's first code cell installs its own
 packages into that environment. VS Code can also open `.ipynb` files.
+
+### The model on your own computer
+
+On your own computer the notebooks look for an Ollama server at
+`http://localhost:11434`, the same address as in MESA. Installing Ollama is
+optional too. If you do not install it, choose a hosted provider in the
+notebook's configuration cell (see
+[Model access and model providers](#model-access-and-model-providers)), or
+run the lab in MESA.
+
+1. **Install Ollama** from [ollama.com](https://ollama.com/){target=_blank}.
+   This model needs Ollama 0.30.0 or later.
+2. **Pull the model.** In a terminal, run `ollama pull qwen3.5:9b`. The
+   download is about 6.6 to 7.6 GB, depending on the computer. A smaller
+   choice is `qwen3.5:4b`, about 3.3 to 4.0 GB: run
+   `ollama pull qwen3.5:4b`, then change the model name in the notebook's
+   configuration cell from `qwen3.5:9b` to `qwen3.5:4b`. In Module 2 that
+   is the line `OLLAMA_MODEL`, and in Module 3 it is `OLLAMA_CHAT_MODEL`.
+   In Modules 4 and 5 the name is written twice in the `"ollama"` entry of
+   `MODEL_CONFIGS`, on the `"model"` line and on the `"display_model"`
+   line: change both, and keep the `ollama_chat/` prefix on the `"model"`
+   line.
+3. **Give the server a 32,768-token context window.** On a computer
+   whose GPU has less than 24 GB of memory, Ollama's default context window
+   is about 4,000 tokens. That is too small for an agent, which sends the
+   whole conversation and every tool result back to the model on each step.
+   The setting is the environment variable `OLLAMA_CONTEXT_LENGTH`. How you
+   set it depends on the operating system.
+
+    **macOS.** Quit Ollama if it is running: click the Ollama icon in the
+    menu bar, then *Quit Ollama*. Then start the server from a terminal:
+
+    ```bash
+    OLLAMA_CONTEXT_LENGTH=32768 ollama serve
+    ```
+
+    Leave that terminal open while you work.
+
+    **Linux.** Do not run `ollama serve` here. The Ollama installer sets
+    Ollama up as a service that is already running, and the model you
+    pulled in step 2 is kept by that service. A second server that you
+    start by hand cannot use the same port and does not have the model.
+    Give the setting to the service, as
+    [Ollama's FAQ](https://docs.ollama.com/faq){target=_blank} describes.
+    Run `sudo systemctl edit ollama.service`. In the editor that opens, add
+    these two lines, then save and exit:
+
+    ```ini
+    [Service]
+    Environment="OLLAMA_CONTEXT_LENGTH=32768"
+    ```
+
+    Then restart the service:
+
+    ```bash
+    sudo systemctl daemon-reload
+    sudo systemctl restart ollama
+    ```
+
+    If the first command says there is no `ollama.service`, your computer
+    does not run Ollama as a service. In that case stop the Ollama server
+    you started, and start it again with the macOS command.
+
+    **Windows.** Quit Ollama, add a user environment variable named
+    `OLLAMA_CONTEXT_LENGTH` with the value `32768` (search the Settings app
+    for *environment variables*), and start Ollama again.
+
+    The Ollama app also has a context length slider in its settings. MESA
+    sets this value for you. The Module 2 and Module 3 notebooks also ask
+    for this size themselves on every model call. The Module 4 and Module 5
+    notebooks do not, so they depend on this setting.
+
+After a model call, `ollama ps` shows the loaded model. Its `CONTEXT` column
+should read `32768`.
 
 ## API keys: environment variables and `getpass`
 
@@ -1018,18 +1182,25 @@ packages into that environment. VS Code can also open `.ipynb` files.
     in the provider's dashboard and create a new one. Deleting the file is
     not enough, because the key stays in the repository's history.
 
-You do not edit a cell to enter a key. Each notebook's setup cell uses the
-key's environment variable (for example `OPENAI_API_KEY`, `HF_TOKEN`,
-`GROQ_API_KEY`, `NVIDIA_API_KEY` or `LANGSMITH_API_KEY`) if it is already
-set. Otherwise it asks for the key with a hidden prompt, so nothing is
-written into the file:
+On the default path, no notebook asks for a key for the model. You meet a
+key in two cases:
+
+- **Module 5** traces its agent in LangSmith, which needs a LangSmith API
+  key (`LANGSMITH_API_KEY`) whichever model you use.
+- **A hosted provider**, if you choose one in a notebook's configuration
+  cell in place of Ollama, needs that provider's key (`OPENAI_API_KEY`,
+  `HF_TOKEN`, `GROQ_API_KEY` or `NVIDIA_API_KEY`).
+
+You do not edit a cell to enter a key. The notebook uses the key's
+environment variable if it is already set. Otherwise it asks for the key
+with a hidden prompt, so nothing is written into the file:
 
 ```python
 import os
 from getpass import getpass
 
-if not os.environ.get("OPENAI_API_KEY"):
-    os.environ["OPENAI_API_KEY"] = getpass("Enter OPENAI_API_KEY (input is hidden): ")
+if not os.environ.get("LANGSMITH_API_KEY"):
+    os.environ["LANGSMITH_API_KEY"] = getpass("Enter LANGSMITH_API_KEY (input is hidden): ")
 ```
 
 - **A hidden prompt** works everywhere, and it is the method to use in MESA
@@ -1049,18 +1220,33 @@ into an AI tool either, and keep keys out of every file you commit. The
 
 ## Model access and model providers
 
-Which provider the class uses, and any paid tools the labs need, are
-announced in Canvas. Each notebook has a configuration cell where the model
-provider is chosen. The table lists what each notebook's code supports. It
-is not a recommendation, and this site does not quote prices because they
-change. You are not required to run a model on your own computer.
+Each notebook has a configuration cell where the model provider is chosen.
+The default in all four is Ollama with `qwen3.5:9b`, which needs no API key
+for the model. The hosted providers are alternatives: you select one by
+changing one variable in the configuration cell, and each needs its own API
+key. You are not required to use one, and you are not required to run a
+model on your own computer. This site does not quote prices because they
+change.
 
-| Module | Hosted providers (each needs an API key) | Models that run on the same machine as the notebook |
+| Module | Default: Ollama, no API key for the model | Hosted alternatives (each needs an API key) |
 | :-- | :-- | :-- |
-| 2 | OpenAI (`gpt-4o-mini`), key `OPENAI_API_KEY` | Ollama (`llama3.1`, which supports tool calling) via `langchain-ollama` |
-| 3 | OpenAI embeddings (`text-embedding-3-small`) and chat (`gpt-4o-mini`) | Local `sentence-transformers/all-MiniLM-L6-v2` embeddings (first run downloads about 90 MB) with a small local generator (`Qwen/Qwen2.5-0.5B-Instruct`) or Ollama (`llama3.1`); a `"none"` setting runs retrieval only |
-| 4 | Hugging Face Inference Providers (default; token `HF_TOKEN`), Groq (`GROQ_API_KEY`), OpenAI (`gpt-4.1-mini`, `OPENAI_API_KEY`) | Ollama (`qwen3:8b`), no key |
-| 5 | NVIDIA API (default; `NVIDIA_API_KEY`), Hugging Face (`HF_TOKEN`), Groq, OpenAI - plus a **LangSmith API key** (account at [smith.langchain.com](https://smith.langchain.com){target=_blank}) for tracing | Ollama (`qwen3:8b`) for the model; tracing still needs the LangSmith key |
+| 2 | Ollama (`qwen3.5:9b`) through `langchain-ollama`; `PROVIDER = "ollama"` | OpenAI (`gpt-6-luna`), key `OPENAI_API_KEY` |
+| 3 | Local `sentence-transformers/all-MiniLM-L6-v2` embeddings (first run downloads about 90 MB) and Ollama (`qwen3.5:9b`) for the chat model; `EMBEDDING_PATH = "local"`, `LLM_PROVIDER = "ollama"` | OpenAI embeddings (`text-embedding-3-small`) and chat (`gpt-6-luna`), key `OPENAI_API_KEY` |
+| 4 | Ollama (`qwen3.5:9b`): the LangGraph half calls it through LiteLLM, and the CrewAI half uses the same settings; `PROVIDER = "ollama"` | Hugging Face Inference Providers (`openai/gpt-oss-120b`, token `HF_TOKEN`), Groq (`openai/gpt-oss-120b`, `GROQ_API_KEY`), OpenAI (`gpt-6-luna`, `OPENAI_API_KEY`) |
+| 5 | Ollama (`qwen3.5:9b`) for the model, through the server's OpenAI-compatible address with `langchain-openai`; `PROVIDER = "ollama"`. Tracing still needs a **LangSmith API key** (account at [smith.langchain.com](https://smith.langchain.com){target=_blank}) | NVIDIA API (`qwen/qwen4-35b-a3b`, `NVIDIA_API_KEY`), Hugging Face Inference Providers (`openai/gpt-oss-120b`, `HF_TOKEN`), Groq (`openai/gpt-oss-120b`, `GROQ_API_KEY`), OpenAI (`gpt-6-luna`, `OPENAI_API_KEY`); the LangSmith key is needed here too |
+
+The Module 3 notebook has two more settings for a session with no GPU:
+`LLM_PROVIDER = "local"` runs a very small generator
+(`Qwen/Qwen2.5-0.5B-Instruct`) on the CPU, and `LLM_PROVIDER = "none"` runs
+retrieval only. They are fallbacks, and the lab is written for the default.
+
+None of the hosted alternatives has been run with a real key for this
+course. Two of the model names are new on December 14, 2026, because the
+providers retired or are retiring the models the notebooks named before.
+OpenAI shuts down `gpt-4o-mini` and `gpt-4.1-mini` on January 14, 2027 and
+recommends `gpt-6-luna`, which the notebooks now name. NVIDIA ended
+`meta/llama-3.1-70b-instruct` on August 26, 2026, and the Module 5 notebook
+now names `qwen/qwen4-35b-a3b` there.
 
 !!! note "Module 3 needs two PDF corpora"
 
@@ -1074,18 +1260,31 @@ change. You are not required to run a model on your own computer.
 
 Limits worth knowing:
 
-- **MESA JupyterLab**: what is deleted when the app ends includes the
-  packages a notebook installed, so run the install cell again in a new
-  session.
+- **MESA JupyterLab**: what is deleted when the app ends includes the model
+  you pulled and the packages a notebook installed, so run `ollama-setup`
+  and the install cell again in a new session. The CPU build has no Ollama
+  server.
+- **Ollama in MESA**: the server keeps one model loaded at a time, with a
+  context window of 32,768 tokens. A GPU session gets at most one GPU with
+  16 GB of memory. MESA's documentation says that `qwen3.5:9b` fits on it
+  and that a larger model spills onto the CPU. Because only one model is
+  loaded at a time, the Module 3 notebook makes its embeddings with
+  `sentence-transformers` and not with a second Ollama model: the server
+  would swap the two models on every question.
+- **Ollama on your own computer**: the default path expects an Ollama server
+  on the machine where the notebook runs. Installing Ollama is optional.
+  The model is a download of about 6.6 to 7.6 GB (`qwen3.5:9b`) or about 3.3
+  to 4.0 GB (`qwen3.5:4b`).
+- **A thinking model**: Qwen3.5 reasons before it answers unless it is told
+  not to. The notebooks switch that off, because it makes every step slower
+  and the labs read the reply text.
+- **Tool calling**: an agent depends on the model asking for tools in the
+  right form. How reliably `qwen3.5:9b` does that in these labs has not been
+  tested. If an agent answers without using its tools, ask in class.
 - **OpenAI, Groq, NVIDIA**: usage is billed or metered to the account that
   owns the key.
-- **Hugging Face Inference Providers**: the default in Module 4 and an option
-  in Module 5, whose default is the NVIDIA API. The notebooks note that a
-  token's credits and quotas can change.
-- **Ollama**: the notebooks' Ollama option expects an Ollama server on the
-  machine where the notebook runs. Installing Ollama on your own computer is
-  optional. Models are 2-5 GB downloads, and small models are slower and
-  less capable than hosted ones.
+- **Hugging Face Inference Providers**: an option in Modules 4 and 5. The
+  Module 4 notebook notes that credits and quotas can change.
 - **LangSmith**: the Module 5 traces need a LangSmith account and its API
   key.
 
@@ -1983,7 +2182,7 @@ Floridi et al.'s AI4People framework synthesizes ethical AI principles from majo
 
 ---
 title: Module 1 Activities
-description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
+description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running a language model with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
 type: Activity
 tags:
 - module-1
@@ -2075,7 +2274,7 @@ If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent lo
 
 !!! info "No install is required in CS 491 and CS 591"
 
-    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The steps for doing the Module 1 labs with your CyVerse account are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to create a CyVerse account.
+    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The GPU build of a MESA app already runs an Ollama server. To get the GPU build, pick **GPU** on the app card's *CPU | GPU* switch before you launch. The standard (CPU) build has no Ollama server. Step 3 of [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) describes the switch. In a terminal in the app you run `ollama-setup` once per session, which downloads the course model, `qwen3.5:9b` (6.6 GB). The model is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. Which MESA app the class uses for the Module 1 labs, and the steps for it, are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to create a CyVerse account.
 
 As written, these two labs set up a free, private AI agent system that runs entirely on your own computer using Ollama and Openwork, an open-source alternative to Claude Cowork.
 
@@ -2090,18 +2289,18 @@ As written, these two labs set up a free, private AI agent system that runs enti
 
 Lab A installs Ollama — a free local LLM runner that operates entirely on your computer. The goal is to observe what a capable language model can and cannot do without tool access, which motivates why agent architectures add tools on top of LLMs.
 
-#### A1.  Install Ollama and Pull the Llama3.2 Model
+#### A1.  Set Up Ollama and Pull the Qwen3.5 Model
 
 *Estimated time: ~20 minutes*
 
-1. Visit [ollama.com](https://ollama.com/){target=_blank} and follow the installation instructions for your operating system (supports macOS, Linux, and Windows.)
-2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run: `ollama pull llama3.2`
-3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). Wait for the 'success' confirmation before proceeding.
-4. Verify installation by running the model: `ollama run llama3.2`
+1. In MESA, skip this step: the GPU build of a MESA app already runs Ollama. On your own computer, visit [ollama.com](https://ollama.com/){target=_blank} and follow the installation instructions for your operating system (macOS, Linux or Windows). This model needs Ollama 0.30.0 or later.
+2. Open a terminal. In MESA, run: `ollama-setup`. On your own computer (macOS: Terminal app; Windows: Command Prompt or PowerShell), run: `ollama pull qwen3.5:9b`
+3. This downloads the 9B-parameter Qwen3.5 model. The download is 6.6 GB in MESA. On your own computer it is about 6.6 to 7.6 GB, depending on the computer. Wait for the download to finish before proceeding.
+4. Verify by running the model: `ollama run qwen3.5:9b`. You type the prompts of steps A2 to A4 here. The first reply after the model loads is slower than later ones. When you finish step A4, type `/bye` and press Enter to leave the model.
 
 !!! tip "Hint"
 
-    If the download fails due to disk space, the model requires approximately 2.5 GB of free space. Alternative: use Ollama's smaller phi3:mini model (1.2 GB) via `ollama pull phi3:mini`.
+    On your own computer, the model is a download of about 6.6 to 7.6 GB, depending on the computer. If you do not have the disk space, use the smaller `qwen3.5:4b` model (about 3.3 to 4.0 GB): run `ollama pull qwen3.5:4b`, then `ollama run qwen3.5:4b`. In MESA, the model is deleted when the app ends, so run `ollama-setup` again in each new session. Qwen3.5 is a thinking model: by default it reasons before it answers, so a reply can take longer to start.
 
 #### A2. Factual Question About AI Agents
 
@@ -2154,7 +2353,7 @@ Lab B sets up Openwork — a free, open-source agent interface that runs locally
 *Estimated time: ~20 minutes*
 
 1. Visit [openworklabs.com](https://openworklabs.com/){target=_blank} and follow the installation instructions for your operating system.
-2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
+2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the model you pulled in Lab A.
 3. Confirm the interface loads and you can see the main chat/agent panel.
 
 #### B2. Submit a Pre-Written Instruction and Observe Agent Behavior
@@ -5069,7 +5268,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. You will need access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to OpenAI, which needs an OpenAI API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will build a working multi-tool
 LangChain ReAct agent from the provided skeleton code.
@@ -5186,7 +5385,7 @@ inference cost is a primary constraint.'
 
 ---
 title: "Module 2 Lab: Building a Multi-Tool Agent"
-description: "Read-only rendering of the Module 2 lab notebook, Building a Multi-Tool Agent, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
+description: "Read-only rendering of the Module 2 lab notebook, Building a Multi-Tool Agent, with a link to download the .ipynb file, which runs in the GPU build of MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-2
@@ -5218,7 +5417,10 @@ sources:
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. The setup cell uses the key's environment
+    On the default path this notebook needs no API key for the model: it uses the course
+    model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab.
+    A hosted provider, if you choose one in the configuration cell, needs its own key.
+    Keep API keys out of the notebook. The notebook uses a key's environment
     variable if it is already set, and otherwise asks for the key with a hidden
     `getpass` prompt; never paste a key into a code cell or print one. Turn the
     notebook in with its outputs visible, and check first that no output shows a key. See
@@ -5228,7 +5430,8 @@ sources:
 
     This page is a static rendering of the notebook with all outputs cleared. To
     run the cells, download the `.ipynb` file with the button above, then open it
-    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your
+    own computer.
     [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps.
 
 **Estimated time:** ~2 hours for the four steps, plus ~2 hours for the hands-on project
@@ -5290,7 +5493,11 @@ The `show_trace` helper below prints exactly those fields, so you can still watc
 #### Platform requirements
 - **Jupyter.** Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 - In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends.
-- **OpenAI API key**, OR a locally hosted **Ollama** model (see Section 1B below). Model access for the labs is announced in Canvas.
+- **The model.** This lab uses the open model `qwen3.5:9b`, served by Ollama. No API key is needed for the model.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
+- **On your own computer**, install Ollama 0.30.0 or later, start it, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The labs guide has the steps.
+- **Hosted alternative.** If you cannot use Ollama, set `PROVIDER = "openai"` in the configuration cell below. That path needs an OpenAI API key.
 
 ```python
 # Install required packages. Run this cell once and wait for it to finish.
@@ -5298,66 +5505,119 @@ The `show_trace` helper below prints exactly those fields, so you can still watc
 #
 # Versions are pinned so this lab behaves the same for everyone. LangChain 1.x removed
 # the older AgentExecutor API, so an unpinned install would silently change what runs.
-%pip install -q "langchain==1.4.0" "langchain-openai>=1.6.2,<2" "ddgs>=9.16,<10"
+%pip install -q "langchain==1.4.0" "langchain-ollama>=1.1,<2" "langchain-openai>=1.6.2,<2" "ddgs>=9.16,<10"
 
 ```
 
-#### Section 1A — OpenAI API Key Setup
+#### Choose your model provider
 
-Run the cell below. It uses the `OPENAI_API_KEY` environment variable if that is already set. Otherwise it asks for your key with a hidden prompt: paste the key there and press Enter. The key starts with `sk-`.
+The next cell is the configuration cell. It sets one variable, `PROVIDER`.
+
+- `"ollama"` (the default): the `qwen3.5:9b` model on the Ollama server in your MESA GPU session, or on your own computer. No API key is needed.
+- `"openai"`: the hosted model `gpt-6-luna`. This path needs an OpenAI API key. The cell uses the `OPENAI_API_KEY` environment variable if that is already set. Otherwise it asks for your key with a hidden prompt: paste the key there and press Enter. The key starts with `sk-`.
 
 > **Security note:** Never type or paste a key into a code cell, and never print it. Whatever is in a cell or its output is saved in the notebook file, and you submit that file.
 
-#### Section 1B — Ollama Alternative (no API key needed)
-
-If you do not have an OpenAI key, skip to the **Ollama Setup** cell below and follow those instructions instead. Skip the OpenAI cell. If you use **Run > Run All Cells**, the OpenAI cell still asks for a key. Press Enter to leave it empty.
+The cell after it checks that the Ollama server is running and has the model. If that cell stops with a message, do what the message says and run it again.
 
 ```python
 import os
 from getpass import getpass
 
-# Step 1: load your OpenAI API key. Do not type the key into this cell.
+# Configuration cell. Choose where the model runs. PROVIDER is the only line you need to change.
+#   "ollama"  qwen3.5:9b on the Ollama server (the default; no API key)
+#   "openai"  the hosted model gpt-6-luna (needs an OpenAI API key)
+PROVIDER = "ollama"
+
+OLLAMA_URL = "http://localhost:11434"
+OLLAMA_MODEL = "qwen3.5:9b"
+OPENAI_MODEL = "gpt-6-luna"
+
+if PROVIDER not in ("ollama", "openai"):
+    raise ValueError('PROVIDER must be "ollama" or "openai"')
+
+# The key is asked for only on the OpenAI path. Do not type the key into this cell.
 # If the OPENAI_API_KEY environment variable is already set, it is used as it is.
 # Otherwise you are asked for the key with a hidden prompt, so the key is never saved
 # in the notebook file. To enter a different key, restart the kernel
 # (Kernel > Restart Kernel...) and run the notebook again from the top.
-# If you use Ollama instead (Section 1B), press Enter at the prompt to leave the key empty.
-if not os.environ.get("OPENAI_API_KEY"):
-    os.environ["OPENAI_API_KEY"] = getpass("Enter OPENAI_API_KEY (input is hidden): ").strip()
-
-# Verify the key is set (prints True if it starts with 'sk-')
-print("API key set:", os.environ.get("OPENAI_API_KEY", "").startswith("sk-"))
+if PROVIDER == "openai":
+    if not os.environ.get("OPENAI_API_KEY"):
+        os.environ["OPENAI_API_KEY"] = getpass("Enter OPENAI_API_KEY (input is hidden): ").strip()
+    # Verify the key is set (prints True if it starts with 'sk-')
+    print("API key set:", os.environ.get("OPENAI_API_KEY", "").startswith("sk-"))
+else:
+    print("Provider: ollama. No API key is needed for the model.")
 ```
 
 ```python
-# SECTION 1B — Ollama Alternative
-# Only run this cell if you are NOT using OpenAI.
-# Skip entirely if you completed Section 1A.
-#
-# Steps:
-#   1. Install Ollama from https://ollama.com
-#   2. Run `ollama pull llama3.1` in your terminal
-#   3. Uncomment the lines below and run this cell
-#
-# Use ChatOllama, not OllamaLLM: an agent needs a model that can call tools, and only
-# the chat class supports that. The model must be tool-capable too — llama3.1 is,
-# plain llama3 is not, and a model that cannot call tools will simply answer from
-# memory and never touch your tools.
+# Check the Ollama server before the first model call. Skipped when PROVIDER is "openai".
+# The check asks the server which models it has. It uses only the Python standard library.
+import json
+import urllib.request
 
-# %pip install -q "langchain-ollama>=1.1,<2"
-# from langchain_ollama import ChatOllama
-# llm = ChatOllama(model="llama3.1", temperature=0)
-# print("Ollama model ready:", llm.invoke("Say hello in one word.").content)
+
+class OllamaNotReady(Exception):
+    """Stops the notebook at this cell. Jupyter prints only the message, with no traceback."""
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
+def check_ollama(base_url, model):
+    """Stop with a plain message if the Ollama server or the model is missing."""
+    try:
+        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=5) as reply:
+            pulled = [m.get("name", "") for m in json.load(reply).get("models", [])]
+    except Exception:
+        raise OllamaNotReady(
+            f"No Ollama server answered at {base_url}. In MESA, launch the GPU build of "
+            "the app (the CPU build has no Ollama). On your own computer, start Ollama. "
+            "Or choose a hosted provider in the configuration cell."
+        ) from None
+    if model not in pulled:
+        raise OllamaNotReady(
+            f"The model {model} is not on this Ollama server yet. In MESA, open a terminal "
+            f"and run: ollama-setup {model}   On your own computer run: ollama pull {model}"
+        )
+    print(f"Ollama is running at {base_url} and has {model}.")
+
+
+if PROVIDER == "ollama":
+    check_ollama(OLLAMA_URL, OLLAMA_MODEL)
+else:
+    print("Ollama check skipped: PROVIDER is", PROVIDER)
 
 ```
 
 ```python
-# Initialize the LLM (OpenAI path).
-# If using Ollama, comment out these two lines — the llm variable was set above.
-from langchain_openai import ChatOpenAI
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+# Initialize the LLM for the provider you chose in the configuration cell.
+if PROVIDER == "ollama":
+    # Use ChatOllama, not OllamaLLM: an agent needs a chat model that can call tools, and
+    # only the chat class supports that. The model must be able to call tools too.
+    # qwen3.5:9b can. A model that cannot call tools will simply answer from memory and
+    # never touch your tools.
+    from langchain_ollama import ChatOllama
+    llm = ChatOllama(
+        model=OLLAMA_MODEL,
+        base_url=OLLAMA_URL,
+        temperature=0,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # step slower, and this lab reads the reply text, so thinking is switched off.
+        reasoning=False,
+        # Context window in tokens: room for the question, the tool calls and the search results.
+        num_ctx=32768,
+    )
+else:
+    from langchain_openai import ChatOpenAI
+    # gpt-6-luna accepts a temperature, and calls tools on this endpoint, only when its
+    # reasoning is off. use_responses_api=False keeps the reply a plain text string.
+    llm = ChatOpenAI(
+        model=OPENAI_MODEL, temperature=0, reasoning_effort="none", use_responses_api=False
+    )
 
 # Quick connectivity test — should print a short reply
+# On the Ollama path the first reply is slower than later ones, because the model has to load.
 print(llm.invoke("Reply with exactly three words: model is ready.").content)
 ```
 
@@ -5471,9 +5731,9 @@ agent is misbehaving.
 **If `TOOL CALL` never appears:** the agent answered from memory instead of searching.
 Common causes:
 
-- Missing or invalid API key → re-check the key in Section 1A
+- On the OpenAI path, a missing or invalid API key → restart the kernel and enter the key again in the configuration cell
 - The system prompt text `'Always search for current information before making factual claims'` is missing — verify it above
-- On the Ollama path, the model is not tool-capable → use `llama3.1`, not `llama3`
+- On the Ollama path, the model cannot call tools → keep `qwen3.5:9b`, which can. If you changed `OLLAMA_MODEL`, choose a model that the Ollama library lists with the *tools* badge
 - DuckDuckGo returns an error → wait 30 seconds and re-run (free tier has rate limits)
 
 ---
@@ -7895,7 +8155,7 @@ Your RAG system scores high on context recall but low on faithfulness. Is the pr
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. You will need access to an embedding model and a language model. The notebook is written for an OpenAI API key or for models that run locally, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs an embedding model and a language model. By default it makes the embeddings inside the notebook with a small `sentence-transformers` model, and for the language model it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to OpenAI for both models, which needs an OpenAI API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will build a working RAG pipeline using LangChain, from document loading through retrieval-augmented question answering over a multi-document corpus.
 
@@ -7982,7 +8242,7 @@ Reply to at least one classmate's post. Your reply must do one of the following:
 
 ---
 title: "Module 3 Lab: Building a RAG Pipeline with LangChain + Chroma"
-description: "Read-only rendering of the Module 3 lab notebook, Building a RAG Pipeline with LangChain + Chroma, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
+description: "Read-only rendering of the Module 3 lab notebook, Building a RAG Pipeline with LangChain + Chroma, with a link to download the .ipynb file, which runs in the GPU build of MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-3
@@ -8014,7 +8274,10 @@ sources:
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. The setup cell uses the key's environment
+    On the default path this notebook needs no API key for the model: it uses the course
+    model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab.
+    A hosted provider, if you choose one in the configuration cell, needs its own key.
+    Keep API keys out of the notebook. The notebook uses a key's environment
     variable if it is already set, and otherwise asks for the key with a hidden
     `getpass` prompt; never paste a key into a code cell or print one. Turn the
     notebook in with its outputs visible, and check first that no output shows a key. See
@@ -8024,7 +8287,8 @@ sources:
 
     This page is a static rendering of the notebook with all outputs cleared. To
     run the cells, download the `.ipynb` file with the button above, then open it
-    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your
+    own computer.
     [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps.
 
 **Time:** Part A about 2 hours, Part B about 2 hours | **Deliverable:** this notebook, run top to bottom, with your answers typed into the *Lab Notebook* cells
@@ -8040,7 +8304,7 @@ sources:
 | B | Runs 1–4 | Controlled experiment: change one retrieval setting at a time, score ten evaluation questions | ~75 min |
 | B | Log + RAGAS | Write up the experiment, then interpret four RAGAS scores for a non-technical reader | ~30 min |
 
-The step times are for the work itself. Allow extra for setup, reading output, and writing your answers. On the local path, allow more for Part B — its introduction explains why.
+The step times are for the work itself. Allow extra for setup, reading output, and writing your answers. Allow extra for waiting on the chat model too, most of all in Part B. Its introduction explains why.
 
 #### How to work through this notebook
 
@@ -8054,14 +8318,19 @@ This notebook runs on **LangChain 1.4.0**. The install cell pins that version an
 
 This notebook runs in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 
-Run the next cell once. It pins `langchain==1.4.0` and installs the integration packages this lab needs. This can take a few minutes. On Linux, which includes MESA JupyterLab, it can take much longer: unless PyTorch is already installed, the local-path packages bring PyTorch and its GPU libraries, about 3 GB of downloads.
+**The model.** On the default path this lab needs no API key. The chat model is the open model `qwen3.5:9b`, served by Ollama, and the embeddings are computed inside this notebook.
 
-Pick your path before running. Model access for the labs is announced in Canvas.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
+- **On your own computer**, install Ollama 0.30.0 or later, start it, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The labs guide has the steps.
 
-- **Hosted path** — OpenAI embeddings + OpenAI chat model. Fastest, needs an API key.
-- **Local path** — local `sentence-transformers/all-MiniLM-L6-v2` embeddings. No key, first run downloads ~90 MB.
+Run the next cell once. It pins `langchain==1.4.0` and installs the integration packages this lab needs. This can take a few minutes. The embedding packages need PyTorch. The GPU build of MESA JupyterLab already has PyTorch, so the install should not need to download it there. On another Linux machine without PyTorch, the install brings PyTorch and its GPU libraries, about 3 GB of downloads, and takes much longer.
 
-The install cell covers both; you choose which one is active in the Configuration cell below.
+The install cell covers every path. You choose the active one in the Configuration cell below.
+
+- **Default path**: local `sentence-transformers/all-MiniLM-L6-v2` embeddings and the `qwen3.5:9b` chat model on Ollama. No key. The first run downloads the embedding model, ~90 MB.
+- **Hosted alternative**: OpenAI embeddings and an OpenAI chat model. Needs an OpenAI API key.
+- **Fallbacks for when you have no GPU session**: a small chat model that runs inside the notebook, or no chat model at all. The Configuration section explains both.
 
 ```python
 # Installs the pinned LangChain stack. Safe to re-run.
@@ -8073,11 +8342,14 @@ The install cell covers both; you choose which one is active in the Configuratio
     "chromadb" \
     "pypdf"
 
-# Hosted path (OpenAI embeddings + chat model)
-%pip install -q "langchain-openai"
+# Default chat model (qwen3.5:9b on the Ollama server)
+%pip install -q "langchain-ollama>=1.1,<2"
 
-# Local path (local sentence-transformers embeddings)
+# Default embeddings (local sentence-transformers), and the small fallback chat model
 %pip install -q "langchain-huggingface" "sentence-transformers" "accelerate"
+
+# Hosted alternative (OpenAI embeddings + chat model)
+%pip install -q "langchain-openai"
 
 print("Install step finished.")
 ```
@@ -8090,7 +8362,7 @@ from importlib.metadata import version, PackageNotFoundError
 for pkg in [
     "langchain", "langchain-core", "langchain-community", "langchain-text-splitters",
     "langchain-chroma", "chromadb", "pypdf",
-    "langchain-openai", "langchain-huggingface", "sentence-transformers",
+    "langchain-ollama", "langchain-openai", "langchain-huggingface", "sentence-transformers",
 ]:
     try:
         print(f"{pkg:<28} {version(pkg)}")
@@ -8111,21 +8383,26 @@ assert version("langchain").startswith("1."), "This lab requires LangChain 1.4.0
 
 Set your options here. Everything downstream reads these variables, so this is the only cell you need to edit for path/model choices.
 
-- `EMBEDDING_PATH` — `"openai"` or `"local"`
-- `LLM_PROVIDER` — `"openai"`, `"local"`, `"ollama"`, or `"none"`. `"local"` downloads a small model that runs on the CPU, so the local path can still generate answers. Use `"none"` only if you have no model access at all: retrieval still runs and Steps A1–A2 and A4's retrieval comparison still work, but the generated answers in A3 are stubs and you will not be able to observe the faithfulness behavior the lab asks about.
-- `CORPUS_1` / `CORPUS_2` — where the two lab PDFs are saved. The cell after the API key cell downloads them if they are not already there, so there is nothing to upload.
+- `EMBEDDING_PATH`: `"local"` (the default) or `"openai"`.
+- `LLM_PROVIDER`: `"ollama"` (the default), `"openai"`, `"local"`, or `"none"`. `"ollama"` uses `qwen3.5:9b` on the Ollama server and needs no key. `"openai"` is the hosted alternative and needs an API key. The last two are fallbacks for when you have no GPU session. `"local"` downloads a small model that runs on the CPU, so the lab can still generate answers. Use `"none"` only if you have no model access at all: retrieval still runs and Steps A1–A2 and A4's retrieval comparison still work, but the generated answers in A3 are stubs and you will not be able to observe the faithfulness behavior the lab asks about.
+- `CORPUS_1` / `CORPUS_2`: where the two lab PDFs are saved. A cell below downloads them if they are not already there, so there is nothing to upload.
 
 ```python
 import os
 
-EMBEDDING_PATH = "openai"        # "openai" | "local"
-LLM_PROVIDER   = "openai"        # "openai" | "local" | "ollama" | "none"
+EMBEDDING_PATH = "local"         # "local" | "openai"
+LLM_PROVIDER   = "ollama"        # "ollama" | "openai" | "local" | "none"
 
 OPENAI_EMBED_MODEL = "text-embedding-3-small"
-OPENAI_CHAT_MODEL  = "gpt-4o-mini"
+OPENAI_CHAT_MODEL  = "gpt-6-luna"
 LOCAL_EMBED_MODEL  = "sentence-transformers/all-MiniLM-L6-v2"
-LOCAL_CHAT_MODEL   = "Qwen/Qwen2.5-0.5B-Instruct"   # local-path generator
-OLLAMA_CHAT_MODEL  = "llama3.1"
+LOCAL_CHAT_MODEL   = "Qwen/Qwen2.5-0.5B-Instruct"   # fallback generator for LLM_PROVIDER = "local"
+OLLAMA_CHAT_MODEL  = "qwen3.5:9b"                   # default chat model, on the Ollama server
+OLLAMA_URL         = "http://localhost:11434"
+
+# The embeddings stay inside this notebook (sentence-transformers) and are not served by Ollama.
+# The MESA Ollama server holds one model at a time, so an embedding model there would be swapped
+# with the chat model on every query.
 
 CORPUS_1 = "NIST.AI.100-1.pdf"   # AI RMF 1.0 - Steps A1-A3 and Part B
 CORPUS_2 = "NIST.AI.600-1.pdf"   # Generative AI Profile - Step A4 and Run 4
@@ -8146,7 +8423,7 @@ print(f"Embeddings: {EMBEDDING_PATH} | LLM: {LLM_PROVIDER} | chunk_size={CHUNK_S
 ```
 
 ```python
-# API key. Only needed if EMBEDDING_PATH or LLM_PROVIDER is "openai".
+# API key. Only needed if EMBEDDING_PATH or LLM_PROVIDER is "openai". The default path needs no key.
 # Uses the OPENAI_API_KEY environment variable if it is already set; otherwise asks with a
 # hidden prompt. Do not type the key into a cell: it would be saved in the notebook file.
 import os
@@ -8157,6 +8434,46 @@ if "openai" in (EMBEDDING_PATH, LLM_PROVIDER) and not os.environ.get("OPENAI_API
     print("Key set for this session.")
 else:
     print("No key needed, or key already set.")
+```
+
+```python
+# Check the Ollama server before the first model call. Skipped unless LLM_PROVIDER is "ollama".
+# The check asks the server which models it has. It uses only the Python standard library.
+import json
+import urllib.request
+
+
+class OllamaNotReady(Exception):
+    """Stops the notebook at this cell. Jupyter prints only the message, with no traceback."""
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
+def check_ollama(base_url, model):
+    """Stop with a plain message if the Ollama server or the model is missing."""
+    try:
+        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=5) as reply:
+            pulled = [m.get("name", "") for m in json.load(reply).get("models", [])]
+    except Exception:
+        raise OllamaNotReady(
+            f"No Ollama server answered at {base_url}. In MESA, launch the GPU build of "
+            "the app (the CPU build has no Ollama). On your own computer, start Ollama. "
+            "Or choose a hosted provider in the Configuration cell. With no GPU session, "
+            'LLM_PROVIDER = "local" also works.'
+        ) from None
+    if model not in pulled:
+        raise OllamaNotReady(
+            f"The model {model} is not on this Ollama server yet. In MESA, open a terminal "
+            f"and run: ollama-setup {model}   On your own computer run: ollama pull {model}"
+        )
+    print(f"Ollama is running at {base_url} and has {model}.")
+
+
+if LLM_PROVIDER == "ollama":
+    check_ollama(OLLAMA_URL, OLLAMA_CHAT_MODEL)
+else:
+    print("Ollama check skipped: LLM_PROVIDER is", LLM_PROVIDER)
 ```
 
 ```python
@@ -8412,7 +8729,7 @@ A retrieval QA chain is four steps wired together:
 
 You build it explicitly below instead of calling one prebuilt helper. That costs about six extra lines and buys you an inspectable value at every stage, which is precisely what this step's diagnostic work needs. The chain returns two keys: `result` (the generated answer) and `source_documents` (the chunks the retriever actually supplied). Record both — a good answer built on bad retrieval is still a pipeline failure, and you can only see that by reading the sources.
 
-> **Local path note.** With `LLM_PROVIDER = "local"` the generator is a small model and will give short or hedged answers. Do not read a thin answer as a retrieval failure. Judge the retrieval on the source chunks, and judge the answer against what those chunks actually contain.
+> **Fallback model note.** With `LLM_PROVIDER = "local"` the generator is a small model and will give short or hedged answers. Do not read a thin answer as a retrieval failure. Judge the retrieval on the source chunks, and judge the answer against what those chunks actually contain.
 
 ```python
 # Chat model. init_chat_model is the unified entry point - "provider:model" or model_provider=.
@@ -8421,12 +8738,14 @@ from langchain_core.output_parsers import StrOutputParser
 llm = None
 if LLM_PROVIDER == "openai":
     from langchain.chat_models import init_chat_model
-    llm = init_chat_model(f"openai:{OPENAI_CHAT_MODEL}", temperature=0)
+    # gpt-6-luna accepts a temperature only when its reasoning is off.
+    llm = init_chat_model(f"openai:{OPENAI_CHAT_MODEL}", temperature=0, reasoning_effort="none")
     print(f"Chat model: openai:{OPENAI_CHAT_MODEL}")
 elif LLM_PROVIDER == "local":
-    # Local path: a small instruction-tuned model pulled from Hugging Face. No account or
-    # token needed - this model is public. Uses the GPU if the machine has one, else CPU.
-    # First run downloads ~1 GB. It is deliberately small, so expect short, plain answers.
+    # Fallback for when there is no GPU session: a small instruction-tuned model pulled from
+    # Hugging Face and run inside this notebook. No account or token needed - this model is
+    # public. Uses the GPU if the machine has one, else CPU. First run downloads ~1 GB. It is
+    # deliberately small, so expect short, plain answers.
     from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
 
     pipe = HuggingFacePipeline.from_model_id(
@@ -8442,9 +8761,16 @@ elif LLM_PROVIDER == "local":
     llm = ChatHuggingFace(llm=pipe)      # applies the model's own chat template
     print(f"Local model: {LOCAL_CHAT_MODEL}")
 elif LLM_PROVIDER == "ollama":
-    # Requires: %pip install -q langchain-ollama, and a running local Ollama server.
+    # Default path: the model on the Ollama server that the check cell found. No API key.
     from langchain.chat_models import init_chat_model
-    llm = init_chat_model(OLLAMA_CHAT_MODEL, model_provider="ollama", temperature=0)
+    llm = init_chat_model(
+        OLLAMA_CHAT_MODEL, model_provider="ollama", base_url=OLLAMA_URL, temperature=0,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # answer slower, and this lab reads the reply text, so thinking is switched off.
+        reasoning=False,
+        # Context window in tokens: room for the retrieved chunks and the question.
+        num_ctx=32768,
+    )
     print(f"Chat model: ollama:{OLLAMA_CHAT_MODEL}")
 else:
     print("LLM_PROVIDER='none' - retrieval will run, but answers will be stubs.")
@@ -8688,7 +9014,7 @@ Run 2 changes chunk size and holds the retriever fixed; Run 3 changes the retrie
 
 Only an answer the retrieved chunks support can earn a 4. An answer that is accurate but unsupported by its chunks is the faithfulness failure you flagged in Step A3, so score it as hallucinated. With `LLM_PROVIDER = "none"` there are no answers to score: score whether the retrieved chunks contain the reference answer instead, on the same scale, and say so in your log.
 
-**Time on the local path.** The two-hour budget assumes the hosted path. With `LLM_PROVIDER = "local"`, Part B generates about 40 answers on a small CPU model — ten questions in each of Runs 1–3, and five twice in Run 4 — and that waiting is the slowest part of the lab. Do Runs 1–3 first, and Run 4 only if you have time.
+**Time and the chat model.** Part B generates about 40 answers: ten questions in each of Runs 1–3, and five twice in Run 4. The two-hour budget assumes a chat model that answers quickly, as a hosted model does. On the default path, how long the answers take depends on the machine the model runs on, and the first answer after the model loads is slower than later ones. Allow extra time for it. With the fallback `LLM_PROVIDER = "local"`, the answers come from a small CPU model, and that waiting is the slowest part of the lab. Do Runs 1–3 first, and Run 4 only if you have time.
 
 ```python
 # The evaluation set: ten questions about the AI RMF, each with a reference answer taken from the
@@ -10492,7 +10818,7 @@ A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: th
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. You will need access to a language model. The notebook is written for a Hugging Face token for inference providers, an OpenAI or Groq API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to Hugging Face Inference Providers, Groq or OpenAI, each of which needs its own token or API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will specify, implement, and run a three-role multi-agent pipeline (Researcher → Analyst → Critic) in LangGraph, with a deterministic quality gate and critic-triggered revision cycles capped at two iterations.
 
@@ -10564,7 +10890,7 @@ Reply to at least one classmate's post with substantive feedback to their propos
 
 ---
 title: "Module 4 Lab: Three-Role Pipeline in LangGraph and CrewAI"
-description: "Read-only rendering of the Module 4 lab notebook, Three-Role Pipeline in LangGraph and CrewAI, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
+description: "Read-only rendering of the Module 4 lab notebook, Three-Role Pipeline in LangGraph and CrewAI, with a link to download the .ipynb file, which runs in the GPU build of MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-4
@@ -10597,7 +10923,10 @@ sources:
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. The setup cell uses the key's environment
+    On the default path this notebook needs no API key for the model: it uses the course
+    model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab.
+    A hosted provider, if you choose one in the configuration cell, needs its own key.
+    Keep API keys out of the notebook. The notebook uses a key's environment
     variable if it is already set, and otherwise asks for the key with a hidden
     `getpass` prompt; never paste a key into a code cell or print one. Turn the
     notebook in with its outputs visible, and check first that no output shows a key. See
@@ -10607,7 +10936,8 @@ sources:
 
     This page is a static rendering of the notebook with all outputs cleared. To
     run the cells, download the `.ipynb` file with the button above, then open it
-    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your
+    own computer.
     [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps.
 
 **Researcher → Analyst → Critic**  
@@ -10624,11 +10954,17 @@ The base lab does **not** give the researcher a live web-search tool. Its output
 ### How to use this notebook
 
 1. Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). After completing each `TODO`, choose **Run > Run All Cells**.
-2. Use the default **Hugging Face Inference Providers** route for the capable open-weight model (a Hugging Face token is required; credits and quotas can change).
-3. Alternatively choose OpenAI or Groq, or use Ollama locally without an API key.
+2. The default model is the open model `qwen3.5:9b`, served by Ollama. No API key is needed for the model. The steps to get it ready are below this list.
+3. Alternatively choose a hosted provider in the configuration cell: Hugging Face Inference Providers, Groq or OpenAI. Each one needs its own API key, and credits and quotas can change.
 4. Never paste a key directly into a saved code cell. The setup cell uses a masked prompt.
 5. Run **both frameworks on exactly the same topic and model** for a fair comparison.
 6. Before submission, keep outputs visible and rename the file to `Module4_Lab_[YourName].ipynb`.
+
+#### Get the default model ready
+
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
+- **On your own computer**, install Ollama 0.30.0 or later, start it with the setting `OLLAMA_CONTEXT_LENGTH=32768`, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The MESA server already has that setting. Without it, Ollama's default context window can be about 4,000 tokens, which is too small for agent work.
 
 In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 
@@ -10698,13 +11034,23 @@ print("Imports and structured logging are ready.")
 
 ### Provider and model configuration
 
-```python
-# LiteLLM gives both implementations one open interface to many model providers.
-# Choose: "huggingface" (default), "groq", "openai", or "ollama" (local/no key).
-PROVIDER = "huggingface"
+The next cell is the configuration cell. `PROVIDER` is the only line you need to change.
 
-# The prefix before the first slash is the LiteLLM provider. For Hugging Face,
-# "openai/" selects its OpenAI-compatible router; the remainder is the HF model ID.
+- `"ollama"` (the default): the `qwen3.5:9b` model on the Ollama server in your MESA GPU session, or on your own computer. No API key is needed.
+- `"huggingface"`, `"groq"` or `"openai"`: a hosted model. Each needs its own key (`HF_TOKEN`, `GROQ_API_KEY` or `OPENAI_API_KEY`). The cell uses the environment variable if it is set. Otherwise it asks for the key with a hidden prompt.
+
+The cell after the configuration cell checks that the Ollama server is running and has the model. If that cell stops with a message, do what the message says and run the cells again.
+
+```python
+# Configuration cell. Both implementations read the same model settings from here.
+# The LangGraph half calls the model through LiteLLM. CrewAI takes the same model name.
+# Choose: "ollama" (default; the Ollama server, no API key), or a hosted provider
+# that needs a key: "huggingface", "groq", or "openai".
+PROVIDER = "ollama"
+
+# The prefix before the first slash is the LiteLLM provider. "ollama_chat/" selects
+# the Ollama server's chat endpoint. For Hugging Face, "openai/" selects its
+# OpenAI-compatible router; the remainder is the HF model ID.
 MODEL_CONFIGS = {
     "huggingface": {
         "model": "openai/openai/gpt-oss-120b:cheapest",
@@ -10718,15 +11064,23 @@ MODEL_CONFIGS = {
         "key_env": "GROQ_API_KEY",
     },
     "openai": {
-        "model": "openai/gpt-4.1-mini",
-        "display_model": "gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
+        "display_model": "gpt-6-luna",
         "key_env": "OPENAI_API_KEY",
+        # LiteLLM refuses temperature=0.2 for this model unless reasoning is off.
+        "reasoning_effort": "none",
     },
     "ollama": {
-        "model": "ollama/qwen3:8b",
-        "display_model": "qwen3:8b",
+        "model": "ollama_chat/qwen3.5:9b",
+        "display_model": "qwen3.5:9b",
         "api_base": "http://localhost:11434",
         "key_env": None,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # step slower, and this lab reads the reply text, so thinking is switched off.
+        "reasoning_effort": "none",
+        # Neither framework sets the context window here. Both rely on the server's
+        # setting: 32k tokens in MESA. On your own computer, start Ollama with
+        # OLLAMA_CONTEXT_LENGTH=32768.
     },
 }
 
@@ -10747,15 +11101,26 @@ def shared_llm_settings() -> dict:
         settings["api_base"] = MODEL_CONFIG["api_base"]
     if MODEL_CONFIG.get("key_env"):
         settings["api_key"] = require_secret(MODEL_CONFIG["key_env"])
+    if MODEL_CONFIG.get("reasoning_effort"):
+        settings["reasoning_effort"] = MODEL_CONFIG["reasoning_effort"]
     return settings
 
 LITELLM_SETTINGS = shared_llm_settings()
 
+# LiteLLM prints a red "Provider List" link on every Ollama call that sets
+# reasoning_effort, although the call works. This switches that notice off.
+import litellm
+litellm.suppress_debug_info = True
+
+def strip_thinking(text: str) -> str:
+    '''Guard: drop a leading <think>...</think> block if a model still sends one.'''
+    return re.sub(r"^\s*<think>.*?</think>", "", text or "", count=1, flags=re.DOTALL).strip()
+
 def call_shared_llm(messages: list[dict]) -> str:
     '''One provider-neutral call path used by the LangGraph implementation.'''
     response = completion(messages=messages, **LITELLM_SETTINGS)
-    content = response.choices[0].message.content
-    return (content or "").strip()
+    # The critic's verdict is read from the first line, so thinking text must not come first.
+    return strip_thinking(response.choices[0].message.content)
 
 def make_crewai_llm() -> LLM:
     # CrewAI uses `base_url`; LiteLLM's Python function uses `api_base`.
@@ -10767,11 +11132,55 @@ def make_crewai_llm() -> LLM:
         settings["base_url"] = LITELLM_SETTINGS["api_base"]
     if "api_key" in LITELLM_SETTINGS:
         settings["api_key"] = LITELLM_SETTINGS["api_key"]
+    # Forward the thinking switch too, so both frameworks call the model the same way.
+    if "reasoning_effort" in LITELLM_SETTINGS:
+        settings["reasoning_effort"] = LITELLM_SETTINGS["reasoning_effort"]
     return LLM(**settings)
 
 crewai_llm = make_crewai_llm()
 print(f"Provider: {PROVIDER} | Model: {MODEL_CONFIG['display_model']}")
-print("Shared model interface: LiteLLM")
+print("Both frameworks use the same model settings.")
+
+```
+
+```python
+# Check the Ollama server before the first model call. Skipped unless PROVIDER is "ollama".
+# The check asks the server which models it has. It uses only the Python standard library.
+import json
+import urllib.request
+
+
+class OllamaNotReady(Exception):
+    """Stops the notebook at this cell. Jupyter prints only the message, with no traceback."""
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
+def check_ollama(base_url, model):
+    """Stop with a plain message if the Ollama server or the model is missing."""
+    try:
+        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=5) as reply:
+            pulled = [m.get("name", "") for m in json.load(reply).get("models", [])]
+    except Exception:
+        raise OllamaNotReady(
+            f"No Ollama server answered at {base_url}. In MESA, launch the GPU build of "
+            "the app (the CPU build has no Ollama). On your own computer, start Ollama. "
+            "Or choose a hosted provider in the configuration cell."
+        ) from None
+    if model not in pulled:
+        raise OllamaNotReady(
+            f"The model {model} is not on this Ollama server yet. In MESA, open a terminal "
+            f"and run: ollama-setup {model}   On your own computer run: ollama pull {model}"
+        )
+    print(f"Ollama is running at {base_url} and has {model}.")
+
+
+if PROVIDER == "ollama":
+    # Check the name the model calls use: the part of "model" after "ollama_chat/".
+    check_ollama(MODEL_CONFIG["api_base"], MODEL_CONFIG["model"].split("/", 1)[1])
+else:
+    print("Ollama check skipped: PROVIDER is", PROVIDER)
 
 ```
 
@@ -10960,7 +11369,7 @@ critic = None
 async def run_crewai_task(agent: Agent, description: str, expected_output: str, role: str) -> str:
     # TODO: construct one Task and sequential Crew, await kickoff_async(), log, and return text.
     # Jupyter already runs an event loop: do not replace kickoff_async() with kickoff().
-    # Hint: result text can be normalized with str(result).strip().
+    # Hint: result text can be normalized with strip_thinking(str(result)).
     raise NotImplementedError
 
 async def run_crewai_pipeline(topic: str, max_revisions: int = MAX_REVISIONS) -> dict:
@@ -11044,11 +11453,12 @@ Use evidence from **your own code and execution**. Count only implementation lin
 
 **Common issues**
 
-- `401`/authentication error: the token you entered is wrong. Restart the kernel (`Kernel > Restart Kernel...`), run the notebook again from the top, and enter the correct provider token at the prompt.
+- `401`/authentication error (hosted providers): the token you entered is wrong. Restart the kernel (`Kernel > Restart Kernel...`), run the notebook again from the top, and enter the correct provider token at the prompt.
 - Rate limit: wait for the provider window to reset or select another provider/model.
 - Model not found: providers retire model IDs; choose a current model and update `MODEL_CONFIGS`.
 - Hugging Face routing error: confirm the token permits Inference Providers and try another routing suffix or supported model.
-- Ollama connection error: Ollama must be running and `ollama pull qwen3:8b` must complete first.
+- The Ollama check cell stops with a message: do what the message says. In MESA that means launching the GPU build of the app and running `ollama-setup` in a terminal. On your own computer it means starting Ollama and running `ollama pull qwen3.5:9b`.
+- The first reply is slow: the model has to load first. Later replies are faster.
 - CrewAI event-loop error: confirm your helper uses `async def`, `await crew.kickoff_async()`, and top-level `await run_crewai_pipeline(...)`.
 - The critic never approves: inspect deterministic checks and the feedback; the hard limit still terminates safely.
 
@@ -12479,7 +12889,7 @@ Describe a change to an agent that would improve one evaluation dimension while 
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. You will need: (1) a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} for observability tracing; (2) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. You will need a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} and its API key, for observability tracing, whichever model you use. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to the NVIDIA API, Hugging Face Inference Providers, Groq or OpenAI, each of which needs its own API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will instrument a two-tool agent with LangSmith tracing, run it on 10 test prompts spanning five categories (factual, calculation, multi-step, format and safety), and explore what the resulting traces reveal about how your agent actually behaves. The agent's search tool returns simulated results so that every run is reproducible; the notebook shows how to switch to a live DuckDuckGo search if you want one.
 
@@ -12511,7 +12921,7 @@ In this project, you will continue in the same notebook from the guided lab to d
 
 The notebook walks you through a comparative observability study:
 
-1. Define a hypothesis and experimental conditions — pick one variable to test (e.g., system prompt detail level, model choice, or tool availability) while keeping everything else constant.
+1. Define a hypothesis and experimental conditions — pick one variable to test (e.g., system prompt detail level, temperature, or tool availability) while keeping everything else constant.
 2. Run each configuration on the same 10 test prompts from the guided lab, collecting traces and metrics for each condition.
 3. Compute comparative metrics (average latency, p90 latency, average output length, success rate) across conditions.
 4. Write a Recommendation Report with a trade-off analysis specifying which configuration to deploy under which conditions.
@@ -12574,7 +12984,7 @@ A useful reply gives them something specific to think about. "Great post, I agre
 
 ---
 title: "Module 5 Lab: LangSmith Tracing and a Comparative Observability Study"
-description: "Read-only rendering of the Module 5 lab notebook, LangSmith Tracing and a Comparative Observability Study, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
+description: "Read-only rendering of the Module 5 lab notebook, LangSmith Tracing and a Comparative Observability Study, with a link to download the .ipynb file, which runs in the GPU build of MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-5
@@ -12607,7 +13017,12 @@ sources:
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. The setup cell uses the key's environment
+    On the default path this notebook needs no API key for the model: it uses the course
+    model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab.
+    This lab also traces its agent in LangSmith, which needs a LangSmith API key whichever
+    model you use.
+    A hosted provider, if you choose one in the configuration cell, needs its own key.
+    Keep API keys out of the notebook. The notebook uses a key's environment
     variable if it is already set, and otherwise asks for the key with a hidden
     `getpass` prompt; never paste a key into a code cell or print one. Turn the
     notebook in with its outputs visible, and check first that no output shows a key. See
@@ -12617,7 +13032,8 @@ sources:
 
     This page is a static rendering of the notebook with all outputs cleared. To
     run the cells, download the `.ipynb` file with the button above, then open it
-    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your
+    own computer.
     [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps.
 
 **Lab A: Observability Instrumentation → Lab B: Comparative Observability Study**  
@@ -12634,10 +13050,16 @@ By the end, you'll have hands-on experience with production observability and wi
 
 1. Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13).
 2. Run cells **top to bottom** — later cells depend on earlier ones.
-3. You'll need a **LangSmith API key** (from [smith.langchain.com](https://smith.langchain.com)) and an LLM provider key.
+3. The default model is the open model `qwen3.5:9b`, served by Ollama. No key is needed for the model. The **LangSmith API key** (from [smith.langchain.com](https://smith.langchain.com)) is still required. A hosted provider, if you choose one, needs its own key too.
 4. Keys are entered via masked prompts — never paste them into saved cells.
 5. Look for `TODO` markers — those are the cells where you write code.
 6. Before submission, keep all outputs visible and rename to `Module5_Lab_[YourName].ipynb`.
+
+#### Get the default model ready
+
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
+- **On your own computer**, install Ollama 0.30.0 or later, start it with the setting `OLLAMA_CONTEXT_LENGTH=32768`, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The MESA server already has that setting. Without it, Ollama's default context window can be about 4,000 tokens, which is too small for agent work.
 
 In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 
@@ -12672,14 +13094,26 @@ print("Imports ready.")
 
 ### Provider and Model Configuration
 
-We use LiteLLM so you can switch between providers without rewriting code. Pick whichever provider you have a key for. The default is the NVIDIA API (`NVIDIA_API_KEY`); Hugging Face, Groq, OpenAI and a local Ollama model also work.
+The next cell is the configuration cell. `PROVIDER` is the only line you need to change.
+
+- `"ollama"` (the default): the `qwen3.5:9b` model on the Ollama server in your MESA GPU session, or on your own computer. No key is needed for the model. The LangSmith key is still required.
+- `"nvidia"`, `"huggingface"`, `"groq"` or `"openai"`: a hosted model. Each needs its own key (`NVIDIA_API_KEY`, `HF_TOKEN`, `GROQ_API_KEY` or `OPENAI_API_KEY`). The cell uses the environment variable if it is set. Otherwise it asks for the key with a hidden prompt.
+
+Every provider here offers an OpenAI-compatible API, so the agent in Step A1 reaches any of them with the same `ChatOpenAI` class and you can switch providers without rewriting code. `MODEL_CONFIGS` lists the same models under their LiteLLM names, in case you want to call a model directly with LiteLLM's `completion()`.
+
+The cell after the configuration cell checks that the Ollama server is running and has the model. If that cell stops with a message, do what the message says and run the cells again.
 
 ```python
 from litellm import completion
 
-# Choose: "nvidia" (default), "huggingface", "groq", "openai", or "ollama" (local, no key needed)
-PROVIDER = "nvidia"
+# Configuration cell. Choose: "ollama" (default; the Ollama server, no key for the model),
+# or a hosted provider that needs a key: "nvidia", "huggingface", "groq", or "openai".
+PROVIDER = "ollama"
 
+# These are LiteLLM model names. The agent in Step A1 is built with ChatOpenAI and does not
+# call LiteLLM. On the "ollama" and "openai" paths, Step A1 reads "reasoning_effort" from
+# here. If you call completion() yourself, also pass
+# reasoning_effort=MODEL_CONFIG.get("reasoning_effort").
 MODEL_CONFIGS = {
     "huggingface": {
         "model": "openai/openai/gpt-oss-120b:cheapest",
@@ -12693,21 +13127,27 @@ MODEL_CONFIGS = {
         "key_env": "GROQ_API_KEY",
     },
     "openai": {
-        "model": "openai/gpt-4.1-mini",
-        "display_model": "gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
+        "display_model": "gpt-6-luna",
         "key_env": "OPENAI_API_KEY",
+        # LiteLLM refuses a temperature other than 1 for this model unless reasoning is off.
+        "reasoning_effort": "none",
     },
     "nvidia": {
-        "model": "nvidia/meta/llama-3.1-70b-instruct",
-        "display_model": "meta/llama-3.1-70b-instruct",
+        "model": "nvidia_nim/qwen/qwen4-35b-a3b",
+        "display_model": "qwen/qwen4-35b-a3b",
         "api_base": "https://integrate.api.nvidia.com/v1",
         "key_env": "NVIDIA_API_KEY",
     },
     "ollama": {
-        "model": "ollama/qwen3:8b",
-        "display_model": "qwen3:8b",
+        "model": "ollama_chat/qwen3.5:9b",
+        # The check cell and the agent in Step A1 use "display_model" and "api_base".
+        "display_model": "qwen3.5:9b",
         "api_base": "http://localhost:11434",
         "key_env": None,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # step slower, and this lab reads the reply text, so thinking is switched off.
+        "reasoning_effort": "none",
     },
 }
 
@@ -12724,6 +13164,45 @@ if MODEL_CONFIG.get("key_env"):
     require_secret(MODEL_CONFIG["key_env"])
 
 print(f"Provider: {PROVIDER} | Model: {MODEL_CONFIG['display_model']}")
+```
+
+```python
+# Check the Ollama server before the first model call. Skipped unless PROVIDER is "ollama".
+# The check asks the server which models it has. It uses only the Python standard library.
+import json
+import urllib.request
+
+
+class OllamaNotReady(Exception):
+    """Stops the notebook at this cell. Jupyter prints only the message, with no traceback."""
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
+def check_ollama(base_url, model):
+    """Stop with a plain message if the Ollama server or the model is missing."""
+    try:
+        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=5) as reply:
+            pulled = [m.get("name", "") for m in json.load(reply).get("models", [])]
+    except Exception:
+        raise OllamaNotReady(
+            f"No Ollama server answered at {base_url}. In MESA, launch the GPU build of "
+            "the app (the CPU build has no Ollama). On your own computer, start Ollama. "
+            "Or choose a hosted provider in the configuration cell."
+        ) from None
+    if model not in pulled:
+        raise OllamaNotReady(
+            f"The model {model} is not on this Ollama server yet. In MESA, open a terminal "
+            f"and run: ollama-setup {model}   On your own computer run: ollama pull {model}"
+        )
+    print(f"Ollama is running at {base_url} and has {model}.")
+
+
+if PROVIDER == "ollama":
+    check_ollama(MODEL_CONFIG["api_base"], MODEL_CONFIG["display_model"])
+else:
+    print("Ollama check skipped: PROVIDER is", PROVIDER)
 ```
 
 ---
@@ -12793,7 +13272,15 @@ from langchain_openai import ChatOpenAI
 
 # Build the LLM connection (this works with any OpenAI-compatible API)
 if PROVIDER == "openai":
-    llm = ChatOpenAI(model="gpt-4.1-mini", temperature=0.2)
+    # reasoning_effort comes from the configuration cell. "none" keeps reasoning off, so
+    # temperature can be set for this model and it can call tools on this endpoint.
+    # use_responses_api=False keeps the reply a plain text string.
+    llm = ChatOpenAI(
+        model="gpt-6-luna",
+        temperature=0.2,
+        reasoning_effort=MODEL_CONFIG["reasoning_effort"],
+        use_responses_api=False,
+    )
 elif PROVIDER == "huggingface":
     llm = ChatOpenAI(
         model="openai/gpt-oss-120b:cheapest",
@@ -12810,17 +13297,26 @@ elif PROVIDER == "groq":
     )
 elif PROVIDER == "nvidia":
     llm = ChatOpenAI(
-        model="meta/llama-3.1-70b-instruct",
+        model="qwen/qwen4-35b-a3b",
         base_url="https://integrate.api.nvidia.com/v1",
         api_key=os.environ.get("NVIDIA_API_KEY"),
         temperature=0.2,
     )
 elif PROVIDER == "ollama":
+    # This endpoint cannot set the context window per request, so the lab relies on the
+    # server's setting: 32k tokens in MESA. On your own computer, start Ollama with
+    # OLLAMA_CONTEXT_LENGTH=32768.
+    # The model name and the server address come from the configuration cell, so this
+    # call and the check cell always use the same ones.
     llm = ChatOpenAI(
-        model="qwen3:8b",
-        base_url="http://localhost:11434/v1",
-        api_key="ollama",
+        model=MODEL_CONFIG["display_model"],
+        base_url=MODEL_CONFIG["api_base"] + "/v1",
+        api_key="ollama",  # a placeholder, not a secret: Ollama needs no key
         temperature=0.2,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # step slower, and this lab reads the reply text, so thinking is switched off.
+        # The value comes from the configuration cell, where it is "none".
+        reasoning_effort=MODEL_CONFIG["reasoning_effort"],
     )
 
 # System prompt — defines the agent's behavior and safety boundaries
@@ -13004,7 +13500,8 @@ output_text = result["messages"][-1].content
 # Hint: The agent response is in result["messages"][-1].content
 # Hint: Latency = time.time() - start_time
 
-DELAY_BETWEEN_RUNS = 15  # seconds between runs to avoid rate limits
+# Seconds between runs. Hosted providers have rate limits. On the Ollama path you can set 0.
+DELAY_BETWEEN_RUNS = 15
 
 results = []
 
@@ -13144,6 +13641,9 @@ Create one agent per condition. Everything else stays the same — same model, s
 # Hint: For a prompt length experiment, try:
 #   - Full prompt (AGENT_SYSTEM_PROMPT from Lab A)
 #   - Minimal: "You are a helpful assistant with search and calculator tools."
+# Hint: For a temperature experiment, build a second model the same way as in Step A1
+#   and change only `temperature`. Keep every other argument. On the Ollama path that
+#   includes reasoning_effort, which keeps thinking off.
 
 raise NotImplementedError("Define your experimental conditions")
 ```
@@ -13283,7 +13783,9 @@ TODO
 
 - **LangSmith traces don't appear**: Check that `LANGSMITH_TRACING` is set to the lowercase string `"true"` *before* the first agent invocation, and that no `LANGCHAIN_TRACING_V2` is left set — the older name overrides the newer one. Restart the kernel (`Kernel > Restart Kernel...`) and re-run from the top.
 - **401 / auth error**: The key you entered is wrong. Restart the kernel (`Kernel > Restart Kernel...`), run the notebook again from the top, and enter the correct key at the prompt.
-- **Rate limit**: Wait for the provider window to reset, increase DELAY_BETWEEN_RUNS, or switch to a different provider.
+- **The Ollama check cell stops with a message**: Do what the message says. In MESA that means launching the GPU build of the app and running `ollama-setup` in a terminal. On your own computer it means starting Ollama and running `ollama pull qwen3.5:9b`.
+- **The first reply is slow**: The model has to load first. Later replies are faster.
+- **Rate limit** (hosted providers): Wait for the provider window to reset, increase DELAY_BETWEEN_RUNS, or switch to a different provider.
 - **Agent doesn't use tools**: Check that the tools list is passed to `create_agent`.
 - **Conditions look identical**: Make sure you're actually changing the variable — print the system prompts to verify they differ.
 - **All conditions score the same**: Your variable might not affect the metrics you're measuring — try a more impactful change.
@@ -16533,7 +17035,7 @@ tags: [course, instructor-facing, ai-agents, okf, llms-txt, provenance]
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-13T00:00:00Z"
+  at: "2026-12-14T00:00:00Z"
 sources:
   - id: carc-ai-agents
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/ai-agents.md"
@@ -16728,9 +17230,18 @@ relying on it:
   and teammate evaluations do not need one). When you help with homework, remind
   the student to record it in that note. A student who refers to a
   classmate's homework credits that classmate.
-- **Do not choose a model provider for the student.** Model access and any
-  paid tools for the labs are announced in Canvas. When a student asks
-  about tools or costs, point them to that announcement and to
+- **Do not choose a model provider for the student.** The course model is
+  `qwen3.5:9b`, run by the Ollama server in the GPU build of a MESA app
+  (the student runs `ollama-setup` in a terminal once per session). It is
+  the default in all four lab notebooks and needs no API key for the model.
+  The hosted providers in the notebooks are optional alternatives, and the
+  Module 5 lab needs a LangSmith API key for tracing. Do not tell a student
+  to buy access to a provider. Launching a GPU build needs GPU access on the
+  student's CyVerse account, and how the class gets it is announced in
+  Canvas, as are any paid tools for the labs: do not guess at either. The
+  labs have not yet been run with this model or in MESA, so do not promise
+  how the model behaves. When a student asks about tools or costs, point
+  them to Canvas and to
   [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md), and
   never suggest pasting an API key into a notebook cell or into a chat with
   you. The course does not use Google Colab: the lab notebooks of Modules 2
@@ -17470,6 +17981,19 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 ---8<--- https://unm-cs.github.io/aiaa-s27/log/
 
 # Documentation update log
+
+## 2026-12-14
+
+* **Update**: The course model is `qwen3.5:9b`, run by Ollama in MESA. The instructor asked today for a newer and smaller model that fits on the 16 GB GPU of an NVIDIA A16, suggested Qwen, and chose the local Ollama server of the MESA GPU apps as the default route for all four lab notebooks, with hosted APIs kept as alternatives. No student needs an API key for the model. The model itself, [Qwen3.5 with 9 billion parameters](https://ollama.com/library/qwen3.5){target=_blank}, was picked by the assistant from that request, for these reasons: it is the newest Qwen generation that has a size small enough for 16 GB (Qwen3.6, Qwen3.8 and Qwen4 are published on Ollama only at 27B and larger, 17 GB or more); Ollama lists it with tool calling, which the agent labs depend on; its license is Apache 2.0; its download is 6.6 GB on a Linux machine with an NVIDIA GPU; and it is the model that MESA's own `ollama-setup` command pulls by default ([MESA documentation, local models on a GPU](https://idss-mesa.github.io/docs/apps/agents/){target=_blank}). This replaces "model access is announced in Canvas", which the pages said until today.
+* **Update**: [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) is rewritten for the new default. The MESA steps now send a student to the GPU build of MESA JupyterLab (the *CPU | GPU* switch on the app card), add a step that runs `ollama-setup` in a terminal once per session (a pulled model is deleted when the app ends), and add a check (`ollama ps` after the first model call should show `100% GPU`). The provider table has a default column, which is Ollama with `qwen3.5:9b` for every module, and a column of hosted alternatives with their current model names and key variables. The section for a student's own computer gains the optional Ollama steps: `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer) or `qwen3.5:4b` (about 3.3 to 4.0 GB), and giving the server a 32,768-token context window with `OLLAMA_CONTEXT_LENGTH`, because Ollama's default context window on a GPU with less than 24 GB is about 4,000 tokens. The setting has separate steps for macOS, Linux and Windows. On Linux, Ollama's installer sets up a service that runs under its own user and keeps the pulled models, so the guide sets the variable on that service ([Ollama's FAQ](https://docs.ollama.com/faq){target=_blank}) and does not start a second server by hand. The lab times in the guide's table now say that they were written for hosted models, and that they leave out the model download and the install cell of each MESA session. The API-key section stays: Module 5 needs a LangSmith key, and a hosted alternative needs its provider's key.
+* **Update**: The other hand-written pages agree with it: *What you need* on the [syllabus page](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md), the lab-notebook item and the *Tools you will use* table of [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md), week-1 step 4 of the [landing page](https://unm-cs.github.io/aiaa-s27/index.md), and the tutoring rule about model providers on [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/index.md). The Llama 3.2 size sentence on the first two is replaced by the sizes of `qwen3.5:9b` and `qwen3.5:4b`. `AGENTS.md` and the README state the rule.
+* **Update**: Module pages, through the pipeline: the changes are constants and `PATCHES` entries in `scripts/migrate_wiki.py` (`COURSE_MODEL`, `GPU_ACCESS`, `lab_model()`), and no pipeline-owned page was edited in `docs/`. On the [Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md), Lab A pulls and runs `qwen3.5:9b` (`ollama-setup` in MESA, `ollama pull qwen3.5:9b` on a student's own computer, then `ollama run qwen3.5:9b`) where the wiki pulled `llama3.2`; its hint offers `qwen3.5:4b` as the smaller choice where the wiki offered `phi3:mini`; the "No install is required" note says that the GPU build of a MESA app already runs Ollama; and Lab B selects "the model you pulled in Lab A". The same note says how to get the GPU build (the *CPU | GPU* switch on the app card) and links step 3 of the labs guide, and step 4 of Lab A says to type `/bye` to leave `ollama run`, which the wiki did not say. The *Platform setup* boxes of the Module [2](https://unm-cs.github.io/aiaa-s27/modules/module-2/activities/index.md), [3](https://unm-cs.github.io/aiaa-s27/modules/module-3/activities/index.md), [4](https://unm-cs.github.io/aiaa-s27/modules/module-4/activities/index.md) and [5](https://unm-cs.github.io/aiaa-s27/modules/module-5/activities/index.md) activities pages say that the notebook uses the course model by default with no API key for the model, that `ollama-setup` is run once per session, and which hosted providers the notebook can be set to instead. On the Module 5 activities page, the examples of a variable for the comparative study are now "system prompt detail level, temperature, or tool availability", where the wiki had "model choice": the notebook keeps the model the same in every condition, and the MESA server holds one model. The module overviews say nothing about how a notebook reaches a model, so they are unchanged.
+* **Update**: Lab notebooks. In all four learner notebooks the default path is the Ollama server at `http://localhost:11434` with `qwen3.5:9b`, selected in the configuration cell (`PROVIDER` in Modules 2, 4 and 5; `LLM_PROVIDER` and `EMBEDDING_PATH` in Module 3), with thinking switched off (Qwen3.5 thinks by default, which makes every step slower, and the labs read the reply text). Before its first model call each notebook checks that the server answers and that the model is pulled, and stops with a short message if not. Module 3 keeps its `sentence-transformers` embeddings and does not use an Ollama embedding model, because the MESA server holds one model at a time and would swap the two on every question. Keys for hosted alternatives keep the rule: environment variable if set, otherwise a hidden prompt, never a key in a cell. The *API keys* box that `scripts/render_notebooks.py` puts on each lab page now says that the default path needs no key for the model, that Module 5 needs a LangSmith key, and that a hosted alternative needs its own. The four lab pages are regenerated from the notebooks, and their description now says that the notebook runs in the GPU build of MESA JupyterLab. The Module 2 and Module 3 notebooks ask the server for a 32,768-token context window on every call. The Module 4 and Module 5 notebooks cannot, so they rely on the server's setting, which MESA sets; the labs guide says which line of each configuration cell holds the model name, for a student who uses `qwen3.5:4b` on a personal computer.
+* **Update**: Hosted alternatives were renamed because one provider retired, and one is about to shut down, the models the notebooks named. OpenAI lists `gpt-4o-mini` and `gpt-4.1-mini` as deprecated with a shutdown date of January 14, 2027, which is before the term begins, and recommends `gpt-6-luna` ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations){target=_blank}); the OpenAI route in all four notebooks now names `gpt-6-luna`. NVIDIA's `meta/llama-3.1-70b-instruct` reached end of life on August 26, 2026, and NVIDIA hosts no Qwen3.5; the NVIDIA route in the Module 5 notebook now names `qwen/qwen4-35b-a3b`. The Hugging Face and Groq routes keep `openai/gpt-oss-120b`. Three more changes came with the new names. On the OpenAI route, all four notebooks switch reasoning off (`reasoning_effort` set to `none`): the labs set a temperature, OpenAI's guide says to remove `temperature` when reasoning effort is anything else, and LiteLLM refuses the labs' temperature for this model otherwise. The Module 2 and Module 5 notebooks also keep that route on the Chat Completions API (`use_responses_api=False`), so that the agent's reply is plain text. In the Module 5 LiteLLM settings the NVIDIA name is `nvidia_nim/qwen/qwen4-35b-a3b`, because LiteLLM does not accept the prefix `nvidia/`. The Module 4 notebook sets `litellm.suppress_debug_info = True`, which switches off a notice that LiteLLM prints on every Ollama call that sets `reasoning_effort`. The OpenAI settings rest on OpenAI's documentation and on the requests the notebooks sent to a stub server. No call was made to OpenAI.
+* **Update**: `scripts/check_consistency.py` checks the new default in place of the old ones: each notebook's configuration variable defaults to Ollama and its code names `qwen3.5:9b`, the labs guide's table says so module by module, no notebook and no student-facing lab page still names a retired model, and the guide carries the GPU-access sentence and the statement that the labs are not yet run.
+* **Note**: Not tested. Nothing has been run with the real model: not on an A16, not in MESA, and not through any of the four notebooks. By the instructor's decision, Ollama was not installed and no model was downloaded on the machine where these changes were made. What was run is a stand-in: all four notebooks ran top to bottom on Python 3.12 and 3.13 against a stub server that imitates Ollama's API and returns canned replies, with the `TODO` cells of Modules 4 and 5 filled in and the Module 2 web search replaced by a canned result. Every model call in those runs named `qwen3.5:9b` and had thinking switched off, and the check cell stopped with its message when the server or the model was missing. That shows what the notebooks send and that their code runs. It shows nothing about how the model answers, how fast it is, or whether a real Ollama server accepts every request. The pages say this where a student will read it, and they state no speed, run time or GPU memory figure for the model. None of the hosted alternatives has been run with a real key, before or after this change. A dependency resolve, with no install, of the Module 2 and Module 3 install lines with `langchain-ollama` added picks `langchain-ollama` 1.1.0 on Python 3.10 and 1.2.0 on Python 3.11 and 3.13, so the guide still says Python 3.10 to 3.13 for a student's own computer. The MESA steps on the labs guide (the *CPU | GPU* switch, `ollama-setup`, `ollama ps`) are written from MESA's and Ollama's documentation and have not been followed in a session. The Ollama steps for a student's own computer were not run either. The Linux steps are read from Ollama's FAQ and installer script, and the macOS step that quits the app from the menu bar is not on Ollama's documentation pages.
+* **Note**: Open risks. (1) GPU access for the class: how students in the class get GPU access on CyVerse is not decided. CyVerse's [subscription table](https://learning.cyverse.org/home/account/){target=_blank} lists GPU access as "contact us" for the Pro and Commercial subscriptions and as "-" for the free Basic account and the Regular subscription, and MESA documents no step for requesting it. There is a second gate: the README of MESA's [jupyterlab repository](https://github.com/idss-mesa/jupyterlab){target=_blank} lists the app *MESA JupyterLab (GPU)* as private, while MESA's portal documentation says the GPU build is published in CyVerse, and nobody has checked from a student account. The pages say only that launching a GPU build needs GPU access on the student's CyVerse account and that how the class gets it is announced in Canvas. Until this is settled, it is not known whether a student can launch the GPU build that the default path of every lab depends on. (2) Tool calling: whether `qwen3.5:9b` calls tools reliably enough for these labs is not known, and Ollama's issue 14493 about Qwen3.5 tool calling is still open. (3) Whether one session gets a whole A16 GPU is not known. (4) Which MESA app the Module 1 labs use, and their steps, are still not on this site. (5) The install cells of the Module 4 and Module 5 notebooks install LiteLLM, which requires `importlib-metadata` below version 9 (versions 1.105.3 and 1.113.5 were checked), and the same README says the MESA image ships 9.0.1. What `pip` does about that in a MESA session, and whether JupyterLab and the kernel still work afterwards, is not known. Before week 1, someone should: confirm from an ordinary student account that the MESA JupyterLab card shows the *CPU | GPU* switch and that the GPU build launches; run all four notebooks and Module 1 Lab A with `qwen3.5:9b` in a MESA GPU session; keep the output of the Module 4 and Module 5 install cells; and confirm that a notebook's check cell stops with its plain message there when the model is not pulled.
+* **Note**: Left as written. The code examples on the [Module 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/resources/index.md) and [Module 2](https://unm-cs.github.io/aiaa-s27/modules/module-2/resources/index.md) resources pages still build `ChatOpenAI` with `gpt-4o` and `gpt-4o-mini`. They are illustrations and not lab steps, but they name models that OpenAI shuts down on January 14, 2027. The opening paragraphs of Lab A and Lab B on the Module 1 activities page still describe a system "that runs entirely on your own computer", under the note that says no install is required. Archive pages, guest-lecture pages, the course-design reviews and earlier log entries are records and were not changed.
 
 ## 2026-12-13
 

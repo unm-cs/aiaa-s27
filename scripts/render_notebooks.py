@@ -10,8 +10,11 @@ docs/modules/module-N/lab-notebook.md with:
   * Download / View-on-GitHub buttons, built from the REPO_SLUG and BRANCH
     constants so a fork change is one edit (the course does not use Google
     Colab, so there is no Open-in-Colab badge);
-  * an "API keys" warning (environment variable or hidden prompt) and a
-    "Read-only rendering" note that says where the notebook runs: MESA
+  * an "API keys" warning (no key for the model on the default path, which is
+    the course model on the Ollama server of the GPU build of MESA JupyterLab;
+    a LangSmith key in Module 5; a key for a hosted alternative; environment
+    variable or hidden prompt, never a key in a cell) and a "Read-only
+    rendering" note that says where the notebook runs: the GPU build of MESA
     JupyterLab with a CyVerse account, or Jupyter on the student's own
     computer, with a link to the labs guide for the steps;
   * frontmatter (type Lab, module and `jupyter` tags, framework tags detected
@@ -67,6 +70,8 @@ SOURCE_AUTHOR = "team:ua-ai2s"
 # Tool tags that trigger `stale_after` (see the frontmatter contract), in the
 # order they are emitted when detected in the notebook text.
 FRAMEWORKS = ("langchain", "langgraph", "crewai", "langsmith", "ollama", "chroma")
+# The course model: the default in every lab notebook (the Ollama tag). Named in the "API keys" box.
+COURSE_MODEL = "qwen3.5:9b"
 
 # docs-relative notebook path -> (docs-relative page path, module number)
 NOTEBOOKS: dict[str, tuple[str, int]] = {
@@ -296,8 +301,8 @@ def render(nb_rel: str, page_rel: str, module: int) -> str:
     title = page_title(module, heading)
     subtitle = title.split(": ", 1)[1] if ": " in title else heading
     description = (f"Read-only rendering of the Module {module} lab notebook, {subtitle}, "
-                   "with a link to download the .ipynb file, which runs in MESA JupyterLab "
-                   "or in Jupyter on your own computer.")
+                   "with a link to download the .ipynb file, which runs in the GPU build of MESA "
+                   "JupyterLab or in Jupyter on your own computer.")
 
     frameworks = detect_frameworks(nb)
     # "jupyter" is a plain topic tag: it is not in site_lint's TOOL_TAGS, so it needs no
@@ -316,6 +321,12 @@ def render(nb_rel: str, page_rel: str, module: int) -> str:
 
     body = transform_body(md)
 
+    # The "API keys" box. The default path of every lab notebook is the course model on the
+    # Ollama server of the GPU build of MESA JupyterLab (instructor's decision, 2026-12-14),
+    # which needs no key for the model. Module 5 also traces to LangSmith, which needs a key.
+    langsmith = ("    This lab also traces its agent in LangSmith, which needs a LangSmith API key whichever\n"
+                 "    model you use.\n") if module == 5 else ""
+
     parts = [
         frontmatter(title, description, module, tags, estimate, nb_rel, blob_url),
         f"# {title}\n",
@@ -323,7 +334,11 @@ def render(nb_rel: str, page_rel: str, module: int) -> str:
         f"[:fontawesome-brands-github: View on GitHub]({blob_url}){{ .md-button target=_blank }}\n",
         '!!! warning "API keys"\n'
         "\n"
-        "    Keep API keys out of the notebook. The setup cell uses the key's environment\n"
+        f"    On the default path this notebook needs no API key for the model: it uses the course\n"
+        f"    model, `{COURSE_MODEL}`, through the Ollama server in the GPU build of MESA JupyterLab.\n"
+        f"{langsmith}"
+        "    A hosted provider, if you choose one in the configuration cell, needs its own key.\n"
+        "    Keep API keys out of the notebook. The notebook uses a key's environment\n"
         "    variable if it is already set, and otherwise asks for the key with a hidden\n"
         "    `getpass` prompt; never paste a key into a code cell or print one. Turn the\n"
         "    notebook in with its outputs visible, and check first that no output shows a key. See\n"
@@ -332,7 +347,8 @@ def render(nb_rel: str, page_rel: str, module: int) -> str:
         "\n"
         "    This page is a static rendering of the notebook with all outputs cleared. To\n"
         "    run the cells, download the `.ipynb` file with the button above, then open it\n"
-        "    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.\n"
+        "    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your\n"
+        "    own computer.\n"
         f"    [Labs, notebooks, and API keys]({guide_href}) has the steps.\n",
         body,
         f'<p class="course-provenance" markdown>Rendered by nbconvert from the notebook '

@@ -6,7 +6,7 @@ tags: [course, student-facing, syllabus, course-information, learning-outcomes, 
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-13T00:00:00Z"
+  at: "2026-12-14T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -23,7 +23,7 @@ sources:
     last_modified: "2026-08-28T19:24:31-07:00"
   - id: idss-mesa
     resource: "https://idss-mesa.github.io/"
-    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access)"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access, CPU and GPU builds of an app, local models on a GPU)"
     author: "team:idss-mesa"
 ---
 
@@ -191,15 +191,18 @@ The portal's featured apps run in a web browser on CyVerse, with AI
 coding-agent command-line tools already installed, so there is nothing to
 install on your computer. One of the featured apps is MESA JupyterLab, where
 you run the lab notebooks of Modules 2 to 5:
-[Labs, notebooks, and API keys](labs-and-notebooks.md) has the steps. The
-steps for doing the Module 1 labs with your CyVerse account are given in
-class and posted in Canvas.
+[Labs, notebooks, and API keys](labs-and-notebooks.md) has the steps. Each
+featured app has a standard build and a GPU build, and the GPU build runs an
+[Ollama](https://ollama.com/){target=_blank} server that serves a language
+model. The labs use the GPU build. The steps for doing the Module 1 labs
+with your CyVerse account are given in class and posted in Canvas.
 
 **Optional software on your own computer.** You may install Ollama, Paseo,
 Openwork or Jupyter on your own computer. This is optional, and nothing
-graded requires it. [Ollama](https://ollama.com/){target=_blank} runs language models on your
-own computer; the Llama 3.2 model used in Module 1 Lab A needs about 2.5
-gigabytes of free disk space. [Paseo](https://paseo.sh/){target=_blank} is an
+graded requires it. Ollama runs language models on your own computer; the
+course model, `qwen3.5:9b`, is a download of about 6.6 to 7.6 gigabytes,
+depending on the computer, and `qwen3.5:4b` is a smaller choice at about 3.3
+to 4.0 gigabytes. [Paseo](https://paseo.sh/){target=_blank} is an
 open-source app that runs coding agents such as Claude Code, Codex and
 OpenCode behind one interface. [Openwork](https://openworklabs.com/){target=_blank}
 is an open-source agent interface that you can point at an Ollama model.
@@ -207,11 +210,22 @@ is an open-source agent interface that you can point at an Ollama model.
 second way to run the lab notebooks of Modules 2 to 5. The
 [Module 1 activities page](../modules/module-1/activities.md) has the install
 steps for Ollama and Openwork, and
-[Labs, notebooks, and API keys](labs-and-notebooks.md) has them for Jupyter.
+[Labs, notebooks, and API keys](labs-and-notebooks.md) has them for Jupyter
+and for the model.
 
-**Model access.** Model access and any paid tools for the labs are announced
-in Canvas. [Labs, notebooks, and API keys](labs-and-notebooks.md) explains
-how the lab notebooks run and how to keep API keys out of your work.
+**Model access.** The labs use one open language model, `qwen3.5:9b`
+(Qwen3.5, 9 billion parameters). In MESA, the Ollama server in the GPU build
+of an app runs it, so you need no API key for the model. In a terminal in
+the app you run `ollama-setup` once per session, which downloads the model.
+Launching a GPU build needs GPU access on your CyVerse account.
+How the class gets it is announced in Canvas.
+The four lab notebooks can also be set to a hosted model provider, which
+needs that provider's API key. That is optional. The Module 5 lab needs a
+LangSmith API key for tracing, whichever model you use. Any paid tools for
+the labs are announced in Canvas. The labs have not yet been run with this
+model or in MESA. [Labs, notebooks, and API keys](labs-and-notebooks.md)
+explains how the lab notebooks run and how to keep API keys out of your
+work.
 
 ## Graded work
 

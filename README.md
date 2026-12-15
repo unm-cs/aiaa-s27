@@ -13,8 +13,10 @@ conceptual foundation (what agents are, the no-code / low-code / code-first
 automation spectrum, hands-on work with a language model in Ollama and the
 Openwork agent interface); Modules 2-4 introduce
 LangChain, LangGraph, and CrewAI through guided Jupyter notebook labs (run in
-MESA JupyterLab with a CyVerse account, or in Jupyter on the student's own
-computer; the course does not use Google Colab), covering reasoning
+the GPU build of MESA JupyterLab with a CyVerse account, or in Jupyter on the
+student's own computer; the course does not use Google Colab; the default
+model in every notebook is `qwen3.5:9b` on the Ollama server of that build,
+with no API key for the model), covering reasoning
 architectures, tool integration, memory,
 retrieval-augmented generation, and multi-agent coordination; Module 5 closes
 with responsible agentic AI: production deployment, evaluation, observability,

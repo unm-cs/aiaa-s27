@@ -58,7 +58,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps. You will need access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to OpenAI, which needs an OpenAI API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will build a working multi-tool
 LangChain ReAct agent from the provided skeleton code.

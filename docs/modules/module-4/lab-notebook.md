@@ -1,6 +1,6 @@
 ---
 title: "Module 4 Lab: Three-Role Pipeline in LangGraph and CrewAI"
-description: "Read-only rendering of the Module 4 lab notebook, Three-Role Pipeline in LangGraph and CrewAI, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
+description: "Read-only rendering of the Module 4 lab notebook, Three-Role Pipeline in LangGraph and CrewAI, with a link to download the .ipynb file, which runs in the GPU build of MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-4
@@ -33,7 +33,10 @@ sources:
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. The setup cell uses the key's environment
+    On the default path this notebook needs no API key for the model: it uses the course
+    model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab.
+    A hosted provider, if you choose one in the configuration cell, needs its own key.
+    Keep API keys out of the notebook. The notebook uses a key's environment
     variable if it is already set, and otherwise asks for the key with a hidden
     `getpass` prompt; never paste a key into a code cell or print one. Turn the
     notebook in with its outputs visible, and check first that no output shows a key. See
@@ -43,7 +46,8 @@ sources:
 
     This page is a static rendering of the notebook with all outputs cleared. To
     run the cells, download the `.ipynb` file with the button above, then open it
-    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your
+    own computer.
     [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Researcher → Analyst → Critic**  
@@ -60,11 +64,17 @@ The base lab does **not** give the researcher a live web-search tool. Its output
 ### How to use this notebook
 
 1. Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). After completing each `TODO`, choose **Run > Run All Cells**.
-2. Use the default **Hugging Face Inference Providers** route for the capable open-weight model (a Hugging Face token is required; credits and quotas can change).
-3. Alternatively choose OpenAI or Groq, or use Ollama locally without an API key.
+2. The default model is the open model `qwen3.5:9b`, served by Ollama. No API key is needed for the model. The steps to get it ready are below this list.
+3. Alternatively choose a hosted provider in the configuration cell: Hugging Face Inference Providers, Groq or OpenAI. Each one needs its own API key, and credits and quotas can change.
 4. Never paste a key directly into a saved code cell. The setup cell uses a masked prompt.
 5. Run **both frameworks on exactly the same topic and model** for a fair comparison.
 6. Before submission, keep outputs visible and rename the file to `Module4_Lab_[YourName].ipynb`.
+
+#### Get the default model ready
+
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
+- **On your own computer**, install Ollama 0.30.0 or later, start it with the setting `OLLAMA_CONTEXT_LENGTH=32768`, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The MESA server already has that setting. Without it, Ollama's default context window can be about 4,000 tokens, which is too small for agent work.
 
 In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 
@@ -134,13 +144,23 @@ print("Imports and structured logging are ready.")
 
 ### Provider and model configuration
 
-```python
-# LiteLLM gives both implementations one open interface to many model providers.
-# Choose: "huggingface" (default), "groq", "openai", or "ollama" (local/no key).
-PROVIDER = "huggingface"
+The next cell is the configuration cell. `PROVIDER` is the only line you need to change.
 
-# The prefix before the first slash is the LiteLLM provider. For Hugging Face,
-# "openai/" selects its OpenAI-compatible router; the remainder is the HF model ID.
+- `"ollama"` (the default): the `qwen3.5:9b` model on the Ollama server in your MESA GPU session, or on your own computer. No API key is needed.
+- `"huggingface"`, `"groq"` or `"openai"`: a hosted model. Each needs its own key (`HF_TOKEN`, `GROQ_API_KEY` or `OPENAI_API_KEY`). The cell uses the environment variable if it is set. Otherwise it asks for the key with a hidden prompt.
+
+The cell after the configuration cell checks that the Ollama server is running and has the model. If that cell stops with a message, do what the message says and run the cells again.
+
+```python
+# Configuration cell. Both implementations read the same model settings from here.
+# The LangGraph half calls the model through LiteLLM. CrewAI takes the same model name.
+# Choose: "ollama" (default; the Ollama server, no API key), or a hosted provider
+# that needs a key: "huggingface", "groq", or "openai".
+PROVIDER = "ollama"
+
+# The prefix before the first slash is the LiteLLM provider. "ollama_chat/" selects
+# the Ollama server's chat endpoint. For Hugging Face, "openai/" selects its
+# OpenAI-compatible router; the remainder is the HF model ID.
 MODEL_CONFIGS = {
     "huggingface": {
         "model": "openai/openai/gpt-oss-120b:cheapest",
@@ -154,15 +174,23 @@ MODEL_CONFIGS = {
         "key_env": "GROQ_API_KEY",
     },
     "openai": {
-        "model": "openai/gpt-4.1-mini",
-        "display_model": "gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
+        "display_model": "gpt-6-luna",
         "key_env": "OPENAI_API_KEY",
+        # LiteLLM refuses temperature=0.2 for this model unless reasoning is off.
+        "reasoning_effort": "none",
     },
     "ollama": {
-        "model": "ollama/qwen3:8b",
-        "display_model": "qwen3:8b",
+        "model": "ollama_chat/qwen3.5:9b",
+        "display_model": "qwen3.5:9b",
         "api_base": "http://localhost:11434",
         "key_env": None,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # step slower, and this lab reads the reply text, so thinking is switched off.
+        "reasoning_effort": "none",
+        # Neither framework sets the context window here. Both rely on the server's
+        # setting: 32k tokens in MESA. On your own computer, start Ollama with
+        # OLLAMA_CONTEXT_LENGTH=32768.
     },
 }
 
@@ -183,15 +211,26 @@ def shared_llm_settings() -> dict:
         settings["api_base"] = MODEL_CONFIG["api_base"]
     if MODEL_CONFIG.get("key_env"):
         settings["api_key"] = require_secret(MODEL_CONFIG["key_env"])
+    if MODEL_CONFIG.get("reasoning_effort"):
+        settings["reasoning_effort"] = MODEL_CONFIG["reasoning_effort"]
     return settings
 
 LITELLM_SETTINGS = shared_llm_settings()
 
+# LiteLLM prints a red "Provider List" link on every Ollama call that sets
+# reasoning_effort, although the call works. This switches that notice off.
+import litellm
+litellm.suppress_debug_info = True
+
+def strip_thinking(text: str) -> str:
+    '''Guard: drop a leading <think>...</think> block if a model still sends one.'''
+    return re.sub(r"^\s*<think>.*?</think>", "", text or "", count=1, flags=re.DOTALL).strip()
+
 def call_shared_llm(messages: list[dict]) -> str:
     '''One provider-neutral call path used by the LangGraph implementation.'''
     response = completion(messages=messages, **LITELLM_SETTINGS)
-    content = response.choices[0].message.content
-    return (content or "").strip()
+    # The critic's verdict is read from the first line, so thinking text must not come first.
+    return strip_thinking(response.choices[0].message.content)
 
 def make_crewai_llm() -> LLM:
     # CrewAI uses `base_url`; LiteLLM's Python function uses `api_base`.
@@ -203,11 +242,55 @@ def make_crewai_llm() -> LLM:
         settings["base_url"] = LITELLM_SETTINGS["api_base"]
     if "api_key" in LITELLM_SETTINGS:
         settings["api_key"] = LITELLM_SETTINGS["api_key"]
+    # Forward the thinking switch too, so both frameworks call the model the same way.
+    if "reasoning_effort" in LITELLM_SETTINGS:
+        settings["reasoning_effort"] = LITELLM_SETTINGS["reasoning_effort"]
     return LLM(**settings)
 
 crewai_llm = make_crewai_llm()
 print(f"Provider: {PROVIDER} | Model: {MODEL_CONFIG['display_model']}")
-print("Shared model interface: LiteLLM")
+print("Both frameworks use the same model settings.")
+
+```
+
+```python
+# Check the Ollama server before the first model call. Skipped unless PROVIDER is "ollama".
+# The check asks the server which models it has. It uses only the Python standard library.
+import json
+import urllib.request
+
+
+class OllamaNotReady(Exception):
+    """Stops the notebook at this cell. Jupyter prints only the message, with no traceback."""
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
+def check_ollama(base_url, model):
+    """Stop with a plain message if the Ollama server or the model is missing."""
+    try:
+        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=5) as reply:
+            pulled = [m.get("name", "") for m in json.load(reply).get("models", [])]
+    except Exception:
+        raise OllamaNotReady(
+            f"No Ollama server answered at {base_url}. In MESA, launch the GPU build of "
+            "the app (the CPU build has no Ollama). On your own computer, start Ollama. "
+            "Or choose a hosted provider in the configuration cell."
+        ) from None
+    if model not in pulled:
+        raise OllamaNotReady(
+            f"The model {model} is not on this Ollama server yet. In MESA, open a terminal "
+            f"and run: ollama-setup {model}   On your own computer run: ollama pull {model}"
+        )
+    print(f"Ollama is running at {base_url} and has {model}.")
+
+
+if PROVIDER == "ollama":
+    # Check the name the model calls use: the part of "model" after "ollama_chat/".
+    check_ollama(MODEL_CONFIG["api_base"], MODEL_CONFIG["model"].split("/", 1)[1])
+else:
+    print("Ollama check skipped: PROVIDER is", PROVIDER)
 
 ```
 
@@ -396,7 +479,7 @@ critic = None
 async def run_crewai_task(agent: Agent, description: str, expected_output: str, role: str) -> str:
     # TODO: construct one Task and sequential Crew, await kickoff_async(), log, and return text.
     # Jupyter already runs an event loop: do not replace kickoff_async() with kickoff().
-    # Hint: result text can be normalized with str(result).strip().
+    # Hint: result text can be normalized with strip_thinking(str(result)).
     raise NotImplementedError
 
 async def run_crewai_pipeline(topic: str, max_revisions: int = MAX_REVISIONS) -> dict:
@@ -480,11 +563,12 @@ Use evidence from **your own code and execution**. Count only implementation lin
 
 **Common issues**
 
-- `401`/authentication error: the token you entered is wrong. Restart the kernel (`Kernel > Restart Kernel...`), run the notebook again from the top, and enter the correct provider token at the prompt.
+- `401`/authentication error (hosted providers): the token you entered is wrong. Restart the kernel (`Kernel > Restart Kernel...`), run the notebook again from the top, and enter the correct provider token at the prompt.
 - Rate limit: wait for the provider window to reset or select another provider/model.
 - Model not found: providers retire model IDs; choose a current model and update `MODEL_CONFIGS`.
 - Hugging Face routing error: confirm the token permits Inference Providers and try another routing suffix or supported model.
-- Ollama connection error: Ollama must be running and `ollama pull qwen3:8b` must complete first.
+- The Ollama check cell stops with a message: do what the message says. In MESA that means launching the GPU build of the app and running `ollama-setup` in a terminal. On your own computer it means starting Ollama and running `ollama pull qwen3.5:9b`.
+- The first reply is slow: the model has to load first. Later replies are faster.
 - CrewAI event-loop error: confirm your helper uses `async def`, `await crew.kickoff_async()`, and top-level `await run_crewai_pipeline(...)`.
 - The critic never approves: inspect deterministic checks and the feedback; the hard limit still terminates safely.
 

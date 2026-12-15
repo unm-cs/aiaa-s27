@@ -147,7 +147,7 @@ QUIZ_DESC = {
     for n in range(1, 6)
 }
 ACT_DESC = {
-    1: "Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.",
+    1: "Activity guide for Module 1: self-check prompts, two hands-on labs (running a language model with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.",
     2: "Module 2 activity guide: self-check prompts on reasoning paradigms, a guided Jupyter notebook lab building a multi-tool LangChain ReAct agent, a hands-on project adding a custom tool, and a project-proposal discussion with peer review.",
     3: "Step-by-step activity guide for Module 3: self-check prompts, the guided LangChain RAG lab in a Jupyter notebook, a chunking and retrieval optimization project, and a domain-focused peer discussion.",
     4: "Self-check prompts, the LangGraph Researcher-Analyst-Critic lab, a CrewAI framework-comparison project, and the peer-discussion assignment for Module 4 on multi-agent systems.",
@@ -390,13 +390,36 @@ PAGE_DIAGRAMS: dict[str, str] = {
 # alternative for every lab. This site now serves the for-credit UNM course, whose syllabus of
 # record is in Canvas. The constants below replace those statements with what each item is in
 # CS 491 and CS 591 (homework, or ungraded practice) and send the reader to Canvas for the
-# assignment and its due date. They state no weight, no point value and no policy, and they
-# name no required model provider: that is announced in Canvas.
+# assignment and its due date. They state no weight, no point value and no policy.
+#
+# The course model (instructor's decision, 2026-12-14) is qwen3.5:9b, run by the Ollama server that
+# the GPU build of every MESA app carries. It is the default in all four lab notebooks and needs no
+# API key for the model; the hosted providers in the notebooks are optional alternatives. How the
+# class gets GPU access on CyVerse is not decided: GPU_ACCESS is the only thing these pages may say
+# about it. Nothing has been run with the model or in MESA, so no page may say the labs were tested
+# with it, and no page may state a speed or a run time.
 
 SEE_CANVAS = "See Canvas for the assignment and its due date."
 TWO_PLACES = ("Commit each one to your course GitHub repository and turn it in through its Canvas assignment. "
               "The Canvas copy is the graded one.")
-MODEL_ACCESS = "Model access and any paid tools for the labs are announced in Canvas."
+COURSE_MODEL = "qwen3.5:9b"          # Ollama tag; 6.6 GB on Linux with an NVIDIA GPU (MESA)
+SMALL_MODEL = "qwen3.5:4b"           # the smaller choice for a personal computer
+MODEL_SIZE_OWN = "about 6.6 to 7.6 GB, depending on the computer"
+SMALL_MODEL_SIZE = "about 3.3 to 4.0 GB"
+GPU_ACCESS = ("Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is "
+              "announced in Canvas.")
+PAID_TOOLS = "Any paid tools for the labs are announced in Canvas."
+
+
+def lab_model(needs: str = "The notebook needs a language model. By default it uses",
+              alternatives: str = "") -> str:
+    """How a Module 2 to 5 lab notebook reaches a model (the "Platform setup" boxes)."""
+    return (f"{needs} the course model, `{COURSE_MODEL}`, through the Ollama server in the GPU build of MESA "
+            "JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and "
+            "run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app "
+            f"ends. {GPU_ACCESS} {alternatives} That is optional. {PAID_TOOLS}")
+
+
 NOT_A_GROUP_PROJECT = "which you write on your own. It is not the group midterm project or the group final project."
 
 # Lead of the "What to submit" boxes for a lab or a hands-on project (replaces "**Add to github**:").
@@ -407,13 +430,20 @@ TURN_IN = ("**GitHub and Canvas**: This is homework, so it goes in two places. C
 # install Ollama and Openwork on the learner's own computer. In CS 491 / CS 591 no student is required
 # to install software on a personal device (instructor's decision, 2026-12-13): the two labs are done
 # with a CyVerse account, through MESA, and a local install is optional. Which MESA app the labs use
-# and the steps for it are not on this site: they are given in class and posted in Canvas. The lab
-# steps themselves are left as the wiki wrote them.
+# and the steps for it are not on this site: they are given in class and posted in Canvas. Since
+# 2026-12-14 Lab A names the course model and the MESA command that pulls it (see the A1 patches);
+# the other lab steps are left as the wiki wrote them.
 M1_LABS_NO_INSTALL = (
     '!!! info "No install is required in CS 491 and CS 591"\n\n'
     "    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with "
     "your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The "
-    "steps for doing the Module 1 labs with your CyVerse account are given in class and posted in Canvas. The "
+    "GPU build of a MESA app already runs an Ollama server. To get the GPU build, pick **GPU** on the app "
+    "card's *CPU | GPU* switch before you launch. The standard (CPU) build has no Ollama server. Step 3 of "
+    "[Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) describes the switch. "
+    "In a terminal in the app you run `ollama-setup` "
+    f"once per session, which downloads the course model, `{COURSE_MODEL}` (6.6 GB). The model is deleted when "
+    f"the app ends. {GPU_ACCESS} Which MESA app the class uses for the Module 1 labs, and the steps for it, are "
+    "given in class and posted in Canvas. The "
     "install steps on this page are for students who choose to run the labs on their own computer. "
     "[Course information and syllabus](../../start-here/syllabus.md#what-you-need) says how to create a "
     "CyVerse account."
@@ -425,8 +455,8 @@ M1_LABS_NO_INSTALL = (
 # wiki's wording, kept only so the patches below can find it; LAB_PLATFORM replaces it, and the Google
 # account leaves the list of what a student needs.
 COLAB_OLD = "All lab work runs in Google Colab (free tier). You do not need a paid subscription."
-LAB_PLATFORM = ("The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your "
-                "CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is "
+LAB_PLATFORM = ("The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, "
+                "with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is "
                 "optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.")
 
 # The Module 1 checklist, transcribed from Module1_Units_Plan.png (see IMAGE_TABLES). The image's
@@ -557,6 +587,33 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
         ("In these two labs you will set up a free, private AI agent system that runs entirely on your own computer",
          M1_LABS_NO_INSTALL + "\n\nAs written, these two labs set up a free, private AI agent system that runs "
          "entirely on your own computer"),
+        # The course model (2026-12-14). The wiki's Lab A pulled llama3.2 and offered phi3:mini; Lab A now
+        # pulls qwen3.5:9b (`ollama-setup` in MESA, `ollama pull` on a personal computer) and offers
+        # qwen3.5:4b as the smaller choice. Sizes are Ollama's, read on 2026-12-14. Lab B no longer
+        # names a model: it uses the one pulled in Lab A.
+        ("#### A1.  Install Ollama and Pull the Llama3.2 Model", "#### A1.  Set Up Ollama and Pull the Qwen3.5 Model"),
+        ("1. Visit [ollama.com](https://ollama.com/) and follow the installation instructions for your operating system (supports macOS, Linux, and Windows.)",
+         "1. In MESA, skip this step: the GPU build of a MESA app already runs Ollama. On your own computer, visit "
+         "[ollama.com](https://ollama.com/) and follow the installation instructions for your operating system "
+         "(macOS, Linux or Windows). This model needs Ollama 0.30.0 or later."),
+        ("2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run: `ollama pull llama3.2`",
+         "2. Open a terminal. In MESA, run: `ollama-setup`. On your own computer (macOS: Terminal app; Windows: "
+         f"Command Prompt or PowerShell), run: `ollama pull {COURSE_MODEL}`"),
+        ("3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). Wait for the 'success' confirmation before proceeding.",
+         "3. This downloads the 9B-parameter Qwen3.5 model. The download is 6.6 GB in MESA. On your own computer "
+         f"it is {MODEL_SIZE_OWN}. Wait for the download to finish before proceeding."),
+        ("4. Verify installation by running the model: `ollama run llama3.2`",
+         f"4. Verify by running the model: `ollama run {COURSE_MODEL}`. You type the prompts of steps A2 to A4 "
+         "here. The first reply after the model loads is slower than later ones. When you finish step A4, type "
+         "`/bye` and press Enter to leave the model."),
+        ("| If the download fails due to disk space, the model requires approximately 2.5 GB of free space. Alternative: use Ollama's smaller phi3:mini model (1.2 GB) via `ollama pull phi3:mini`.|",
+         f"| On your own computer, the model is a download of {MODEL_SIZE_OWN}. If you do not have the disk space, "
+         f"use the smaller `{SMALL_MODEL}` model ({SMALL_MODEL_SIZE}): run `ollama pull {SMALL_MODEL}`, then "
+         f"`ollama run {SMALL_MODEL}`. In MESA, the model is deleted when the app ends, so run `ollama-setup` "
+         "again in each new session. Qwen3.5 is a thinking model: by default it reasons before it answers, so a "
+         "reply can take longer to start.|"),
+        ("choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.",
+         "choose **Ollama (local)** and select the model you pulled in Lab A."),
         # The rubric's Weight column gave grade weights; the criteria and levels stay as guidance.
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>',
          "The rubric describes what a strong Workflow Audit looks like. How the homework is graded in CS 491 and "
@@ -580,7 +637,8 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
                             "and the hands-on project is the main homework of Module 2.",
                             "The project proposal on this page is this module's discussion post, " + NOT_A_GROUP_PROJECT)),
         (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook).",
-         LAB_PLATFORM + " You will need access to a language model. The notebook is written for an OpenAI API key or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+         LAB_PLATFORM + " " + lab_model(alternatives="The notebook can also be set to OpenAI, which needs an "
+                                                    "OpenAI API key.")),
         ("**Add to github**:", TURN_IN),
         ("**Add to github**:", TURN_IN),
         ("| **Discussion Initial Post**: submitted in LMS Peer Discussion thread. 150–200 words. Due before the reply deadline. |",
@@ -763,7 +821,10 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          + cs_activities_note("The guided lab and the hands-on project (the retrieval optimization experiment) on this "
                               "page are homework, and the hands-on project is the main homework of Module 3.")),
         (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted embedding model as a free alternative — setup instructions are included in the notebook).",
-         LAB_PLATFORM + " You will need access to an embedding model and a language model. The notebook is written for an OpenAI API key or for models that run locally, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+         LAB_PLATFORM + " " + lab_model(
+             needs="The notebook needs an embedding model and a language model. By default it makes the embeddings "
+                   "inside the notebook with a small `sentence-transformers` model, and for the language model it uses",
+             alternatives="The notebook can also be set to OpenAI for both models, which needs an OpenAI API key.")),
         ("**Add to github**:", TURN_IN),
         ("| **Discussion Initial Post**: submitted in LMS Discussion thread. Addresses all three sections. Due before the reply deadline. |",
          "| **Discussion Initial Post**: Addresses all three sections. See Canvas for where to post it and for its due date. |"),
@@ -790,7 +851,9 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          + cs_activities_note("The guided lab and the hands-on project (the framework comparison) on this page are "
                               "homework, and the hands-on project is the main homework of Module 4.")),
         (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) a Hugging Face token for inference providers (free tier available), or an OpenAI/Groq API key, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook.",
-         LAB_PLATFORM + " You will need access to a language model. The notebook is written for a Hugging Face token for inference providers, an OpenAI or Groq API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+         LAB_PLATFORM + " " + lab_model(alternatives="The notebook can also be set to Hugging Face Inference "
+                                                    "Providers, Groq or OpenAI, each of which needs its own token "
+                                                    "or API key.")),
         ("**Add to github**:", TURN_IN),
         ("**Add to github**:", TURN_IN),
         # "Summative" was a grading label of the non-credit course.
@@ -807,7 +870,10 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
                               "page are homework, and the hands-on project is the main homework of Module 5.",
                               "The capstone on this page is this module's discussion post, " + NOT_A_GROUP_PROJECT)),
         (COLAB_OLD + " You will need: (1) a Google account to access Colab; (2) a free LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) an Nvidia, Groq, or OpenAI API key for the LLM provider, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook.",
-         LAB_PLATFORM + " You will need: (1) a LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (2) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. " + MODEL_ACCESS),
+         LAB_PLATFORM + " You will need a LangSmith account at [smith.langchain.com](https://smith.langchain.com) "
+         "and its API key, for observability tracing, whichever model you use. "
+         + lab_model(alternatives="The notebook can also be set to the NVIDIA API, Hugging Face Inference Providers, "
+                                  "Groq or OpenAI, each of which needs its own API key.")),
         ("**Add to github**:", TURN_IN),
         ("**Add to github**:", TURN_IN),
         ("| **Discussion Initial Post**: submitted in the LMS Discussion thread. Addresses all four sections. No file attachment needed. |",
@@ -826,6 +892,10 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          'comparing 2–3 agent configurations on the same prompts'),
         ('2. Run each configuration on the same 10 research prompts, collecting traces and metrics for each condition.',
          '2. Run each configuration on the same 10 test prompts from the guided lab, collecting traces and metrics for each condition.'),
+        # The notebook's Step B1 table offers system prompt length, temperature, tool availability and prompt
+        # specificity, and says every condition uses the same model; the wiki offered "model choice".
+        ('pick one variable to test (e.g., system prompt detail level, model choice, or tool availability)',
+         'pick one variable to test (e.g., system prompt detail level, temperature, or tool availability)'),
         ('3. Compute comparative metrics (average latency, p90 latency, output quality, success rate) across conditions.',
          '3. Compute comparative metrics (average latency, p90 latency, average output length, success rate) across conditions.'),
     ],

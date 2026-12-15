@@ -53,8 +53,12 @@ for CS 491 or CS 591, do these five things in week 1.
    know more about your work, so send it early this week. You do the labs in
    all five modules with this account, through the MESA Portal: the two
    Module 1 labs, and the lab notebooks of Modules 2 to 5 in MESA JupyterLab.
-   You are not required to install software on your own computer. See
-   [What you need](start-here/syllabus.md#what-you-need).
+   The labs use the GPU build of a MESA app, which runs the course's
+   language model, so you need no API key for the model. Launching a GPU
+   build needs GPU access on your CyVerse account. How the class gets it is
+   announced in Canvas. You are not required to install software on your
+   own computer. See [What you need](start-here/syllabus.md#what-you-need)
+   and [Labs, notebooks, and API keys](start-here/labs-and-notebooks.md).
 5. **Take the diagnostic survey in Canvas.** It is ungraded, has 12 questions
    and takes about 10 minutes. Take it before you start the Module 1
    readings. The [copy on this site](modules/module-1/diagnostic-survey.md)

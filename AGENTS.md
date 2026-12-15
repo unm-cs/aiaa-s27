@@ -170,6 +170,23 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    lab page carries an Open-in-Colab badge, and no page may send a student
    to Colab or ask for a Google account. The steps are on
    `start-here/labs-and-notebooks.md` (*Labs, notebooks, and API keys*).
+   **The course model** (instructor's decision, 2026-12-14) is `qwen3.5:9b`,
+   run by the Ollama server in the GPU build of a MESA app; a student runs
+   `ollama-setup` in a terminal once per session to pull it. It is the
+   default in all four lab notebooks and in Module 1 Lab A, and it needs no
+   API key for the model. Hosted providers are optional alternatives a
+   student selects in a notebook's configuration cell (OpenAI `gpt-6-luna`;
+   Hugging Face and Groq `openai/gpt-oss-120b`; NVIDIA `qwen/qwen4-35b-a3b`),
+   and Module 5 needs a LangSmith API key. A page that names the model or
+   says how a lab reaches one must agree with the labs guide; the pipeline's
+   wording is in the `COURSE_MODEL`, `GPU_ACCESS` and `lab_model()` constants
+   of `scripts/migrate_wiki.py`, and `scripts/check_consistency.py` checks
+   the notebooks against the guide. How the class gets GPU access on CyVerse
+   is not decided: a page may say only "Launching a GPU build needs GPU
+   access on your CyVerse account. How the class gets it is announced in
+   Canvas." Until someone has run the labs with the model in a MESA GPU
+   session, no page may say they were tested with it, and no page may state
+   a speed, a run time or a GPU memory figure for it.
    **No instructor solutions.** This repository holds no instructor solution
    notebooks and none may be added, under `instructor/` or anywhere else;
    the lint still fails any link into `instructor/`. The collapsed answer

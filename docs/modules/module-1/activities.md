@@ -1,6 +1,6 @@
 ---
 title: Module 1 Activities
-description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running Llama 3.2 with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
+description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running a language model with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
 type: Activity
 tags:
 - module-1
@@ -92,7 +92,7 @@ If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent lo
 
 !!! info "No install is required in CS 491 and CS 591"
 
-    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The steps for doing the Module 1 labs with your CyVerse account are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](../../start-here/syllabus.md#what-you-need) says how to create a CyVerse account.
+    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The GPU build of a MESA app already runs an Ollama server. To get the GPU build, pick **GPU** on the app card's *CPU | GPU* switch before you launch. The standard (CPU) build has no Ollama server. Step 3 of [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) describes the switch. In a terminal in the app you run `ollama-setup` once per session, which downloads the course model, `qwen3.5:9b` (6.6 GB). The model is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. Which MESA app the class uses for the Module 1 labs, and the steps for it, are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](../../start-here/syllabus.md#what-you-need) says how to create a CyVerse account.
 
 As written, these two labs set up a free, private AI agent system that runs entirely on your own computer using Ollama and Openwork, an open-source alternative to Claude Cowork.
 
@@ -107,18 +107,18 @@ As written, these two labs set up a free, private AI agent system that runs enti
 
 Lab A installs Ollama — a free local LLM runner that operates entirely on your computer. The goal is to observe what a capable language model can and cannot do without tool access, which motivates why agent architectures add tools on top of LLMs.
 
-#### A1.  Install Ollama and Pull the Llama3.2 Model
+#### A1.  Set Up Ollama and Pull the Qwen3.5 Model
 
 *Estimated time: ~20 minutes*
 
-1. Visit [ollama.com](https://ollama.com/){target=_blank} and follow the installation instructions for your operating system (supports macOS, Linux, and Windows.)
-2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run: `ollama pull llama3.2`
-3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). Wait for the 'success' confirmation before proceeding.
-4. Verify installation by running the model: `ollama run llama3.2`
+1. In MESA, skip this step: the GPU build of a MESA app already runs Ollama. On your own computer, visit [ollama.com](https://ollama.com/){target=_blank} and follow the installation instructions for your operating system (macOS, Linux or Windows). This model needs Ollama 0.30.0 or later.
+2. Open a terminal. In MESA, run: `ollama-setup`. On your own computer (macOS: Terminal app; Windows: Command Prompt or PowerShell), run: `ollama pull qwen3.5:9b`
+3. This downloads the 9B-parameter Qwen3.5 model. The download is 6.6 GB in MESA. On your own computer it is about 6.6 to 7.6 GB, depending on the computer. Wait for the download to finish before proceeding.
+4. Verify by running the model: `ollama run qwen3.5:9b`. You type the prompts of steps A2 to A4 here. The first reply after the model loads is slower than later ones. When you finish step A4, type `/bye` and press Enter to leave the model.
 
 !!! tip "Hint"
 
-    If the download fails due to disk space, the model requires approximately 2.5 GB of free space. Alternative: use Ollama's smaller phi3:mini model (1.2 GB) via `ollama pull phi3:mini`.
+    On your own computer, the model is a download of about 6.6 to 7.6 GB, depending on the computer. If you do not have the disk space, use the smaller `qwen3.5:4b` model (about 3.3 to 4.0 GB): run `ollama pull qwen3.5:4b`, then `ollama run qwen3.5:4b`. In MESA, the model is deleted when the app ends, so run `ollama-setup` again in each new session. Qwen3.5 is a thinking model: by default it reasons before it answers, so a reply can take longer to start.
 
 #### A2. Factual Question About AI Agents
 
@@ -171,7 +171,7 @@ Lab B sets up Openwork — a free, open-source agent interface that runs locally
 *Estimated time: ~20 minutes*
 
 1. Visit [openworklabs.com](https://openworklabs.com/){target=_blank} and follow the installation instructions for your operating system.
-2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
+2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the model you pulled in Lab A.
 3. Confirm the interface loads and you can see the main chat/agent panel.
 
 #### B2. Submit a Pre-Written Instruction and Observe Agent Behavior

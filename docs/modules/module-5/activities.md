@@ -77,7 +77,7 @@ Describe a change to an agent that would improve one evaluation dimension while 
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps. You will need: (1) a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} for observability tracing; (2) access to a language model. The notebook is written for an Nvidia, Groq, or OpenAI API key, or a locally hosted Ollama model, and its setup instructions are in the notebook. Model access and any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps. You will need a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} and its API key, for observability tracing, whichever model you use. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to the NVIDIA API, Hugging Face Inference Providers, Groq or OpenAI, each of which needs its own API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will instrument a two-tool agent with LangSmith tracing, run it on 10 test prompts spanning five categories (factual, calculation, multi-step, format and safety), and explore what the resulting traces reveal about how your agent actually behaves. The agent's search tool returns simulated results so that every run is reproducible; the notebook shows how to switch to a live DuckDuckGo search if you want one.
 
@@ -109,7 +109,7 @@ In this project, you will continue in the same notebook from the guided lab to d
 
 The notebook walks you through a comparative observability study:
 
-1. Define a hypothesis and experimental conditions — pick one variable to test (e.g., system prompt detail level, model choice, or tool availability) while keeping everything else constant.
+1. Define a hypothesis and experimental conditions — pick one variable to test (e.g., system prompt detail level, temperature, or tool availability) while keeping everything else constant.
 2. Run each configuration on the same 10 test prompts from the guided lab, collecting traces and metrics for each condition.
 3. Compute comparative metrics (average latency, p90 latency, average output length, success rate) across conditions.
 4. Write a Recommendation Report with a trade-off analysis specifying which configuration to deploy under which conditions.

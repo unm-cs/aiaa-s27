@@ -1,6 +1,6 @@
 ---
 title: "Module 3 Lab: Building a RAG Pipeline with LangChain + Chroma"
-description: "Read-only rendering of the Module 3 lab notebook, Building a RAG Pipeline with LangChain + Chroma, with a link to download the .ipynb file, which runs in MESA JupyterLab or in Jupyter on your own computer."
+description: "Read-only rendering of the Module 3 lab notebook, Building a RAG Pipeline with LangChain + Chroma, with a link to download the .ipynb file, which runs in the GPU build of MESA JupyterLab or in Jupyter on your own computer."
 type: Lab
 tags:
   - module-3
@@ -32,7 +32,10 @@ sources:
 
 !!! warning "API keys"
 
-    Keep API keys out of the notebook. The setup cell uses the key's environment
+    On the default path this notebook needs no API key for the model: it uses the course
+    model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab.
+    A hosted provider, if you choose one in the configuration cell, needs its own key.
+    Keep API keys out of the notebook. The notebook uses a key's environment
     variable if it is already set, and otherwise asks for the key with a hidden
     `getpass` prompt; never paste a key into a code cell or print one. Turn the
     notebook in with its outputs visible, and check first that no output shows a key. See
@@ -42,7 +45,8 @@ sources:
 
     This page is a static rendering of the notebook with all outputs cleared. To
     run the cells, download the `.ipynb` file with the button above, then open it
-    in MESA JupyterLab with your CyVerse account or in Jupyter on your own computer.
+    in the GPU build of MESA JupyterLab with your CyVerse account or in Jupyter on your
+    own computer.
     [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Time:** Part A about 2 hours, Part B about 2 hours | **Deliverable:** this notebook, run top to bottom, with your answers typed into the *Lab Notebook* cells
@@ -58,7 +62,7 @@ sources:
 | B | Runs 1–4 | Controlled experiment: change one retrieval setting at a time, score ten evaluation questions | ~75 min |
 | B | Log + RAGAS | Write up the experiment, then interpret four RAGAS scores for a non-technical reader | ~30 min |
 
-The step times are for the work itself. Allow extra for setup, reading output, and writing your answers. On the local path, allow more for Part B — its introduction explains why.
+The step times are for the work itself. Allow extra for setup, reading output, and writing your answers. Allow extra for waiting on the chat model too, most of all in Part B. Its introduction explains why.
 
 #### How to work through this notebook
 
@@ -72,14 +76,19 @@ This notebook runs on **LangChain 1.4.0**. The install cell pins that version an
 
 This notebook runs in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends. The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 
-Run the next cell once. It pins `langchain==1.4.0` and installs the integration packages this lab needs. This can take a few minutes. On Linux, which includes MESA JupyterLab, it can take much longer: unless PyTorch is already installed, the local-path packages bring PyTorch and its GPU libraries, about 3 GB of downloads.
+**The model.** On the default path this lab needs no API key. The chat model is the open model `qwen3.5:9b`, served by Ollama, and the embeddings are computed inside this notebook.
 
-Pick your path before running. Model access for the labs is announced in Canvas.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
+- **On your own computer**, install Ollama 0.30.0 or later, start it, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The labs guide has the steps.
 
-- **Hosted path** — OpenAI embeddings + OpenAI chat model. Fastest, needs an API key.
-- **Local path** — local `sentence-transformers/all-MiniLM-L6-v2` embeddings. No key, first run downloads ~90 MB.
+Run the next cell once. It pins `langchain==1.4.0` and installs the integration packages this lab needs. This can take a few minutes. The embedding packages need PyTorch. The GPU build of MESA JupyterLab already has PyTorch, so the install should not need to download it there. On another Linux machine without PyTorch, the install brings PyTorch and its GPU libraries, about 3 GB of downloads, and takes much longer.
 
-The install cell covers both; you choose which one is active in the Configuration cell below.
+The install cell covers every path. You choose the active one in the Configuration cell below.
+
+- **Default path**: local `sentence-transformers/all-MiniLM-L6-v2` embeddings and the `qwen3.5:9b` chat model on Ollama. No key. The first run downloads the embedding model, ~90 MB.
+- **Hosted alternative**: OpenAI embeddings and an OpenAI chat model. Needs an OpenAI API key.
+- **Fallbacks for when you have no GPU session**: a small chat model that runs inside the notebook, or no chat model at all. The Configuration section explains both.
 
 ```python
 # Installs the pinned LangChain stack. Safe to re-run.
@@ -91,11 +100,14 @@ The install cell covers both; you choose which one is active in the Configuratio
     "chromadb" \
     "pypdf"
 
-# Hosted path (OpenAI embeddings + chat model)
-%pip install -q "langchain-openai"
+# Default chat model (qwen3.5:9b on the Ollama server)
+%pip install -q "langchain-ollama>=1.1,<2"
 
-# Local path (local sentence-transformers embeddings)
+# Default embeddings (local sentence-transformers), and the small fallback chat model
 %pip install -q "langchain-huggingface" "sentence-transformers" "accelerate"
+
+# Hosted alternative (OpenAI embeddings + chat model)
+%pip install -q "langchain-openai"
 
 print("Install step finished.")
 ```
@@ -108,7 +120,7 @@ from importlib.metadata import version, PackageNotFoundError
 for pkg in [
     "langchain", "langchain-core", "langchain-community", "langchain-text-splitters",
     "langchain-chroma", "chromadb", "pypdf",
-    "langchain-openai", "langchain-huggingface", "sentence-transformers",
+    "langchain-ollama", "langchain-openai", "langchain-huggingface", "sentence-transformers",
 ]:
     try:
         print(f"{pkg:<28} {version(pkg)}")
@@ -129,21 +141,26 @@ assert version("langchain").startswith("1."), "This lab requires LangChain 1.4.0
 
 Set your options here. Everything downstream reads these variables, so this is the only cell you need to edit for path/model choices.
 
-- `EMBEDDING_PATH` — `"openai"` or `"local"`
-- `LLM_PROVIDER` — `"openai"`, `"local"`, `"ollama"`, or `"none"`. `"local"` downloads a small model that runs on the CPU, so the local path can still generate answers. Use `"none"` only if you have no model access at all: retrieval still runs and Steps A1–A2 and A4's retrieval comparison still work, but the generated answers in A3 are stubs and you will not be able to observe the faithfulness behavior the lab asks about.
-- `CORPUS_1` / `CORPUS_2` — where the two lab PDFs are saved. The cell after the API key cell downloads them if they are not already there, so there is nothing to upload.
+- `EMBEDDING_PATH`: `"local"` (the default) or `"openai"`.
+- `LLM_PROVIDER`: `"ollama"` (the default), `"openai"`, `"local"`, or `"none"`. `"ollama"` uses `qwen3.5:9b` on the Ollama server and needs no key. `"openai"` is the hosted alternative and needs an API key. The last two are fallbacks for when you have no GPU session. `"local"` downloads a small model that runs on the CPU, so the lab can still generate answers. Use `"none"` only if you have no model access at all: retrieval still runs and Steps A1–A2 and A4's retrieval comparison still work, but the generated answers in A3 are stubs and you will not be able to observe the faithfulness behavior the lab asks about.
+- `CORPUS_1` / `CORPUS_2`: where the two lab PDFs are saved. A cell below downloads them if they are not already there, so there is nothing to upload.
 
 ```python
 import os
 
-EMBEDDING_PATH = "openai"        # "openai" | "local"
-LLM_PROVIDER   = "openai"        # "openai" | "local" | "ollama" | "none"
+EMBEDDING_PATH = "local"         # "local" | "openai"
+LLM_PROVIDER   = "ollama"        # "ollama" | "openai" | "local" | "none"
 
 OPENAI_EMBED_MODEL = "text-embedding-3-small"
-OPENAI_CHAT_MODEL  = "gpt-4o-mini"
+OPENAI_CHAT_MODEL  = "gpt-6-luna"
 LOCAL_EMBED_MODEL  = "sentence-transformers/all-MiniLM-L6-v2"
-LOCAL_CHAT_MODEL   = "Qwen/Qwen2.5-0.5B-Instruct"   # local-path generator
-OLLAMA_CHAT_MODEL  = "llama3.1"
+LOCAL_CHAT_MODEL   = "Qwen/Qwen2.5-0.5B-Instruct"   # fallback generator for LLM_PROVIDER = "local"
+OLLAMA_CHAT_MODEL  = "qwen3.5:9b"                   # default chat model, on the Ollama server
+OLLAMA_URL         = "http://localhost:11434"
+
+# The embeddings stay inside this notebook (sentence-transformers) and are not served by Ollama.
+# The MESA Ollama server holds one model at a time, so an embedding model there would be swapped
+# with the chat model on every query.
 
 CORPUS_1 = "NIST.AI.100-1.pdf"   # AI RMF 1.0 - Steps A1-A3 and Part B
 CORPUS_2 = "NIST.AI.600-1.pdf"   # Generative AI Profile - Step A4 and Run 4
@@ -164,7 +181,7 @@ print(f"Embeddings: {EMBEDDING_PATH} | LLM: {LLM_PROVIDER} | chunk_size={CHUNK_S
 ```
 
 ```python
-# API key. Only needed if EMBEDDING_PATH or LLM_PROVIDER is "openai".
+# API key. Only needed if EMBEDDING_PATH or LLM_PROVIDER is "openai". The default path needs no key.
 # Uses the OPENAI_API_KEY environment variable if it is already set; otherwise asks with a
 # hidden prompt. Do not type the key into a cell: it would be saved in the notebook file.
 import os
@@ -175,6 +192,46 @@ if "openai" in (EMBEDDING_PATH, LLM_PROVIDER) and not os.environ.get("OPENAI_API
     print("Key set for this session.")
 else:
     print("No key needed, or key already set.")
+```
+
+```python
+# Check the Ollama server before the first model call. Skipped unless LLM_PROVIDER is "ollama".
+# The check asks the server which models it has. It uses only the Python standard library.
+import json
+import urllib.request
+
+
+class OllamaNotReady(Exception):
+    """Stops the notebook at this cell. Jupyter prints only the message, with no traceback."""
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
+def check_ollama(base_url, model):
+    """Stop with a plain message if the Ollama server or the model is missing."""
+    try:
+        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=5) as reply:
+            pulled = [m.get("name", "") for m in json.load(reply).get("models", [])]
+    except Exception:
+        raise OllamaNotReady(
+            f"No Ollama server answered at {base_url}. In MESA, launch the GPU build of "
+            "the app (the CPU build has no Ollama). On your own computer, start Ollama. "
+            "Or choose a hosted provider in the Configuration cell. With no GPU session, "
+            'LLM_PROVIDER = "local" also works.'
+        ) from None
+    if model not in pulled:
+        raise OllamaNotReady(
+            f"The model {model} is not on this Ollama server yet. In MESA, open a terminal "
+            f"and run: ollama-setup {model}   On your own computer run: ollama pull {model}"
+        )
+    print(f"Ollama is running at {base_url} and has {model}.")
+
+
+if LLM_PROVIDER == "ollama":
+    check_ollama(OLLAMA_URL, OLLAMA_CHAT_MODEL)
+else:
+    print("Ollama check skipped: LLM_PROVIDER is", LLM_PROVIDER)
 ```
 
 ```python
@@ -430,7 +487,7 @@ A retrieval QA chain is four steps wired together:
 
 You build it explicitly below instead of calling one prebuilt helper. That costs about six extra lines and buys you an inspectable value at every stage, which is precisely what this step's diagnostic work needs. The chain returns two keys: `result` (the generated answer) and `source_documents` (the chunks the retriever actually supplied). Record both — a good answer built on bad retrieval is still a pipeline failure, and you can only see that by reading the sources.
 
-> **Local path note.** With `LLM_PROVIDER = "local"` the generator is a small model and will give short or hedged answers. Do not read a thin answer as a retrieval failure. Judge the retrieval on the source chunks, and judge the answer against what those chunks actually contain.
+> **Fallback model note.** With `LLM_PROVIDER = "local"` the generator is a small model and will give short or hedged answers. Do not read a thin answer as a retrieval failure. Judge the retrieval on the source chunks, and judge the answer against what those chunks actually contain.
 
 ```python
 # Chat model. init_chat_model is the unified entry point - "provider:model" or model_provider=.
@@ -439,12 +496,14 @@ from langchain_core.output_parsers import StrOutputParser
 llm = None
 if LLM_PROVIDER == "openai":
     from langchain.chat_models import init_chat_model
-    llm = init_chat_model(f"openai:{OPENAI_CHAT_MODEL}", temperature=0)
+    # gpt-6-luna accepts a temperature only when its reasoning is off.
+    llm = init_chat_model(f"openai:{OPENAI_CHAT_MODEL}", temperature=0, reasoning_effort="none")
     print(f"Chat model: openai:{OPENAI_CHAT_MODEL}")
 elif LLM_PROVIDER == "local":
-    # Local path: a small instruction-tuned model pulled from Hugging Face. No account or
-    # token needed - this model is public. Uses the GPU if the machine has one, else CPU.
-    # First run downloads ~1 GB. It is deliberately small, so expect short, plain answers.
+    # Fallback for when there is no GPU session: a small instruction-tuned model pulled from
+    # Hugging Face and run inside this notebook. No account or token needed - this model is
+    # public. Uses the GPU if the machine has one, else CPU. First run downloads ~1 GB. It is
+    # deliberately small, so expect short, plain answers.
     from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
 
     pipe = HuggingFacePipeline.from_model_id(
@@ -460,9 +519,16 @@ elif LLM_PROVIDER == "local":
     llm = ChatHuggingFace(llm=pipe)      # applies the model's own chat template
     print(f"Local model: {LOCAL_CHAT_MODEL}")
 elif LLM_PROVIDER == "ollama":
-    # Requires: %pip install -q langchain-ollama, and a running local Ollama server.
+    # Default path: the model on the Ollama server that the check cell found. No API key.
     from langchain.chat_models import init_chat_model
-    llm = init_chat_model(OLLAMA_CHAT_MODEL, model_provider="ollama", temperature=0)
+    llm = init_chat_model(
+        OLLAMA_CHAT_MODEL, model_provider="ollama", base_url=OLLAMA_URL, temperature=0,
+        # qwen3.5 thinks before it answers unless it is told not to. Thinking makes every
+        # answer slower, and this lab reads the reply text, so thinking is switched off.
+        reasoning=False,
+        # Context window in tokens: room for the retrieved chunks and the question.
+        num_ctx=32768,
+    )
     print(f"Chat model: ollama:{OLLAMA_CHAT_MODEL}")
 else:
     print("LLM_PROVIDER='none' - retrieval will run, but answers will be stubs.")
@@ -706,7 +772,7 @@ Run 2 changes chunk size and holds the retriever fixed; Run 3 changes the retrie
 
 Only an answer the retrieved chunks support can earn a 4. An answer that is accurate but unsupported by its chunks is the faithfulness failure you flagged in Step A3, so score it as hallucinated. With `LLM_PROVIDER = "none"` there are no answers to score: score whether the retrieved chunks contain the reference answer instead, on the same scale, and say so in your log.
 
-**Time on the local path.** The two-hour budget assumes the hosted path. With `LLM_PROVIDER = "local"`, Part B generates about 40 answers on a small CPU model — ten questions in each of Runs 1–3, and five twice in Run 4 — and that waiting is the slowest part of the lab. Do Runs 1–3 first, and Run 4 only if you have time.
+**Time and the chat model.** Part B generates about 40 answers: ten questions in each of Runs 1–3, and five twice in Run 4. The two-hour budget assumes a chat model that answers quickly, as a hosted model does. On the default path, how long the answers take depends on the machine the model runs on, and the first answer after the model loads is slower than later ones. Allow extra time for it. With the fallback `LLM_PROVIDER = "local"`, the answers come from a small CPU model, and that waiting is the slowest part of the lab. Do Runs 1–3 first, and Run 4 only if you have time.
 
 ```python
 # The evaluation set: ten questions about the AI RMF, each with a reference answer taken from the
