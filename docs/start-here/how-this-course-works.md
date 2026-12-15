@@ -7,7 +7,7 @@ time_estimate: "10 minutes"
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-14T00:00:00Z"
+  at: "2026-12-15T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -29,7 +29,7 @@ sources:
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
   - id: idss-mesa
     resource: "https://idss-mesa.github.io/"
-    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access)"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal)"
     author: "team:idss-mesa"
 ---
 
@@ -141,7 +141,9 @@ tools you used, what you used them for, and what you checked. In CS 591 the
 same goes for every paper critique and for the additional paper. If you have
 nothing to disclose, say so in one line. Module quizzes and teammate
 evaluations do not need a note. The generative AI rules are in the Canvas
-syllabus.
+syllabus. The University's principles for the use of AI are in UNM's
+[Statement of Values, Ethics, and Principles for Artificial Intelligence at UNM](https://ai.unm.edu/guidelines-policies/statement-of-values-ethics-and-principles-for-artificial-intelligence-at-unm.pdf){target=_blank}
+(PDF).
 
 ## The quizzes and the survey on this site are practice
 
@@ -317,8 +319,10 @@ is a smaller choice at about 3.3 to 4.0 GB.
 
 The labs use one open language model, `qwen3.5:9b`. In MESA, the Ollama
 server in the GPU build of an app runs it, so you need no API key for the
-model. Launching a GPU build needs GPU access on your CyVerse account. How
-the class gets it is announced in Canvas. A hosted model provider is an
+model. Launching a GPU build needs GPU access on your CyVerse account. You
+get it by enrolling in the course's
+[CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+A hosted model provider is an
 optional alternative in the lab notebooks and needs its own API key. Any
 paid tools for the labs are announced in Canvas.
 [Labs, notebooks, and API keys](labs-and-notebooks.md) explains how the lab
@@ -331,8 +335,8 @@ notebooks run and how to handle API keys safely.
   the key dates.
 - Create your course repository: see the
   [GitHub setup page](github-portfolio-setup.md).
-- Create your CyVerse account and send the one-time request to use
-  interactive apps: see [What you need](syllabus.md#what-you-need).
+- Create your CyVerse account and enroll in the course's CyVerse workshop:
+  see [What you need](syllabus.md#what-you-need).
 - Start with the [Module 1 overview](../modules/module-1/overview.md).
 - Module overviews: [Module 1](../modules/module-1/overview.md) -
   [Module 2](../modules/module-2/overview.md) -

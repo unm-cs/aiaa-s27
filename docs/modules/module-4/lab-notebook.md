@@ -72,7 +72,7 @@ The base lab does **not** give the researcher a live web-search tool. Its output
 
 #### Get the default model ready
 
-- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221).
 - **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
 - **On your own computer**, install Ollama 0.30.0 or later, start it with the setting `OLLAMA_CONTEXT_LENGTH=32768`, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The MESA server already has that setting. Without it, Ollama's default context window can be about 4,000 tokens, which is too small for agent work.
 

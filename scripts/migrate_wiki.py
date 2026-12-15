@@ -394,10 +394,13 @@ PAGE_DIAGRAMS: dict[str, str] = {
 #
 # The course model (instructor's decision, 2026-12-14) is qwen3.5:9b, run by the Ollama server that
 # the GPU build of every MESA app carries. It is the default in all four lab notebooks and needs no
-# API key for the model; the hosted providers in the notebooks are optional alternatives. How the
-# class gets GPU access on CyVerse is not decided: GPU_ACCESS is the only thing these pages may say
-# about it. Nothing has been run with the model or in MESA, so no page may say the labs were tested
-# with it, and no page may state a speed or a run time.
+# API key for the model; the hosted providers in the notebooks are optional alternatives. The class
+# gets access to interactive apps and to the GPU builds by enrolling in the course's CyVerse workshop
+# (instructor's answer, 2026-12-15; not checked from a student account). GPU_ACCESS is the sentence
+# these pages carry about it, and the numbered steps are on the syllabus page (What you need). No
+# page may state the workshop's dates, how long its access lasts, or a quota. Nothing has been run
+# with the model or in MESA, so no page may say the labs were tested with it, and no page may state
+# a speed or a run time.
 
 SEE_CANVAS = "See Canvas for the assignment and its due date."
 TWO_PLACES = ("Commit each one to your course GitHub repository and turn it in through its Canvas assignment. "
@@ -406,8 +409,9 @@ COURSE_MODEL = "qwen3.5:9b"          # Ollama tag; 6.6 GB on Linux with an NVIDI
 SMALL_MODEL = "qwen3.5:4b"           # the smaller choice for a personal computer
 MODEL_SIZE_OWN = "about 6.6 to 7.6 GB, depending on the computer"
 SMALL_MODEL_SIZE = "about 3.3 to 4.0 GB"
-GPU_ACCESS = ("Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is "
-              "announced in Canvas.")
+CYVERSE_WORKSHOP = "https://user.cyverse.org/workshops/221"
+GPU_ACCESS = ("Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the "
+              f"course's [CyVerse workshop]({CYVERSE_WORKSHOP}){{target=_blank}}.")
 PAID_TOOLS = "Any paid tools for the labs are announced in Canvas."
 
 
@@ -446,7 +450,7 @@ M1_LABS_NO_INSTALL = (
     "given in class and posted in Canvas. The "
     "install steps on this page are for students who choose to run the labs on their own computer. "
     "[Course information and syllabus](../../start-here/syllabus.md#what-you-need) says how to create a "
-    "CyVerse account."
+    "CyVerse account and enroll in the workshop."
 )
 # The "Platform setup" boxes of the Module 2 to 5 activities pages. The wiki ran every lab in Google
 # Colab and listed a Google account first. CS 491 / CS 591 does not use Google Colab (instructor's

@@ -13,6 +13,8 @@ them notices when two documents disagree. This script checks that they agree:
   4. Provider defaults: every notebook defaults to the course model on Ollama
      (qwen3.5:9b), the labs page says so module by module, and no notebook or
      student-facing page still tells a student to use a retired model name.
+     Access: the pages and notebooks carry the same GPU-access sentence, which
+     names the course's CyVerse workshop, and none describes the old route.
   5. Lab contents: the pages describe the tools, sections and title the
      notebooks actually have.
   6. Module 1 no longer says learners operate Claude Desktop, and the Module 2
@@ -23,8 +25,10 @@ them notices when two documents disagree. This script checks that they agree:
 Several expectations encode decisions the course owners made on 2026-09-11;
 docs/log.md records them under that date. The provider defaults encode the
 instructor's decision of 2026-12-14 (the course model is qwen3.5:9b on the
-Ollama server of the MESA GPU build; hosted providers are alternatives). When
-an author changes one on purpose, update the check in the same commit. Not
+Ollama server of the MESA GPU build; hosted providers are alternatives). The
+access checks encode the instructor's answers of 2026-12-15 (the class gets
+interactive-app and GPU access by enrolling in the course's CyVerse workshop).
+When an author changes one on purpose, update the check in the same commit. Not
 run in CI.
 
 Only the learner notebooks under docs/materials/ are read. This repository
@@ -145,10 +149,45 @@ note = labs.split("None of the hosted alternatives has been run")[-1].split("\n\
     "None of the hosted alternatives has been run" in labs else ""
 hits = [r for r in RETIRED if r in labs.replace(note, "")]
 check("labs guide names retired models only where it says what replaced them", bool(note) and not hits, hits)
-check("labs guide carries the GPU-access sentence",
-      "Launching a GPU build needs GPU access on your CyVerse account. How the\nclass gets it is announced in Canvas."
-      in labs or "Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas."
-      in " ".join(labs.split()))
+# How the class gets access (the instructor's answers of 2026-12-15): by enrolling in the course's
+# CyVerse workshop, with a CyVerse account created under an @unm.edu address. Every page and notebook
+# that says a GPU build needs GPU access carries the same sentence, the two pages that list the steps
+# agree, and nothing still sends a student to the one-time request for interactive apps or says that
+# GPU access is announced in Canvas. Archive, guest-lecture and course-design pages and the log are
+# records and are not read.
+WORKSHOP = "https://user.cyverse.org/workshops/221"
+GPU_ACCESS = ("Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the "
+              f"course's [CyVerse workshop]({WORKSHOP}).")
+
+
+def flat(text):
+    """The text on one line, without the site's link attribute, so a wrapped sentence still matches."""
+    return " ".join(text.replace("{target=_blank}", "").split())
+
+
+check("labs guide carries the GPU-access sentence", GPU_ACCESS in flat(labs))
+for m in NB:
+    check(f"M{m} notebook carries the GPU-access sentence", GPU_ACCESS in flat(md(NB[m])))
+# The landing page does not carry the sentence: step 3 of its list says the same thing a few lines
+# above where the sentence would be, so it is checked with the steps below.
+carriers = [pg for pg in pages if pg not in ("about/ai-agents.md", "index.md")] + \
+    [f"modules/module-{m}/lab-notebook.md" for m in NB]
+missing = [pg for pg in carriers if GPU_ACCESS not in flat((D / pg).read_text())]
+check("every page that says a GPU build needs GPU access carries the same sentence", not missing, missing)
+check("the agent guide names the workshop", f"]({WORKSHOP})" in flat((D / "about/ai-agents.md").read_text()))
+STEPS = ("`NetID@unm.edu`", "Only an @unm.edu address works for this course", f"]({WORKSHOP})",
+         "select **Enroll**",
+         "Enrolling in the workshop gives your account access to the interactive apps the labs use, including the "
+         "GPU builds. You do not send a separate access request.", "tell the instructor")
+for pg in ("start-here/syllabus.md", "index.md"):
+    lost = [s for s in STEPS if s not in flat((D / pg).read_text())]
+    check(f"{pg} gives the account and workshop steps", not lost, lost)
+OLD_ACCESS = re.compile(r"one-time\s+request|request-app-access|one\s+to\s+two\s+days|ow\s+the\s+class\s+gets\s+it\s+is\s+announced")
+RECORDS = ("archive", "guest-lectures", "course-design")
+stale = [str(p.relative_to(D)) for p in D.rglob("*.md")
+         if p.relative_to(D).parts[0] not in RECORDS and p.name != "log.md" and OLD_ACCESS.search(p.read_text())]
+stale += [NB[m] for m in NB if OLD_ACCESS.search(md(NB[m]))]
+check("no page or notebook still describes the old access route", not stale, stale)
 check("labs guide says the notebooks are not yet run with the model or in MESA",
       "have not yet been run with `qwen3.5:9b`" in " ".join(labs.split()))
 

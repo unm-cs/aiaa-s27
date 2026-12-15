@@ -6,7 +6,7 @@ tags: [course, student-facing, syllabus, course-information, learning-outcomes, 
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-14T00:00:00Z"
+  at: "2026-12-15T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -23,8 +23,16 @@ sources:
     last_modified: "2026-08-28T19:24:31-07:00"
   - id: idss-mesa
     resource: "https://idss-mesa.github.io/"
-    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access, CPU and GPU builds of an app, local models on a GPU)"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, CPU and GPU builds of an app, local models on a GPU)"
     author: "team:idss-mesa"
+  - id: cyverse-workshop
+    resource: "https://user.cyverse.org/workshops/221"
+    title: "CyVerse User Portal: the course's workshop page (a CyVerse account is needed to view it). What enrolling gives an account is the instructor's statement of 2026-12-15"
+    author: "team:cyverse"
+  - id: cyverse-account
+    resource: "https://learning.cyverse.org/home/account/"
+    title: "CyVerse Learning Center: creating a CyVerse account (the confirmation email)"
+    author: "team:cyverse"
 ---
 
 # Course information and syllabus
@@ -41,6 +49,10 @@ together.
     the late-work and attendance policies, office hours, the classroom and
     the University statements. Use the Canvas course for the section you are
     registered in. Where this site and Canvas disagree, Canvas governs.
+
+    The University's principles for the use of AI are in UNM's
+    [Statement of Values, Ethics, and Principles for Artificial Intelligence at UNM](https://ai.unm.edu/guidelines-policies/statement-of-values-ethics-and-principles-for-artificial-intelligence-at-unm.pdf){target=_blank}
+    (PDF).
 
     [:material-school: CS 491 in Canvas](https://canvas.unm.edu/courses/78449){ .md-button target=_blank }
     [:material-school: CS 591 in Canvas](https://canvas.unm.edu/courses/78448){ .md-button target=_blank }
@@ -169,16 +181,34 @@ Modules 2 to 5, which run in MESA JupyterLab in a web browser.
   repositories (see the [GitHub setup page](github-portfolio-setup.md));
 - a CyVerse account, for the Module 1 labs and for the lab notebooks of
   Modules 2 to 5, which you run in MESA JupyterLab. The account is free.
-  Create it at [user.cyverse.org](https://user.cyverse.org){target=_blank}. Register
-  with your UNM email address: CyVerse does not give access to interactive
-  apps to an account registered with a commercial address such as Gmail.
-  Your CyVerse account signs you in to the
-  [MESA Portal](https://mesa.cyverse.org){target=_blank}. A new CyVerse
-  account must send a one-time request before it can start interactive apps.
-  CyVerse says it answers a request within one to two days, and longer if it
-  needs to know more about your work, so send it early in week 1: follow the
-  [request app access tutorial](https://idss-mesa.github.io/trainings/tutorials/request-app-access/){target=_blank};
+  The steps are below;
 - a LangSmith account, for the Module 5 labs.
+
+**CyVerse account and workshop.** Do steps 1 and 2 in week 1. Module 1
+Lab A, in week 2, is the first lab that needs the GPU build.
+
+1. Create a CyVerse account at
+   [user.cyverse.org](https://user.cyverse.org){target=_blank}. Use your
+   @unm.edu email address: the one made from your NetID, in the form
+   `NetID@unm.edu`. Only an @unm.edu address works for this course: not
+   Gmail or another personal address, and not an address from another
+   institution. CyVerse sends a confirmation email. Follow its link to
+   finish creating the account. Check your spam folder if it does not
+   arrive.
+2. Sign in, open the course's
+   [CyVerse workshop page](https://user.cyverse.org/workshops/221){target=_blank},
+   and select **Enroll**. The instructor adds every registered student's
+   NetID to the workshop beforehand, so your enrollment is approved.
+3. Enrolling in the workshop gives your account access to the interactive
+   apps the labs use, including the GPU builds. You do not send a separate
+   access request.
+4. Sign in to the [MESA Portal](https://mesa.cyverse.org){target=_blank}
+   with the same account.
+
+If the workshop page says your enrollment is pending approval, if you cannot
+enroll, or if an app will not launch after you have enrolled, tell the
+instructor. Also tell the instructor if you already have a CyVerse account
+under another email address.
 
 **CyVerse and MESA.** [MESA](https://idss-mesa.github.io/){target=_blank} is
 the Multidisciplinary Environment for Scientific Advancement, an open-source,
@@ -217,8 +247,9 @@ and for the model.
 (Qwen3.5, 9 billion parameters). In MESA, the Ollama server in the GPU build
 of an app runs it, so you need no API key for the model. In a terminal in
 the app you run `ollama-setup` once per session, which downloads the model.
-Launching a GPU build needs GPU access on your CyVerse account.
-How the class gets it is announced in Canvas.
+Launching a GPU build needs GPU access on your CyVerse account. You get it by
+enrolling in the course's
+[CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
 The four lab notebooks can also be set to a hosted model provider, which
 needs that provider's API key. That is optional. The Module 5 lab needs a
 LangSmith API key for tracing, whichever model you use. Any paid tools for

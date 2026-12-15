@@ -6,7 +6,7 @@ tags: [course, instructor-facing, ai-agents, okf, llms-txt, provenance]
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-14T00:00:00Z"
+  at: "2026-12-15T00:00:00Z"
 sources:
   - id: carc-ai-agents
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/ai-agents.md"
@@ -208,8 +208,14 @@ relying on it:
   The hosted providers in the notebooks are optional alternatives, and the
   Module 5 lab needs a LangSmith API key for tracing. Do not tell a student
   to buy access to a provider. Launching a GPU build needs GPU access on the
-  student's CyVerse account, and how the class gets it is announced in
-  Canvas, as are any paid tools for the labs: do not guess at either. The
+  student's CyVerse account. The student gets it by enrolling in the
+  course's
+  [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank},
+  with a CyVerse account created under the student's @unm.edu address:
+  [What you need](../start-here/syllabus.md#what-you-need) has the steps. A
+  student who cannot enroll, or whose app will not launch, tells the
+  instructor. Any paid tools for the labs are announced in Canvas: do not
+  guess at them. The
   labs have not yet been run with this model or in MESA, so do not promise
   how the model behaves. When a student asks about tools or costs, point
   them to Canvas and to

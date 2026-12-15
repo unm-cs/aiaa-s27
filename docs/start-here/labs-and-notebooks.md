@@ -8,7 +8,7 @@ status: stable
 stale_after: "2027-09-01T00:00:00Z"
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-14T00:00:00Z"
+  at: "2026-12-15T00:00:00Z"
 sources:
   - id: nb-module2
     resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb"
@@ -72,9 +72,10 @@ handle API keys safely, and how to turn in a finished lab.
     optional alternatives. Module 5 still needs a LangSmith API key, for
     tracing.
 
-    Launching a GPU build needs GPU access on your CyVerse account. How the
-    class gets it is announced in Canvas. Any paid tools for the labs are
-    also announced in Canvas.
+    Launching a GPU build needs GPU access on your CyVerse account. You get
+    it by enrolling in the course's
+    [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+    Any paid tools for the labs are announced in Canvas.
 
 !!! warning "Not yet run with this model"
 
@@ -92,7 +93,8 @@ Environment for Scientific Advancement. You are not required to install
 Ollama or Openwork on your own computer. The steps for doing the Module 1
 labs with your CyVerse account are given in class and posted in Canvas, and
 [Course information and syllabus](syllabus.md#what-you-need) says how to
-create the account. The labs are described on the
+create the account and enroll in the course's CyVerse workshop. The labs are
+described on the
 [Module 1 activities page](../modules/module-1/activities.md). Its install
 steps are for students who choose to run the labs on their own computer.
 
@@ -123,11 +125,13 @@ MESA JupyterLab is one of the featured apps of the
 [MESA Portal](https://mesa.cyverse.org){target=_blank}. It comes in two
 builds, a standard (CPU) build and a GPU build. The labs use the **GPU
 build**, because only the GPU build runs the Ollama server that the
-notebooks use by default. Your CyVerse account must already have access to
-interactive apps: [What you need](syllabus.md#what-you-need) says how to
-send that one-time request. Launching a GPU build needs GPU access on your
-CyVerse account. How the class gets it is announced in Canvas. Any step that
-is specific to this class is given in class and posted in Canvas.
+notebooks use by default. Launching a GPU build needs GPU access on your
+CyVerse account. You get it by enrolling in the course's
+[CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+You do not send a separate access request.
+[What you need](syllabus.md#what-you-need) has the steps for creating the
+account and enrolling. Any step that is specific to this class is given in
+class and posted in Canvas.
 
 1. **Download the notebook** from its lab page with the *Download the
    notebook (.ipynb)* button.
@@ -151,7 +155,9 @@ is specific to this class is given in class and posted in Canvas.
    so pick **GPU** on the card before you click *Instant Launch*. To check
    which build is running, click *Analyses* in the sidebar: MESA's page
    says the analysis is named after the build, for example *MESA JupyterLab
-   (GPU)*.
+   (GPU)*. If the launch fails, do not send the access request that the
+   launch tutorial describes. Check that you have enrolled in the course's
+   CyVerse workshop, and tell the instructor.
 4. **Pull the course model.** Open a terminal with *File > New > Terminal*
    and run `ollama-setup`. It downloads `qwen3.5:9b`, which is 6.6 GB. Wait
    for it to finish. Do this once in every session: a pulled model is kept

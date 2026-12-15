@@ -181,12 +181,23 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    says how a lab reaches one must agree with the labs guide; the pipeline's
    wording is in the `COURSE_MODEL`, `GPU_ACCESS` and `lab_model()` constants
    of `scripts/migrate_wiki.py`, and `scripts/check_consistency.py` checks
-   the notebooks against the guide. How the class gets GPU access on CyVerse
-   is not decided: a page may say only "Launching a GPU build needs GPU
-   access on your CyVerse account. How the class gets it is announced in
-   Canvas." Until someone has run the labs with the model in a MESA GPU
-   session, no page may say they were tested with it, and no page may state
-   a speed, a run time or a GPU memory figure for it.
+   the notebooks against the guide.
+   **Access to the apps** (instructor's answers, 2026-12-15): a student
+   creates a CyVerse account with an @unm.edu address only, then enrolls in
+   the course's CyVerse workshop, <https://user.cyverse.org/workshops/221>.
+   Enrolling gives the account access to interactive apps and to the GPU
+   builds, so no page sends a student to CyVerse's separate one-time request
+   for interactive apps. The numbered steps are on `start-here/syllabus.md`
+   (*What you need*) and in week-1 step 4 of `docs/index.md`; every other
+   page and the four notebooks carry one sentence: "Launching a GPU build
+   needs GPU access on your CyVerse account. You get it by enrolling in the
+   course's [CyVerse workshop](https://user.cyverse.org/workshops/221)."
+   Nobody has checked from a student account that an enrolled account can
+   launch a GPU build. No page may state the workshop's dates, how long its
+   access lasts, or a quota or resource limit.
+   Until someone has run the labs with the model in a MESA GPU session, no
+   page may say they were tested with it, and no page may state a speed, a
+   run time or a GPU memory figure for it.
    **No instructor solutions.** This repository holds no instructor solution
    notebooks and none may be added, under `instructor/` or anywhere else;
    the lint still fails any link into `instructor/`. The collapsed answer

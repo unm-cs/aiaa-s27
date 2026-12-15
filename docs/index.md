@@ -42,23 +42,41 @@ for CS 491 or CS 591, do these five things in week 1.
    The template's README has the steps, and the
    [GitHub setup page](start-here/github-portfolio-setup.md) explains what the
    repository is for.
-4. **Create a CyVerse account and request app access.** The account is free:
-   create it at [user.cyverse.org](https://user.cyverse.org){target=_blank}
-   with your UNM email address. Then sign in to the
-   [MESA Portal](https://mesa.cyverse.org){target=_blank} with it and send
-   the one-time request that lets a new account start interactive apps,
-   following the
-   [request app access tutorial](https://idss-mesa.github.io/trainings/tutorials/request-app-access/){target=_blank}.
-   CyVerse says it answers within one to two days, and longer if it needs to
-   know more about your work, so send it early this week. You do the labs in
-   all five modules with this account, through the MESA Portal: the two
-   Module 1 labs, and the lab notebooks of Modules 2 to 5 in MESA JupyterLab.
-   The labs use the GPU build of a MESA app, which runs the course's
-   language model, so you need no API key for the model. Launching a GPU
-   build needs GPU access on your CyVerse account. How the class gets it is
-   announced in Canvas. You are not required to install software on your
-   own computer. See [What you need](start-here/syllabus.md#what-you-need)
-   and [Labs, notebooks, and API keys](start-here/labs-and-notebooks.md).
+4. **Create a CyVerse account and enroll in the course's CyVerse workshop.**
+    The account is free. You do the labs in all five modules with it,
+    through the MESA Portal: the two Module 1 labs, and the lab notebooks of
+    Modules 2 to 5 in MESA JupyterLab.
+
+    1. Create a CyVerse account at
+       [user.cyverse.org](https://user.cyverse.org){target=_blank}. Use your
+       @unm.edu email address: the one made from your NetID, in the form
+       `NetID@unm.edu`. Only an @unm.edu address works for this course: not
+       Gmail or another personal address, and not an address from another
+       institution. CyVerse sends a confirmation email. Follow its link to
+       finish creating the account. Check your spam folder if it does not
+       arrive.
+    2. Sign in, open the course's
+       [CyVerse workshop page](https://user.cyverse.org/workshops/221){target=_blank},
+       and select **Enroll**. The instructor adds every registered student's
+       NetID to the workshop beforehand, so your enrollment is approved.
+    3. Enrolling in the workshop gives your account access to the
+       interactive apps the labs use, including the GPU builds. You do not
+       send a separate access request.
+    4. Sign in to the [MESA Portal](https://mesa.cyverse.org){target=_blank}
+       with the same account.
+
+    If the workshop page says your enrollment is pending approval, if you
+    cannot enroll, or if an app will not launch after you have enrolled,
+    tell the instructor. Also tell the instructor if you already have a
+    CyVerse account under another email address.
+
+    The labs use the GPU build of a MESA app, which runs the course's
+    language model, so you need no API key for the model. Module 1 Lab A,
+    in week 2, is the first lab that needs the GPU build. You are not
+    required to install software on your own computer. See
+    [What you need](start-here/syllabus.md#what-you-need) and
+    [Labs, notebooks, and API keys](start-here/labs-and-notebooks.md).
+
 5. **Take the diagnostic survey in Canvas.** It is ungraded, has 12 questions
    and takes about 10 minutes. Take it before you start the Module 1
    readings. The [copy on this site](modules/module-1/diagnostic-survey.md)

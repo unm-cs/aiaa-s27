@@ -13,7 +13,7 @@ time_estimate: "10 minutes"
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-14T00:00:00Z"
+  at: "2026-12-15T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -35,7 +35,7 @@ sources:
     author: "Carlos Lizárraga-Celaya; Michelle Yung"
   - id: idss-mesa
     resource: "https://idss-mesa.github.io/"
-    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access)"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal)"
     author: "team:idss-mesa"
 ---
 
@@ -147,7 +147,9 @@ tools you used, what you used them for, and what you checked. In CS 591 the
 same goes for every paper critique and for the additional paper. If you have
 nothing to disclose, say so in one line. Module quizzes and teammate
 evaluations do not need a note. The generative AI rules are in the Canvas
-syllabus.
+syllabus. The University's principles for the use of AI are in UNM's
+[Statement of Values, Ethics, and Principles for Artificial Intelligence at UNM](https://ai.unm.edu/guidelines-policies/statement-of-values-ethics-and-principles-for-artificial-intelligence-at-unm.pdf){target=_blank}
+(PDF).
 
 ## The quizzes and the survey on this site are practice
 
@@ -323,8 +325,10 @@ is a smaller choice at about 3.3 to 4.0 GB.
 
 The labs use one open language model, `qwen3.5:9b`. In MESA, the Ollama
 server in the GPU build of an app runs it, so you need no API key for the
-model. Launching a GPU build needs GPU access on your CyVerse account. How
-the class gets it is announced in Canvas. A hosted model provider is an
+model. Launching a GPU build needs GPU access on your CyVerse account. You
+get it by enrolling in the course's
+[CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+A hosted model provider is an
 optional alternative in the lab notebooks and needs its own API key. Any
 paid tools for the labs are announced in Canvas.
 [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) explains how the lab
@@ -337,8 +341,8 @@ notebooks run and how to handle API keys safely.
   the key dates.
 - Create your course repository: see the
   [GitHub setup page](https://unm-cs.github.io/aiaa-s27/start-here/github-portfolio-setup/index.md).
-- Create your CyVerse account and send the one-time request to use
-  interactive apps: see [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need).
+- Create your CyVerse account and enroll in the course's CyVerse workshop:
+  see [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need).
 - Start with the [Module 1 overview](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md).
 - Module overviews: [Module 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md) -
   [Module 2](https://unm-cs.github.io/aiaa-s27/modules/module-2/overview/index.md) -
@@ -358,7 +362,7 @@ tags: [course, student-facing, syllabus, course-information, learning-outcomes, 
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-14T00:00:00Z"
+  at: "2026-12-15T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -375,8 +379,16 @@ sources:
     last_modified: "2026-08-28T19:24:31-07:00"
   - id: idss-mesa
     resource: "https://idss-mesa.github.io/"
-    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, requesting app access, CPU and GPU builds of an app, local models on a GPU)"
+    title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal, CPU and GPU builds of an app, local models on a GPU)"
     author: "team:idss-mesa"
+  - id: cyverse-workshop
+    resource: "https://user.cyverse.org/workshops/221"
+    title: "CyVerse User Portal: the course's workshop page (a CyVerse account is needed to view it). What enrolling gives an account is the instructor's statement of 2026-12-15"
+    author: "team:cyverse"
+  - id: cyverse-account
+    resource: "https://learning.cyverse.org/home/account/"
+    title: "CyVerse Learning Center: creating a CyVerse account (the confirmation email)"
+    author: "team:cyverse"
 ---
 
 # Course information and syllabus
@@ -393,6 +405,10 @@ together.
     the late-work and attendance policies, office hours, the classroom and
     the University statements. Use the Canvas course for the section you are
     registered in. Where this site and Canvas disagree, Canvas governs.
+
+    The University's principles for the use of AI are in UNM's
+    [Statement of Values, Ethics, and Principles for Artificial Intelligence at UNM](https://ai.unm.edu/guidelines-policies/statement-of-values-ethics-and-principles-for-artificial-intelligence-at-unm.pdf){target=_blank}
+    (PDF).
 
     [:material-school: CS 491 in Canvas](https://canvas.unm.edu/courses/78449){ .md-button target=_blank }
     [:material-school: CS 591 in Canvas](https://canvas.unm.edu/courses/78448){ .md-button target=_blank }
@@ -521,16 +537,34 @@ Modules 2 to 5, which run in MESA JupyterLab in a web browser.
   repositories (see the [GitHub setup page](https://unm-cs.github.io/aiaa-s27/start-here/github-portfolio-setup/index.md));
 - a CyVerse account, for the Module 1 labs and for the lab notebooks of
   Modules 2 to 5, which you run in MESA JupyterLab. The account is free.
-  Create it at [user.cyverse.org](https://user.cyverse.org){target=_blank}. Register
-  with your UNM email address: CyVerse does not give access to interactive
-  apps to an account registered with a commercial address such as Gmail.
-  Your CyVerse account signs you in to the
-  [MESA Portal](https://mesa.cyverse.org){target=_blank}. A new CyVerse
-  account must send a one-time request before it can start interactive apps.
-  CyVerse says it answers a request within one to two days, and longer if it
-  needs to know more about your work, so send it early in week 1: follow the
-  [request app access tutorial](https://idss-mesa.github.io/trainings/tutorials/request-app-access/){target=_blank};
+  The steps are below;
 - a LangSmith account, for the Module 5 labs.
+
+**CyVerse account and workshop.** Do steps 1 and 2 in week 1. Module 1
+Lab A, in week 2, is the first lab that needs the GPU build.
+
+1. Create a CyVerse account at
+   [user.cyverse.org](https://user.cyverse.org){target=_blank}. Use your
+   @unm.edu email address: the one made from your NetID, in the form
+   `NetID@unm.edu`. Only an @unm.edu address works for this course: not
+   Gmail or another personal address, and not an address from another
+   institution. CyVerse sends a confirmation email. Follow its link to
+   finish creating the account. Check your spam folder if it does not
+   arrive.
+2. Sign in, open the course's
+   [CyVerse workshop page](https://user.cyverse.org/workshops/221){target=_blank},
+   and select **Enroll**. The instructor adds every registered student's
+   NetID to the workshop beforehand, so your enrollment is approved.
+3. Enrolling in the workshop gives your account access to the interactive
+   apps the labs use, including the GPU builds. You do not send a separate
+   access request.
+4. Sign in to the [MESA Portal](https://mesa.cyverse.org){target=_blank}
+   with the same account.
+
+If the workshop page says your enrollment is pending approval, if you cannot
+enroll, or if an app will not launch after you have enrolled, tell the
+instructor. Also tell the instructor if you already have a CyVerse account
+under another email address.
 
 **CyVerse and MESA.** [MESA](https://idss-mesa.github.io/){target=_blank} is
 the Multidisciplinary Environment for Scientific Advancement, an open-source,
@@ -569,8 +603,9 @@ and for the model.
 (Qwen3.5, 9 billion parameters). In MESA, the Ollama server in the GPU build
 of an app runs it, so you need no API key for the model. In a terminal in
 the app you run `ollama-setup` once per session, which downloads the model.
-Launching a GPU build needs GPU access on your CyVerse account.
-How the class gets it is announced in Canvas.
+Launching a GPU build needs GPU access on your CyVerse account. You get it by
+enrolling in the course's
+[CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
 The four lab notebooks can also be set to a hosted model provider, which
 needs that provider's API key. That is optional. The Module 5 lab needs a
 LangSmith API key for tracing, whichever model you use. Any paid tools for
@@ -855,7 +890,7 @@ status: stable
 stale_after: "2027-09-01T00:00:00Z"
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-14T00:00:00Z"
+  at: "2026-12-15T00:00:00Z"
 sources:
   - id: nb-module2
     resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb"
@@ -919,9 +954,10 @@ handle API keys safely, and how to turn in a finished lab.
     optional alternatives. Module 5 still needs a LangSmith API key, for
     tracing.
 
-    Launching a GPU build needs GPU access on your CyVerse account. How the
-    class gets it is announced in Canvas. Any paid tools for the labs are
-    also announced in Canvas.
+    Launching a GPU build needs GPU access on your CyVerse account. You get
+    it by enrolling in the course's
+    [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+    Any paid tools for the labs are announced in Canvas.
 
 !!! warning "Not yet run with this model"
 
@@ -939,7 +975,8 @@ Environment for Scientific Advancement. You are not required to install
 Ollama or Openwork on your own computer. The steps for doing the Module 1
 labs with your CyVerse account are given in class and posted in Canvas, and
 [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to
-create the account. The labs are described on the
+create the account and enroll in the course's CyVerse workshop. The labs are
+described on the
 [Module 1 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md). Its install
 steps are for students who choose to run the labs on their own computer.
 
@@ -970,11 +1007,13 @@ MESA JupyterLab is one of the featured apps of the
 [MESA Portal](https://mesa.cyverse.org){target=_blank}. It comes in two
 builds, a standard (CPU) build and a GPU build. The labs use the **GPU
 build**, because only the GPU build runs the Ollama server that the
-notebooks use by default. Your CyVerse account must already have access to
-interactive apps: [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to
-send that one-time request. Launching a GPU build needs GPU access on your
-CyVerse account. How the class gets it is announced in Canvas. Any step that
-is specific to this class is given in class and posted in Canvas.
+notebooks use by default. Launching a GPU build needs GPU access on your
+CyVerse account. You get it by enrolling in the course's
+[CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+You do not send a separate access request.
+[What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) has the steps for creating the
+account and enrolling. Any step that is specific to this class is given in
+class and posted in Canvas.
 
 1. **Download the notebook** from its lab page with the *Download the
    notebook (.ipynb)* button.
@@ -998,7 +1037,9 @@ is specific to this class is given in class and posted in Canvas.
    so pick **GPU** on the card before you click *Instant Launch*. To check
    which build is running, click *Analyses* in the sidebar: MESA's page
    says the analysis is named after the build, for example *MESA JupyterLab
-   (GPU)*.
+   (GPU)*. If the launch fails, do not send the access request that the
+   launch tutorial describes. Check that you have enrolled in the course's
+   CyVerse workshop, and tell the instructor.
 4. **Pull the course model.** Open a terminal with *File > New > Terminal*
    and run `ollama-setup`. It downloads `qwen3.5:9b`, which is 6.6 GB. Wait
    for it to finish. Do this once in every session: a pulled model is kept
@@ -2274,7 +2315,7 @@ If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent lo
 
 !!! info "No install is required in CS 491 and CS 591"
 
-    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The GPU build of a MESA app already runs an Ollama server. To get the GPU build, pick **GPU** on the app card's *CPU | GPU* switch before you launch. The standard (CPU) build has no Ollama server. Step 3 of [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) describes the switch. In a terminal in the app you run `ollama-setup` once per session, which downloads the course model, `qwen3.5:9b` (6.6 GB). The model is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. Which MESA app the class uses for the Module 1 labs, and the steps for it, are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to create a CyVerse account.
+    You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The GPU build of a MESA app already runs an Ollama server. To get the GPU build, pick **GPU** on the app card's *CPU | GPU* switch before you launch. The standard (CPU) build has no Ollama server. Step 3 of [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) describes the switch. In a terminal in the app you run `ollama-setup` once per session, which downloads the course model, `qwen3.5:9b` (6.6 GB). The model is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}. Which MESA app the class uses for the Module 1 labs, and the steps for it, are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to create a CyVerse account and enroll in the workshop.
 
 As written, these two labs set up a free, private AI agent system that runs entirely on your own computer using Ollama and Openwork, an open-source alternative to Claude Cowork.
 
@@ -5268,7 +5309,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to OpenAI, which needs an OpenAI API key. That is optional. Any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}. The notebook can also be set to OpenAI, which needs an OpenAI API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will build a working multi-tool
 LangChain ReAct agent from the provided skeleton code.
@@ -5494,7 +5535,7 @@ The `show_trace` helper below prints exactly those fields, so you can still watc
 - **Jupyter.** Run this notebook in MESA JupyterLab with your CyVerse account (in a web browser, nothing to install) or in Jupyter on your own computer (Python 3.10 to 3.13). The [labs guide on the course site](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/) has the steps.
 - In MESA JupyterLab, keep a copy of the notebook under `~/data-store/home/<your CyVerse username>/`. Files outside `~/data-store` are deleted when the app ends.
 - **The model.** This lab uses the open model `qwen3.5:9b`, served by Ollama. No API key is needed for the model.
-- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221).
 - **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
 - **On your own computer**, install Ollama 0.30.0 or later, start it, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The labs guide has the steps.
 - **Hosted alternative.** If you cannot use Ollama, set `PROVIDER = "openai"` in the configuration cell below. That path needs an OpenAI API key.
@@ -8155,7 +8196,7 @@ Your RAG system scores high on context recall but low on faithfulness. Is the pr
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs an embedding model and a language model. By default it makes the embeddings inside the notebook with a small `sentence-transformers` model, and for the language model it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to OpenAI for both models, which needs an OpenAI API key. That is optional. Any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs an embedding model and a language model. By default it makes the embeddings inside the notebook with a small `sentence-transformers` model, and for the language model it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}. The notebook can also be set to OpenAI for both models, which needs an OpenAI API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will build a working RAG pipeline using LangChain, from document loading through retrieval-augmented question answering over a multi-document corpus.
 
@@ -8320,7 +8361,7 @@ This notebook runs in MESA JupyterLab with your CyVerse account (in a web browse
 
 **The model.** On the default path this lab needs no API key. The chat model is the open model `qwen3.5:9b`, served by Ollama, and the embeddings are computed inside this notebook.
 
-- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221).
 - **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
 - **On your own computer**, install Ollama 0.30.0 or later, start it, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The labs guide has the steps.
 
@@ -10818,7 +10859,7 @@ A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: th
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to Hugging Face Inference Providers, Groq or OpenAI, each of which needs its own token or API key. That is optional. Any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}. The notebook can also be set to Hugging Face Inference Providers, Groq or OpenAI, each of which needs its own token or API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will specify, implement, and run a three-role multi-agent pipeline (Researcher → Analyst → Critic) in LangGraph, with a deterministic quality gate and critic-triggered revision cycles capped at two iterations.
 
@@ -10962,7 +11003,7 @@ The base lab does **not** give the researcher a live web-search tool. Its output
 
 #### Get the default model ready
 
-- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221).
 - **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
 - **On your own computer**, install Ollama 0.30.0 or later, start it with the setting `OLLAMA_CONTEXT_LENGTH=32768`, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The MESA server already has that setting. Without it, Ollama's default context window can be about 4,000 tokens, which is too small for agent work.
 
@@ -12889,7 +12930,7 @@ Describe a change to an agent that would improve one evaluation dimension while 
 
 !!! warning "Platform setup — read before starting"
 
-    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. You will need a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} and its API key, for observability tracing, whichever model you use. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas. The notebook can also be set to the NVIDIA API, Hugging Face Inference Providers, Groq or OpenAI, each of which needs its own API key. That is optional. Any paid tools for the labs are announced in Canvas.
+    The lab is a Jupyter notebook. You run it in the GPU build of MESA JupyterLab, in a web browser, with your CyVerse account, so there is nothing to install. Running it in Jupyter on your own computer is optional. [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. You will need a LangSmith account at [smith.langchain.com](https://smith.langchain.com){target=_blank} and its API key, for observability tracing, whichever model you use. The notebook needs a language model. By default it uses the course model, `qwen3.5:9b`, through the Ollama server in the GPU build of MESA JupyterLab, so you need no API key for the model. Before you start, open a terminal in the app and run `ollama-setup`. Do this once per session: it downloads the model, which is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}. The notebook can also be set to the NVIDIA API, Hugging Face Inference Providers, Groq or OpenAI, each of which needs its own API key. That is optional. Any paid tools for the labs are announced in Canvas.
 
 In this lab, you will instrument a two-tool agent with LangSmith tracing, run it on 10 test prompts spanning five categories (factual, calculation, multi-step, format and safety), and explore what the resulting traces reveal about how your agent actually behaves. The agent's search tool returns simulated results so that every run is reproducible; the notebook shows how to switch to a live DuckDuckGo search if you want one.
 
@@ -13057,7 +13098,7 @@ By the end, you'll have hands-on experience with production observability and wi
 
 #### Get the default model ready
 
-- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. How the class gets it is announced in Canvas.
+- **In MESA, choose GPU.** The app card has a **CPU | GPU** switch. Choose **GPU** before you launch: the GPU build runs an Ollama server, and the CPU build does not. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221).
 - **Pull the model once per session.** In JupyterLab, open a terminal (**File > New > Terminal**) and run `ollama-setup`. It downloads the model, about 6.6 GB. A pulled model is deleted when the app ends, so run `ollama-setup` again each time you start the app.
 - **On your own computer**, install Ollama 0.30.0 or later, start it with the setting `OLLAMA_CONTEXT_LENGTH=32768`, and run `ollama pull qwen3.5:9b` (about 6.6 to 7.6 GB, depending on the computer). The MESA server already has that setting. Without it, Ollama's default context window can be about 4,000 tokens, which is too small for agent work.
 
@@ -17035,7 +17076,7 @@ tags: [course, instructor-facing, ai-agents, okf, llms-txt, provenance]
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-14T00:00:00Z"
+  at: "2026-12-15T00:00:00Z"
 sources:
   - id: carc-ai-agents
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/ai-agents.md"
@@ -17237,8 +17278,14 @@ relying on it:
   The hosted providers in the notebooks are optional alternatives, and the
   Module 5 lab needs a LangSmith API key for tracing. Do not tell a student
   to buy access to a provider. Launching a GPU build needs GPU access on the
-  student's CyVerse account, and how the class gets it is announced in
-  Canvas, as are any paid tools for the labs: do not guess at either. The
+  student's CyVerse account. The student gets it by enrolling in the
+  course's
+  [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank},
+  with a CyVerse account created under the student's @unm.edu address:
+  [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) has the steps. A
+  student who cannot enroll, or whose app will not launch, tells the
+  instructor. Any paid tools for the labs are announced in Canvas: do not
+  guess at them. The
   labs have not yet been run with this model or in MESA, so do not promise
   how the model behaves. When a student asks about tools or costs, point
   them to Canvas and to
@@ -17981,6 +18028,16 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 ---8<--- https://unm-cs.github.io/aiaa-s27/log/
 
 # Documentation update log
+
+## 2026-12-15
+
+* **Update**: At the instructor's request, the [syllabus page](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md) and the AI-use note section of [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md) now link UNM's [Statement of Values, Ethics, and Principles for Artificial Intelligence at UNM](https://ai.unm.edu/guidelines-policies/statement-of-values-ethics-and-principles-for-artificial-intelligence-at-unm.pdf){target=_blank} (PDF, four pages; its footnote gives July 23, 2026 as the date the final draft was completed). The pages link the statement and do not restate it. The course's own generative AI rules are still the ones in the Canvas syllabus.
+* **Update**: The class gets its access to the MESA apps by enrolling in a CyVerse workshop. The instructor of record said today that every student creates a CyVerse account at [user.cyverse.org](https://user.cyverse.org){target=_blank}, that the course's workshop registration page is [user.cyverse.org/workshops/221](https://user.cyverse.org/workshops/221){target=_blank}, that the instructor adds every student's NetID to the workshop beforehand, and that students must still create their CyVerse accounts themselves, with @unm.edu email addresses only. Asked three questions, the instructor answered: (1) enrolling in the workshop gives a student "Apps and GPU access", which the pages state as access to the interactive apps the labs use, including the GPU builds; (2) on the workshop page a student does one thing, "Click Enroll"; (3) the workshop link goes on this public site and in the portfolio template, as well as in the Canvas syllabus. This answers the question that open risk (1) of the 2026-12-14 entry left undecided, which was how the class gets GPU access. It has not been checked: see the last note of this entry.
+* **Update**: The student steps. *What you need* on the [syllabus page](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md) and week-1 step 4 of the [landing page](https://unm-cs.github.io/aiaa-s27/index.md) now give the same four steps, in order: create a CyVerse account with your @unm.edu address, in the form `NetID@unm.edu`, and follow the link in CyVerse's confirmation email; sign in, open the workshop page and select **Enroll**; enrolling gives the account its access, with no separate request; sign in to the MESA Portal with the same account. Both pages say that Module 1 Lab A, in week 2, is the first lab that needs the GPU build, and both end with whom to tell: the instructor, if the workshop page says the enrollment is pending approval, if a student cannot enroll, if an app will not launch after enrolling, or if the student already has a CyVerse account under another email address. The address rule replaces "register with your UNM email address", and the sentence about commercial addresses such as Gmail is gone from the syllabus page because the new rule covers it. The confirmation email is from CyVerse's [account page](https://learning.cyverse.org/home/account/){target=_blank}.
+* **Removal**: The one-time request for interactive apps. The syllabus page, the landing page, [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md) and [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) no longer tell a student to send CyVerse's one-time request for interactive apps, no longer give its wait of one to two days, and no longer link MESA's tutorial for it. CyVerse's [page for instructors](https://learning.cyverse.org/edu/){target=_blank} says that people enrolled in a workshop have access to its services without requesting them.
+* **Update**: The GPU-access sentence. "How the class gets it is announced in Canvas" is replaced everywhere by one sentence: "Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's CyVerse workshop", with the workshop linked. It is on the labs guide (twice), the syllabus page (*Model access*) and How this course works. The landing page does not repeat it, because step 3 of its list, a few lines above, already says that enrolling gives access to the GPU builds. [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/index.md) says the same about "the student", points to *What you need*, and tells an agent to send a student who cannot enroll to the instructor. The Module [1](https://unm-cs.github.io/aiaa-s27/modules/module-1/activities/index.md), [2](https://unm-cs.github.io/aiaa-s27/modules/module-2/activities/index.md), [3](https://unm-cs.github.io/aiaa-s27/modules/module-3/activities/index.md), [4](https://unm-cs.github.io/aiaa-s27/modules/module-4/activities/index.md) and [5](https://unm-cs.github.io/aiaa-s27/modules/module-5/activities/index.md) activities pages change through the pipeline (the `GPU_ACCESS` constant and the "No install is required" note in `scripts/migrate_wiki.py`), and no pipeline-owned page was edited in `docs/`. In each of the four lab notebooks the same sentence replaces the old one in one Markdown cell. Nothing else in the notebook files changed, and no notebook was run. The four lab pages are regenerated from them. "Any paid tools for the labs are announced in Canvas" stays. `AGENTS.md` states the new rule. `scripts/check_consistency.py` now checks that the labs guide, the four notebooks, the lab pages and the pages above carry the new sentence, that the two pages with the steps agree and both say that enrolling gives access to the GPU builds, and that no page or notebook outside the records still describes the old route.
+* **Note**: Where the steps are not repeated. The labs guide does not list the four steps: it links the workshop and points to *What you need*. A second numbered list on that page would make "Step 3 of *Labs, notebooks, and API keys*", which the Module 1 activities page cites for the *CPU | GPU* switch, ambiguous. That step links MESA's [launch JupyterLab tutorial](https://idss-mesa.github.io/trainings/tutorials/launch-jupyterlab/){target=_blank}, which, as read today, still tells a student whose launch fails to ask CyVerse for access to interactive apps and to wait for the answer. The step now says not to send that request, and to check the workshop enrollment and tell the instructor. The README states no access rule and is unchanged. Archive pages, guest-lecture pages, course-design pages and earlier log entries are records and were not changed.
+* **Note**: Not known and not checked. (1) Nobody has checked from a student account that an account enrolled in the workshop can launch the GPU build of a MESA app. The statement that enrolling gives interactive-app and GPU access rests on the instructor's answer only: CyVerse's pages say nothing about GPU access for workshop participants. The second gate in the 2026-12-14 entry is also unchecked: MESA's jupyterlab repository lists the app *MESA JupyterLab (GPU)* as private. (2) The workshop's start and end dates, and whether its access lasts the whole term, are not known, so no page states a date or a duration. (3) Whether the workshop comes with resource limits or quotas is not known. (4) How enrollment is approved was read in the User Portal's public source code ([cyverse-de/portal2](https://github.com/cyverse-de/portal2){target=_blank}) and was not seen on the live page. There, an enrollment is approved at once only when an email address on the student's account is exactly equal to an address the workshop host pre-approved; otherwise it waits for the host to approve it by hand. Enrolling grants only the services attached to the workshop, and the Enroll button works only between the workshop's enrollment dates. That reading is why the pages ask for the address in the form `NetID@unm.edu` and tell a student whose enrollment is pending to tell the instructor. That this is the address the instructor's pre-added NetIDs must match is the assistant's reading and is not confirmed. (5) The week given for Module 1 Lab A, week 2, is from the Canvas schedule; this site otherwise dates only the module, weeks 1 and 2. (6) Nothing about the model or the notebooks has been tested since the 2026-12-14 entry, and that status is unchanged. Whether a hosted model provider is offered as a fallback, and who would pay for it, is still undecided. Before week 1, someone should enroll a student account in the workshop and launch the GPU build of MESA JupyterLab from it.
 
 ## 2026-12-14
 
