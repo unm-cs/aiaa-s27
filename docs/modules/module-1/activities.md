@@ -62,8 +62,6 @@ This Activity Guide contains the hands-on activities for Module 1.
 
 ## Self-Check Prompts
 
-*Estimated time: ~10 min*
-
 Before moving ahead, write brief answers to the three prompts below in a personal notes document or on paper.
 
 #### Prompt 1 - Agent vs. Chatbot
@@ -88,8 +86,6 @@ If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent lo
 
 ## Guided Lab Exercise
 
-*Estimated time: ~2 hrs*
-
 !!! info "No install is required in CS 491 and CS 591"
 
     You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The GPU build of a MESA app already runs an Ollama server. To get the GPU build, pick **GPU** on the app card's *CPU | GPU* switch before you launch. The standard (CPU) build has no Ollama server. Step 3 of [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) describes the switch. In a terminal in the app you run `ollama-setup` once per session, which downloads the course model, `qwen3.5:9b` (6.6 GB). The model is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}. Which MESA app the class uses for the Module 1 labs, and the steps for it, are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](../../start-here/syllabus.md#what-you-need) says how to create a CyVerse account and enroll in the workshop.
@@ -103,13 +99,9 @@ As written, these two labs set up a free, private AI agent system that runs enti
 
 ### Lab A - Run models locally with Ollama
 
-*Estimated time: ~40 minutes*
-
 Lab A installs Ollama — a free local LLM runner that operates entirely on your computer. The goal is to observe what a capable language model can and cannot do without tool access, which motivates why agent architectures add tools on top of LLMs.
 
 #### A1.  Set Up Ollama and Pull the Qwen3.5 Model
-
-*Estimated time: ~20 minutes*
 
 1. In MESA, skip this step: the GPU build of a MESA app already runs Ollama. On your own computer, visit [ollama.com](https://ollama.com/){target=_blank} and follow the installation instructions for your operating system (macOS, Linux or Windows). This model needs Ollama 0.30.0 or later.
 2. Open a terminal. In MESA, run: `ollama-setup`. On your own computer (macOS: Terminal app; Windows: Command Prompt or PowerShell), run: `ollama pull qwen3.5:9b`
@@ -122,8 +114,6 @@ Lab A installs Ollama — a free local LLM runner that operates entirely on your
 
 #### A2. Factual Question About AI Agents
 
-*Estimated time: ~5 minutes*
-
 Submit the following prompt:
 
 > 'What is the ReAct reasoning pattern? Explain how the Thought/Action/Observation cycle works and give one concrete example.'
@@ -132,8 +122,6 @@ Observe: How accurate was the response? Verify against your readings and note an
 
 #### A3. Multi-Step Reasoning Prompt
 
-*Estimated time: ~5 minutes*
-
 Submit the following prompt:
 
 > 'Plan the steps needed to automate my weekly status report process. Assume: I currently spend 45 minutes every Friday gathering updates from three spreadsheets and writing a summary email to my manager.'
@@ -141,8 +129,6 @@ Submit the following prompt:
 Observe: Did the model produce a generic plan or did it ask clarifying questions? What information would a human automation consultant ask for before creating this plan? What information would an agent with calendar and spreadsheet tool access be able to retrieve automatically that this LLM must guess at?
 
 #### A4. Uncertainty Elicitation Prompt
-
-*Estimated time: ~5 minutes*
 
 Submit the following prompt:
 
@@ -156,27 +142,19 @@ Observe: Does the model (a) provide a specific number as if it is current, (b) a
 
 #### Short Reflection
 
-*Estimated time: ~10 minutes*
-
 1. What is one critical limitation you observed — something the LLM demonstrably could not do reliably — and what tool would an agent need to compensate for it?
 
 ### Lab B - Openwork Setup and Agent Orientation
 
-*Estimated time: ~45 minutes*
-
 Lab B sets up Openwork — a free, open-source agent interface that runs locally — pointed at the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
 
 #### B1. Install Openwork
-
-*Estimated time: ~20 minutes*
 
 1. Visit [openworklabs.com](https://openworklabs.com/){target=_blank} and follow the installation instructions for your operating system.
 2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the model you pulled in Lab A.
 3. Confirm the interface loads and you can see the main chat/agent panel.
 
 #### B2. Submit a Pre-Written Instruction and Observe Agent Behavior
-
-*Estimated time: ~10 minutes*
 
 In the agent panel, submit the following instruction exactly as written:
 
@@ -196,8 +174,6 @@ Open the generated summary.md file and verify its contents.
 
 #### B3. Design and Submit One Instruction of Your Own
 
-*Estimated time: ~10 minutes*
-
 Design and submit one instruction of your own. The instruction should represent a simple file organization or document drafting task. Constraints: (1) the task must be completable using only local folder contents; (2) the task must require at least two distinct operations (e.g., 'find' and then 'create', not just 'list').
 
 Reflect on three things:
@@ -213,8 +189,6 @@ Reflect on three things:
 The Workflow Audit Project is the primary deliverable of Module 1. The three workflows you document here become the anchor for every subsequent module — you will return to them when building automations in Modules 2–5. The specificity of what you produce here directly determines how useful those later projects will be.
 
 ### Step 1 - Identify potential workflows to automate
-
-*Estimated time: ~30 minutes*
 
 Identify three repetitive, multi-step processes from your own professional or academic practice.  Explain each workflow in 1 or two sentences.
 
@@ -240,8 +214,6 @@ Guidance on choosing workflows:
 
 ### Step 2 - Three Workflow Maps
 
-*Estimated time: ~60 minutes*
-
 Fill out the Workflow Mapping Template for each of the three workflows you identified in Step 1. Apply all five required fields to each workflow. 
 
 The minimum level of specificity is: another person who has never done your job could follow your
@@ -255,8 +227,6 @@ labeled [current date]' is correctly specified.
     The most common Task 1 failure is confusing a category of activity with a workflow. 'I respond to customer emails' is a category. 'Every morning at 9 AM, I open the shared support inbox, read each unread message, classify it as billing, technical, or general, and forward it to the appropriate team alias - a process taking approximately 20 minutes with no ambiguous cases more than once per week' is a workflow. If your workflow map would require fewer than four steps to complete, you have described a task, not a workflow. Choose a larger process.
 
 ### Step 3 - Two-Dimensional Automation Assessment Matrix
-
-*Estimated time: ~40 minutes*
 
 For each of your three mapped workflows, complete the two-dimensional automation potential
 assessment using the scoring framework below. This framework operationalizes the 'blast radius'
@@ -282,8 +252,6 @@ After completing scores for all three workflows: Identify the lowest-scoring wor
 
 ### Step 4 - Paradigm Selection Reflection
 
-*Estimated time: ~20 minutes*
-
 Write a 200-word reflection on your top-ranked workflow from Task 2 - the workflow with the highest
 automation potential score. Address the following question:
 
@@ -308,11 +276,7 @@ The rubric describes what a strong Workflow Audit looks like. How the homework i
 
 ## Peer Discussion
 
-*Estimated time: ~30 min*
-
 ### Step 1 Discussion Post - Workflow Automation Insight
-
-*Estimated time: ~20 minutes*
 
 **Discussion Prompt**
 
@@ -331,8 +295,6 @@ expected. Identify the specific property (rule-based score, consequence severity
 judgment requirement) that drove the surprise.
 
 ### Step 2 Peer reply
-
-*Estimated time: ~10 minutes*
 
 * Peer reply: 50–80 words. Either ask one specific clarifying question about your classmate's
 assessment ('You scored the consequence severity at 3 - what specific reversal mechanism did you

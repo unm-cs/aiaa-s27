@@ -12,7 +12,6 @@ tags:
   - crewai
   - ollama
 module: 4
-time_estimate: "about 4 hours (guided lab, sections 1–2: about 2 hours; hands-on project, sections 3–4: about 2 hours)"
 status: stable
 stale_after: "2027-09-08T00:00:00Z"
 generated:
@@ -51,7 +50,7 @@ sources:
     [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Researcher → Analyst → Critic**  
-Estimated time: **about 4 hours** (guided lab, sections 1–2: about 2 hours; hands-on project, sections 3–4: about 2 hours) · Learning objectives: **2, 3 and 4** in the Module 4 overview
+Learning objectives: **2, 3 and 4** in the Module 4 overview
 
 This one notebook holds the guided lab (sections 1–2, LangGraph) and the hands-on project (sections 3–4, CrewAI and the framework comparison). You will specify, implement, run, and compare the same three-role workflow in two frameworks. The critic may send the work back to the analyst, but the workflow permits **at most two revision cycles**.
 

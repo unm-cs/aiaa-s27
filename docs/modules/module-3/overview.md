@@ -34,8 +34,6 @@ wiki_page: Module-3:-Overview
 
 ## Introduction
 
-*Estimated time: ~2 min*
-
 Module 3 addresses the greatest limitations of the reasoning agents you built in the last module: 1) they do not remember and 2) they do not know you or your work. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
 
 For example, all Anthropic models released in June 2026 (Fable 5, Opus 4.8, Sonnet 5) have a knowledge cutoff date of January 2026 [Anthropic Transparency Hub](https://www.anthropic.com/transparency){target=_blank}. This means that an LLM model's knowledge is outdated by several months or even years. Some of this can be mitigated by giving your agent access to tools such as web search, as shown in Module 2. But what about when your models needs institutional or personal knowledge that isn't publicly available online?
@@ -44,8 +42,6 @@ This module covers the design, implementation, and evaluation of memory architec
 
 ## Topics Covered
 
-*Estimated time: ~2 min*
-
 * **Parametric vs. non-parametric memory** — the foundational distinction between what a model knows from training and what it retrieves at runtime
 * **Six-stage RAG pipeline** — document ingestion, text splitting, embedding, vector indexing, retrieval, and augmented generation as a structured engineering discipline
 * **LangChain conversational memory types** — four memory architectures with distinct cost-fidelity trade-offs
@@ -53,8 +49,6 @@ This module covers the design, implementation, and evaluation of memory architec
 * **RAGAS evaluation** — four quantitative metrics for diagnosing and prioritizing RAG failure modes
 
 ## Learning Objectives
-
-*Estimated time: ~2 min*
 
 - Differentiate parametric and non-parametric memory in LLM systems.
 - Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
@@ -66,8 +60,6 @@ criteria.
 - Evaluate RAG system failures and recommend remediation strategies.
 
 ## Module 3 Checklist
-
-*Estimated time: ~2 min*
 
 | Chapter | Type | Deliverable |
 | :--: | :-- | :-- |

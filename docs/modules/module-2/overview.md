@@ -29,15 +29,11 @@ wiki_page: Module-2:-Overview
 
 ## Introduction
 
-*Estimated time: ~2 min*
-
 Module 2 builds on Module 1 by showing how an agent actually reasons and acts. You will move from ideas to practical tools, learning how different reasoning approaches work and how agents use tools in real workflows.
 
 The module introduces core concepts such as prompt design, reasoning traces, and architectural trade-offs. You will read about major reasoning paradigms, build a multi-tool agent in LangChain, and learn how to evaluate whether a design is appropriate for a real-world task.
 
 ## Topics Covered
-
-*Estimated time: ~1 min*
 
 * **Reasoning paradigms**: Compare Chain-of-Thought, ReAct, Tree of Thoughts, and LATS (Language Agent Tree Search).
 * **ReAct loop**: Understand the Thought → Action → Observation cycle.
@@ -47,8 +43,6 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 
 ## Learning Objectives
 
-*Estimated time: ~1 min*
-
 - **Compare** major agent reasoning paradigms.
 - **Explain** the ReAct loop and tool-calling process.
 - **Build** a multi-tool agent in LangChain.
@@ -56,8 +50,6 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 - **Choose** an appropriate agent design for a real task.
 
 ## Module 2 Checklist
-
-*Estimated time: ~2 min*
 
 | Chapter | Type | Time | Primary LOs | Deliverable |
 | :--: | :-- | :-- | :-- | :-- |

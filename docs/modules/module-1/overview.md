@@ -33,8 +33,6 @@ wiki_page: Module-1:-Overview
 
 ## Introduction
 
-*Estimated time: ~3 min*
-
 Every powerful automation begins with a question: what is actually happening in this workflow,
 and where is the human effort most replaceable? Module 1 is intentionally tool-light. Before you touch Claude
 Cowork, n8n, or any agent framework, you need a mental model that will make every subsequent module
@@ -52,8 +50,6 @@ work or studies. You will return to this audit in every subsequent module, progr
 and refining the workflows you identify here. Begin it thoughtfully.
 
 ## Topics Covered
-
-*Estimated time: ~2 min*
 
 1. What is an AI agent? Precise definitions: perception, planning, action, and observation
 2. The agent loop: perceive → plan → act → observe — illustrated with real examples
@@ -75,8 +71,6 @@ terms
 
 ## Learning Objectives for Module 1
 
-*Estimated time: ~1 min*
-
 1. Distinguish an AI agent from chatbots, APIs, scripts, and search engines.
 2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
 dimensions.
@@ -89,8 +83,6 @@ dimensions.
 8. Reflect on skill confidence with professional context connections.
 
 ## Module 1 Checklist
-
-*Estimated time: ~2 min*
 
 | Unit | Activity Type | Est. Time | Learning Objectives | In CS 491 and CS 591 |
 | --- | --- | --- | --- | --- |
@@ -112,8 +104,6 @@ dimensions.
 The syllabus of record is in Canvas, and Canvas governs. [How this course works](../../start-here/how-this-course-works.md) explains how homework is turned in.
 
 ## Diagnostic Self-survey
-
-*Estimated time: ~7 min*
 
 Before you write a single prompt, run a single tool, or map a single workflow, you need
 accurate mental representations of three constructs that every subsequent module takes

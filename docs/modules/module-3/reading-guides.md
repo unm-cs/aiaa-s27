@@ -174,8 +174,6 @@ Gao et al. (2023) identify three evolutionary RAG paradigms — Naive RAG, Advan
 
 **Assigned:** LangChain Documentation — [`RunnableWithMessageHistory`](https://reference.langchain.com/python/langchain-core/runnables/history/RunnableWithMessageHistory){target=_blank} · [Memory Conceptual Guide](https://docs.langchain.com/oss/javascript/concepts/memory){target=_blank} · LangChain Tutorials — Lesson 8: [Memory & Context Management](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8){target=_blank}
 
-**Estimated time:** ~40 minutes
-
 ### Learning Objectives
 
 By the end of this chapter you should be able to:

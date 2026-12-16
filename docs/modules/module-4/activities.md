@@ -53,8 +53,6 @@ flowchart TD
 
 ## Self-Check Prompts
 
-*Estimated time: ~30 minutes*
-
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 #### Prompt 1 - When Not to Use Multi-Agent Architecture
@@ -70,8 +68,6 @@ Compare the two most common coordination architectures: hierarchical supervisor-
 A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: the Critic keeps rejecting the Analyst's output and sending it back for revision, but the Analyst's revisions never satisfy the Critic's criteria. Diagnose what is most likely causing this failure, and suggest one structural remediation (a change to routing, state design, or termination conditions) that would prevent it.
 
 ## Lab Exercise
-
-*Estimated time: ~2 hrs*
 
 !!! warning "Platform setup — read before starting"
 
@@ -96,8 +92,6 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 ## Hands-On Project: Framework Comparison
 
-*Estimated time: ~2 hours*
-
 In this project, you will continue in the same notebook from the guided lab to implement an equivalent three-role pipeline in CrewAI and write an evidence-based comparison between the two frameworks.
 
 ### Project notebook flow
@@ -116,8 +110,6 @@ Detailed instructions are embedded directly in the notebook.
 ## Peer Discussion
 
 ### Part A: Discussion Post
-
-*Estimated time: ~30 minutes*
 
 For this discussion post, identify a complex workflow from your domain that you think would translate well to a multi-agent system. Choose one that you understand deeply enough to analyze its structure. Your post should include the following:
 

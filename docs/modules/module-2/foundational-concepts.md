@@ -59,8 +59,6 @@ These frameworks address:
 
 ### Chapter 1 Lesson
 
-*Estimated time: ~18 min*
-
 The four reasoning paradigms in Module 2 represent a developmental arc in the field: each
 addresses specific limitations exposed by its predecessor. Understanding this arc - not merely
 the techniques themselves - is the key to knowing when each paradigm is appropriate. The
@@ -179,8 +177,6 @@ ICLR 2023.
 
 ### Chapter 2 Lesson
 
-*Estimated time: ~14 min*
-
 Tool use is what separates an AI agent from an LLM. An LLM without tools operates on the
 knowledge encoded in its parameters during training - frozen at its training cutoff, unable to
 access external systems, and capable only of text generation. An agent with tools can retrieve
@@ -285,8 +281,6 @@ Reference](https://reference.langchain.com/python/langchain/agents/factory/creat
 
 ### Chapter 3 Lesson
 
-*Estimated time: ~5 min*
-
 A reasoning trace is the complete log of an agent's internal reasoning steps, tool calls, and tool
 observations during the execution of a task. In production systems, the reasoning trace is the
 primary diagnostic artifact when an agent fails to produce correct output. The ability to read a
@@ -320,8 +314,6 @@ classes, each with a different root cause and a different fix:
 ## Chapter 4: Prompt Engineering for Agent Behavioral Control
 
 ### Chapter 4 Lesson
-
-*Estimated time: ~9 min*
 
 For agents, prompt engineering is not the craft of writing better chatbot prompts. It is a design
 discipline for specifying agent behavior across four dimensions: what the agent knows about its
@@ -372,8 +364,6 @@ Agents must produce outputs in formats that the AgentExecutor can parse. Output 
 ## Chapter 5: Architectural Trade-off Assessment for Production Deployment
 
 ### Chapter 5 Lesson
-
-*Estimated time: ~7 min*
 
 Selecting a reasoning architecture is not a purely technical decision. It is a multi-objective
 optimization problem with six dimensions that professional practitioners must evaluate explicitly.

@@ -55,8 +55,6 @@ flowchart TD
 
 ## Self-Check Prompts
 
-*Estimated time: ~20 minutes*
-
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 #### Prompt 1 - Where a Human Has to Approve
@@ -72,8 +70,6 @@ Your agent returns a correct answer, but it takes 40 seconds and costs four time
 Describe a change to an agent that would improve one evaluation dimension while making another worse. Use two of the six dimensions (task accuracy, safety, resource efficiency, robustness, fairness, observability) and be concrete about the change. Then say which dimension you would protect with an automated test, and which one you would not trust a test to judge.
 
 ## Guided Lab Exercise — LangSmith Observability
-
-*Estimated time: ~60 minutes*
 
 !!! warning "Platform setup — read before starting"
 
@@ -100,8 +96,6 @@ All detailed instructions, code scaffolding, and reflection questions are embedd
     **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the `.ipynb` file with Lab A complete — all cells executed with output visible, and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`.
 
 ## Hands-On Project: Comparative Observability Study
-
-*Estimated time: ~2 hours*
 
 In this project, you will continue in the same notebook from the guided lab to design and execute a controlled experiment comparing 2–3 agent configurations on the same prompts, then write an evidence-based recommendation report.
 

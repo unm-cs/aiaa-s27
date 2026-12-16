@@ -11,7 +11,6 @@ tags:
   - langgraph
   - ollama
 module: 2
-time_estimate: "~2 hours for the four steps, plus ~2 hours for the hands-on project"
 status: stable
 stale_after: "2027-09-08T00:00:00Z"
 generated:
@@ -49,7 +48,6 @@ sources:
     own computer.
     [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
-**Estimated time:** ~2 hours for the four steps, plus ~2 hours for the hands-on project
 **What you'll build:** A LangChain agent that can search the web and run Python code — then harden it with error handling and prompt engineering, and give it a tool of your own.
 
 ---

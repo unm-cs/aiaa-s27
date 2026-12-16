@@ -6,8 +6,8 @@ them notices when two documents disagree. This script checks that they agree:
 
   1. Submission filenames: each lab notebook, its activities page and the labs
      page all name ModuleN_Lab_[YourName].ipynb.
-  2. Time budgets: the labs-page table and each notebook header match the
-     activities page's guided-lab and project estimates.
+  2. No time estimates: no page under docs/modules/ and no lab notebook
+     (any cell, or the file's raw text) contains the words "Estimated time".
   3. Learning-objective labels: the Module 4 and 5 notebooks cite the
      objectives their overview's checklist maps to the lab and project.
   4. Provider defaults: every notebook defaults to the course model on Ollama
@@ -28,6 +28,15 @@ instructor's decision of 2026-12-14 (the course model is qwen3.5:9b on the
 Ollama server of the MESA GPU build; hosted providers are alternatives). The
 access checks encode the instructor's answers of 2026-12-15 (the class gets
 interactive-app and GPU access by enrolling in the course's CyVerse workshop).
+The time-estimate check encodes the instructor's decision of 2026-12-16 (no
+"Estimated time" lines on the module pages or in the lab notebooks).
+Until then this script compared the "Estimated time" lines of the activities
+pages with the labs guide's table and the notebook headers. The activities
+lines, the table's column and the header times of Modules 2, 4 and 5 are gone.
+The Module 3 notebook still opens with "**Time:** Part A about 2 hours, Part B
+about 2 hours" (it does not use the words, and is on the list of other time
+statements left for the instructor in docs/log.md); no page repeats it now, so
+nothing checks it.
 When an author changes one on purpose, update the check in the same commit. Not
 run in CI.
 
@@ -76,33 +85,26 @@ for m, nb in NB.items():
     check(f"M{m} activities page", set(FN.findall(act)) == want, set(FN.findall(act)))
     check(f"M{m} labs-page list", f"`Module{m}_Lab_[YourName].ipynb`" in labs)
 
-print("== time budgets (activities page is the reference)")
-H = re.compile(r"~\s*(\d+)\s*(hrs?|hours?|minutes|min)\b")
+print("== no time estimates")
+# The module pages and the lab notebooks carry no "Estimated time" line (instructor's decision,
+# 2026-12-16). The pipeline drops the wiki's heading times and "Estimated time" lines, and the
+# notebooks' header cells no longer carry one. This fails if the words come back anywhere under
+# docs/modules/ (the lab pages rendered from the notebooks included) or in a lab notebook: in a
+# cell of any type (markdown, code or raw), or anywhere else in the file's text. It does not look
+# for other statements of time ("**Time:**", "Estimated study time"), which were left in place.
+# Guest-lecture, archive and course-design pages and the log are records and are not read.
+EST_TIME = re.compile(r"Estimated\s+time", re.I)
 
 
-def hours(s):
-    n, u = H.search(s).groups()
-    return int(n) / 60 if u.startswith("min") else int(n)
+def everything(nbpath):
+    """Every cell's source, whatever its type, followed by the file's raw text."""
+    raw = (ROOT / nbpath).read_text()
+    return "\n".join("".join(c["source"]) for c in json.loads(raw)["cells"]) + "\n" + raw
 
 
-for m, nb in NB.items():
-    act = (D / f"modules/module-{m}/activities.md").read_text()
-    lab = re.search(r"^## (?:Guided )?Lab.*?\n\n\*Estimated time: ([^*]+)\*", act, re.M | re.S | re.I)
-    proj = re.search(r"^## Hands-[Oo]n Project.*?\n\n\*Estimated time: ([^*]+)\*", act, re.M | re.S)
-    lh, ph = hours(lab.group(1)), hours(proj.group(1))
-    unit = lambda h: f"~{h:g} hour" + ("s" if h != 1 else "")
-    row = next(l for l in labs.split("\n") if l.startswith(f"| {m} | [Module {m} lab]"))
-    check(f"M{m} labs table = lab {lh:g}h + project {ph:g}h", f"Lab {unit(lh)}, project {unit(ph)}" in row, row[-60:])
-    head = "".join(json.loads((ROOT / nb).read_text())["cells"][0]["source"])
-    tline = next(l for l in head.split("\n") if re.search(r"time", l, re.I))
-    nums = [int(x) for x in re.findall(r"(\d+) hours?", tline)]
-    if m == 2:
-        ok = nums == [int(lh), int(ph)]
-    elif m == 3:
-        ok = nums == [2, 2]
-    else:
-        ok = nums == [int(lh + ph), int(lh), int(ph)] or (m == 5 and "about 1 hour" in tline and nums == [3, 2])
-    check(f"M{m} notebook header time", ok, tline)
+timed = [str(p.relative_to(D)) for p in sorted((D / "modules").rglob("*.md")) if EST_TIME.search(p.read_text())]
+timed += [nb for nb in NB.values() if EST_TIME.search(everything(nb))]
+check('no module page and no lab notebook contains "Estimated time"', not timed, timed)
 
 print("== learning-objective labels vs overview checklist")
 for m, want in ((4, "**2, 3 and 4** in the Module 4 overview"), (5, "**2 and 3** in the Module 5 overview")):

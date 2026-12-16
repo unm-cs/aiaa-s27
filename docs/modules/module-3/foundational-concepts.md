@@ -54,8 +54,6 @@ flowchart TD
 
 ### Chapter 1 Lesson
 
-*Estimated time: ~12 min*
-
 LLMs are trained on vast amounts of information, but that knowledge is frozen at training time and can't be updated without expensive retraining. This "frozen" knowledge is known as parametric memory, permanantly encoded in the the model weights during training. 
 
 For tasks that require current or very specialized information, that frozen knowledge isn't enough. Models will hallucinate: generating answers that sound confident but are factually wrong or outdated.
@@ -97,8 +95,6 @@ what can be efficiently encoded in parameters — a particularly important capab
 ## Chapter 2: The Six-Stage RAG Pipeline — Architecture, Design Decisions, and Downstream Consequences
 
 ### Chapter 2 Lesson
-
-*Estimated time: ~8 min*
 
 Gao et al. (2023), in their survey of the RAG literature, identify three
 evolutionary RAG paradigms — Naive RAG, Advanced RAG, and Modular RAG — that represent

@@ -12,7 +12,6 @@ tags:
   - langsmith
   - ollama
 module: 5
-time_estimate: "about 3 hours (Lab A, the guided lab: about 1 hour; Lab B, the hands-on project: about 2 hours)"
 status: stable
 stale_after: "2027-09-08T00:00:00Z"
 generated:
@@ -53,7 +52,7 @@ sources:
     [Labs, notebooks, and API keys](../../start-here/labs-and-notebooks.md) has the steps.
 
 **Lab A: Observability Instrumentation → Lab B: Comparative Observability Study**  
-Estimated time: **about 3 hours** (Lab A, the guided lab: about 1 hour; Lab B, the hands-on project: about 2 hours) · Learning objectives: **2 and 3** in the Module 5 overview
+Learning objectives: **2 and 3** in the Module 5 overview
 
 In this lab, you'll do two things:
 

@@ -6,7 +6,7 @@ tags: [course, instructor-facing, ai-agents, okf, llms-txt, provenance]
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-15T00:00:00Z"
+  at: "2026-12-16T00:00:00Z"
 sources:
   - id: carc-ai-agents
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/ai-agents.md"
@@ -52,7 +52,8 @@ Every page also carries a schema.org JSON-LD record: the landing page
 declares an `EducationalOrganization` and the `Course` itself, and every other
 page a `LearningResource` tied to that course, with its
 `learningResourceType` from the OKF `type`, its `timeRequired` from
-`time_estimate` (module overviews publish none), its audience (student or
+`time_estimate` (a few hand-written pages and one archived draft carry one;
+module pages written by the pipeline and lab pages publish none), its audience (student or
 instructor) from the page's audience tag, and an `encoding` block naming the
 page's Markdown twin. The `Course` record carries the course code, the credit
 hours, in-person delivery and the meeting pattern. Open Graph and
@@ -142,7 +143,8 @@ relying on it:
   Guide, Course Design, Policy, Reference*; `title`, `description` and `tags`
   (a scope tag `course` or `module-N`, an audience tag `student-facing` or
   `instructor-facing`, then topics) say what it covers and for whom; `module`
-  and `time_estimate` are present on module pages.
+  is present on module pages, and `time_estimate` on a few hand-written pages
+  and one archived draft.
 - **Where did it come from?** `generated: { by, at }` names the producer:
   `process:scripts/migrate_wiki.py` (converted from the course wiki),
   `process:nbconvert` (rendered from a lab notebook), an assistant's id such

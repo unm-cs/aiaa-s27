@@ -15,7 +15,9 @@ tags: [module-N, student-facing, topic-one, topic-two]
                                         # then topics; tool names (langchain, langgraph, crewai, langsmith,
                                         # ollama, openwork, n8n, chroma, …) are tags too and REQUIRE stale_after
 module: 1                               # module pages only; delete for course-wide pages
-time_estimate: "30 minutes"             # optional; how long a learner should budget
+# time_estimate: "30 minutes"           # optional, and not for a module page or a lab page: module pages written
+                                        # by the pipeline and lab pages carry none, and a page does not suggest
+                                        # how long something takes
 status: stable                          # draft | stable | deprecated  (default stable)
 # stale_after: "2027-09-01T00:00:00Z"   # REQUIRED if any tool tag is present: source last_modified + 12 months
 # superseded_by: "../../modules/module-1/activities.md"   # deprecated pages only; relative path that must resolve
@@ -36,16 +38,16 @@ sources:                                # where the content came from (at least 
 
 # Module N <Page title>
 
-*Estimated time: ~30 min*
-
 One or two sentences that say what this page is for and where it sits in the
 module's learner path (Overview -> Foundational concepts -> Reading guides ->
 Activities -> Lab notebook -> Chapter quizzes -> Additional resources).
 
 ## First section
 
-Short paragraphs. Direct instructions. Real examples. Internal links are
-relative and plain: [Module 1 overview](../modules/module-1/overview.md).
+Short paragraphs. Direct instructions. Real examples. Headings carry no time
+estimates, and the page does not suggest how long something takes. Internal
+links are relative and plain:
+[Module 1 overview](../modules/module-1/overview.md).
 External links open in a new tab: [LangChain](https://www.langchain.com/){target=_blank}.
 
 ![Alt text that describes the figure](../assets/images/Example_Figure.png){ width="900" }

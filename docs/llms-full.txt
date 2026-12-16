@@ -13,7 +13,7 @@ time_estimate: "10 minutes"
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-15T00:00:00Z"
+  at: "2026-12-16T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -262,9 +262,6 @@ comparison, and a summary of Wooldridge and Jennings' *Intelligent Agents*),
 two **worksheets** (the AI agents glossary and the automation paradigms
 comparison), and the
 [Module 1 concept quiz](https://unm-cs.github.io/aiaa-s27/modules/module-1/concept-quiz/index.md).
-
-The time estimates on lesson headings (*Estimated time: ~10 min*) are for the
-reading itself.
 
 !!! note "Words the module pages use"
 
@@ -890,7 +887,7 @@ status: stable
 stale_after: "2027-09-01T00:00:00Z"
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-15T00:00:00Z"
+  at: "2026-12-16T00:00:00Z"
 sources:
   - id: nb-module2
     resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module2/Module-2-Guided-Lab-Notebook.ipynb"
@@ -987,19 +984,14 @@ buttons: *Download the notebook (.ipynb)* and *View on GitHub*. Read the
 module's activities page first; it holds the *Platform setup* box and the
 lab instructions.
 
-| Module | Lab page and notebook | What you build | Frameworks | Time |
-| :-- | :-- | :-- | :-- | :-- |
-| 2 | [Module 2 lab](https://unm-cs.github.io/aiaa-s27/modules/module-2/lab-notebook/index.md) - [`Module-2-Guided-Lab-Notebook.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module2/Module-2-Guided-Lab-Notebook.ipynb) | A LangChain agent that searches the web (DuckDuckGo) and runs Python, then hardened with error handling and prompt engineering; you keep an *Agent Instruction Log* alongside it | LangChain 1.4.0 (`create_agent`) | Lab ~2 hours, project ~2 hours |
-| 3 | [Module 3 lab](https://unm-cs.github.io/aiaa-s27/modules/module-3/lab-notebook/index.md) - [`Module-3-Lab.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module3/Module-3-Lab.ipynb) | A retrieval-augmented generation pipeline: load a PDF corpus, chunk, embed and persist to Chroma, run a retrieval QA chain, add a second corpus and compare; then a four-run retrieval experiment and a RAGAS interpretation | LangChain 1.4.0 (pinned), Chroma, pypdf | Lab ~2 hours, project ~2 hours |
-| 4 | [Module 4 lab](https://unm-cs.github.io/aiaa-s27/modules/module-4/lab-notebook/index.md) - [`Module4_Learner_Starter.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module4/Module4_Learner_Starter.ipynb) | The same Researcher -> Analyst -> Critic pipeline implemented twice, in LangGraph and in CrewAI, with structured logs and a framework comparison | LangGraph, CrewAI, LiteLLM | Lab ~2 hours, project ~2 hours |
-| 5 | [Module 5 lab](https://unm-cs.github.io/aiaa-s27/modules/module-5/lab-notebook/index.md) - [`Module5_Learner_Starter.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module5/Module5_Learner_Starter.ipynb) | Lab A instruments a two-tool ReAct agent with LangSmith tracing and analyzes ten runs; Lab B runs the same agent under two or three configurations and recommends one from the trace data | LangChain 1.4.0, LangGraph 1.2.11, LangSmith 0.12.4, LiteLLM | Lab ~1 hour, project ~2 hours |
+| Module | Lab page and notebook | What you build | Frameworks |
+| :-- | :-- | :-- | :-- |
+| 2 | [Module 2 lab](https://unm-cs.github.io/aiaa-s27/modules/module-2/lab-notebook/index.md) - [`Module-2-Guided-Lab-Notebook.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module2/Module-2-Guided-Lab-Notebook.ipynb) | A LangChain agent that searches the web (DuckDuckGo) and runs Python, then hardened with error handling and prompt engineering; you keep an *Agent Instruction Log* alongside it | LangChain 1.4.0 (`create_agent`) |
+| 3 | [Module 3 lab](https://unm-cs.github.io/aiaa-s27/modules/module-3/lab-notebook/index.md) - [`Module-3-Lab.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module3/Module-3-Lab.ipynb) | A retrieval-augmented generation pipeline: load a PDF corpus, chunk, embed and persist to Chroma, run a retrieval QA chain, add a second corpus and compare; then a four-run retrieval experiment and a RAGAS interpretation | LangChain 1.4.0 (pinned), Chroma, pypdf |
+| 4 | [Module 4 lab](https://unm-cs.github.io/aiaa-s27/modules/module-4/lab-notebook/index.md) - [`Module4_Learner_Starter.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module4/Module4_Learner_Starter.ipynb) | The same Researcher -> Analyst -> Critic pipeline implemented twice, in LangGraph and in CrewAI, with structured logs and a framework comparison | LangGraph, CrewAI, LiteLLM |
+| 5 | [Module 5 lab](https://unm-cs.github.io/aiaa-s27/modules/module-5/lab-notebook/index.md) - [`Module5_Learner_Starter.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module5/Module5_Learner_Starter.ipynb) | Lab A instruments a two-tool ReAct agent with LangSmith tracing and analyzes ten runs; Lab B runs the same agent under two or three configurations and recommends one from the trace data | LangChain 1.4.0, LangGraph 1.2.11, LangSmith 0.12.4, LiteLLM |
 
-The times are the activities pages' estimates for the guided lab and for the
-module's main homework, which the module pages call the *hands-on project*.
-They were written when the notebooks used hosted models by default. They do
-not include the model download and the install cell at the start of each
-MESA session, and how fast the course model answers has not been measured,
-so allow extra time. See Canvas for each assignment and its due date.
+See Canvas for each assignment and its due date.
 
 ## Run a lab in MESA JupyterLab
 
@@ -1404,8 +1396,6 @@ wiki_page: Module-1:-Overview
 
 ## Introduction
 
-*Estimated time: ~3 min*
-
 Every powerful automation begins with a question: what is actually happening in this workflow,
 and where is the human effort most replaceable? Module 1 is intentionally tool-light. Before you touch Claude
 Cowork, n8n, or any agent framework, you need a mental model that will make every subsequent module
@@ -1423,8 +1413,6 @@ work or studies. You will return to this audit in every subsequent module, progr
 and refining the workflows you identify here. Begin it thoughtfully.
 
 ## Topics Covered
-
-*Estimated time: ~2 min*
 
 1. What is an AI agent? Precise definitions: perception, planning, action, and observation
 2. The agent loop: perceive → plan → act → observe — illustrated with real examples
@@ -1446,8 +1434,6 @@ terms
 
 ## Learning Objectives for Module 1
 
-*Estimated time: ~1 min*
-
 1. Distinguish an AI agent from chatbots, APIs, scripts, and search engines.
 2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
 dimensions.
@@ -1460,8 +1446,6 @@ dimensions.
 8. Reflect on skill confidence with professional context connections.
 
 ## Module 1 Checklist
-
-*Estimated time: ~2 min*
 
 | Unit | Activity Type | Est. Time | Learning Objectives | In CS 491 and CS 591 |
 | --- | --- | --- | --- | --- |
@@ -1483,8 +1467,6 @@ dimensions.
 The syllabus of record is in Canvas, and Canvas governs. [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md) explains how homework is turned in.
 
 ## Diagnostic Self-survey
-
-*Estimated time: ~7 min*
 
 Before you write a single prompt, run a single tool, or map a single workflow, you need
 accurate mental representations of three constructs that every subsequent module takes
@@ -1558,8 +1540,6 @@ flowchart TD
 
 ## Foundational Concepts for Module
 
-*Estimated time: ~7 min*
-
 Module 1 of AI Automation and Agents establishes the conceptual and practical foundation
 for everything that follows in the course. Its title — From Prompts to Pipelines: Thinking Like
 an Automation Designer — signals the module’s central cognitive shift: moving from viewing
@@ -1599,8 +1579,6 @@ about workflows, and what responsible deployment requires from the first day of 
 ### Chapter 1: Redefining Intelligence — What AI Agents Actually Are
 
 #### Chapter 1 Lesson
-
-*Estimated time: ~14 min*
 
 Public discourse around AI often confuses four structurally distinct entities: chatbots,
 search engines, rule-based automation scripts, and AI agents. This is not a minor
@@ -1669,8 +1647,6 @@ communication protocols — essential for multi-agent systems introduced in Modu
 ### Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
 
 #### Chapter 2 Lesson
-
-*Estimated time: ~10 min*
 
 Automation tools exist on a spectrum defined by two axes: required user technical skill and system
 flexibility. Understanding where each tool class sits on this spectrum — and why — is a core
@@ -2285,8 +2261,6 @@ This Activity Guide contains the hands-on activities for Module 1.
 
 ## Self-Check Prompts
 
-*Estimated time: ~10 min*
-
 Before moving ahead, write brief answers to the three prompts below in a personal notes document or on paper.
 
 #### Prompt 1 - Agent vs. Chatbot
@@ -2311,8 +2285,6 @@ If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent lo
 
 ## Guided Lab Exercise
 
-*Estimated time: ~2 hrs*
-
 !!! info "No install is required in CS 491 and CS 591"
 
     You are not required to install Ollama or Openwork on your own computer. You do Lab A and Lab B with your CyVerse account, through MESA (the Multidisciplinary Environment for Scientific Advancement). The GPU build of a MESA app already runs an Ollama server. To get the GPU build, pick **GPU** on the app card's *CPU | GPU* switch before you launch. The standard (CPU) build has no Ollama server. Step 3 of [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) describes the switch. In a terminal in the app you run `ollama-setup` once per session, which downloads the course model, `qwen3.5:9b` (6.6 GB). The model is deleted when the app ends. Launching a GPU build needs GPU access on your CyVerse account. You get it by enrolling in the course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}. Which MESA app the class uses for the Module 1 labs, and the steps for it, are given in class and posted in Canvas. The install steps on this page are for students who choose to run the labs on their own computer. [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) says how to create a CyVerse account and enroll in the workshop.
@@ -2326,13 +2298,9 @@ As written, these two labs set up a free, private AI agent system that runs enti
 
 ### Lab A - Run models locally with Ollama
 
-*Estimated time: ~40 minutes*
-
 Lab A installs Ollama — a free local LLM runner that operates entirely on your computer. The goal is to observe what a capable language model can and cannot do without tool access, which motivates why agent architectures add tools on top of LLMs.
 
 #### A1.  Set Up Ollama and Pull the Qwen3.5 Model
-
-*Estimated time: ~20 minutes*
 
 1. In MESA, skip this step: the GPU build of a MESA app already runs Ollama. On your own computer, visit [ollama.com](https://ollama.com/){target=_blank} and follow the installation instructions for your operating system (macOS, Linux or Windows). This model needs Ollama 0.30.0 or later.
 2. Open a terminal. In MESA, run: `ollama-setup`. On your own computer (macOS: Terminal app; Windows: Command Prompt or PowerShell), run: `ollama pull qwen3.5:9b`
@@ -2345,8 +2313,6 @@ Lab A installs Ollama — a free local LLM runner that operates entirely on your
 
 #### A2. Factual Question About AI Agents
 
-*Estimated time: ~5 minutes*
-
 Submit the following prompt:
 
 > 'What is the ReAct reasoning pattern? Explain how the Thought/Action/Observation cycle works and give one concrete example.'
@@ -2355,8 +2321,6 @@ Observe: How accurate was the response? Verify against your readings and note an
 
 #### A3. Multi-Step Reasoning Prompt
 
-*Estimated time: ~5 minutes*
-
 Submit the following prompt:
 
 > 'Plan the steps needed to automate my weekly status report process. Assume: I currently spend 45 minutes every Friday gathering updates from three spreadsheets and writing a summary email to my manager.'
@@ -2364,8 +2328,6 @@ Submit the following prompt:
 Observe: Did the model produce a generic plan or did it ask clarifying questions? What information would a human automation consultant ask for before creating this plan? What information would an agent with calendar and spreadsheet tool access be able to retrieve automatically that this LLM must guess at?
 
 #### A4. Uncertainty Elicitation Prompt
-
-*Estimated time: ~5 minutes*
 
 Submit the following prompt:
 
@@ -2379,27 +2341,19 @@ Observe: Does the model (a) provide a specific number as if it is current, (b) a
 
 #### Short Reflection
 
-*Estimated time: ~10 minutes*
-
 1. What is one critical limitation you observed — something the LLM demonstrably could not do reliably — and what tool would an agent need to compensate for it?
 
 ### Lab B - Openwork Setup and Agent Orientation
 
-*Estimated time: ~45 minutes*
-
 Lab B sets up Openwork — a free, open-source agent interface that runs locally — pointed at the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
 
 #### B1. Install Openwork
-
-*Estimated time: ~20 minutes*
 
 1. Visit [openworklabs.com](https://openworklabs.com/){target=_blank} and follow the installation instructions for your operating system.
 2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the model you pulled in Lab A.
 3. Confirm the interface loads and you can see the main chat/agent panel.
 
 #### B2. Submit a Pre-Written Instruction and Observe Agent Behavior
-
-*Estimated time: ~10 minutes*
 
 In the agent panel, submit the following instruction exactly as written:
 
@@ -2419,8 +2373,6 @@ Open the generated summary.md file and verify its contents.
 
 #### B3. Design and Submit One Instruction of Your Own
 
-*Estimated time: ~10 minutes*
-
 Design and submit one instruction of your own. The instruction should represent a simple file organization or document drafting task. Constraints: (1) the task must be completable using only local folder contents; (2) the task must require at least two distinct operations (e.g., 'find' and then 'create', not just 'list').
 
 Reflect on three things:
@@ -2436,8 +2388,6 @@ Reflect on three things:
 The Workflow Audit Project is the primary deliverable of Module 1. The three workflows you document here become the anchor for every subsequent module — you will return to them when building automations in Modules 2–5. The specificity of what you produce here directly determines how useful those later projects will be.
 
 ### Step 1 - Identify potential workflows to automate
-
-*Estimated time: ~30 minutes*
 
 Identify three repetitive, multi-step processes from your own professional or academic practice.  Explain each workflow in 1 or two sentences.
 
@@ -2463,8 +2413,6 @@ Guidance on choosing workflows:
 
 ### Step 2 - Three Workflow Maps
 
-*Estimated time: ~60 minutes*
-
 Fill out the Workflow Mapping Template for each of the three workflows you identified in Step 1. Apply all five required fields to each workflow. 
 
 The minimum level of specificity is: another person who has never done your job could follow your
@@ -2478,8 +2426,6 @@ labeled [current date]' is correctly specified.
     The most common Task 1 failure is confusing a category of activity with a workflow. 'I respond to customer emails' is a category. 'Every morning at 9 AM, I open the shared support inbox, read each unread message, classify it as billing, technical, or general, and forward it to the appropriate team alias - a process taking approximately 20 minutes with no ambiguous cases more than once per week' is a workflow. If your workflow map would require fewer than four steps to complete, you have described a task, not a workflow. Choose a larger process.
 
 ### Step 3 - Two-Dimensional Automation Assessment Matrix
-
-*Estimated time: ~40 minutes*
 
 For each of your three mapped workflows, complete the two-dimensional automation potential
 assessment using the scoring framework below. This framework operationalizes the 'blast radius'
@@ -2505,8 +2451,6 @@ After completing scores for all three workflows: Identify the lowest-scoring wor
 
 ### Step 4 - Paradigm Selection Reflection
 
-*Estimated time: ~20 minutes*
-
 Write a 200-word reflection on your top-ranked workflow from Task 2 - the workflow with the highest
 automation potential score. Address the following question:
 
@@ -2531,11 +2475,7 @@ The rubric describes what a strong Workflow Audit looks like. How the homework i
 
 ## Peer Discussion
 
-*Estimated time: ~30 min*
-
 ### Step 1 Discussion Post - Workflow Automation Insight
-
-*Estimated time: ~20 minutes*
 
 **Discussion Prompt**
 
@@ -2554,8 +2494,6 @@ expected. Identify the specific property (rule-based score, consequence severity
 judgment requirement) that drove the surprise.
 
 ### Step 2 Peer reply
-
-*Estimated time: ~10 minutes*
 
 * Peer reply: 50–80 words. Either ask one specific clarifying question about your classmate's
 assessment ('You scored the consequence severity at 3 - what specific reversal mechanism did you
@@ -4408,15 +4346,11 @@ wiki_page: Module-2:-Overview
 
 ## Introduction
 
-*Estimated time: ~2 min*
-
 Module 2 builds on Module 1 by showing how an agent actually reasons and acts. You will move from ideas to practical tools, learning how different reasoning approaches work and how agents use tools in real workflows.
 
 The module introduces core concepts such as prompt design, reasoning traces, and architectural trade-offs. You will read about major reasoning paradigms, build a multi-tool agent in LangChain, and learn how to evaluate whether a design is appropriate for a real-world task.
 
 ## Topics Covered
-
-*Estimated time: ~1 min*
 
 * **Reasoning paradigms**: Compare Chain-of-Thought, ReAct, Tree of Thoughts, and LATS (Language Agent Tree Search).
 * **ReAct loop**: Understand the Thought → Action → Observation cycle.
@@ -4426,8 +4360,6 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 
 ## Learning Objectives
 
-*Estimated time: ~1 min*
-
 - **Compare** major agent reasoning paradigms.
 - **Explain** the ReAct loop and tool-calling process.
 - **Build** a multi-tool agent in LangChain.
@@ -4435,8 +4367,6 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 - **Choose** an appropriate agent design for a real task.
 
 ## Module 2 Checklist
-
-*Estimated time: ~2 min*
 
 | Chapter | Type | Time | Primary LOs | Deliverable |
 | :--: | :-- | :-- | :-- | :-- |
@@ -4522,8 +4452,6 @@ These frameworks address:
 ## Chapter 1: The Four Agent Reasoning Paradigms
 
 ### Chapter 1 Lesson
-
-*Estimated time: ~18 min*
 
 The four reasoning paradigms in Module 2 represent a developmental arc in the field: each
 addresses specific limitations exposed by its predecessor. Understanding this arc - not merely
@@ -4643,8 +4571,6 @@ ICLR 2023.
 
 ### Chapter 2 Lesson
 
-*Estimated time: ~14 min*
-
 Tool use is what separates an AI agent from an LLM. An LLM without tools operates on the
 knowledge encoded in its parameters during training - frozen at its training cutoff, unable to
 access external systems, and capable only of text generation. An agent with tools can retrieve
@@ -4749,8 +4675,6 @@ Reference](https://reference.langchain.com/python/langchain/agents/factory/creat
 
 ### Chapter 3 Lesson
 
-*Estimated time: ~5 min*
-
 A reasoning trace is the complete log of an agent's internal reasoning steps, tool calls, and tool
 observations during the execution of a task. In production systems, the reasoning trace is the
 primary diagnostic artifact when an agent fails to produce correct output. The ability to read a
@@ -4784,8 +4708,6 @@ classes, each with a different root cause and a different fix:
 ## Chapter 4: Prompt Engineering for Agent Behavioral Control
 
 ### Chapter 4 Lesson
-
-*Estimated time: ~9 min*
 
 For agents, prompt engineering is not the craft of writing better chatbot prompts. It is a design
 discipline for specifying agent behavior across four dimensions: what the agent knows about its
@@ -4836,8 +4758,6 @@ Agents must produce outputs in formats that the AgentExecutor can parse. Output 
 ## Chapter 5: Architectural Trade-off Assessment for Production Deployment
 
 ### Chapter 5 Lesson
-
-*Estimated time: ~7 min*
 
 Selecting a reasoning architecture is not a purely technical decision. It is a multi-objective
 optimization problem with six dimensions that professional practitioners must evaluate explicitly.
@@ -5295,8 +5215,6 @@ wiki_page: Module-2:-Activities
 
 ## Self-Check Prompts
 
-*Estimated time: ~30 min*
-
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've  learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 1. In your own words, explain the key structural difference between Chain-of-Thought and ReAct. What specific capability does ReAct add, and what is the computational cost of that addition?
@@ -5304,8 +5222,6 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 3. Identify two concrete task characteristics that would cause you to select Tree of Thoughts over ReAct. Explain your reasoning.
 
 ## Lab Exercise
-
-*Estimated time: ~2 hrs*
 
 !!! warning "Platform setup — read before starting"
 
@@ -5338,8 +5254,6 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 ## Hands-on Project: Add Your Own Tool
 
-*Estimated time: ~2 hours*
-
 In this final lab extension, you will add a tool of your own choosing to the agent and test how it changes behavior. Choose a tool that could realistically support your own domain or workflow. A strong example is a document retrieval tool that searches a folder of PDFs, policy files, or contract documents. Other possibilities include a spreadsheet reader, calendar tool, or simple database lookup tool.
 
 ### What to do
@@ -5359,8 +5273,6 @@ This project is designed to help you transfer the lab from the sample workflow t
     **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the lab notebook with your new tool added: its definition and description, the three test prompts run with output visible, and your before-and-after comparison. The project has its own section at the end of the lab notebook, so the filename is the same: `Module2_Lab_[YourName].ipynb`.
 
 ## Project proposal and peer review
-
-*Estimated time: ~1 hr*
 
 ### Part 1: Discussion Post with Project Proposal
 
@@ -5437,7 +5349,6 @@ tags:
   - langgraph
   - ollama
 module: 2
-time_estimate: "~2 hours for the four steps, plus ~2 hours for the hands-on project"
 status: stable
 stale_after: "2027-09-08T00:00:00Z"
 generated:
@@ -5475,7 +5386,6 @@ sources:
     own computer.
     [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps.
 
-**Estimated time:** ~2 hours for the four steps, plus ~2 hours for the hands-on project
 **What you'll build:** A LangChain agent that can search the web and run Python code — then harden it with error handling and prompt engineering, and give it a tool of your own.
 
 ---
@@ -7306,8 +7216,6 @@ wiki_page: Module-3:-Overview
 
 ## Introduction
 
-*Estimated time: ~2 min*
-
 Module 3 addresses the greatest limitations of the reasoning agents you built in the last module: 1) they do not remember and 2) they do not know you or your work. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
 
 For example, all Anthropic models released in June 2026 (Fable 5, Opus 4.8, Sonnet 5) have a knowledge cutoff date of January 2026 [Anthropic Transparency Hub](https://www.anthropic.com/transparency){target=_blank}. This means that an LLM model's knowledge is outdated by several months or even years. Some of this can be mitigated by giving your agent access to tools such as web search, as shown in Module 2. But what about when your models needs institutional or personal knowledge that isn't publicly available online?
@@ -7316,8 +7224,6 @@ This module covers the design, implementation, and evaluation of memory architec
 
 ## Topics Covered
 
-*Estimated time: ~2 min*
-
 * **Parametric vs. non-parametric memory** — the foundational distinction between what a model knows from training and what it retrieves at runtime
 * **Six-stage RAG pipeline** — document ingestion, text splitting, embedding, vector indexing, retrieval, and augmented generation as a structured engineering discipline
 * **LangChain conversational memory types** — four memory architectures with distinct cost-fidelity trade-offs
@@ -7325,8 +7231,6 @@ This module covers the design, implementation, and evaluation of memory architec
 * **RAGAS evaluation** — four quantitative metrics for diagnosing and prioritizing RAG failure modes
 
 ## Learning Objectives
-
-*Estimated time: ~2 min*
 
 - Differentiate parametric and non-parametric memory in LLM systems.
 - Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
@@ -7338,8 +7242,6 @@ criteria.
 - Evaluate RAG system failures and recommend remediation strategies.
 
 ## Module 3 Checklist
-
-*Estimated time: ~2 min*
 
 | Chapter | Type | Deliverable |
 | :--: | :-- | :-- |
@@ -7421,8 +7323,6 @@ flowchart TD
 
 ### Chapter 1 Lesson
 
-*Estimated time: ~12 min*
-
 LLMs are trained on vast amounts of information, but that knowledge is frozen at training time and can't be updated without expensive retraining. This "frozen" knowledge is known as parametric memory, permanantly encoded in the the model weights during training. 
 
 For tasks that require current or very specialized information, that frozen knowledge isn't enough. Models will hallucinate: generating answers that sound confident but are factually wrong or outdated.
@@ -7464,8 +7364,6 @@ what can be efficiently encoded in parameters — a particularly important capab
 ## Chapter 2: The Six-Stage RAG Pipeline — Architecture, Design Decisions, and Downstream Consequences
 
 ### Chapter 2 Lesson
-
-*Estimated time: ~8 min*
 
 Gao et al. (2023), in their survey of the RAG literature, identify three
 evolutionary RAG paradigms — Naive RAG, Advanced RAG, and Modular RAG — that represent
@@ -7869,8 +7767,6 @@ Gao et al. (2023) identify three evolutionary RAG paradigms — Naive RAG, Advan
 
 **Assigned:** LangChain Documentation — [`RunnableWithMessageHistory`](https://reference.langchain.com/python/langchain-core/runnables/history/RunnableWithMessageHistory){target=_blank} · [Memory Conceptual Guide](https://docs.langchain.com/oss/javascript/concepts/memory){target=_blank} · LangChain Tutorials — Lesson 8: [Memory & Context Management](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8){target=_blank}
 
-**Estimated time:** ~40 minutes
-
 ### Learning Objectives
 
 By the end of this chapter you should be able to:
@@ -8155,7 +8051,7 @@ wiki_page: Module-3:-Activities
 ---
 # Module 3 Activities
 
-The four activities run in sequence — self-check prompts (~30 min), the guided RAG lab (~2 hrs), the four-run chunking experiment (~2 hrs), and the peer discussion (~60 min) — with the lab and experiment sharing one notebook and the experiment's results feeding the discussion post.
+The four activities run in sequence: self-check prompts, the guided RAG lab, the four-run chunking experiment, and the peer discussion. The lab and the experiment share one notebook, and the experiment's results feed the discussion post.
 
 ```mermaid
 flowchart TD
@@ -8174,8 +8070,6 @@ flowchart TD
 
 ## Self-Check Prompts
 
-*Estimated time: ~30 minutes*
-
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 #### Prompt 1 - Parametric vs. Non-Parametric Memory
@@ -8191,8 +8085,6 @@ Name each of the six functional stages of a RAG pipeline with a brief descriptio
 Your RAG system scores high on context recall but low on faithfulness. Is the problem in retrieval, generation, or both? Identify the specific failure mode this indicates, and describe one remediation you would try first.
 
 ## Guided Lab Exercise - RAG Pipeline
-
-*Estimated time: ~2 hrs*
 
 !!! warning "Platform setup — read before starting"
 
@@ -8217,8 +8109,6 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 ## Hands-On Project
 
-*Estimated time: ~2 hours*
-
 In this project, you will continue in the same notebook from the guided lab to conduct a controlled chunking and retrieval optimization experiment. You will vary one parameter at a time across four experiment runs, score answer quality on a 1–4 rubric against ten evaluation questions with reference answers, and write a mechanistic analysis of your results.
 
 ### Project notebook flow
@@ -8240,11 +8130,7 @@ The rubric, the evaluation questions and the instructions for every step are in 
 
 ## Peer Discussion: RAG Corpus Design for Your Domain
 
-*Estimated time: ~60 minutes*
-
 ### Part 1: Discussion Post
-
-*Estimated time: ~30 min*
 
 Now that you have hands-on experience building and tuning a RAG pipeline, apply what you learned to your own domain. Post to the Module 3 Discussion Forum addressing the following:
 
@@ -8263,8 +8149,6 @@ Explain how this characteristic would affect your chunking or retrieval strategy
 Based on your experiment results, specify: (1) the chunking configuration you would start with and why; (2) the retrieval method (similarity search, MMR, or metadata-filtered) you would choose and what property of your corpus motivates that choice. Your justification must reference a specific observation from your experiment (e.g., "In Run 3, MMR improved scores on multi-faceted queries — my domain involves similar queries because...").
 
 ### Part 2: Peer Reply
-
-*Estimated time: ~30 min*
 
 Reply to at least one classmate's post. Your reply must do one of the following:
 
@@ -8294,7 +8178,6 @@ tags:
   - ollama
   - chroma
 module: 3
-time_estimate: "Part A about 2 hours, Part B about 2 hours"
 status: stable
 stale_after: "2027-09-08T00:00:00Z"
 generated:
@@ -10181,8 +10064,6 @@ wiki_page: Module-4:-Foundational-Concepts
 
 ### Chapter 1 Lesson
 
-*Estimated time: ~15 minutes*
-
 **What Is a Multi-Agent System?**
 
  - **Definition:** A **multi-agent system (MAS)** is a computational architecture in which multiple autonomous AI agents, each with distinct roles, capabilities, and access to information, collaborate to accomplish tasks that no single agent could handle efficiently alone.
@@ -10837,8 +10718,6 @@ flowchart TD
 
 ## Self-Check Prompts
 
-*Estimated time: ~30 minutes*
-
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 #### Prompt 1 - When Not to Use Multi-Agent Architecture
@@ -10854,8 +10733,6 @@ Compare the two most common coordination architectures: hierarchical supervisor-
 A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: the Critic keeps rejecting the Analyst's output and sending it back for revision, but the Analyst's revisions never satisfy the Critic's criteria. Diagnose what is most likely causing this failure, and suggest one structural remediation (a change to routing, state design, or termination conditions) that would prevent it.
 
 ## Lab Exercise
-
-*Estimated time: ~2 hrs*
 
 !!! warning "Platform setup — read before starting"
 
@@ -10880,8 +10757,6 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 ## Hands-On Project: Framework Comparison
 
-*Estimated time: ~2 hours*
-
 In this project, you will continue in the same notebook from the guided lab to implement an equivalent three-role pipeline in CrewAI and write an evidence-based comparison between the two frameworks.
 
 ### Project notebook flow
@@ -10900,8 +10775,6 @@ Detailed instructions are embedded directly in the notebook.
 ## Peer Discussion
 
 ### Part A: Discussion Post
-
-*Estimated time: ~30 minutes*
 
 For this discussion post, identify a complex workflow from your domain that you think would translate well to a multi-agent system. Choose one that you understand deeply enough to analyze its structure. Your post should include the following:
 
@@ -10943,7 +10816,6 @@ tags:
   - crewai
   - ollama
 module: 4
-time_estimate: "about 4 hours (guided lab, sections 1–2: about 2 hours; hands-on project, sections 3–4: about 2 hours)"
 status: stable
 stale_after: "2027-09-08T00:00:00Z"
 generated:
@@ -10982,7 +10854,7 @@ sources:
     [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps.
 
 **Researcher → Analyst → Critic**  
-Estimated time: **about 4 hours** (guided lab, sections 1–2: about 2 hours; hands-on project, sections 3–4: about 2 hours) · Learning objectives: **2, 3 and 4** in the Module 4 overview
+Learning objectives: **2, 3 and 4** in the Module 4 overview
 
 This one notebook holds the guided lab (sections 1–2, LangGraph) and the hands-on project (sections 3–4, CrewAI and the framework comparison). You will specify, implement, run, and compare the same three-role workflow in two frameworks. The critic may send the work back to the analyst, but the workflow permits **at most two revision cycles**.
 
@@ -12662,7 +12534,6 @@ wiki_page: Module-5.2-Addendum
 ## Chapter 1 Reading Guide: From Prototype to Production { #reading-guide-1 }
 
 **Assigned Reading:** [The Agent Development Lifecycle](https://www.langchain.com/blog/the-agent-development-lifecycle){target=_blank} (LangChain)
-**Estimated time:** 30 minutes
 
 ### What to Focus On
 
@@ -12691,8 +12562,6 @@ The chapter presents five infrastructure layers (containerization, orchestration
 **Task B:** Pick two layers from the production stack table. For each, describe what would go wrong in a production agent deployment if that layer were missing.
 
 ## Chapter 2 Reading Guide: Evaluating AI Agents { #reading-guide-2 }
-
-**Estimated time:** 20 minutes (chapter content only)
 
 ### What to Focus On
 
@@ -12726,7 +12595,6 @@ Every prompt change, tool update, or model swap triggers the evaluation suite. F
 ## Chapter 3 Reading Guide: Observability { #reading-guide-3 }
 
 **Assigned Reading:** [LangSmith Observability Quickstart](https://docs.langchain.com/langsmith/observability-quickstart){target=_blank}
-**Estimated time:** 30 minutes
 
 ### What to Focus On
 
@@ -12764,7 +12632,6 @@ Six signals that indicate production problems:
 ## Chapter 4 Reading Guide: Security Risks for LLM Applications { #reading-guide-4 }
 
 **Assigned Video:** [OWASP's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed](https://www.youtube.com/watch?v=gUNXZMcd2jU){target=_blank} (IBM Technologies)
-**Estimated time:** 30 minutes (chapter) + 20 minutes (video)
 
 ### What to Focus On
 
@@ -12801,7 +12668,6 @@ Key entries to internalize:
 ## Chapter 5 Reading Guide — Responsible AI: Governance, Compliance, and Accountability { #reading-guide-5 }
 
 **Assigned Video:** [AI Governance and the EU AI Act: What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI){target=_blank} (~15 minutes)
-**Estimated time:** 25 minutes (chapter) + 15 minutes (video)
 
 ### What to Focus On
 
@@ -12908,8 +12774,6 @@ flowchart TD
 
 ## Self-Check Prompts
 
-*Estimated time: ~20 minutes*
-
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 #### Prompt 1 - Where a Human Has to Approve
@@ -12925,8 +12789,6 @@ Your agent returns a correct answer, but it takes 40 seconds and costs four time
 Describe a change to an agent that would improve one evaluation dimension while making another worse. Use two of the six dimensions (task accuracy, safety, resource efficiency, robustness, fairness, observability) and be concrete about the change. Then say which dimension you would protect with an automated test, and which one you would not trust a test to judge.
 
 ## Guided Lab Exercise — LangSmith Observability
-
-*Estimated time: ~60 minutes*
 
 !!! warning "Platform setup — read before starting"
 
@@ -12953,8 +12815,6 @@ All detailed instructions, code scaffolding, and reflection questions are embedd
     **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the `.ipynb` file with Lab A complete — all cells executed with output visible, and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`.
 
 ## Hands-On Project: Comparative Observability Study
-
-*Estimated time: ~2 hours*
 
 In this project, you will continue in the same notebook from the guided lab to design and execute a controlled experiment comparing 2–3 agent configurations on the same prompts, then write an evidence-based recommendation report.
 
@@ -13037,7 +12897,6 @@ tags:
   - langsmith
   - ollama
 module: 5
-time_estimate: "about 3 hours (Lab A, the guided lab: about 1 hour; Lab B, the hands-on project: about 2 hours)"
 status: stable
 stale_after: "2027-09-08T00:00:00Z"
 generated:
@@ -13078,7 +12937,7 @@ sources:
     [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps.
 
 **Lab A: Observability Instrumentation → Lab B: Comparative Observability Study**  
-Estimated time: **about 3 hours** (Lab A, the guided lab: about 1 hour; Lab B, the hands-on project: about 2 hours) · Learning objectives: **2 and 3** in the Module 5 overview
+Learning objectives: **2 and 3** in the Module 5 overview
 
 In this lab, you'll do two things:
 
@@ -16820,7 +16679,7 @@ tags: [course, instructor-facing, contributing, okf, frontmatter, ci, style-guid
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-13T00:00:00Z"
+  at: "2026-12-16T00:00:00Z"
 sources:
   - id: carc-contributing
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/contributing.md"
@@ -16879,7 +16738,8 @@ type: Activity                 # closed set, lint-warned: Overview | Lesson | Re
                                # Worksheet | Lab | Assessment | Resource List | Tutorial | Guide | Course Design | Policy | Reference
 tags: [module-1, student-facing, activities, ollama, openwork, workflow-audit]   # scope tag + audience tag + topics
 module: 1                      # custom keys are tolerated by OKF consumers
-time_estimate: "30 minutes"    # optional; per-activity guidance only, never a module or course total
+# time_estimate: "30 minutes"  # optional, and not for a module page written by the pipeline or a lab page (they carry none);
+                               # a few hand-written pages and one archived draft carry it
 status: stable                 # draft | stable | deprecated (default stable)
 stale_after: "2027-07-22T00:00:00Z"   # required when a tool tag (langchain, langgraph, crewai, langsmith, ollama, openwork, n8n, chroma…) is present: last_modified + 12 months
 generated:
@@ -17017,16 +16877,18 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   keep their relative links.
 - **`scripts/check_consistency.py`** - checks that the learner lab notebooks, the
   activities pages, the module overviews and *Labs, notebooks, and API keys*
-  agree on submission filenames, time budgets, learning-objective labels,
-  provider defaults and what each lab contains, and that every quiz
+  agree on submission filenames, learning-objective labels,
+  provider defaults and what each lab contains, that no module page and no
+  lab notebook carries an "Estimated time" line, and that every quiz
   question has feedback for every option. Run it after changing any of
   those; it is not part of CI.
 
 ## Style notes
 
 - **One `# ` H1 per page**, matching the frontmatter `title`. Headings carry
-  no letter or roman-numeral prefixes and no time estimates; put an italic
-  *Estimated time: ~N min* line under the heading instead.
+  no letter or roman-numeral prefixes and no time estimates, and a page does
+  not suggest how long something takes: write no "Estimated time" line under
+  a heading or anywhere else.
 - **Admonitions, not one-column tables.** The wiki's `| HINT |` and
   `| WHAT TO SUBMIT |` boxes become `!!! tip "Hint"` and
   `!!! info "What to submit"`; use `!!! note`, `!!! warning`, `!!! example`
@@ -17076,7 +16938,7 @@ tags: [course, instructor-facing, ai-agents, okf, llms-txt, provenance]
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-15T00:00:00Z"
+  at: "2026-12-16T00:00:00Z"
 sources:
   - id: carc-ai-agents
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/ai-agents.md"
@@ -17122,7 +16984,8 @@ Every page also carries a schema.org JSON-LD record: the landing page
 declares an `EducationalOrganization` and the `Course` itself, and every other
 page a `LearningResource` tied to that course, with its
 `learningResourceType` from the OKF `type`, its `timeRequired` from
-`time_estimate` (module overviews publish none), its audience (student or
+`time_estimate` (a few hand-written pages and one archived draft carry one;
+module pages written by the pipeline and lab pages publish none), its audience (student or
 instructor) from the page's audience tag, and an `encoding` block naming the
 page's Markdown twin. The `Course` record carries the course code, the credit
 hours, in-person delivery and the meeting pattern. Open Graph and
@@ -17212,7 +17075,8 @@ relying on it:
   Guide, Course Design, Policy, Reference*; `title`, `description` and `tags`
   (a scope tag `course` or `module-N`, an audience tag `student-facing` or
   `instructor-facing`, then topics) say what it covers and for whom; `module`
-  and `time_estimate` are present on module pages.
+  is present on module pages, and `time_estimate` on a few hand-written pages
+  and one archived draft.
 - **Where did it come from?** `generated: { by, at }` names the producer:
   `process:scripts/migrate_wiki.py` (converted from the course wiki),
   `process:nbconvert` (rendered from a lab notebook), an assistant's id such
@@ -18028,6 +17892,19 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 ---8<--- https://unm-cs.github.io/aiaa-s27/log/
 
 # Documentation update log
+
+## 2026-12-16
+
+* **Removal**: "Estimated time" lines on the module pages. The instructor of record asked today: "for all of the modules, remove the text that says "Estimated time:" -- we are not going to suggest this to people". All 66 such lines are gone from 14 module pages: the 60 italic lines under headings (*Estimated time: ~10 min*) on the overviews of Modules 1 to 3, the foundational-concepts pages of Modules 1 to 4 and the activities pages of all five modules, and the 6 "**Estimated time:**" lines in the reading guides of Module 3 (one) and Module 5 (five). No heading changed, and the only other line that changed on those pages is the opening sentence of the Module 3 activities page (next item).
+* **Update**: The opening sentence of the [Module 3 activities page](https://unm-cs.github.io/aiaa-s27/modules/module-3/activities/index.md) repeated the four times that were cut from the headings below it ("self-check prompts (~30 min), the guided RAG lab (~2 hrs), the four-run chunking experiment (~2 hrs), and the peer discussion (~60 min)"). The sentence is not wiki text: the pipeline writes it from its `PAGE_DIAGRAMS` table. It now names the four activities in order without the times. No other entry in that table carried a time.
+* **Update**: The pipeline no longer writes them. `scripts/migrate_wiki.py` still cuts a time such as "(~10 min)" off a wiki heading, and now writes nothing in its place (it used to write the time back as an italic line under the heading). A new step, `drop_time_estimates()`, removes the wiki's "**Estimated time:**" body lines from pages under `modules/`. It removes a line only when the words are followed by a colon, so a sentence that merely starts with them is kept, and the run now ends with an error if a module page still contains the words in any other form. No pipeline-owned page was edited in `docs/`.
+* **Removal**: "Estimated time" in the lab notebooks. The header cell of the Module 2 notebook loses its "**Estimated time:**" line. In the Module 4 and Module 5 notebooks the header line keeps its learning objectives ("Learning objectives: **2, 3 and 4** in the Module 4 overview", "Learning objectives: **2 and 3** in the Module 5 overview") and loses the time in front of them. The Module 3 notebook had no such line and is unchanged. No code cell changed.
+* **Update**: Lab pages. `scripts/render_notebooks.py` no longer reads a time from a notebook, so the four lab pages lose the `time_estimate` key in their frontmatter. The site's page metadata takes `timeRequired` from that key, so it should no longer state one for a lab page; the post-build step was not run to confirm it. The pages for Modules 2, 4 and 5 also lose the line removed from their notebooks.
+* **Removal**: Text that depended on those lines. [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md) loses the sentence about the time estimates on lesson headings. The table of the four lab notebooks on [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) loses its *Time* column, which repeated the activities pages' lab and project estimates, and the sentences under it about those times; "See Canvas for each assignment and its due date" stays.
+* **Update**: Guidance for authors. [Contributing](https://unm-cs.github.io/aiaa-s27/about/contributing/index.md) and `templates/page.md` used to tell authors to put an italic *Estimated time* line under a heading. They now say that headings carry no time estimates and that a page does not suggest how long something takes. `AGENTS.md` records the rule. The frontmatter examples in those three files no longer set the optional `time_estimate` key: the line is commented out, with a note that module pages written by the pipeline and lab pages carry none. The README and [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/index.md) say the same, and that the pages that still carry the key are a few hand-written ones (the three *Start here* guides, the three guest lectures, the Module 1 concept quiz and diagnostic survey) and the archived Module 1 overview draft. Whether those keep it is for the instructor to decide.
+* **Update**: `scripts/check_consistency.py` drops the eight checks that compared the activities pages' "Estimated time" lines with the labs guide's table and the notebook headers. The activities lines, the table's column and the header times of Modules 2, 4 and 5 are gone. The Module 3 notebook still opens with "**Time:** Part A about 2 hours, Part B about 2 hours" (see the last item); no page repeats that line now, so nothing checks it. One check replaces the eight: it fails if any page under `docs/modules/` or any lab notebook (a cell of any type, or the file's raw text) contains the words "Estimated time". Every other check is kept and passes.
+* **Note**: Left in place on purpose, because they are not modules or are records: the "Estimated time" line on each of the three guest-lecture pages, which records how long a talk ran; the pages under `archive/` and `course-design/`; and the older entries of this log.
+* **Note**: Also left in place, for the instructor to decide: other statements of time on the module pages and in the notebooks that do not use the words "Estimated time". The request named that text only. The main ones are the 14 "**Estimated study time:**" lines in the reading guides of Modules 1, 3 and 4 (so four of the five chapter guides of Module 3 still open with a time and Chapter 3 does not, and the guides of Modules 2 and 5 have none); the *Est. Time* and *Time* columns of the Module 1 and Module 2 overview checklists; the times in the activity list and the "**Duration:** ~2.5 hours" line on the Module 1 activities page; the times after individual readings and videos (for example "[~10 min]" and "(~22 min)"); the "about 10 minutes" and "about 20 minutes" on the Module 1 diagnostic survey and concept quiz pages, with their `time_estimate` keys, and the "approximately 10 minutes" for the survey on the Module 1 overview; and, in the notebooks, the "**Time:**" lines under the steps of Module 2, the "**Time:**" line, the step table and the times in the step headings of Module 3 (so "the two-hour budget" in its Part B introduction still refers to a time the notebook states), the two "about 2 hours" lines in Module 4 and the times in the step headings of Module 5.
 
 ## 2026-12-15
 

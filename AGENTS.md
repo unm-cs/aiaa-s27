@@ -92,6 +92,18 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    (what is homework, what is ungraded practice, "see Canvas"): the constants
    above its `PATCHES` table. State no grade weight, point value, workload
    total or course policy on a page; those are in Canvas.
+   **No "Estimated time" lines** (instructor's decision, 2026-12-16: "we
+   are not going to suggest this to people"): no module page and no lab
+   notebook carries one. The pipeline cuts a time such as "(~10 min)" off a
+   wiki heading and writes nothing in its place, drops the wiki's
+   "**Estimated time:**" body lines, and reports an error if the words are
+   still on a module page after conversion. `render_notebooks.py` writes no
+   `time_estimate` on a lab page; `scripts/check_consistency.py` fails if
+   the words come back on a module page or in a lab notebook. Other
+   statements of time on those pages and in the notebooks (for example
+   "**Estimated study time:**" in three reading guides and "**Time:**" under
+   notebook steps) were left for the instructor to decide; the 2026-12-16
+   entry of `docs/log.md` lists them.
    **Hand-written pages** are edited directly: `docs/index.md`,
    `start-here/*` (`github-portfolio-setup.md` came from the wiki and has been
    frozen in the pipeline since 2026-12-13),
@@ -112,7 +124,8 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    type: Activity
    tags: [module-1, student-facing, activities, ollama]   # scope tag, audience tag, then topics
    module: 1                     # module pages only
-   time_estimate: "30 minutes"   # optional; one activity or one page, never a module total
+   # time_estimate: "30 minutes" # optional, and not for a module page from the pipeline or a lab page (they carry none);
+                                 # a few hand-written pages and one archived draft carry it
    status: stable                # draft | stable | deprecated
    stale_after: "2027-07-22T00:00:00Z"   # required when a tool tag is present
    generated:

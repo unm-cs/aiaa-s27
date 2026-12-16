@@ -6,7 +6,7 @@ tags: [course, instructor-facing, contributing, okf, frontmatter, ci, style-guid
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-13T00:00:00Z"
+  at: "2026-12-16T00:00:00Z"
 sources:
   - id: carc-contributing
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/contributing.md"
@@ -65,7 +65,8 @@ type: Activity                 # closed set, lint-warned: Overview | Lesson | Re
                                # Worksheet | Lab | Assessment | Resource List | Tutorial | Guide | Course Design | Policy | Reference
 tags: [module-1, student-facing, activities, ollama, openwork, workflow-audit]   # scope tag + audience tag + topics
 module: 1                      # custom keys are tolerated by OKF consumers
-time_estimate: "30 minutes"    # optional; per-activity guidance only, never a module or course total
+# time_estimate: "30 minutes"  # optional, and not for a module page written by the pipeline or a lab page (they carry none);
+                               # a few hand-written pages and one archived draft carry it
 status: stable                 # draft | stable | deprecated (default stable)
 stale_after: "2027-07-22T00:00:00Z"   # required when a tool tag (langchain, langgraph, crewai, langsmith, ollama, openwork, n8n, chroma…) is present: last_modified + 12 months
 generated:
@@ -203,16 +204,18 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   keep their relative links.
 - **`scripts/check_consistency.py`** - checks that the learner lab notebooks, the
   activities pages, the module overviews and *Labs, notebooks, and API keys*
-  agree on submission filenames, time budgets, learning-objective labels,
-  provider defaults and what each lab contains, and that every quiz
+  agree on submission filenames, learning-objective labels,
+  provider defaults and what each lab contains, that no module page and no
+  lab notebook carries an "Estimated time" line, and that every quiz
   question has feedback for every option. Run it after changing any of
   those; it is not part of CI.
 
 ## Style notes
 
 - **One `# ` H1 per page**, matching the frontmatter `title`. Headings carry
-  no letter or roman-numeral prefixes and no time estimates; put an italic
-  *Estimated time: ~N min* line under the heading instead.
+  no letter or roman-numeral prefixes and no time estimates, and a page does
+  not suggest how long something takes: write no "Estimated time" line under
+  a heading or anywhere else.
 - **Admonitions, not one-column tables.** The wiki's `| HINT |` and
   `| WHAT TO SUBMIT |` boxes become `!!! tip "Hint"` and
   `!!! info "What to submit"`; use `!!! note`, `!!! warning`, `!!! example`

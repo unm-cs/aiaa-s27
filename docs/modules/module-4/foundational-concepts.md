@@ -36,8 +36,6 @@ wiki_page: Module-4:-Foundational-Concepts
 
 ### Chapter 1 Lesson
 
-*Estimated time: ~15 minutes*
-
 **What Is a Multi-Agent System?**
 
  - **Definition:** A **multi-agent system (MAS)** is a computational architecture in which multiple autonomous AI agents, each with distinct roles, capabilities, and access to information, collaborate to accomplish tasks that no single agent could handle efficiently alone.

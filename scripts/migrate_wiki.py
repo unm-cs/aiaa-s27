@@ -375,7 +375,7 @@ PAGE_DIAGRAMS: dict[str, str] = {
     'Decoding_AI_Agents|modules/module-1/readings/what-is-an-agent.md': 'Section 1.3\'s ReAct loop runs Thought, Action and Observation until the model judges the observation sufficient to answer; the page maps those three phases onto deliberation, pro-activeness and perceiving the environment in classical agent theory.\n\n```mermaid\nflowchart TD\n    A["User query"] --> B["Thought"]\n    B -- selects a tool --> C["Action"]\n    C -- tool executes --> D["Observation"]\n    D -- model evaluates --> E{"Observation sufficient?"}\n    E -- no, new thought --> B\n    E -- yes --> F["Final answer"]\n```',
     'Mastering-Responsible-AgenticAI|modules/module-5/activities.md': 'The Module 5 activities in order. The guided lab and the comparative study share one notebook, which you commit to your course GitHub repository and turn in through Canvas under the same filename.\n\n```mermaid\nflowchart TD\n    A["Self-check prompts"] --> B["Guided lab"]\n    B -- same notebook --> C["Comparative study"]\n    B --> G["GitHub and Canvas"]\n    C --> G\n    C --> D["Capstone post"]\n    D --> E["Peer reply"]\n    D --> L["Canvas discussion"]\n    E --> L\n```',
     'Multi-Agent-Orchestration-Map|modules/module-4/activities.md': 'The guided lab builds this three-role pipeline in LangGraph; the hands-on project then rebuilds the same Researcher → Analyst → Critic roles in CrewAI, with the same topic, model, and quality criteria.\n\n```mermaid\nflowchart TD\n    TOPIC["Complex topic"] --> R["Researcher"]\n    R --> A["Analyst"]\n    A --> C["Critic"]\n    C --> GATE{"Quality gate"}\n    GATE -- pass --> OUT["Final output"]\n    GATE -- reject --> LIM{"Revision limit"}\n    LIM -- under cap --> A\n    LIM -- cap reached --> OUT\n```',
-    'Path-to-AI-Memory|modules/module-3/activities.md': 'The four activities run in sequence — self-check prompts (~30 min), the guided RAG lab (~2 hrs), the four-run chunking experiment (~2 hrs), and the peer discussion (~60 min) — with the lab and experiment sharing one notebook and the experiment\'s results feeding the discussion post.\n\n```mermaid\nflowchart TD\n  A["Self-check prompts"] --> B["Guided RAG lab"]\n  B -- same notebook --> C["Four-run chunking experiment"]\n  C -- cite a run result --> D["Discussion post"]\n  D --> E["Peer reply"]\n  C -- completed notebook --> F["GitHub and Canvas"]\n  D --> G["Canvas discussion"]\n  E --> G\n```',
+    'Path-to-AI-Memory|modules/module-3/activities.md': 'The four activities run in sequence: self-check prompts, the guided RAG lab, the four-run chunking experiment, and the peer discussion. The lab and the experiment share one notebook, and the experiment\'s results feed the discussion post.\n\n```mermaid\nflowchart TD\n  A["Self-check prompts"] --> B["Guided RAG lab"]\n  B -- same notebook --> C["Four-run chunking experiment"]\n  C -- cite a run result --> D["Discussion post"]\n  D --> E["Peer reply"]\n  C -- completed notebook --> F["GitHub and Canvas"]\n  D --> G["Canvas discussion"]\n  E --> G\n```',
     'Path-to-AI-Memory|modules/module-3/foundational-concepts.md': 'The six-stage RAG pipeline of Chapter 2, with three of Chapter 5\'s RAGAS metrics pointing back at the pipeline components each low score implicates.\n\n```mermaid\nflowchart TD\n    ING["Document ingestion"] --> SPL["Text splitting"]\n    SPL --> EMB["Embedding generation"]\n    EMB --> IDX["Vector store indexing"]\n    IDX --> RET["Similarity retrieval"]\n    QRY["User query"] --> RET\n    RET --> GEN["Augmented generation"]\n    GEN --> EVAL["RAGAS evaluation"]\n    EVAL -- low faithfulness --> GEN\n    EVAL -- low context precision --> RET\n    EVAL -- low context recall --> RET\n    EVAL -- low context recall --> SPL\n```',
     'ResponsibleAgenticAIControl|modules/module-5/overview.md': 'Module 5 adds four areas to the notebook agents built earlier in the course, and the capstone folds all four into a single deployment plan.\n\n```mermaid\nflowchart TD\n  P["Notebook prototype"] --> E["Evaluation"]\n  P --> O["Observability"]\n  P --> S["Security"]\n  P --> G["Governance"]\n  E --> C["Responsible deployment plan"]\n  O --> C\n  S --> C\n  G --> C\n```',
     'The_New_Frontier|modules/module-1/foundational-concepts.md': 'The four-stage agent loop that Chapter 1 defines, and the point at which the agent exits it.\n\n```mermaid\nflowchart TD\n    A["Perceive"] -- environment state --> B["Plan"]\n    B -- chosen action --> C["Act"]\n    C -- tool output --> D["Observe"]\n    D -- updated state --> E{"Task complete?"}\n    E -- no --> A\n    E -- yes --> F["Conclude"]\n```',
@@ -1759,8 +1759,33 @@ def convert_answer_keys(text: str) -> str:
 
 
 PREFIX_RE = re.compile(r"^(#{1,6})\s+(?:[a-f]\.?|i{1,3}\.?|iv\.?|v\.?)\s+(?=\S)")
+# A time at the end of a wiki heading, "(~10 min)" or "[~2 hrs]". The course does not suggest how
+# long something takes (instructor's decision, 2026-12-16), so fix_headings() cuts the time off the
+# heading and writes nothing in its place. Until that date it wrote the time back as an italic
+# "Estimated time" line under the heading.
 TIME_RE = re.compile(r"\s*[\[(]\s*~\s*(?P<t>[^\])]*?)\s*[\])]\s*$")
+# A body line that is only a time estimate, as in the wiki's reading guides
+# ("**Estimated time:** 30 minutes"). Dropped for the same reason; see drop_time_estimates().
+# The colon is required, so a prose line that only starts with the words is not deleted.
+EST_TIME_LINE_RE = re.compile(r"^[ \t]*[*_]{0,2}Estimated\s+time[*_]{0,2}\s*:[^\n]*\n?", re.M | re.I)
+# The words in any form. convert_page() reports an error if a module page still has them after
+# conversion (a list item, a table cell, a line without a colon), so a form the two patterns
+# above do not handle stops the run instead of reaching the site.
+EST_TIME_ANY_RE = re.compile(r"Estimated\s+time", re.I)
 TIME_LINE_RE = re.compile(r"^\*\*Time\*?\*?\s*:?\*?\*?\s*:?\s*(?P<t>.+?)\s*$", re.M)
+
+
+def drop_time_estimates(text: str, page: Page) -> str:
+    """Remove the wiki's "**Estimated time:** 30 minutes" lines from a module page.
+
+    The course does not suggest how long a reading, an activity or a lab takes (instructor's
+    decision, 2026-12-16). Only pages under modules/ are touched: archive and course-design pages
+    are records. Fenced code is already masked when this runs, so a code sample is never edited.
+    The line is removed whole, so a line before it and a line after it stay in one paragraph.
+    """
+    if not page.dest.startswith("modules/"):
+        return text
+    return EST_TIME_LINE_RE.sub("", text)
 
 
 def fix_headings(text: str, page: Page) -> str:
@@ -1808,11 +1833,11 @@ def fix_headings(text: str, page: Page) -> str:
             continue
         line = PREFIX_RE.sub(r"\1 ", line).rstrip()
         line = re.sub(r"^(#+)\s{2,}", r"\1 ", line)
-        time_note = ""
+        timed = False
         tm = TIME_RE.search(line)
         if tm and "~" in tm.group(0):
-            line = line[:tm.start()].rstrip()
-            time_note = f"*Estimated time: ~{tm.group('t').strip()}*"
+            line = line[:tm.start()].rstrip()   # the time is dropped, not moved under the heading
+            timed = True
         line = re.sub(r"^(#+\s+.*?)\s*[:.]\s*$", r"\1", line)
         # link-only heading -> heading + button
         lm = re.match(r"^(#+)\s+\[([^\]]+)\]\(([^)]+)\)\s*$", line)
@@ -1822,10 +1847,10 @@ def fix_headings(text: str, page: Page) -> str:
             fixed.append(f"[Take the {lm.group(2).strip()}]({lm.group(3)}){{ .md-button }}")
         else:
             fixed.append(line)
-        if time_note:
+        if timed:
+            # Keep the blank line the estimate used to leave under the heading: the wiki sometimes
+            # starts a list on the very next line. Surplus blank lines are collapsed in fix_misc().
             fixed.append("")
-            fixed.append(time_note)
-            fixed.append("")   # the estimate is its own paragraph; a list may follow it
     lines = fixed
 
     # 3. Module 5 addendum: merge "## Chapter N Reading Guide/Quiz" + "### Subtitle"
@@ -2049,7 +2074,7 @@ def fix_misc(text: str, page: Page) -> str:
             prev = next((x for x in reversed(cleaned) if x.strip()), "")
             nxt = next((x for x in lines[idx + 1:] if x.strip()), "")
             if not prev or not nxt or is_heading(prev) or is_heading(nxt) or prev == "---" \
-                    or nxt.startswith(("???", "!!!")) or prev.startswith("    ") or re.match(r"^\*Estimated time", prev):
+                    or nxt.startswith(("???", "!!!")) or prev.startswith("    "):
                 continue
         cleaned.append(l)
     text = ensure_blank_before_lists("\n".join(cleaned))
@@ -2221,6 +2246,7 @@ def convert_page(page: Page, raw_full: str) -> str:
     if page.gdocs:
         text = fix_gdocs(text)
     text, fences = mask_fences(text)
+    text = drop_time_estimates(text, page)
     text = convert_images(text, page)
     text = convert_alerts(text)
     text = convert_callout_tables(text)
@@ -2229,6 +2255,9 @@ def convert_page(page: Page, raw_full: str) -> str:
     text = convert_links(text, page)
     text = fix_misc(text, page)
     text = unmask_fences(text, fences, default_lang="text")
+    if page.dest.startswith("modules/") and (left := EST_TIME_ANY_RE.search(text)):
+        line = text[text.rfind("\n", 0, left.start()) + 1:].split("\n", 1)[0].strip()
+        err(f'{page.dest}: "Estimated time" is still on the page after conversion: {line[:80]!r}')
     authors, last_modified = git_provenance(page.src)
     parts = [frontmatter(page, meta, authors, last_modified), f"# {page.title}\n\n"]
     if page.origin_note:

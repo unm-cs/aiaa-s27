@@ -37,7 +37,6 @@ wiki_page: Module-5.2-Addendum
 ## Chapter 1 Reading Guide: From Prototype to Production { #reading-guide-1 }
 
 **Assigned Reading:** [The Agent Development Lifecycle](https://www.langchain.com/blog/the-agent-development-lifecycle){target=_blank} (LangChain)
-**Estimated time:** 30 minutes
 
 ### What to Focus On
 
@@ -66,8 +65,6 @@ The chapter presents five infrastructure layers (containerization, orchestration
 **Task B:** Pick two layers from the production stack table. For each, describe what would go wrong in a production agent deployment if that layer were missing.
 
 ## Chapter 2 Reading Guide: Evaluating AI Agents { #reading-guide-2 }
-
-**Estimated time:** 20 minutes (chapter content only)
 
 ### What to Focus On
 
@@ -101,7 +98,6 @@ Every prompt change, tool update, or model swap triggers the evaluation suite. F
 ## Chapter 3 Reading Guide: Observability { #reading-guide-3 }
 
 **Assigned Reading:** [LangSmith Observability Quickstart](https://docs.langchain.com/langsmith/observability-quickstart){target=_blank}
-**Estimated time:** 30 minutes
 
 ### What to Focus On
 
@@ -139,7 +135,6 @@ Six signals that indicate production problems:
 ## Chapter 4 Reading Guide: Security Risks for LLM Applications { #reading-guide-4 }
 
 **Assigned Video:** [OWASP's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed](https://www.youtube.com/watch?v=gUNXZMcd2jU){target=_blank} (IBM Technologies)
-**Estimated time:** 30 minutes (chapter) + 20 minutes (video)
 
 ### What to Focus On
 
@@ -176,7 +171,6 @@ Key entries to internalize:
 ## Chapter 5 Reading Guide — Responsible AI: Governance, Compliance, and Accountability { #reading-guide-5 }
 
 **Assigned Video:** [AI Governance and the EU AI Act: What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI){target=_blank} (~15 minutes)
-**Estimated time:** 25 minutes (chapter) + 15 minutes (video)
 
 ### What to Focus On
 

@@ -112,7 +112,9 @@ Every content page carries YAML frontmatter with:
   `Resource List`, `Tutorial`, `Guide`, `Course Design`, `Policy`, `Reference`
 - `title`, `description`, `tags` (a scope tag such as `course` or `module-N`,
   an audience tag `student-facing` or `instructor-facing`, then topics),
-  plus `module` and `time_estimate` on module pages
+  plus `module` on module pages and an optional `time_estimate` on a few
+  hand-written pages and one archived draft (module pages written by the
+  pipeline and lab pages carry none)
 - `generated: { by, at }` -- who or what produced the current content
   (`process:scripts/migrate_wiki.py`, `process:nbconvert`, or an agent id)
 - `sources` -- provenance back to the wiki page, notebook, or primary text,

@@ -7,7 +7,7 @@ time_estimate: "10 minutes"
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-15T00:00:00Z"
+  at: "2026-12-16T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -256,9 +256,6 @@ comparison, and a summary of Wooldridge and Jennings' *Intelligent Agents*),
 two **worksheets** (the AI agents glossary and the automation paradigms
 comparison), and the
 [Module 1 concept quiz](../modules/module-1/concept-quiz.md).
-
-The time estimates on lesson headings (*Estimated time: ~10 min*) are for the
-reading itself.
 
 !!! note "Words the module pages use"
 

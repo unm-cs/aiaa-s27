@@ -44,8 +44,6 @@ wiki_page: Module-2:-Activities
 
 ## Self-Check Prompts
 
-*Estimated time: ~30 min*
-
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've  learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 1. In your own words, explain the key structural difference between Chain-of-Thought and ReAct. What specific capability does ReAct add, and what is the computational cost of that addition?
@@ -53,8 +51,6 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 3. Identify two concrete task characteristics that would cause you to select Tree of Thoughts over ReAct. Explain your reasoning.
 
 ## Lab Exercise
-
-*Estimated time: ~2 hrs*
 
 !!! warning "Platform setup — read before starting"
 
@@ -87,8 +83,6 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 ## Hands-on Project: Add Your Own Tool
 
-*Estimated time: ~2 hours*
-
 In this final lab extension, you will add a tool of your own choosing to the agent and test how it changes behavior. Choose a tool that could realistically support your own domain or workflow. A strong example is a document retrieval tool that searches a folder of PDFs, policy files, or contract documents. Other possibilities include a spreadsheet reader, calendar tool, or simple database lookup tool.
 
 ### What to do
@@ -108,8 +102,6 @@ This project is designed to help you transfer the lab from the sample workflow t
     **GitHub and Canvas**: This is homework, so it goes in two places. Commit the notebook to your course GitHub repository, and turn it in through its Canvas assignment. The Canvas copy is the graded one. See Canvas for the assignment and its due date. Submit the lab notebook with your new tool added: its definition and description, the three test prompts run with output visible, and your before-and-after comparison. The project has its own section at the end of the lab notebook, so the filename is the same: `Module2_Lab_[YourName].ipynb`.
 
 ## Project proposal and peer review
-
-*Estimated time: ~1 hr*
 
 ### Part 1: Discussion Post with Project Proposal
 

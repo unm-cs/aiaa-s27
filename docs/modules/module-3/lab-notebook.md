@@ -11,7 +11,6 @@ tags:
   - ollama
   - chroma
 module: 3
-time_estimate: "Part A about 2 hours, Part B about 2 hours"
 status: stable
 stale_after: "2027-09-08T00:00:00Z"
 generated:

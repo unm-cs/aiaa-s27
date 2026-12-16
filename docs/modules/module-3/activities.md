@@ -34,7 +34,7 @@ wiki_page: Module-3:-Activities
 ---
 # Module 3 Activities
 
-The four activities run in sequence — self-check prompts (~30 min), the guided RAG lab (~2 hrs), the four-run chunking experiment (~2 hrs), and the peer discussion (~60 min) — with the lab and experiment sharing one notebook and the experiment's results feeding the discussion post.
+The four activities run in sequence: self-check prompts, the guided RAG lab, the four-run chunking experiment, and the peer discussion. The lab and the experiment share one notebook, and the experiment's results feed the discussion post.
 
 ```mermaid
 flowchart TD
@@ -53,8 +53,6 @@ flowchart TD
 
 ## Self-Check Prompts
 
-*Estimated time: ~30 minutes*
-
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 #### Prompt 1 - Parametric vs. Non-Parametric Memory
@@ -70,8 +68,6 @@ Name each of the six functional stages of a RAG pipeline with a brief descriptio
 Your RAG system scores high on context recall but low on faithfulness. Is the problem in retrieval, generation, or both? Identify the specific failure mode this indicates, and describe one remediation you would try first.
 
 ## Guided Lab Exercise - RAG Pipeline
-
-*Estimated time: ~2 hrs*
 
 !!! warning "Platform setup — read before starting"
 
@@ -96,8 +92,6 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 ## Hands-On Project
 
-*Estimated time: ~2 hours*
-
 In this project, you will continue in the same notebook from the guided lab to conduct a controlled chunking and retrieval optimization experiment. You will vary one parameter at a time across four experiment runs, score answer quality on a 1–4 rubric against ten evaluation questions with reference answers, and write a mechanistic analysis of your results.
 
 ### Project notebook flow
@@ -119,11 +113,7 @@ The rubric, the evaluation questions and the instructions for every step are in 
 
 ## Peer Discussion: RAG Corpus Design for Your Domain
 
-*Estimated time: ~60 minutes*
-
 ### Part 1: Discussion Post
-
-*Estimated time: ~30 min*
 
 Now that you have hands-on experience building and tuning a RAG pipeline, apply what you learned to your own domain. Post to the Module 3 Discussion Forum addressing the following:
 
@@ -142,8 +132,6 @@ Explain how this characteristic would affect your chunking or retrieval strategy
 Based on your experiment results, specify: (1) the chunking configuration you would start with and why; (2) the retrieval method (similarity search, MMR, or metadata-filtered) you would choose and what property of your corpus motivates that choice. Your justification must reference a specific observation from your experiment (e.g., "In Run 3, MMR improved scores on multi-faceted queries — my domain involves similar queries because...").
 
 ### Part 2: Peer Reply
-
-*Estimated time: ~30 min*
 
 Reply to at least one classmate's post. Your reply must do one of the following:
 

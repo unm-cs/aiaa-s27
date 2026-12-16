@@ -18,8 +18,10 @@ docs/modules/module-N/lab-notebook.md with:
     JupyterLab with a CyVerse account, or Jupyter on the student's own
     computer, with a link to the labs guide for the steps;
   * frontmatter (type Lab, module and `jupyter` tags, framework tags detected
-    from the notebook text, time estimate, stale_after = GENERATED_AT +
-    STALE_MONTHS, provenance pointing at the .ipynb blob in the repository).
+    from the notebook text, stale_after = GENERATED_AT + STALE_MONTHS,
+    provenance pointing at the .ipynb blob in the repository). A lab page
+    carries no `time_estimate`: the course does not suggest how long a lab
+    takes (instructor's decision, 2026-12-16).
 
 Output is deterministic: no timestamps other than the constants below and the
 notebook's last git commit date, so reruns produce byte-identical pages.
@@ -236,21 +238,6 @@ def page_title(module: int, heading: str) -> str:
     return f"Module {module} Lab: {t}" if t else f"Module {module} Lab"
 
 
-def time_estimate(md: str) -> str | None:
-    """First 'Estimated time:'/'Time:' value, e.g. '~2 hours', '100–130 minutes'."""
-    for line, in_fence, _ in walk_lines(md):
-        if in_fence:
-            continue
-        plain = re.sub(r"[*_`]+", "", line).strip()
-        m = re.match(r"^(?:Estimated\s+time|Time)\s*:\s*(.+)$", plain, flags=re.I)
-        if m:
-            value = re.split(r"\s+[|\u00b7\u2014]\s+|\s{2,}", m.group(1), maxsplit=1)[0]
-            value = value.strip(" .;,")
-            if value:
-                return value
-    return None
-
-
 def detect_frameworks(nb: dict) -> list[str]:
     text = "\n".join("".join(c.get("source", [])) for c in nb.get("cells", [])).lower()
     return [f for f in FRAMEWORKS if f in text]
@@ -261,7 +248,7 @@ def detect_frameworks(nb: dict) -> list[str]:
 # --------------------------------------------------------------------------- #
 
 def frontmatter(title: str, description: str, module: int, tags: list[str],
-                estimate: str | None, nb_rel: str, blob_url: str) -> str:
+                nb_rel: str, blob_url: str) -> str:
     lines = ["---",
              f"title: {yq(title)}",
              f"description: {yq(description)}",
@@ -269,8 +256,6 @@ def frontmatter(title: str, description: str, module: int, tags: list[str],
              "tags:"]
     lines += [f"  - {t}" for t in tags]
     lines.append(f"module: {module}")
-    if estimate:
-        lines.append(f"time_estimate: {yq(estimate)}")
     lines += ["status: stable",
               f"stale_after: {yq(add_months(GENERATED_AT, STALE_MONTHS))}",
               "generated:",
@@ -308,7 +293,6 @@ def render(nb_rel: str, page_rel: str, module: int) -> str:
     # "jupyter" is a plain topic tag: it is not in site_lint's TOOL_TAGS, so it needs no
     # field of its own (the page carries stale_after for its framework tags anyway).
     tags = [f"module-{module}", "student-facing", "lab", "jupyter", *frameworks]
-    estimate = time_estimate(md)
 
     nb_name = Path(nb_rel).name
     docs_path_of_nb = nb_rel  # e.g. docs/materials/module2/X.ipynb
@@ -328,7 +312,7 @@ def render(nb_rel: str, page_rel: str, module: int) -> str:
                  "    model you use.\n") if module == 5 else ""
 
     parts = [
-        frontmatter(title, description, module, tags, estimate, nb_rel, blob_url),
+        frontmatter(title, description, module, tags, nb_rel, blob_url),
         f"# {title}\n",
         f"[:material-download: Download the notebook (.ipynb)]({nb_href}){{ .md-button }}\n"
         f"[:fontawesome-brands-github: View on GitHub]({blob_url}){{ .md-button target=_blank }}\n",

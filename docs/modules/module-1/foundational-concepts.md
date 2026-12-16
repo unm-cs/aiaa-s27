@@ -45,8 +45,6 @@ flowchart TD
 
 ## Foundational Concepts for Module
 
-*Estimated time: ~7 min*
-
 Module 1 of AI Automation and Agents establishes the conceptual and practical foundation
 for everything that follows in the course. Its title — From Prompts to Pipelines: Thinking Like
 an Automation Designer — signals the module’s central cognitive shift: moving from viewing
@@ -86,8 +84,6 @@ about workflows, and what responsible deployment requires from the first day of 
 ### Chapter 1: Redefining Intelligence — What AI Agents Actually Are
 
 #### Chapter 1 Lesson
-
-*Estimated time: ~14 min*
 
 Public discourse around AI often confuses four structurally distinct entities: chatbots,
 search engines, rule-based automation scripts, and AI agents. This is not a minor
@@ -156,8 +152,6 @@ communication protocols — essential for multi-agent systems introduced in Modu
 ### Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
 
 #### Chapter 2 Lesson
-
-*Estimated time: ~10 min*
 
 Automation tools exist on a spectrum defined by two axes: required user technical skill and system
 flexibility. Understanding where each tool class sits on this spectrum — and why — is a core
