@@ -46,6 +46,18 @@ The repository is public and holds **no instructor solutions**: the
   checklists, old self-assessment quizzes. Those pages are built and listed
   in `archive/index.md` but never appear in the navigation; do not cite them
   as current course content.
+- **Built but unlisted** (instructor's request, 2026-12-16): the archive
+  index, `archive/index.md`, and the wiki-to-site crosswalk,
+  `about/wiki-crosswalk.md`, are in no entry of the `nav` in `zensical.toml`,
+  and the About contents page and the home page do not list them. Both stay
+  in the repository, the pipeline keeps generating them, and the build
+  serves them at `/archive/` and `/about/wiki-crosswalk/`. `llms.txt`, the
+  404 page and the agent guide still link the crosswalk, and it links each
+  archived page; older log entries link both. Zensical builds every Markdown
+  file under `docs/` whether or not the nav names it, and neither the strict
+  build nor the lint objects to a page outside the nav.
+  Do not put either page back in the nav, in a contents page or in a link
+  for visitors unless the instructor asks.
 - Chapter-quiz answer keys are public but collapsed inside `???` blocks;
   the interactive quiz carries its key in client-side JavaScript.
 
@@ -82,7 +94,7 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    Everything `scripts/migrate_wiki.py` writes -- the module pages
    (`overview`, `foundational-concepts`, `reading-guides`, `chapter-quizzes`,
    `activities`, `resources`, `lab-notebook`), Module 1 `readings/` and
-   `worksheets/`, `course-design/{learning-design,development-plan,course-review-2026-07}.md`,
+   `worksheets/`, `course-design/{learning-design,development-plan}.md`,
    everything under `archive/`, and
    `about/wiki-crosswalk.md` -- is regenerated on the next run. Put literal
    text fixes in the script's `PATCHES` dict, page metadata (title, type,
@@ -94,16 +106,19 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    total or course policy on a page; those are in Canvas.
    **No "Estimated time" lines** (instructor's decision, 2026-12-16: "we
    are not going to suggest this to people"): no module page and no lab
-   notebook carries one. The pipeline cuts a time such as "(~10 min)" off a
-   wiki heading and writes nothing in its place, drops the wiki's
-   "**Estimated time:**" body lines, and reports an error if the words are
-   still on a module page after conversion. `render_notebooks.py` writes no
-   `time_estimate` on a lab page; `scripts/check_consistency.py` fails if
-   the words come back on a module page or in a lab notebook. Other
-   statements of time on those pages and in the notebooks (for example
-   "**Estimated study time:**" in three reading guides and "**Time:**" under
-   notebook steps) were left for the instructor to decide; the 2026-12-16
-   entry of `docs/log.md` lists them.
+   notebook carries one, and none carries an "**Estimated study time:**"
+   line, which did the same job in the reading guides of Modules 1, 3 and 4.
+   The pipeline cuts a time such as "(~10 min)" off a wiki heading and
+   writes nothing in its place, drops the wiki's "**Estimated time:**" and
+   "**Estimated study time:**" body lines, and reports an error if either
+   form of the words is still on a module page after conversion.
+   `render_notebooks.py` writes no `time_estimate` on a lab page;
+   `scripts/check_consistency.py` fails if either form comes back on a
+   module page or in a lab notebook. Other statements of time on those pages
+   and in the notebooks (for example the time columns of the overview
+   checklists, "(~22 min)" after a reading and "**Time:**" under notebook
+   steps) were left for the instructor to decide; the 2026-12-16 entries of
+   `docs/log.md` list them.
    **Hand-written pages** are edited directly: `docs/index.md`,
    `start-here/*` (`github-portfolio-setup.md` came from the wiki and has been
    frozen in the pipeline since 2026-12-13),
@@ -162,7 +177,8 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    Root `docs/index.md` is the only `index.md` with frontmatter
    (`okf_version: "0.2"`, `title`, `description`, `hide`, `license`).
    Section indexes have none: `# Title`, a blurb, then
-   `* [Title](file.md) - description` in nav order.
+   `* [Title](file.md) - description` in nav order. A page in the pipeline's
+   `UNLISTED` set (the wiki crosswalk) is left out of its section's index.
 
 3. **Images go through `docs/assets/images/` only.** Put the full-resolution
    original in `images/`, reference it from the page as
@@ -251,3 +267,9 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
     (a relative path the lint resolves), move the file under `docs/archive/`
     (course-review documents may stay under `course-design/`), remove it from
     the nav, and log the change. Never delete a page that was ever deployed.
+    One page has been deleted, on the instructor's word: the July 2026
+    course review, `course-design/course-review-2026-07.md`, was removed from
+    the site on 2026-12-16 at the instructor's request. Its wiki page,
+    `Course-Review-Analysis-v1`, is in the pipeline's `DROPPED` and `REMOVED`
+    tables, so a run does not write the page again and the crosswalk records
+    the removal. Do not restore it.

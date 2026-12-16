@@ -39,8 +39,6 @@ These reading guides are designed to accompany the assigned sources for each cha
 - LangChain Conceptual Guide: What are Agents?
 - Video: "What are Agents?" — IBM Technology
 
-**Estimated study time:** ~40 minutes (readings) + ~15 minutes (video)
-
 **Chapter connection:** These three sources together bridge the foundational theoretical definition of an agent (Wooldridge & Jennings) with its contemporary engineering implementation (LangChain) and a practitioner-accessible overview (IBM video). Read them in the order listed: theory first, then practice.
 
 ### Overview
@@ -107,8 +105,6 @@ Wooldridge and Jennings (1995) is the canonical theoretical treatment of intelli
 - Wing, J. M. (2006). Computational thinking. *Communications of the ACM, 49*(3), 33–35.
 - Wooldridge, M., & Jennings, N. R. (1995). *(Re-read: Sections on agent environment and agent architecture)* — Reading 2
 
-**Estimated study time:** ~20 minutes (Wing) + ~20 minutes (targeted Wooldridge & Jennings re-read)
-
 **Chapter connection:** Wing's essay provides the intellectual foundation for why systematic workflow decomposition is a generalizable cognitive skill, not merely a software engineering technique. The targeted Wooldridge & Jennings re-read anchors the theoretical notion of agent environment to the practical concept of workflow trigger and output.
 
 ### Overview
@@ -164,8 +160,6 @@ Jeannette Wing's 2006 essay is one of the most cited papers in computing educati
 
 - Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). Conceptualizing AI literacy: An exploratory review. *Computers and Education: Artificial Intelligence, 2*, 100041.
 - Long, D., & Magerko, B. (2020, April). What is AI literacy? Competencies and design considerations. *Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems* (pp. 1–16).
-
-**Estimated study time:** ~35 minutes (Ng et al.) + ~30 minutes (Long & Magerko)
 
 **Chapter connection:** These two papers together construct the professional competency model that underlies this course's learning objectives. Ng et al. (2021) provides the four-pillar framework; Long and Magerko (2020) provides the 21-competency taxonomy. Both papers inform the course's argument that AI literacy is a multi-domain professional imperative, not a purely technical credential.
 
@@ -227,8 +221,6 @@ Ng et al. (2021) conducted a systematic review of the AI literacy literature and
 - Reading 4: Automation Landscape Overview *(internal course reading)*
 - Long, D., & Magerko, B. (2020) and Ng et al. (2021) *(as contextual framework for paradigm evaluation — see Reading Guide 3 for full treatment)*
 
-**Estimated study time:** ~30 minutes (Automation Landscape Overview) + ~10 minutes (review of AI literacy frameworks as evaluative lens)
-
 **Chapter connection:** This reading establishes the structural vocabulary for the automation paradigm taxonomy that you will apply throughout the course — particularly in the Workflow Audit Project's paradigm selection step.
 
 ### Overview
@@ -285,8 +277,6 @@ The AI literacy frameworks (Long & Magerko; Ng et al.) provide the evaluative me
 
 - National Institute of Standards and Technology. (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*. NIST AI 100-1.
 - Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., et al. (2018). AI4People — An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations. *Minds and Machines, 28*(4), 689–707.
-
-**Estimated study time:** ~40 minutes (NIST AI RMF — selected sections) + ~30 minutes (Floridi et al.)
 
 **Chapter connection:** These two sources provide the formal governance vocabulary and ethical principles that frame every subsequent design decision in the course. The NIST AI RMF is a practice-oriented risk management tool; Floridi et al. is the philosophical foundation from which those practices derive. Read the NIST document by focusing on the four core functions (Govern, Map, Measure, Manage) and the Map function in detail; read Floridi et al. in full.
 

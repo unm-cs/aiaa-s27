@@ -41,8 +41,6 @@ These reading guides accompany the assigned sources for each chapter of Module 4
 - Hutchins, E. (1995). *Cognition in the Wild*. MIT Press. *(Distributed cognition framework)*
 - Stone, P., & Veloso, M. (2000). Multiagent systems: A survey from a machine learning perspective. *Autonomous Robots, 8*(3), 345–383. *(Coordination and communication taxonomy)*
 
-**Estimated study time:** ~15 minutes (Guo et al. Section 3) + ~10 minutes (targeted sections from Wooldridge & Jennings, Hutchins, Stone & Veloso)
-
 **Chapter connection:** These sources collectively establish why multi-agent architecture exists as a distinct engineering discipline — not as a fashionable complexity, but as a principled response to specific task properties that single agents cannot handle well. Read Guo et al. Section 3 first; use the other sources to ground its claims in foundational theory.
 
 ### Overview
@@ -101,8 +99,6 @@ The theoretical foundations come from three decades of prior work. Wooldridge an
 - Stone, P., & Veloso, M. (2000). Multiagent systems: A survey from a machine learning perspective. *Autonomous Robots, 8*(3), 345–383. *(Section 3 — coordination mechanisms)*
 - Wu, Q., et al. (2024). AutoGen: Enabling next-gen LLM applications via multi-agent conversations. *First Conference on Language Modeling*. *(Coordination model)*
 - Hong, S., et al. (2024). MetaGPT: Meta programming for a multi-agent collaborative framework. *ICLR 2024*. *(Sections 1–2 — role specification and pipeline architecture)*
-
-**Estimated study time:** ~20 minutes (Hong et al. Sections 1–2) + ~15 minutes (Stone & Veloso Section 3) + ~15 minutes (Wu et al. coordination model sections)
 
 **Chapter connection:** Hong et al.'s MetaGPT paper is Reading 3 — the primary source for this chapter. It provides a concrete instantiation of the role-based sequential pipeline pattern that directly informs your Lab B Role Specification template. Read it first; then use Stone & Veloso to situate the four patterns in classical MAS theory.
 
@@ -168,8 +164,6 @@ The four coordination architecture patterns — Hierarchical Supervisor-Worker, 
 - Guo, T., et al. (2024). Large language model based multi-agents: A survey of progress and challenges. *(Framework observability and debugging critique)*
 - CrewAI Documentation
 - Video 1: "Fully local multi-agent systems with LangGraph" — LangChain (~13 min)
-
-**Estimated study time:** ~20 minutes (LangGraph docs — full read) + ~15 minutes (AutoGen Sections 1–3) + ~13 minutes (Video 1)
 
 **Chapter connection:** The LangGraph documentation is the primary implementation reference for Unit 3 Lab A. Read it before the lab, not concurrently. Construct your five-API cheat sheet (StateGraph, add_node, add_edge, add_conditional_edges, compile) while reading — it is your most practical lab resource.
 
@@ -239,8 +233,6 @@ Guo et al. (2024) provide a critical lens: high-level framework abstractions can
 - Stone, P., & Veloso, M. (2000). Multiagent systems: A survey from a machine learning perspective. *(Section 3 — coordination mechanisms)*
 - Wu, Q., et al. (2024). AutoGen. *(Failure analysis sections)*
 
-**Estimated study time:** ~20 minutes (Cemri et al. Sections 1 and 4) + ~15 minutes (targeted sections from Wooldridge & Jennings, Stone & Veloso)
-
 **Chapter connection:** Cemri et al. (2026) is Reading 5 — the primary source for this chapter. Their MAST (Multi-Agent System Failure Taxonomy) framework is the diagnostic instrument you will apply in Unit 5's coordination failure diagnosis task. Read Sections 1 and 4 carefully; the 14 failure modes and 3 categories are the vocabulary your diagnosis report must use.
 
 ### Overview
@@ -299,8 +291,6 @@ Cemri et al. (2026) introduce MAST (Multi-Agent System Failure Taxonomy) to addr
 - Hong, S., et al. (2024). MetaGPT. *(Evaluation and benchmarking methodology)*
 - Guo, T., et al. (2024). Large language model based multi-agents: A survey. *(Critical evaluation methodology)*
 - Video 2: "AutoGen Tutorial" — Matthew Berman (~20 min)
-
-**Estimated study time:** ~20 minutes (AutoGen evaluation sections + Video 2) + ~15 minutes (MetaGPT evaluation methodology)
 
 **Chapter connection:** The benchmarking methodology in this chapter is directly operationalized in Unit 4 Task 2, which produces the Benchmark Results Table you will analyze in Unit 5 Part B. Read the evaluation sections of AutoGen and MetaGPT before Task 2 — not after — so that your experimental design is informed by published benchmarking practice.
 

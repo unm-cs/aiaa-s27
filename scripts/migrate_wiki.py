@@ -289,20 +289,32 @@ PAGES += [
          "Course Design", _tags(None, "course-design", "milestones", audience="instructor-facing"), status="draft",
          audience="instructor-facing", origin_note=True,
          lead="The course team tracks development milestones in a shared spreadsheet (an institutional login may be required)."),
-    Page("Course-Review-Analysis-v1.md", "course-design/course-review-2026-07.md", "Course Review Analysis (July 2026)",
-         "Internal pedagogical review of the five-module course written from a graduate student's perspective, flagging overview/content mismatches, prerequisite escalation, and writing-load imbalance as of July 2026.",
-         "Course Design", _tags(None, "course-design", "review", audience="instructor-facing"), status="deprecated",
-         drop_title=1, audience="instructor-facing", superseded_by="course-design/development-plan.md", origin_note=True,
-         note="This review reflects the course as of 2026-07-31. Several findings (overview rewrites, Module 2 alternative frameworks) have since been addressed; see the development plan for current status."),
 ]
 
-# Wiki files that do not become pages, with the site path they resolve to.
+# Wiki files that do not become pages, with the site path they resolve to ("" when there is none:
+# a link to such a wiki page from a migrated page stops the run as unresolved).
 DROPPED: dict[str, str] = {
     "Home": "index.md",
     "_Sidebar": "",
     "_Footer": "about/license-and-attribution.md",
     "Module-2.2-\u2010-Addendum": "modules/module-2/reading-guides.md",
+    # The July 2026 course review. It was migrated to course-design/course-review-2026-07.md
+    # (status: deprecated) until 2026-12-16, when the instructor of record asked for it to be
+    # removed from the site. It is no longer converted, so a pipeline run does not bring the page
+    # back, and the crosswalk records why (REMOVED below).
+    "Course-Review-Analysis-v1": "",
 }
+
+# Wiki pages that were once on this site and were taken off it, with the crosswalk's reason.
+REMOVED: dict[str, str] = {
+    "Course-Review-Analysis-v1": "removed from the site on 2026-12-16 at the instructor's request",
+}
+
+# Pages that are built and reachable at their addresses but are listed in no navigation entry and
+# in no section contents page (instructor's request, 2026-12-16). write_indexes() leaves them out
+# of their section's index.md; zensical.toml leaves them out of the nav. archive/index.md is the
+# other unlisted page: no section index ever listed it, so it needs no entry here.
+UNLISTED: set[str] = {"about/wiki-crosswalk.md"}
 
 # Exact-literal patches keyed by dest; each (old, new) must match at least once in the source text.
 # Module 2's resources page shipped two LangChain 0.x samples. Kept as named
@@ -950,9 +962,6 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          IMAGE_TABLES['Blooms_Spiral_Progression']),
         ("### Academic References", "## Academic References"),
     ],
-    "course-design/course-review-2026-07.md": [
-        ("## Module-by-Module Analysis\n", ""),
-    ],
     "modules/module-2/reading-guides.md": [
         ('- Reading 5: LangChain Documentation — *AgentExecutor Conceptual Guide and Tool Creation Reference.* Read the complete AgentExecutor Conceptual Guide. Focus: tool registry role, tool description use for tool selection, output parser conversion of LLM text to structured tool calls.',
          '- Reading 5: LangChain Documentation — *[Agents](https://docs.langchain.com/oss/python/langchain/agents) and [Tools](https://docs.langchain.com/oss/python/langchain/tools).* Read the complete Agents guide; use the Tools reference for Part B. Focus: tool registry role, tool description use for tool selection, and how a tool-calling model returns a structured call — a `name` and an `args` dictionary — instead of text that an output parser has to convert.'),
@@ -1287,8 +1296,8 @@ SECTION_META: dict[str, tuple[str, str]] = {
     "modules/module-4": ("Module 4: Multi-Agent Systems", "Coordination architectures, LangGraph and CrewAI implementation, the three-role pipeline, and coordination-failure diagnosis."),
     "modules/module-5": ("Module 5: Responsible Agentic AI", "Production deployment, multi-dimensional evaluation, observability with LangSmith, OWASP Top 10 for LLM applications, and EU AI Act / NIST AI RMF governance."),
     "guest-lectures": ("Guest lectures", "Standalone lectures the course team gives to other programs, each published with interactive slides, a PDF and numbered references."),
-    "course-design": ("Course design", "Design documents of the original course at the University of Arizona and CARC: the formal learning design, development plan, and the July 2026 course review. The requirements for CS 491 and CS 591 are in Canvas."),
-    "about": ("About", "License and attribution, how to contribute, how AI agents should consume this site, and the wiki-to-site crosswalk."),
+    "course-design": ("Course design", "Design documents of the original course at the University of Arizona and CARC: the formal learning design and the development plan. The requirements for CS 491 and CS 591 are in Canvas."),
+    "about": ("About", "License and attribution, how to contribute, and how AI agents should consume this site."),
     "archive": ("Archive", "Superseded wiki pages kept for history. Each page names the live page that replaced it."),
 }
 
@@ -1765,18 +1774,21 @@ PREFIX_RE = re.compile(r"^(#{1,6})\s+(?:[a-f]\.?|i{1,3}\.?|iv\.?|v\.?)\s+(?=\S)"
 # "Estimated time" line under the heading.
 TIME_RE = re.compile(r"\s*[\[(]\s*~\s*(?P<t>[^\])]*?)\s*[\])]\s*$")
 # A body line that is only a time estimate, as in the wiki's reading guides
-# ("**Estimated time:** 30 minutes"). Dropped for the same reason; see drop_time_estimates().
+# ("**Estimated time:** 30 minutes", and "**Estimated study time:** ~40 minutes (readings) +
+# ~15 minutes (video)" in the guides of Modules 1, 3 and 4, which does the same job).
+# Dropped for the same reason; see drop_time_estimates().
 # The colon is required, so a prose line that only starts with the words is not deleted.
-EST_TIME_LINE_RE = re.compile(r"^[ \t]*[*_]{0,2}Estimated\s+time[*_]{0,2}\s*:[^\n]*\n?", re.M | re.I)
+EST_TIME_LINE_RE = re.compile(r"^[ \t]*[*_]{0,2}Estimated\s+(?:study\s+)?time[*_]{0,2}\s*:[^\n]*\n?", re.M | re.I)
 # The words in any form. convert_page() reports an error if a module page still has them after
 # conversion (a list item, a table cell, a line without a colon), so a form the two patterns
 # above do not handle stops the run instead of reaching the site.
-EST_TIME_ANY_RE = re.compile(r"Estimated\s+time", re.I)
+EST_TIME_ANY_RE = re.compile(r"Estimated\s+(?:study\s+)?time", re.I)
 TIME_LINE_RE = re.compile(r"^\*\*Time\*?\*?\s*:?\*?\*?\s*:?\s*(?P<t>.+?)\s*$", re.M)
 
 
 def drop_time_estimates(text: str, page: Page) -> str:
-    """Remove the wiki's "**Estimated time:** 30 minutes" lines from a module page.
+    """Remove the wiki's "**Estimated time:** 30 minutes" and "**Estimated study time:** ..." lines
+    from a module page.
 
     The course does not suggest how long a reading, an activity or a lab takes (instructor's
     decision, 2026-12-16). Only pages under modules/ are touched: archive and course-design pages
@@ -2257,7 +2269,7 @@ def convert_page(page: Page, raw_full: str) -> str:
     text = unmask_fences(text, fences, default_lang="text")
     if page.dest.startswith("modules/") and (left := EST_TIME_ANY_RE.search(text)):
         line = text[text.rfind("\n", 0, left.start()) + 1:].split("\n", 1)[0].strip()
-        err(f'{page.dest}: "Estimated time" is still on the page after conversion: {line[:80]!r}')
+        err(f'{page.dest}: "{left.group(0)}" is still on the page after conversion: {line[:80]!r}')
     authors, last_modified = git_provenance(page.src)
     parts = [frontmatter(page, meta, authors, last_modified), f"# {page.title}\n\n"]
     if page.origin_note:
@@ -2322,6 +2334,8 @@ def write_indexes(out_root: Path) -> list[str]:
         items: list[tuple[str, dict]] = []
         for f in sorted(d.glob("*.md")) if d.exists() else []:
             if f.name == "index.md":
+                continue
+            if f"{section}/{f.name}" in UNLISTED:
                 continue
             fm = read_frontmatter(f)
             if not fm.get("title"):
@@ -2389,6 +2403,8 @@ def write_crosswalk(out_root: Path) -> str:
                 targets, disp = f"[Home]({relpath('index.md', 'about/wiki-crosswalk.md')})", "hand-written landing page"
             elif name == "_Footer":
                 targets, disp = f"[License and attribution]({relpath(dest, 'about/wiki-crosswalk.md')})", "footer text moved to the site footer and this page"
+            elif name in REMOVED:
+                targets, disp = "not on this site", REMOVED[name]
             else:
                 targets, disp = f"[Module 2 Reading Guides]({relpath(dest, 'about/wiki-crosswalk.md')})", "dropped: near-duplicate of Module-2.2-Addendum"
         else:

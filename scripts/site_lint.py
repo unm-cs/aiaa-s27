@@ -41,6 +41,9 @@ Rules (E = error, fails the run; W = warning):
        or course-design/, or an archive/ page listed in the zensical.toml nav
     E  nav path in zensical.toml does not exist
     W  content page not linked from its directory's index.md
+       (not for the pages in UNLISTED, which are built but unlisted: the wiki
+       crosswalk. A page outside the nav is not a finding either: Zensical
+       builds every page whether the nav names it or not)
   Materials and assets
     W  file under materials/, assets/images/, assets/files/ referenced from no .md
     E  HTML under materials/ with http(s):// in src=, href=, or CSS url()
@@ -89,6 +92,11 @@ DEPRECATED_DIRS = {"archive", "course-design"}
 # Pages that legitimately list wiki URLs: the redirect table, the change log, and the
 # license page (which cites the upstream CC0 original the course came from).
 WIKI_URL_ALLOWED = {"about/wiki-crosswalk.md", "log.md", "about/license-and-attribution.md"}
+# Built but unlisted (instructor's request, 2026-12-16): stays under docs/ and is served at its
+# address, but its section contents page does not list it, so the "not linked from its section
+# index" warning is skipped. scripts/migrate_wiki.py has the matching UNLISTED set. (The archive
+# index is unlisted too, but as an index.md it is never checked against a section index.)
+UNLISTED = {"about/wiki-crosswalk.md"}
 # Directories whose files must be referenced from at least one page.
 REFERENCED_ROOTS = ("materials", "assets/images", "assets/files")
 EXTERNAL_SCHEMES = {"http", "https", "mailto", "tel", "data", "javascript", "ftp", "ftps", "sftp"}
@@ -655,6 +663,8 @@ def check_indexes(pages: dict[Path, Page], report: Report) -> None:
         if page.is_reserved:
             continue
         index = pages.get(page.path.parent / "index.md")
+        if page.rel in UNLISTED:
+            continue
         if index is not None and page.path not in index.link_targets:
             report.warn(page.rel, f"not linked from its section index {index.rel}")
 

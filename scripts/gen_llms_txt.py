@@ -17,7 +17,10 @@ Ordering: SECTION_ORDER lists every directory whose *direct* .md children
 are content pages (nested sections such as modules/module-1/readings are
 listed explicitly, so each page appears exactly once). Within a section,
 pages follow their order in the `nav` of zensical.toml; pages absent from
-the nav (archive records) follow alphabetically. The section heading is the
+the nav (archive records, and the wiki crosswalk, which is built but unlisted
+since 2026-12-16) follow alphabetically. Being outside the nav does not take a
+page out of these two files: they are for agents, and the crosswalk and the
+archived pages stay indexed. The section heading is the
 H1 of that directory's index.md.
 
 Adapted from UNM-CARC/docs (scripts/gen_llms_txt.py).
@@ -145,7 +148,7 @@ def section_heading(section_dir: Path) -> str:
 
 def section_pages(sdir: Path, order: dict[str, int]) -> list[Path]:
     """Direct .md children of a section (no index.md), nav order first, then
-    alphabetical for pages the nav does not list (archive records)."""
+    alphabetical for pages the nav does not list (archive records, the wiki crosswalk)."""
     pages = [p for p in sdir.glob("*.md") if p.name != "index.md"]
 
     def key(p: Path):

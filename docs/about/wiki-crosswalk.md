@@ -20,7 +20,7 @@ The course content was migrated from the [GitHub wiki](https://github.com/UA-AI2
 
 | Wiki page | Site page(s) | Disposition |
 | --- | --- | --- |
-| [Course-Review-Analysis-v1](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Course-Review-Analysis-v1){target=_blank} | [Course Review Analysis (July 2026)](../course-design/course-review-2026-07.md) | archived (deprecated) |
+| [Course-Review-Analysis-v1](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Course-Review-Analysis-v1){target=_blank} | not on this site | removed from the site on 2026-12-16 at the instructor's request |
 | [Development-Plan](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Development-Plan){target=_blank} | [Course Development Plan](../course-design/development-plan.md) | migrated |
 | [Formal-Learning-Design-Information](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Formal-Learning-Design-Information){target=_blank} | [Formal Learning Design](../course-design/learning-design.md) | migrated |
 | [Github-Portfolio-Tutorial](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Github-Portfolio-Tutorial){target=_blank} | [GitHub and your course repository](../start-here/github-portfolio-setup.md) | replaced by a hand-written page for CS 491 / CS 591 (frozen) |

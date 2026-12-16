@@ -127,7 +127,7 @@ failures are annotated on the exact line.
 | Check | What it enforces | Typical message and fix |
 | :-- | :-- | :-- |
 | `scripts/okf_validate.py docs` | OKF conformance: parseable frontmatter, a non-empty `type`, `status` in the allowed set, ISO 8601 `stale_after`, no frontmatter on section indexes, ISO date headings in `log.md` | `ERROR modules/module-2/x.md: frontmatter missing non-empty type` - add the key. `unparseable YAML frontmatter` - usually an unquoted colon in a title or description; quote the string. |
-| `scripts/site_lint.py docs zensical.toml` | Course rules: one H1, `title` and `description` present, every relative link and image resolves, external links carry `{target=_blank}`, no wiki-era constructs (`[!NOTE]` alerts, `<p><img`, one-column callout tables, wiki or `blob/main/images` URLs), answer keys only inside `???` collapsibles, `stale_after` on tool-tagged pages, deprecated pages have a resolving `superseded_by`, every nav path exists, every page is listed in its section index, `verified.by` starts with `human:` | Printed as `::error file=docs/…,line=N::message`, which GitHub shows inline. Fix the line it names; if it flags a generated page, fix the source (wiki or `PATCHES`) instead. |
+| `scripts/site_lint.py docs zensical.toml` | Course rules: one H1, `title` and `description` present, every relative link and image resolves, external links carry `{target=_blank}`, no wiki-era constructs (`[!NOTE]` alerts, `<p><img`, one-column callout tables, wiki or `blob/main/images` URLs), answer keys only inside `???` collapsibles, `stale_after` on tool-tagged pages, deprecated pages have a resolving `superseded_by`, every nav path exists, every page except the built-but-unlisted wiki crosswalk is listed in its section index, `verified.by` starts with `human:` | Printed as `::error file=docs/…,line=N::message`, which GitHub shows inline. Fix the line it names; if it flags a generated page, fix the source (wiki or `PATCHES`) instead. |
 | `scripts/gen_llms_txt.py` + `git diff --exit-code docs/llms*.txt` | The machine-readable indexes must match the pages | "llms.txt drift": you changed a title, description or page set without regenerating. Run `python scripts/gen_llms_txt.py` and commit `docs/llms.txt` and `docs/llms-full.txt`. |
 
 The *build* job then runs `zensical build --clean --strict`; a broken
@@ -168,8 +168,13 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   is an error), image alt text (`ALT_TEXT`), the callout-table and anchor
   maps, and the list of **frozen** pages it must never overwrite. It also
   generates every section `index.md`, the wiki crosswalk and (with
-  `--notebooks`) the lab pages. Run it with `--check` to diff against `docs/`
-  without writing, `--only <page>` for one page. If the wiki gains a page,
+  `--notebooks`) the lab pages. Two of the pages it generates are built but
+  unlisted: the wiki crosswalk and the archive index are served at
+  `/about/wiki-crosswalk/` and `/archive/`, but since 2026-12-16 they are in
+  no entry of the `nav` in `zensical.toml` and in no contents page
+  (instructor's request). Leave them out of the nav; the build and the lint
+  accept a page that is outside it. Run the script with `--check` to diff
+  against `docs/` without writing, `--only <page>` for one page. If the wiki gains a page,
   the script fails until you add it to `PAGES` or `DROPPED`. To adopt new
   wiki edits, move `WIKI_REF` forward, run the script, review the diff.
 - **`scripts/render_notebooks.py`** - converts each learner `.ipynb` under
@@ -206,16 +211,16 @@ requirements-dev.txt`. `requirements.txt` alone is enough to build; the
   activities pages, the module overviews and *Labs, notebooks, and API keys*
   agree on submission filenames, learning-objective labels,
   provider defaults and what each lab contains, that no module page and no
-  lab notebook carries an "Estimated time" line, and that every quiz
-  question has feedback for every option. Run it after changing any of
-  those; it is not part of CI.
+  lab notebook carries an "Estimated time" or "Estimated study time" line,
+  and that every quiz question has feedback for every option. Run it after
+  changing any of those; it is not part of CI.
 
 ## Style notes
 
 - **One `# ` H1 per page**, matching the frontmatter `title`. Headings carry
   no letter or roman-numeral prefixes and no time estimates, and a page does
-  not suggest how long something takes: write no "Estimated time" line under
-  a heading or anywhere else.
+  not suggest how long something takes: write no "Estimated time" or
+  "Estimated study time" line under a heading or anywhere else.
 - **Admonitions, not one-column tables.** The wiki's `| HINT |` and
   `| WHAT TO SUBMIT |` boxes become `!!! tip "Hint"` and
   `!!! info "What to submit"`; use `!!! note`, `!!! warning`, `!!! example`

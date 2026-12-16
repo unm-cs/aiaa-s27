@@ -41,8 +41,6 @@ These reading guides accompany the assigned sources for each chapter of Module 3
 - Bommasani, R., et al. (2021). On the opportunities and risks of foundation models. *arXiv:2108.07258*. *(Section 2.1 only)*
 - Video 1: "What is Retrieval-Augmented Generation (RAG)?" — IBM Technology (~6 min)
 
-**Estimated study time:** ~12 minutes (Lewis et al.) + ~8 minutes (Bommasani et al. Section 2.1) + ~6 minutes (video)
-
 **Chapter connection:** These sources establish the foundational distinction that motivates every subsequent topic in Module 3. Read them in order: Bommasani et al. first for the theoretical framing, then Lewis et al. for the architectural solution, then the video as a synthesis check.
 
 ### Overview
@@ -110,8 +108,6 @@ This distinction — parametric vs. non-parametric memory — is the conceptual 
 - Gao, Y., et al. (2023). Retrieval-augmented generation for large language models: A survey. *arXiv:2312.10997*. *(Sections 1–3)*
 - LangChain Documentation: Document Loaders, Text Splitters, Vector Stores, and the LangChain Expression Language (LCEL) runnables that compose them
 - Video 2: "RAG Explained For Beginners" — KodeKloud (~10 min)
-
-**Estimated study time:** ~15 minutes (Gao et al. Sections 1–3) + ~15 minutes (LangChain docs) + ~10 minutes (video)
 
 **Chapter connection:** Gao et al. (2023) is the most comprehensive survey of the RAG literature and directly grounds the six-stage pipeline the labs implement. The LangChain documentation provides the component-level implementation vocabulary. Read Gao et al. first; use the LangChain documentation as a reference while completing the pipeline diagram template.
 
@@ -303,8 +299,6 @@ In two sentences, explain how `RunnableWithMessageHistory` makes a stateless LLM
 - LangChain Expression Language (LCEL) Documentation
 - Es, S., et al. (2024). RAGAS: Automated evaluation of retrieval augmented generation. *EACL 2024*. *(Background — for optimization feedback loops)*
 
-**Estimated study time:** ~15 minutes (Gao et al. Section 5) + ~15 minutes (LCEL documentation)
-
 **Chapter connection:** This guide builds directly on Reading Guide 2's six-stage pipeline. Section 5 of Gao et al. describes the Advanced RAG optimizations that extend the baseline Naive RAG pipeline. The LCEL documentation provides the implementation patterns for the optimization experiment in Unit 4.
 
 ### Overview
@@ -361,8 +355,6 @@ A Naive RAG pipeline makes two implicit assumptions that often fail in practice:
 
 - Es, S., James, J., Anke, L. E., & Schockaert, S. (2024). RAGAS: Automated evaluation of retrieval augmented generation. *EACL 2024*. *(Abstract + Sections 1–2)*
 - Gao, Y., et al. (2023). *(Background context on RAG failure modes)*
-
-**Estimated study time:** ~20 minutes (Es et al. full paper preview) + ~10 minutes (Gao et al. failure modes cross-reference)
 
 **Chapter connection:** RAGAS is the evaluation framework applied in Unit 5 and the feedback mechanism that validates the optimization experiments in Unit 4. Read the paper before the lab, not concurrently — understanding what each metric measures enables you to interpret your lab results analytically rather than descriptively.
 

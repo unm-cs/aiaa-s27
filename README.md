@@ -98,9 +98,9 @@ Before committing content changes:
     ├── start-here/               # How the course works, course information, GitHub setup, labs and notebooks
     ├── modules/module-{1..5}/    # overview, foundational-concepts, reading-guides, activities,
     │                             # lab-notebook, chapter-quizzes, resources (+ Module 1 readings/, worksheets/)
-    ├── course-design/            # Learning design, development plan, course review (the original course)
-    ├── about/                    # License, contributing, for AI agents, wiki crosswalk
-    └── archive/                  # Deprecated pages kept for history (built, listed, never in nav)
+    ├── course-design/            # Learning design and development plan (the original course)
+    ├── about/                    # License, contributing, for AI agents; wiki crosswalk (built, not in nav or contents)
+    └── archive/                  # Deprecated pages kept for history (built, listed in archive/index.md, none in nav)
 ```
 
 ## Machine readability (OKF)
@@ -171,8 +171,21 @@ run the agent-surface step after every build:
   glossary.
 
 `docs/about/wiki-crosswalk.md` maps every wiki page to its site page (or
-records why it was dropped) and is the redirect table for people and agents
-arriving from old wiki URLs.
+records why it was dropped or removed) and is the redirect table for people
+and agents arriving from old wiki URLs.
+
+**Built but unlisted.** Since 2026-12-16, at the instructor's request, the
+crosswalk and the archive index (`docs/archive/index.md`) are in no entry of
+the `nav` in `zensical.toml`, and the About contents page and the home page
+do not list them. Both files stay in the repository, the pipeline keeps
+generating them, and the build serves them at `/about/wiki-crosswalk/` and
+`/archive/`. `llms.txt`, the 404 page and the agent guide still link the
+crosswalk, which links each archived page; older log entries link both.
+Zensical builds every Markdown file under `docs/`, in the nav or not, and the
+strict build and the lint accept a page outside it. The July 2026 course
+review (`course-design/course-review-2026-07.md`) is different: it was
+deleted from the site on the same day, and the pipeline no longer migrates
+its wiki page.
 
 ## The migration pipeline
 

@@ -102,7 +102,6 @@ Trust and lifecycle signals:
 
 - [Formal Learning Design](https://unm-cs.github.io/aiaa-s27/course-design/learning-design/): Course-level instructional design document mapping the standard per-module activity structure to Bloom's Taxonomy and defining the general course competencies and the module-specific skills for Modules 1-5. Markdown twin: https://unm-cs.github.io/aiaa-s27/course-design/learning-design/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/course-design/learning-design.md
 - [Course Development Plan](https://unm-cs.github.io/aiaa-s27/course-design/development-plan/): Pointer to the Google Sheets milestone tracker used to plan and track development of the course. (draft) Markdown twin: https://unm-cs.github.io/aiaa-s27/course-design/development-plan/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/course-design/development-plan.md
-- [Course Review Analysis (July 2026)](https://unm-cs.github.io/aiaa-s27/course-design/course-review-2026-07/): Internal pedagogical review of the five-module course written from a graduate student's perspective, flagging overview/content mismatches, prerequisite escalation, and writing-load imbalance as of July 2026. (deprecated; kept for history) Markdown twin: https://unm-cs.github.io/aiaa-s27/course-design/course-review-2026-07/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/course-design/course-review-2026-07.md
 
 ## About
 
@@ -144,7 +143,7 @@ Files served verbatim (not Markdown); the module pages link to them.
 
 ## Meta
 
-- [Full corpus in one file](https://unm-cs.github.io/aiaa-s27/llms-full.txt): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute; about 1393 KB. Prefer it over fetching pages one at a time.
+- [Full corpus in one file](https://unm-cs.github.io/aiaa-s27/llms-full.txt): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute; about 1348 KB. Prefer it over fetching pages one at a time.
 - [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/): the endpoints, the Markdown-twin and raw-source conventions, trust signals, and the rules for tutoring learners.
 - [Course update log](https://unm-cs.github.io/aiaa-s27/log/): dated history of changes to this bundle (OKF §9).
 - [Wiki-to-site crosswalk](https://unm-cs.github.io/aiaa-s27/about/wiki-crosswalk/): Where every page of the original GitHub wiki lives on this site: migrated, split, archived, or dropped.

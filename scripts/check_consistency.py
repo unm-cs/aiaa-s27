@@ -7,7 +7,8 @@ them notices when two documents disagree. This script checks that they agree:
   1. Submission filenames: each lab notebook, its activities page and the labs
      page all name ModuleN_Lab_[YourName].ipynb.
   2. No time estimates: no page under docs/modules/ and no lab notebook
-     (any cell, or the file's raw text) contains the words "Estimated time".
+     (any cell, or the file's raw text) contains the words "Estimated time"
+     or "Estimated study time".
   3. Learning-objective labels: the Module 4 and 5 notebooks cite the
      objectives their overview's checklist maps to the lab and project.
   4. Provider defaults: every notebook defaults to the course model on Ollama
@@ -29,7 +30,9 @@ Ollama server of the MESA GPU build; hosted providers are alternatives). The
 access checks encode the instructor's answers of 2026-12-15 (the class gets
 interactive-app and GPU access by enrolling in the course's CyVerse workshop).
 The time-estimate check encodes the instructor's decision of 2026-12-16 (no
-"Estimated time" lines on the module pages or in the lab notebooks).
+"Estimated time" lines on the module pages or in the lab notebooks). The same
+day it was extended to "Estimated study time", the form the reading guides of
+Modules 1, 3 and 4 used for the same thing.
 Until then this script compared the "Estimated time" lines of the activities
 pages with the labs guide's table and the notebook headers. The activities
 lines, the table's column and the header times of Modules 2, 4 and 5 are gone.
@@ -90,10 +93,12 @@ print("== no time estimates")
 # 2026-12-16). The pipeline drops the wiki's heading times and "Estimated time" lines, and the
 # notebooks' header cells no longer carry one. This fails if the words come back anywhere under
 # docs/modules/ (the lab pages rendered from the notebooks included) or in a lab notebook: in a
-# cell of any type (markdown, code or raw), or anywhere else in the file's text. It does not look
-# for other statements of time ("**Time:**", "Estimated study time"), which were left in place.
+# cell of any type (markdown, code or raw), or anywhere else in the file's text. "Estimated study
+# time", which 14 lines in the reading guides of Modules 1, 3 and 4 used for the same thing until
+# the pipeline dropped them on the same day, is matched too. It does not look for other statements
+# of time ("**Time:**", a time column, "(~10 min)" after a reading), which were left in place.
 # Guest-lecture, archive and course-design pages and the log are records and are not read.
-EST_TIME = re.compile(r"Estimated\s+time", re.I)
+EST_TIME = re.compile(r"Estimated\s+(?:study\s+)?time", re.I)
 
 
 def everything(nbpath):
@@ -104,7 +109,7 @@ def everything(nbpath):
 
 timed = [str(p.relative_to(D)) for p in sorted((D / "modules").rglob("*.md")) if EST_TIME.search(p.read_text())]
 timed += [nb for nb in NB.values() if EST_TIME.search(everything(nb))]
-check('no module page and no lab notebook contains "Estimated time"', not timed, timed)
+check('no module page and no lab notebook contains "Estimated time" or "Estimated study time"', not timed, timed)
 
 print("== learning-objective labels vs overview checklist")
 for m, want in ((4, "**2, 3 and 4** in the Module 4 overview"), (5, "**2 and 3** in the Module 5 overview")):
@@ -214,7 +219,7 @@ check("labs page M3 note describes the download", "downloads them" in labs and "
 
 print("== Module 1 and Claude Desktop")
 hits = [str(p.relative_to(D)) for p in D.rglob("*.md") if not str(p).startswith(str(D / "archive"))
-        and p.name not in ("log.md", "course-review-2026-07.md")
+        and p.name != "log.md"
         and re.search(r"Operate Claude Desktop|operating Claude Desktop|introducing \[?Claude Desktop|"
                       r"Guided Labs: Claude Desktop|interaction with Claude Desktop|no-code automation pipeline using",
                       p.read_text())]

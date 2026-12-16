@@ -171,9 +171,8 @@ start [Module 1](modules/module-1/overview.md).
 
     ---
 
-    The formal learning design, the development plan and the July 2026
-    course review. They document the design of the original course, not the
-    requirements of CS 491 and CS 591.
+    The formal learning design and the development plan. They document the
+    design of the original course, not the requirements of CS 491 and CS 591.
 
     [:octicons-arrow-right-24: Course design](course-design/index.md)
 
@@ -268,8 +267,8 @@ and course policies, is in Canvas.
 * [Start here](start-here/index.md) - How the course works, course information and key dates, your course repository, and running the lab notebooks.
 * [Modules](modules/index.md) - The five modules: overviews, foundational concepts, reading guides, activities, lab notebooks, and practice quizzes.
 * [Guest lectures](guest-lectures/index.md) - Lectures the course team gave to other UNM courses, with slides and references.
-* [Course design](course-design/index.md) - The learning design, development plan and course review of the original course.
-* [About](about/index.md) - License and attribution, how to contribute, the agent-facing surface, the wiki crosswalk, and the archive.
+* [Course design](course-design/index.md) - The learning design and development plan of the original course.
+* [About](about/index.md) - License and attribution, how to contribute, and the agent-facing surface.
 * [Update log](log.md) - Dated record of every change to the course site.
 
 <div class="course-attribution" markdown>

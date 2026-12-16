@@ -13,7 +13,16 @@ extra_css = ["stylesheets/extra.css"]
 
 # Navigation. Leaf entries are plain paths (Zensical uses the page title);
 # every section opens with its index.md labelled "Contents" (navigation.indexes).
-# Archive pages are built and listed in archive/index.md but never in nav.
+# Built but unlisted: every Markdown file under docs/ is built and served at its
+# address whether or not it has an entry here, and the strict build accepts a
+# page that has none. These pages are left out on purpose:
+#   - archive/index.md (the Archive contents page) and about/wiki-crosswalk.md
+#     (the Wiki-to-site crosswalk), both taken out of the About tab on 2026-12-16
+#     at the instructor's request. They stay in the repository and at
+#     /archive/ and /about/wiki-crosswalk/.
+#   - the archived pages under archive/module-1/ and archive/module-2/, which
+#     are listed in archive/index.md and were never in the nav.
+# Do not add them back without the instructor's word.
 nav = [
   { "Home" = "index.md" },
   { "Start here" = [
@@ -96,15 +105,12 @@ nav = [
     { "Contents" = "course-design/index.md" },
     "course-design/learning-design.md",
     "course-design/development-plan.md",
-    "course-design/course-review-2026-07.md",
   ] },
   { "About" = [
     { "Contents" = "about/index.md" },
     "about/license-and-attribution.md",
     "about/contributing.md",
     "about/ai-agents.md",
-    "about/wiki-crosswalk.md",
-    { "Archive" = "archive/index.md" },
     { "Update log" = "log.md" },
   ] },
 ]
