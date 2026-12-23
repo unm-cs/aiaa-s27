@@ -1,6 +1,6 @@
 ---
-title: Module 1 Reading Guides
-description: Reading guides (sources, key terms, guiding questions, critical-thinking prompts) for the five chapters of Module 1, From Prompts to Pipelines.
+title: Module 1 Reading Guides (Superseded)
+description: Superseded page of the five Module 1 reading guides (sources, key terms, guiding questions, critical-thinking prompts). Since 2026-12-23 each guide is on its lesson page.
 type: Reading Guide
 tags:
 - module-1
@@ -10,8 +10,10 @@ tags:
 - agent-loop
 - automation-paradigms
 - workflow-audit
+- superseded
 module: 1
-status: stable
+status: deprecated
+superseded_by: ../../modules/module-1/overview.md
 generated:
   by: process:scripts/migrate_wiki.py
   at: '2026-09-08T00:00:00Z'
@@ -27,7 +29,11 @@ authorship:
   - C. Lizárraga
 wiki_page: Module-1.2-Addendum
 ---
-# Module 1 Reading Guides
+# Module 1 Reading Guides (Superseded)
+
+!!! warning "Superseded"
+
+    This page is kept for history. Each reading guide is now on its lesson page, under *Reading guide*. Start from the [Module 1 pathway](../../modules/module-1/overview.md).
 
 These reading guides are designed to accompany the assigned sources for each chapter of Module 1. Work through the guiding questions as you read — they focus your attention on the concepts the chapter lesson and quizzes will assess.
 
@@ -336,4 +342,4 @@ Floridi et al.'s AI4People framework synthesizes ethical AI principles from majo
 
 - In the two-dimensional automation assessment introduced in Chapter 4, Dimension 2 (consequence severity) functions as a risk management instrument. How does this dimension operationalize the principle of non-maleficence? Is it sufficient as an ethical instrument, or does it require supplementation by the other four AI4People principles?
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum){target=_blank} (wiki page last changed 2026-08-05). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/reading-guides.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum){target=_blank} (wiki page last changed 2026-08-05). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/archive/module-1/reading-guides.md){target=_blank}.</p>

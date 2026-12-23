@@ -93,10 +93,13 @@ Environment for Scientific Advancement. You are not required to install
 Ollama or Openwork on your own computer. The steps for doing the Module 1
 labs with your CyVerse account are given in class and posted in Canvas, and
 [Course information and syllabus](syllabus.md#what-you-need) says how to
-create the account and enroll in the course's CyVerse workshop. The labs are
-described on the
-[Module 1 activities page](../modules/module-1/activities.md). Its install
-steps are for students who choose to run the labs on their own computer.
+create the account and enroll in the course's CyVerse workshop. Each lab has
+its own page:
+[Lab A: Run a language model with Ollama](../modules/module-1/labs/lab-a-run-a-language-model.md)
+and
+[Lab B: Hand a task to an agent with Openwork](../modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md).
+The install steps on those pages are for students who choose to run the labs
+on their own computer.
 
 ## The four lab notebooks
 

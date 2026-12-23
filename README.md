@@ -96,8 +96,10 @@ Before committing content changes:
     ├── assets/                   # Logos, images/ (optimized PNGs), files/ (guest-lecture PDFs, the Arizona origin syllabus)
     ├── materials/module{1..5}/   # Quiz + survey HTML and PDFs, glossary, learner notebooks (served verbatim)
     ├── start-here/               # How the course works, course information, GitHub setup, labs and notebooks
-    ├── modules/module-{1..5}/    # overview, foundational-concepts, reading-guides, activities,
-    │                             # lab-notebook, chapter-quizzes, resources (+ Module 1 readings/, worksheets/)
+    ├── modules/module-1/         # By lesson: overview (the pathway), lectures/, lessons/, labs/, workflow-audit,
+    │                             # concept-quiz, diagnostic-survey, resources, readings/, worksheets/
+    ├── modules/module-{2..5}/    # By type of page: overview, foundational-concepts, reading-guides, activities,
+    │                             # lab-notebook, chapter-quizzes, resources
     ├── course-design/            # Learning design and development plan (the original course)
     ├── about/                    # License, contributing, for AI agents; wiki crosswalk (built, not in nav or contents)
     └── archive/                  # Deprecated pages kept for history (built, listed in archive/index.md, none in nav)
@@ -205,7 +207,11 @@ silently going missing.
 - A wiki page marked `frozen=True` in `PAGES` is hand-curated from then on and
   is never overwritten: today that is `start-here/github-portfolio-setup.md`,
   which CS 491 / CS 591 replaced with a page about the course repository
-  template. The other hand-written pages (landing page, the rest of
+  template, and `modules/module-1/overview.md`, which is the pathway through
+  Module 1. Module 1's lecture, lesson and lab pages and its Workflow Audit
+  page are hand-written too; the four wiki pages they were arranged from are
+  written under `archive/module-1/` (`retired_from` in `PAGES`). The other
+  hand-written pages (landing page, the rest of
   `start-here/*`, `about/*`, the interactive-activity pages, the guest
   lectures, and the log) never came from the wiki, so the script does not
   write them at all.

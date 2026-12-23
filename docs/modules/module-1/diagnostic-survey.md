@@ -51,7 +51,7 @@ them. It is **ungraded** and takes about **10 minutes**.
 - **Write something real in the last question.** The open-ended prompt -
   *"Name one repetitive task at work or school that you wish you could hand
   off"* - seeds the Module 1 main homework, the
-  [Workflow Audit](activities.md). The quality of that homework depends on
+  [Workflow Audit](workflow-audit.md). The quality of that homework depends on
   choosing genuine workflows from your own practice, not generic examples;
   this is your first chance to start identifying them.
 
@@ -82,5 +82,5 @@ them. It is **ungraded** and takes about **10 minutes**.
 ## Next
 
 Once you have submitted the survey in Canvas, read the
-[Module 1 overview](overview.md) if you have not already, then start the
-[foundational concepts](foundational-concepts.md).
+[Module 1 overview](overview.md) if you have not already, then start
+[Lesson 1: What AI agents actually are](lessons/what-ai-agents-are.md).

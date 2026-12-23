@@ -1,6 +1,6 @@
 ---
-title: Module 1 Chapter Quizzes
-description: Five ungraded practice quizzes of five questions each, with collapsed answer keys and per-option feedback, for Module 1, From Prompts to Pipelines. The graded module quiz is in Canvas.
+title: Module 1 Chapter Quizzes (Superseded)
+description: Superseded page of the five ungraded Module 1 chapter quizzes, five questions each, with feedback for every option. Since 2026-12-23 each quiz is on its lesson page.
 type: Assessment
 tags:
 - module-1
@@ -12,8 +12,10 @@ tags:
 - workflow-audit
 - self-assessment
 - answer-key
+- superseded
 module: 1
-status: stable
+status: deprecated
+superseded_by: ../../modules/module-1/overview.md
 generated:
   by: process:scripts/migrate_wiki.py
   at: '2026-09-08T00:00:00Z'
@@ -29,7 +31,11 @@ authorship:
   - C. Lizárraga
 wiki_page: Module-1.2-Addendum
 ---
-# Module 1 Chapter Quizzes
+# Module 1 Chapter Quizzes (Superseded)
+
+!!! warning "Superseded"
+
+    This page is kept for history. Each chapter quiz is now on its lesson page, under *Check your understanding*. Start from the [Module 1 pathway](../../modules/module-1/overview.md).
 
 These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option — including why incorrect options are wrong — so you can diagnose your reasoning, not just check your answer.
 
@@ -655,4 +661,4 @@ D. Secure and Reliable — because the email delivery infrastructure must be pro
 
     ❌ **D is incorrect** as the best answer. Security (protecting the system from unauthorized access) and reliability (consistent operation) are baseline infrastructure concerns for all deployed systems, not characteristics that are specifically elevated by the autonomous outreach use case. The characteristics that are specifically heightened by this application — personal data handling, autonomous contact decisions, organizational accountability for communications — are privacy, fairness, and accountability.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum){target=_blank} (wiki page last changed 2026-08-05). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/chapter-quizzes.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum){target=_blank} (wiki page last changed 2026-08-05). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/archive/module-1/chapter-quizzes.md){target=_blank}.</p>

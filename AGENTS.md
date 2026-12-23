@@ -91,10 +91,10 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
 ## Editing rules
 
 1. **Pipeline-owned pages get fixed in the script, not in `docs/`.**
-   Everything `scripts/migrate_wiki.py` writes -- the module pages
+   Everything `scripts/migrate_wiki.py` writes -- the pages of Modules 2 to 5
    (`overview`, `foundational-concepts`, `reading-guides`, `chapter-quizzes`,
-   `activities`, `resources`, `lab-notebook`), Module 1 `readings/` and
-   `worksheets/`, `course-design/{learning-design,development-plan}.md`,
+   `activities`, `resources`, `lab-notebook`), Module 1 `resources.md`,
+   `readings/` and `worksheets/`, `course-design/{learning-design,development-plan}.md`,
    everything under `archive/`, and
    `about/wiki-crosswalk.md` -- is regenerated on the next run. Put literal
    text fixes in the script's `PATCHES` dict, page metadata (title, type,
@@ -125,6 +125,25 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    `about/*` (except the crosswalk),
    `modules/module-1/{concept-quiz,diagnostic-survey}.md`, `guest-lectures/*`
    (except its generated `index.md`), and `log.md`.
+   **Module 1 is arranged by lesson and is hand-written** (instructor's
+   decision, 2026-12-23, after the
+   [MESA trainings](https://idss-mesa.github.io/trainings/)):
+   `modules/module-1/overview.md` (the pathway by class meeting; it came from
+   the wiki and is frozen in the pipeline), `lectures/*`, `lessons/*`,
+   `labs/*` and `workflow-audit.md`. Edit them directly. A lesson page has the
+   parts *You will*, *You need*, *The idea in one sentence*, *The lesson*,
+   *Read and watch*, *Reading guide*, *Check your understanding* and *Next*;
+   a lab page has *You will*, *You need*, *Steps* (each with "You should
+   see"), *Check it worked*, *If it didn't*, *Turn it in* and *Next*. Write
+   "You should see" only for what is known: do not invent what a tool prints.
+   The four wiki pages they replaced are pipeline-owned archive pages
+   (`archive/module-1/{foundational-concepts,reading-guides,chapter-quizzes,activities}.md`,
+   `retired_from` in their `PAGES` entries), so a lesson is not regenerated
+   from the wiki. Lab B's agent interface is Openwork (instructor's
+   decision, 2026-12-23: "Keep Openwork", when offered a coding agent in the
+   MESA GPU build instead), so do not replace it. Its steps for the class in
+   MESA are not written and are given in class and in Canvas: do not invent
+   them. Modules 2 to 5 are still laid out by type of page.
    **Generated files** are never edited by hand: every section `index.md`,
    `about/wiki-crosswalk.md`, `docs/llms.txt`, `docs/llms-full.txt`.
    Run `migrate_wiki.py --check` after changing the script; it must exit 0.

@@ -37,12 +37,26 @@ nav = [
     { "Module 1: From Prompts to Pipelines" = [
       { "Contents" = "modules/module-1/index.md" },
       "modules/module-1/overview.md",
-      "modules/module-1/foundational-concepts.md",
-      "modules/module-1/reading-guides.md",
-      "modules/module-1/activities.md",
-      "modules/module-1/chapter-quizzes.md",
-      "modules/module-1/concept-quiz.md",
+      { "Lectures" = [
+        { "Contents" = "modules/module-1/lectures/index.md" },
+        "modules/module-1/lectures/01-welcome.md",
+      ] },
       "modules/module-1/diagnostic-survey.md",
+      { "Lessons" = [
+        { "Contents" = "modules/module-1/lessons/index.md" },
+        "modules/module-1/lessons/what-ai-agents-are.md",
+        "modules/module-1/lessons/the-automation-ecosystem.md",
+        "modules/module-1/lessons/ai-literacy.md",
+        "modules/module-1/lessons/workflow-thinking.md",
+        "modules/module-1/lessons/responsible-ai.md",
+      ] },
+      { "Labs" = [
+        { "Contents" = "modules/module-1/labs/index.md" },
+        "modules/module-1/labs/lab-a-run-a-language-model.md",
+        "modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md",
+      ] },
+      "modules/module-1/workflow-audit.md",
+      "modules/module-1/concept-quiz.md",
       "modules/module-1/resources.md",
       { "Readings" = [
         { "Contents" = "modules/module-1/readings/index.md" },

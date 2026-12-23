@@ -202,8 +202,8 @@ flowchart LR
     D -- "done" --> C["5 Conclude<br/>report the answer"]
 ```
 
-Module 1's [foundational concepts](../modules/module-1/foundational-concepts.md)
-define the four stages, and Module 2's
+Module 1's [Lesson 1](../modules/module-1/lessons/what-ai-agents-are.md)
+defines the four stages, and Module 2's
 [foundational concepts](../modules/module-2/foundational-concepts.md) show
 the runtime behind them, including the rule that stops the loop.
 
@@ -256,7 +256,7 @@ Each link opens the slides at that point.
 | :-- | :-- | :-- | :-- |
 | [Opening](../materials/guest-lectures/agentic-ai-loops.html#cover) | 1-2 | The plan: a thirty-minute overview, then the instructors' discussion | [How this course works](../start-here/how-this-course-works.md) |
 | [Part 1: What is agentic AI?](../materials/guest-lectures/agentic-ai-loops.html#p1) | 3-7 | Agentic AI in one sentence; predictive models, language models and agents side by side; one bridge inspection done three ways; eight words for today | [Module 1](../modules/module-1/index.md) |
-| [Part 2: Three building blocks](../materials/guest-lectures/agentic-ai-loops.html#p2) | 8-14 | Sequence, selection and iteration; loops you already know; the agent loop and a worked example; who decides what happens next; five levels of autonomy | [Module 1](../modules/module-1/foundational-concepts.md), [Module 2](../modules/module-2/foundational-concepts.md) |
+| [Part 2: Three building blocks](../materials/guest-lectures/agentic-ai-loops.html#p2) | 8-14 | Sequence, selection and iteration; loops you already know; the agent loop and a worked example; who decides what happens next; five levels of autonomy | [Module 1, Lesson 1](../modules/module-1/lessons/what-ai-agents-are.md), [Module 2](../modules/module-2/foundational-concepts.md) |
 | [Part 3: Loops of loops](../materials/guest-lectures/agentic-ai-loops.html#p3) | 15-18 | Four ways agents coordinate, why multi-agent systems fail, the July 2026 incident | [Module 4](../modules/module-4/foundational-concepts.md) |
 | [Close](../materials/guest-lectures/agentic-ai-loops.html#keep-going) | 19-21 | Where to keep learning, compute at CARC, and the hand-off to the discussion | [Module 5 activities](../modules/module-5/activities.md) |
 | [Backup: going deeper](../materials/guest-lectures/agentic-ai-loops.html#appendix) | 22-33 | The scale of the AI buildout, where agents meet RAISE's four research themes, the classic definition of an agent, how an agent picks a tool (MCP), reasoning paradigms as control structures, coding harnesses, hallucination as an engineering problem, AI sandboxes, four ways agents get attacked, the OWASP Top 10 for agentic applications, knowledge as a guardrail | [Module 2](../modules/module-2/foundational-concepts.md), [Module 5](../modules/module-5/foundational-concepts.md) |

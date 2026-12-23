@@ -1,6 +1,6 @@
 ---
-title: Module 1 Activities
-description: 'Activity guide for Module 1: self-check prompts, two hands-on labs (running a language model with Ollama and delegating file tasks to an agent via Openwork), the Workflow Audit project with mapping template and assessment matrix, and the peer discussion.'
+title: Module 1 Activities (Superseded)
+description: 'Superseded activity guide for Module 1: self-check prompts, Lab A (Ollama), Lab B (Openwork), the Workflow Audit project and the peer discussion. Since 2026-12-23 the two labs and the Workflow Audit are pages of their own.'
 type: Activity
 tags:
 - module-1
@@ -12,9 +12,11 @@ tags:
 - workflow-audit
 - ollama
 - openwork
+- superseded
 module: 1
-status: stable
+status: deprecated
 stale_after: '2027-09-01T00:00:00Z'
+superseded_by: ../../modules/module-1/overview.md
 generated:
   by: process:scripts/migrate_wiki.py
   at: '2026-09-08T00:00:00Z'
@@ -32,7 +34,11 @@ authorship:
   - M. Yung
 wiki_page: Module-1:-Activities
 ---
-# Module 1 Activities
+# Module 1 Activities (Superseded)
+
+!!! warning "Superseded"
+
+    This page is kept for history. Its parts are now pages of their own: [Lab A: Run a language model with Ollama](../../modules/module-1/labs/lab-a-run-a-language-model.md), [Lab B: Hand a task to an agent with Openwork](../../modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md) and [The Workflow Audit](../../modules/module-1/workflow-audit.md). The self-check prompts are on [Lesson 1](../../modules/module-1/lessons/what-ai-agents-are.md) and [Lesson 2](../../modules/module-1/lessons/the-automation-ecosystem.md). Start from the [Module 1 pathway](../../modules/module-1/overview.md).
 
 The Workflow Audit project runs as a pipeline: each mapped workflow is scored on two dimensions, and its automation potential is the rule-based score divided by (consequence severity + 1).
 
@@ -307,8 +313,8 @@ framework.
 
 !!! info "Next: Module 2"
 
-    [Module 2](../module-2/overview.md)
+    [Module 2](../../modules/module-2/overview.md)
 
     Module 2 moves from mapping workflows to building agents: you will build a tool-using agent in LangChain, and its hands-on project asks you to add a tool that could support a workflow from your own work. Your top-ranked workflow from the Workflow Audit is the natural candidate, so make sure the audit is complete before you start — it is the anchor for all subsequent module projects.
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Activities){target=_blank} (wiki page last changed 2026-07-22). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/activities.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Activities){target=_blank} (wiki page last changed 2026-07-22). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/archive/module-1/activities.md){target=_blank}.</p>

@@ -237,9 +237,10 @@ open-source app that runs coding agents such as Claude Code, Codex and
 OpenCode behind one interface. [Openwork](https://openworklabs.com/){target=_blank}
 is an open-source agent interface that you can point at an Ollama model.
 [Jupyter](https://jupyter.org/){target=_blank} on your own computer is a
-second way to run the lab notebooks of Modules 2 to 5. The
-[Module 1 activities page](../modules/module-1/activities.md) has the install
-steps for Ollama and Openwork, and
+second way to run the lab notebooks of Modules 2 to 5.
+[Lab A](../modules/module-1/labs/lab-a-run-a-language-model.md) and
+[Lab B](../modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md) of
+Module 1 have the install steps for Ollama and Openwork, and
 [Labs, notebooks, and API keys](labs-and-notebooks.md) has them for Jupyter
 and for the model.
 

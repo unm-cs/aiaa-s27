@@ -101,7 +101,7 @@ projects*.
 
 | Module | Main homework | What you do |
 | :--: | :-- | :-- |
-| 1 | [Workflow Audit](../modules/module-1/activities.md) | Map three repetitive workflows from your own work or studies, score each one for how rule-based it is and how serious an error would be, and justify which automation approach fits |
+| 1 | [Workflow Audit](../modules/module-1/workflow-audit.md) | Map three repetitive workflows from your own work or studies, score each one for how rule-based it is and how serious an error would be, and justify which automation approach fits |
 | 2 | [Add your own tool](../modules/module-2/activities.md) | Extend the lab's LangChain agent with a tool that you define, test it with three prompts, and compare the agent's behavior before and after |
 | 3 | [Retrieval optimization experiment](../modules/module-3/activities.md) | Run a controlled set of changes to a RAG pipeline, score the answers, keep an experiment log, and interpret RAGAS scores |
 | 4 | [Framework comparison](../modules/module-4/activities.md) | Build the same three-role pipeline (Researcher, Analyst, Critic) in LangGraph and in CrewAI, and write a comparison report |
@@ -149,7 +149,7 @@ syllabus. The University's principles for the use of AI are in UNM's
 
 | On this site | What it is in CS 491 and CS 591 |
 | :-- | :-- |
-| Chapter quizzes (five in each module) | Ungraded practice. The answers and feedback are on the page, collapsed under *Show answer and feedback* |
+| The practice questions at the end of each Module 1 lesson, and the chapter quizzes of Modules 2 to 5 | Ungraded practice. The answers and feedback are on the page, collapsed under *Show answer and feedback* |
 | [Module 1 concept quiz](../modules/module-1/concept-quiz.md) | Ungraded practice, scored in your browser. Nothing is recorded |
 | [Diagnostic survey](../modules/module-1/diagnostic-survey.md) | A preview copy. You take the survey itself in Canvas in week 1. It is ungraded |
 
@@ -210,8 +210,50 @@ repository. The [GitHub setup page](github-portfolio-setup.md) has more.
 
 ## How a module is laid out on this site
 
-Every module has the same set of pages, so once you have worked through
-Module 1 you know how the other four will go.
+Module 1 is laid out by lesson, in the order of its class meetings. Modules 2
+to 5 are laid out by type of page.
+
+### Module 1: by lesson { #module-1-by-lesson }
+
+Start from the [Module 1 overview](../modules/module-1/overview.md). It is
+the pathway through the module: what to do for each class meeting, in order.
+
+```mermaid
+flowchart LR
+  A[Overview:<br>the pathway] --> B[Lecture] --> C[Lessons<br>1 to 5] --> D[Labs<br>A and B] --> E[Workflow<br>Audit]
+```
+
+1. **Overview** - the pathway, the module's learning objectives, and what is
+   homework and what is practice.
+2. **Lectures** - the slides for a class meeting.
+3. **Lessons** - five pages, one for each idea. Every lesson has the same
+   parts: what you will be able to do, what you need first, the idea in one
+   sentence, the lesson, what to read and watch, a reading guide, and
+   practice questions under *Check your understanding*.
+4. **Labs** - [Lab A](../modules/module-1/labs/lab-a-run-a-language-model.md)
+   and [Lab B](../modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md), one
+   page each. Every lab has the same parts: what you will have done, what you
+   need, numbered steps that each say what you should see, a check that it
+   worked, what to do if it didn't, and how to turn it in. The two labs have
+   no notebook. You do them with your CyVerse account, through MESA. Which
+   MESA app the class uses, and the steps for it, are given in class and
+   posted in Canvas. The install steps on the lab pages are for students who
+   choose to run the labs on their own computer.
+5. **The Workflow Audit** - the module's main homework, with its rubric and
+   its discussion post and peer reply.
+
+Module 1 also has the
+[diagnostic survey](../modules/module-1/diagnostic-survey.md), three
+**readings** (what an agent is, an automation-and-multi-agent-frameworks
+comparison, and a summary of Wooldridge and Jennings' *Intelligent Agents*),
+two **worksheets** (the AI agents glossary and the automation paradigms
+comparison), the
+[Module 1 concept quiz](../modules/module-1/concept-quiz.md), and a page of
+additional resources. The pathway says where each one fits.
+
+### Modules 2 to 5: by type of page { #modules-2-to-5 }
+
+Modules 2 to 5 each have the same set of pages.
 
 ```mermaid
 flowchart LR
@@ -231,31 +273,17 @@ The navigation sidebar lists the pages in this order.
 4. **Activities** - self-check prompts, the guided lab instructions, the
    module's main homework with its rubric, and the discussion post and peer
    reply.
-5. **Lab notebook** (Modules 2-5) - the Jupyter notebook for the guided lab,
+5. **Lab notebook** - the Jupyter notebook for the guided lab,
    rendered as a page with a download button and a link to the file on
    GitHub. You run it in the GPU build of MESA JupyterLab or in Jupyter on
    your own computer. By default the notebook uses the course model,
    `qwen3.5:9b`, through the Ollama server in that build, with no API key
    for the model. See [Labs, notebooks, and API keys](labs-and-notebooks.md)
    before your first lab.
-   Module 1's two labs (Ollama and Openwork) have no notebook. You do them
-   with your CyVerse account, through MESA, and the steps for that are given
-   in class and posted in Canvas. The
-   [Module 1 activities page](../modules/module-1/activities.md) describes
-   the labs. Its install steps are for students who choose to run the labs on
-   their own computer.
 6. **Chapter quizzes** - five practice quizzes for the module. Commit to an
    answer before you open *Show answer and feedback*.
-7. **Additional resources** (Modules 1-3) - optional further reading and
+7. **Additional resources** (Modules 2 and 3) - optional further reading and
    tools.
-
-Module 1 has a few extra pages because it is the conceptual foundation: the
-[diagnostic survey](../modules/module-1/diagnostic-survey.md), three
-**readings** (what an agent is, an automation-and-multi-agent-frameworks
-comparison, and a summary of Wooldridge and Jennings' *Intelligent Agents*),
-two **worksheets** (the AI agents glossary and the automation paradigms
-comparison), and the
-[Module 1 concept quiz](../modules/module-1/concept-quiz.md).
 
 !!! note "Words the module pages use"
 
@@ -272,8 +300,9 @@ comparison), and the
 
 ## The Workflow Audit
 
-The Module 1 main homework is the **Workflow Audit**, and the later modules
-return to it. You identify three repetitive tasks from your own work or
+The Module 1 main homework is the
+[**Workflow Audit**](../modules/module-1/workflow-audit.md), and the later
+modules return to it. You identify three repetitive tasks from your own work or
 studies, map each one with the Workflow Mapping Template (trigger, steps,
 tools, conditional branches, output), score them on two dimensions (how
 rule-based the task is and how severe the consequences of an error would be),

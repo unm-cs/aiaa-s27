@@ -24,7 +24,13 @@ Usage:
 Environment: WIKI_DIR (default .sources/wiki-v2), ASSETS_DIR (default .sources/repo-v2),
 SKIP_REF_CHECK=1 to bypass the pinned-commit assertion.
 Hand-curated pages are marked frozen=True and are never overwritten once they exist
-(start-here/github-portfolio-setup.md since 2026-12-13).
+(start-here/github-portfolio-setup.md since 2026-12-13, modules/module-1/overview.md since
+2026-12-23).
+
+A module that has been rearranged by lesson keeps its wiki pages as archived records: Module 1's
+foundational concepts, reading guides, chapter quizzes and activities are written under
+archive/module-1/ (retired_from names where each one used to be), and the hand-written pages
+under modules/module-1/{lectures,lessons,labs}/ and workflow-audit.md replace them.
 """
 
 from __future__ import annotations
@@ -107,6 +113,10 @@ class Page:
     extra_sources: list[dict] = field(default_factory=list)
     frozen: bool = False
     origin_note: bool = False     # open with ORIGIN_NOTE: the page documents the original course
+    retired_from: str = ""        # the live dest this archived page used to have: its PATCHES are still
+                                  # keyed by it, and it is still cleaned as the module page it was
+    successors: str = ""          # body of the "Superseded" note, in place of the one-line default;
+                                  # write a link as [text](@docs-relative/path.md)
 
     @property
     def wiki_name(self) -> str:
@@ -178,6 +188,44 @@ def _tags(module: int | None, role: str, *extra: str, audience: str = "student-f
 
 PAGES: list[Page] = []
 
+_M1 = "modules/module-1/"
+_M1_PATHWAY = "Start from the [Module 1 pathway](@modules/module-1/overview.md)."
+RETIRED_M1 = [
+    Page("Module-1:-Foundational-Concepts.md", "archive/module-1/foundational-concepts.md",
+         "Module 1: Foundational Concepts (Superseded)",
+         "Superseded single-page lesson for Module 1, in five chapters: what AI agents are, the automation spectrum, AI literacy, workflow thinking and responsible AI. Since 2026-12-23 each chapter is a lesson page with its reading guide and practice questions.",
+         "Lesson", _tags(1, "lesson", "superseded"), module=1, drop_title=1, status="deprecated",
+         retired_from=_M1 + "foundational-concepts.md", superseded_by=_M1 + "overview.md",
+         successors="This page is kept for history. Module 1 is now arranged by lesson, and each chapter of this page is a lesson page: "
+                    "[Lesson 1: What AI agents actually are](@modules/module-1/lessons/what-ai-agents-are.md), "
+                    "[Lesson 2: The automation ecosystem](@modules/module-1/lessons/the-automation-ecosystem.md), "
+                    "[Lesson 3: AI literacy](@modules/module-1/lessons/ai-literacy.md), "
+                    "[Lesson 4: Workflow thinking](@modules/module-1/lessons/workflow-thinking.md) and "
+                    "[Lesson 5: Responsible AI](@modules/module-1/lessons/responsible-ai.md). " + _M1_PATHWAY),
+    Page("Module-1.2-Addendum.md", "archive/module-1/reading-guides.md", "Module 1 Reading Guides (Superseded)",
+         "Superseded page of the five Module 1 reading guides (sources, key terms, guiding questions, critical-thinking prompts). Since 2026-12-23 each guide is on its lesson page.",
+         "Reading Guide", _tags(1, "reading-guide", "superseded"), module=1, part="A", drop_title=2, status="deprecated",
+         retired_from=_M1 + "reading-guides.md", superseded_by=_M1 + "overview.md",
+         successors="This page is kept for history. Each reading guide is now on its lesson page, under *Reading guide*. " + _M1_PATHWAY),
+    Page("Module-1.2-Addendum.md", "archive/module-1/chapter-quizzes.md", "Module 1 Chapter Quizzes (Superseded)",
+         "Superseded page of the five ungraded Module 1 chapter quizzes, five questions each, with feedback for every option. Since 2026-12-23 each quiz is on its lesson page.",
+         "Assessment", _tags(1, "quiz", "self-assessment", "answer-key", "superseded"), module=1, part="B", drop_title=2,
+         status="deprecated", retired_from=_M1 + "chapter-quizzes.md", superseded_by=_M1 + "overview.md",
+         successors="This page is kept for history. Each chapter quiz is now on its lesson page, under *Check your understanding*. " + _M1_PATHWAY),
+    Page("Module-1:-Activities.md", "archive/module-1/activities.md", "Module 1 Activities (Superseded)",
+         "Superseded activity guide for Module 1: self-check prompts, Lab A (Ollama), Lab B (Openwork), the Workflow Audit project and the peer discussion. Since 2026-12-23 the two labs and the Workflow Audit are pages of their own.",
+         "Activity", _tags(1, "activities", "ollama", "openwork", "superseded"), module=1, status="deprecated",
+         stale_after=STALE_TOOLS, retired_from=_M1 + "activities.md", superseded_by=_M1 + "overview.md",
+         successors="This page is kept for history. Its parts are now pages of their own: "
+                    "[Lab A: Run a language model with Ollama](@modules/module-1/labs/lab-a-run-a-language-model.md), "
+                    "[Lab B: Hand a task to an agent with Openwork](@modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md) and "
+                    "[The Workflow Audit](@modules/module-1/workflow-audit.md). The self-check prompts are on "
+                    "[Lesson 1](@modules/module-1/lessons/what-ai-agents-are.md) and [Lesson 2](@modules/module-1/lessons/the-automation-ecosystem.md). "
+                    + _M1_PATHWAY),
+]
+# old dest -> archived dest, for links that a retired page's PATCHES make to another retired page
+RETIRED = {p.retired_from: p.dest for p in RETIRED_M1}
+
 for n in range(1, 6):
     overview_title = {
         1: "Module 1 Overview: From Prompts to Pipelines",
@@ -188,21 +236,26 @@ for n in range(1, 6):
     }[n]
     PAGES.append(Page(f"Module-{n}:-Overview.md", f"modules/module-{n}/overview.md", overview_title, OVERVIEW_DESC[n],
                       "Overview", _tags(n, "overview"), module=n, drop_title=1,
-                      stale_after=STALE_TOOLS if n == 3 else ""))
-    PAGES.append(Page(f"Module-{n}:-Foundational-Concepts.md", f"modules/module-{n}/foundational-concepts.md",
-                      f"Module {n}: Foundational Concepts", FC_DESC[n], "Lesson", _tags(n, "lesson"), module=n,
-                      drop_title=1 if n in (1, 2) else 0, stale_after="" if n == 1 else STALE_TOOLS))
-    addendum = "Module-1.2-Addendum.md" if n == 1 else f"Module-{n}.2-Addendum.md"
-    PAGES.append(Page(addendum, f"modules/module-{n}/reading-guides.md", f"Module {n} Reading Guides", RG_DESC[n],
-                      "Reading Guide", _tags(n, "reading-guide"), module=n, part="A", drop_title=2,
-                      stale_after="" if n == 1 else STALE_TOOLS))
-    PAGES.append(Page(addendum, f"modules/module-{n}/chapter-quizzes.md", f"Module {n} Chapter Quizzes", QUIZ_DESC[n],
-                      "Assessment", _tags(n, "quiz", "self-assessment", "answer-key"), module=n, part="B",
-                      drop_title=1 if n == 5 else 2, stale_after="" if n == 1 else STALE_TOOLS))
-    PAGES.append(Page(f"Module-{n}:-Activities.md", f"modules/module-{n}/activities.md", f"Module {n} Activities",
-                      ACT_DESC[n], "Activity", _tags(n, "activities", *(["ollama", "openwork"] if n == 1 else ["jupyter"])),
-                      module=n, drop_title=1 if n in (3, 5) else 0, status="draft" if n == 2 else "",
-                      stale_after=STALE_TOOLS))
+                      stale_after=STALE_TOOLS if n == 3 else "", frozen=n == 1))
+    if n == 1:
+        # Module 1 is arranged by lesson since 2026-12-23 (see RETIRED_M1 below). Its overview is the
+        # hand-written pathway (frozen above) and its four other wiki pages are archived records.
+        PAGES.extend(RETIRED_M1)
+    else:
+        PAGES.append(Page(f"Module-{n}:-Foundational-Concepts.md", f"modules/module-{n}/foundational-concepts.md",
+                          f"Module {n}: Foundational Concepts", FC_DESC[n], "Lesson", _tags(n, "lesson"), module=n,
+                          drop_title=1 if n == 2 else 0, stale_after=STALE_TOOLS))
+        addendum = f"Module-{n}.2-Addendum.md"
+        PAGES.append(Page(addendum, f"modules/module-{n}/reading-guides.md", f"Module {n} Reading Guides", RG_DESC[n],
+                          "Reading Guide", _tags(n, "reading-guide"), module=n, part="A", drop_title=2,
+                          stale_after=STALE_TOOLS))
+        PAGES.append(Page(addendum, f"modules/module-{n}/chapter-quizzes.md", f"Module {n} Chapter Quizzes", QUIZ_DESC[n],
+                          "Assessment", _tags(n, "quiz", "self-assessment", "answer-key"), module=n, part="B",
+                          drop_title=1 if n == 5 else 2, stale_after=STALE_TOOLS))
+        PAGES.append(Page(f"Module-{n}:-Activities.md", f"modules/module-{n}/activities.md", f"Module {n} Activities",
+                          ACT_DESC[n], "Activity", _tags(n, "activities", "jupyter"),
+                          module=n, drop_title=1 if n in (3, 5) else 0, status="draft" if n == 2 else "",
+                          stale_after=STALE_TOOLS))
     if n <= 3:
         src = "Module-2:-Additional-Suggested--Resources.md" if n == 2 else f"Module-{n}:-Additional-Suggested-Resources.md"
         # every resources page quotes framework APIs, so all three carry tool tags + stale_after
@@ -242,7 +295,7 @@ PAGES += [
          "Worksheet: Automation Paradigms Comparison",
          "Blank comparison worksheet for contrasting the no-code, low-code, and code-first automation paradigms across tools, technical skill, setup effort, learning curve, flexibility, cost, data governance, and best-for use cases.",
          "Worksheet", _tags(1, "worksheet", "automation-paradigms"), module=1, status="draft",
-         lead="Compare the three automation paradigms across each feature row, using Chapter 2 of the [foundational concepts](../foundational-concepts.md) and your own research."),
+         lead="Compare the three automation paradigms across each feature row, using [Lesson 2: The automation ecosystem](../lessons/the-automation-ecosystem.md) and your own research."),
     Page("Module-1-Act-8:-Module-1-Concept-Quiz.md", "archive/module-1/concept-quiz-spec-draft.md",
          "Module 1 Concept Quiz (Specification Draft)",
          "Superseded specification and partial draft of the 15-question Module 1 concept quiz; the live quiz is the interactive page.",
@@ -250,19 +303,19 @@ PAGES += [
          superseded_by="modules/module-1/concept-quiz.md"),
     Page("Module-1-Act-11:-Guided-Workflow-Mapping-Exercise.md", "archive/module-1/guided-workflow-mapping-stub.md",
          "Guided Workflow Mapping Exercise (Stub)",
-         "Unfinished synopsis of a scaffolded invoice-review mapping rehearsal; the Workflow Audit project in the Module 1 activities absorbs this exercise.",
+         "Unfinished synopsis of a scaffolded invoice-review mapping rehearsal; the Module 1 Workflow Audit absorbs this exercise.",
          "Activity", _tags(1, "activities", "workflow-mapping", "superseded"), module=1, status="deprecated",
-         superseded_by="modules/module-1/activities.md"),
+         superseded_by="modules/module-1/workflow-audit.md"),
     Page("Module-1-Unit-3-Lab-A.md", "archive/module-1/lab-checklist-claude-desktop.md",
          "Lab Checklist: Claude Desktop Orientation (Superseded)",
-         "Early checklist lab for installing Claude Desktop and delegating a test task through Chat and Cowork; superseded by Lab B in the Module 1 activities.",
+         "Early checklist lab for installing Claude Desktop and delegating a test task through Chat and Cowork; superseded by Lab B of Module 1.",
          "Lab", _tags(1, "lab", "claude-desktop", "superseded"), module=1, status="deprecated",
-         superseded_by="modules/module-1/activities.md"),
+         superseded_by="modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md"),
     Page("Module-1-Unit-3-Lab-B.md", "archive/module-1/lab-checklist-ollama.md",
          "Lab Checklist: Local LLM with Ollama (Superseded)",
-         "Early checklist lab for installing Ollama, pulling llama3.2, and probing it with factual, reasoning, and uncertainty prompts; superseded by Lab A in the Module 1 activities.",
+         "Early checklist lab for installing Ollama, pulling llama3.2, and probing it with factual, reasoning, and uncertainty prompts; superseded by Lab A of Module 1.",
          "Lab", _tags(1, "lab", "ollama", "superseded"), module=1, status="deprecated",
-         superseded_by="modules/module-1/activities.md"),
+         superseded_by="modules/module-1/labs/lab-a-run-a-language-model.md"),
     Page("Module-1:-Overview2.md", "archive/module-1/overview-draft-2026-06.md",
          "Module 1 Overview (June 2026 Draft)",
          "Superseded June 2026 draft of the Module 1 overview containing the detailed tiered learning objectives table (LO 1.1-1.8), the Workflow Audit hands-on project brief, and a curated resource list.",
@@ -1287,10 +1340,13 @@ CALLOUT_MAP = [
 
 SECTION_META: dict[str, tuple[str, str]] = {
     "start-here": ("Start here", "How the course works, course information and the syllabus, your course GitHub repository, and how to run the labs."),
-    "modules": ("Modules", "The five course modules: overview, foundational concepts, reading guides, activities, labs, chapter quizzes, and resources."),
+    "modules": ("Modules", "The five course modules. Module 1 is arranged by lesson; Modules 2 to 5 each have an overview, foundational concepts, reading guides, activities, a lab, chapter quizzes and resources."),
     "modules/module-1": ("Module 1: From Prompts to Pipelines", "Thinking like an automation designer: what agents are, the automation spectrum, hands-on agent labs, and your Workflow Audit."),
+    "modules/module-1/lectures": ("Module 1 Lectures", "Slides for the Module 1 class meetings."),
+    "modules/module-1/lessons": ("Module 1 Lessons", "The five lessons of Module 1, each with its reading guide and its practice questions."),
+    "modules/module-1/labs": ("Module 1 Labs", "The two Module 1 labs: run a language model, then hand a task to an agent."),
     "modules/module-1/readings": ("Module 1 Readings", "Course reading packages for Module 1."),
-    "modules/module-1/worksheets": ("Module 1 Worksheets", "Fill-in worksheets used in the Module 1 activities (drafts under construction)."),
+    "modules/module-1/worksheets": ("Module 1 Worksheets", "Fill-in worksheets used in the Module 1 lessons (drafts under construction)."),
     "modules/module-2": ("Module 2: Agent Reasoning Architectures and Tool Integration", "How agents reason and act: Chain-of-Thought, ReAct, Tree of Thoughts, LATS, tool integration with LangChain, prompt design, and trace evaluation."),
     "modules/module-3": ("Module 3: Memory Architectures and RAG", "Parametric and non-parametric memory, the six-stage RAG pipeline, conversational memory patterns, retrieval optimization, and RAGAS evaluation."),
     "modules/module-4": ("Module 4: Multi-Agent Systems", "Coordination architectures, LangGraph and CrewAI implementation, the three-role pipeline, and coordination-failure diagnosis."),
@@ -1302,7 +1358,8 @@ SECTION_META: dict[str, tuple[str, str]] = {
 }
 
 MODULE_MATERIALS = {
-    1: [("materials/module1/module1_quiz.html", "Module 1 concept quiz (interactive HTML)"),
+    1: [("materials/module1/lecture-01-welcome.html", "Lecture 1 slides: the syllabus, the course website and Canvas (interactive HTML)"),
+        ("materials/module1/module1_quiz.html", "Module 1 concept quiz (interactive HTML)"),
         ("materials/module1/Module_1_Quiz.pdf", "Module 1 concept quiz (printable PDF)"),
         ("materials/module1/diagnostic_survey.html", "Diagnostic knowledge survey (interactive HTML)"),
         ("materials/module1/Diagnostic_Knowledge_Survey.pdf", "Diagnostic knowledge survey (printable PDF)"),
@@ -1792,10 +1849,11 @@ def drop_time_estimates(text: str, page: Page) -> str:
 
     The course does not suggest how long a reading, an activity or a lab takes (instructor's
     decision, 2026-12-16). Only pages under modules/ are touched: archive and course-design pages
-    are records. Fenced code is already masked when this runs, so a code sample is never edited.
+    are records. A page retired from modules/ is archived as it was published, so it is cleaned
+    as well. Fenced code is already masked when this runs, so a code sample is never edited.
     The line is removed whole, so a line before it and a line after it stay in one paragraph.
     """
-    if not page.dest.startswith("modules/"):
+    if not (page.retired_from or page.dest).startswith("modules/"):
         return text
     return EST_TIME_LINE_RE.sub("", text)
 
@@ -2165,13 +2223,34 @@ def fix_gdocs(text: str) -> str:
     return "\n".join(out)
 
 
+def rebase_links(text: str, page: Page) -> str:
+    """Re-point the relative links in a retired page's patch text.
+
+    The PATCHES of a retired page were written for the directory the page used to be in
+    (retired_from). Each relative link is resolved from there, sent on to the archived copy when
+    its target was retired too, and written again relative to the page's dest.
+    """
+    if not page.retired_from:
+        return text
+    old_dir = posixpath.dirname(page.retired_from)
+
+    def fix(m: re.Match) -> str:
+        path, sep, frag = m.group(1).partition("#")
+        if not path or path.startswith("/") or re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", path):
+            return m.group(0)
+        target = posixpath.normpath(posixpath.join(old_dir, path))
+        return f"]({relpath(RETIRED.get(target, target), page.dest)}{sep}{frag})"
+    return re.sub(r"\]\(([^)\s]+)\)", fix, text)
+
+
 def apply_patches(text: str, page: Page) -> str:
-    for old, new in PATCHES.get(page.dest, []):
+    key = page.retired_from or page.dest
+    for old, new in PATCHES.get(key, []):
         if old not in text:
             err(f"{page.dest}: patch text not found: {old[:70]!r}")
             continue
-        text = text.replace(old, new, 1)
-    for pattern, new in REGEX_PATCHES.get(page.dest, []):
+        text = text.replace(old, rebase_links(new, page), 1)
+    for pattern, new in REGEX_PATCHES.get(key, []):
         text, n = re.subn(pattern, new, text, flags=re.M)
         if n == 0:
             err(f"{page.dest}: regex patch matched nothing: {pattern[:70]!r}")
@@ -2215,6 +2294,8 @@ def lifecycle_admonition(page: Page) -> str:
     if page.status == "deprecated":
         live = next((p.title for p in PAGES if p.dest == page.superseded_by), None) or HAND_TITLES.get(page.superseded_by, "the current page")
         body = page.note or f"This page is kept for history. The current version is [{live}]({relpath(page.superseded_by, page.dest)})."
+        if page.successors:
+            body = re.sub(r"\]\(@([^)\s]+)\)", lambda m: f"]({relpath(m.group(1), page.dest)})", page.successors)
         title = "Historical document" if page.note else "Superseded"
         return f'!!! warning "{title}"\n\n    {body}\n\n'
     if page.status == "draft":
@@ -2225,6 +2306,9 @@ def lifecycle_admonition(page: Page) -> str:
 HAND_TITLES = {
     "modules/module-1/concept-quiz.md": "Module 1 Concept Quiz",
     "modules/module-1/diagnostic-survey.md": "Diagnostic Knowledge Survey",
+    "modules/module-1/labs/lab-a-run-a-language-model.md": "Lab A: Run a language model with Ollama",
+    "modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md": "Lab B: Hand a task to an agent with Openwork",
+    "modules/module-1/workflow-audit.md": "The Workflow Audit",
     "index.md": "AI Automation and Agents",
 }
 
@@ -2267,7 +2351,7 @@ def convert_page(page: Page, raw_full: str) -> str:
     text = convert_links(text, page)
     text = fix_misc(text, page)
     text = unmask_fences(text, fences, default_lang="text")
-    if page.dest.startswith("modules/") and (left := EST_TIME_ANY_RE.search(text)):
+    if (page.retired_from or page.dest).startswith("modules/") and (left := EST_TIME_ANY_RE.search(text)):
         line = text[text.rfind("\n", 0, left.start()) + 1:].split("\n", 1)[0].strip()
         err(f'{page.dest}: "{left.group(0)}" is still on the page after conversion: {line[:80]!r}')
     authors, last_modified = git_provenance(page.src)
@@ -2368,7 +2452,7 @@ def write_indexes(out_root: Path) -> list[str]:
         else:
             for name, fm in entries(section):
                 lines.append(bullet(name, fm))
-            for sub in ("readings", "worksheets"):
+            for sub in ("lectures", "lessons", "labs", "readings", "worksheets"):
                 if (d / sub / "index.md").exists() or (d / sub).is_dir():
                     st, sb = SECTION_META.get(f"{section}/{sub}", (sub.title(), ""))
                     lines.append(f"* [{st}]({sub}/index.md) - {sb}")
@@ -2393,7 +2477,11 @@ def write_crosswalk(out_root: Path) -> str:
         pages = [p for p in PAGES if p.wiki_name == name]
         if pages:
             targets = ", ".join(f"[{p.title}]({relpath(p.dest, 'about/wiki-crosswalk.md')})" for p in pages)
-            disp = ("split into two pages" if len(pages) > 1 else "archived (deprecated)" if pages[0].status == "deprecated"
+            retired = all(q.retired_from for q in pages)
+            disp = ("archived (deprecated), as two pages: replaced by hand-written lesson pages" if len(pages) > 1 and retired
+                    else "split into two pages" if len(pages) > 1
+                    else "archived (deprecated): replaced by hand-written lesson, lab and activity pages" if retired
+                    else "archived (deprecated)" if pages[0].status == "deprecated"
                     else "replaced by a hand-written page for CS 491 / CS 591 (frozen)" if pages[0].frozen else "migrated")
         elif name in DROPPED:
             dest = DROPPED[name]
