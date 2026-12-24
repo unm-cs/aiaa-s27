@@ -31,6 +31,10 @@ sources:
     resource: "https://idss-mesa.github.io/"
     title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal)"
     author: "team:idss-mesa"
+  - id: unm-nebulaone
+    resource: "https://nebulaone-ai.unm.edu/"
+    title: "nebulaONE at UNM (viewed 2026-12-24: the address shows only a Sign in with Microsoft button). That it is expected to open to students in January 2027 is the instructor's statement of 2026-12-24"
+    author: "University of New Mexico"
 ---
 
 # How this course works
@@ -89,10 +93,10 @@ final meeting for project demonstrations.
 
 Homework builds the skills that the projects need. It is made up of:
 
-- the module labs: two labs in Module 1 that you do with your CyVerse
-  account, through MESA (see [What you need](syllabus.md#what-you-need)), and
-  one lab in a Jupyter notebook in each of Modules 2 to 5, which you run in
-  MESA JupyterLab with the same account;
+- the module labs: two labs in Module 1 that you do in MESA Paseo with your
+  CyVerse account (see [Work in MESA Paseo](mesa-paseo.md)), and one lab in a
+  Jupyter notebook in each of Modules 2 to 5, which you open in MESA
+  JupyterLab with the same account;
 - the activities and worksheets on this site;
 - a short quiz in Canvas at the end of each module.
 
@@ -324,6 +328,7 @@ a time afterwards.
 | :-- | :-- |
 | [GitHub](https://github.com/){target=_blank} | Your course repository and your group's project repositories, all term |
 | A [CyVerse account](https://user.cyverse.org){target=_blank} and the [MESA Portal](https://mesa.cyverse.org){target=_blank} | The Module 1 labs and the lab notebooks of Modules 2-5: you sign in to the MESA Portal with your CyVerse account and work in a web browser, with nothing to install |
+| [MESA Paseo](mesa-paseo.md) | The app the class works in, from week 1: coding agents, a terminal and a file browser on one screen, in a web browser. You do the Module 1 labs in it. Installing [Paseo](https://paseo.sh/){target=_blank} on your own computer is optional |
 | [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A: you run a language model and observe what it can and cannot do without tools. Modules 2-5: the Ollama server in the GPU build of a MESA app runs the course model, `qwen3.5:9b`, for the lab notebooks. Installing Ollama on your own computer is optional |
 | [Openwork](https://openworklabs.com/){target=_blank} | Module 1 Lab B, as the lab page is written: an open-source agent interface, pointed at an Ollama model. Installing Openwork on your own computer is optional |
 | [Claude Desktop](https://claude.ai/download){target=_blank} (Cowork and Code) and n8n | Introduced and compared in Module 1 |
@@ -332,6 +337,7 @@ a time afterwards.
 | [LangGraph](https://www.langchain.com/langgraph){target=_blank} | Module 4 (three-role pipeline) and Module 5 (instrumented agent) |
 | [CrewAI](https://crewai.com/){target=_blank} | Module 4 (the same pipeline, for a framework comparison) |
 | [LangSmith](https://smith.langchain.com){target=_blank} | Module 5 (tracing and evaluation); needs a LangSmith account and its API key |
+| [nebulaONE](https://nebulaone-ai.unm.edu/){target=_blank} | UNM's own AI service, expected to open to students in January 2027. Its sign-in page asks you to sign in with Microsoft. It is optional: no lab or homework on this site needs it. If you use it for coursework, name it in your [AI-use note](#homework-and-project-work-carry-an-ai-use-note) |
 
 You are not required to install Ollama, Openwork, Jupyter or any other
 software on your own computer: a laptop with a current web browser is enough.

@@ -1339,7 +1339,7 @@ CALLOUT_MAP = [
 ]
 
 SECTION_META: dict[str, tuple[str, str]] = {
-    "start-here": ("Start here", "How the course works, course information and the syllabus, your course GitHub repository, and how to run the labs."),
+    "start-here": ("Start here", "How the course works, course information and the syllabus, your course GitHub repository, the app the class works in, and how to run the labs."),
     "modules": ("Modules", "The five course modules. Module 1 is arranged by lesson; Modules 2 to 5 each have an overview, foundational concepts, reading guides, activities, a lab, chapter quizzes and resources."),
     "modules/module-1": ("Module 1: From Prompts to Pipelines", "Thinking like an automation designer: what agents are, the automation spectrum, hands-on agent labs, and your Workflow Audit."),
     "modules/module-1/lectures": ("Module 1 Lectures", "Slides for the Module 1 class meetings."),

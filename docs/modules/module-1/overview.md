@@ -60,7 +60,7 @@ and refining the workflows you identify here. Begin it thoughtfully.
 
 ```mermaid
 flowchart LR
-    W["Welcome<br>and setup"] --> L1["Lesson 1<br>Agents"] --> L2["Lesson 2<br>Paradigms"] --> L3["Lesson 3<br>AI literacy"]
+    W["Welcome<br>and setup"] --> P["Tutorial<br>MESA Paseo"] --> L1["Lesson 1<br>Agents"] --> L2["Lesson 2<br>Paradigms"] --> L3["Lesson 3<br>AI literacy"]
     L3 --> A["Lab A<br>A model"] --> B["Lab B<br>An agent"] --> L4["Lesson 4<br>Workflows"] --> L5["Lesson 5<br>Responsible AI"] --> WA["Workflow<br>Audit"]
 ```
 
@@ -97,6 +97,12 @@ ahead.
 
 **Essentials**
 
+- [Tutorial: Work in MESA Paseo](../../start-here/mesa-paseo.md). Hands-on.
+  You launch MESA Paseo, the app the class works in, open a terminal, pull
+  the course model and give a coding agent one small task. It uses the GPU
+  build of the app. Launching a GPU build needs GPU access on your CyVerse
+  account. You get it by enrolling in the course's
+  [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
 - [Lesson 1: What AI agents actually are](lessons/what-ai-agents-are.md).
   Reading, with practice questions.
 - [Lesson 2: The automation ecosystem](lessons/the-automation-ecosystem.md).
@@ -119,9 +125,7 @@ ahead.
 - [Lesson 3: AI literacy](lessons/ai-literacy.md). Reading, with practice
   questions.
 - [Lab A: Run a language model with Ollama](labs/lab-a-run-a-language-model.md).
-  **Homework.** It uses the GPU build of a MESA app. Launching a GPU build
-  needs GPU access on your CyVerse account. You get it by enrolling in the
-  course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+  **Homework.** You do it in the terminal of MESA Paseo, in the GPU build.
 - [Lab B: Hand a task to an agent with Openwork](labs/lab-b-hand-a-task-to-an-agent.md).
   **Homework.**
 

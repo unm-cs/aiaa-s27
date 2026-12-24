@@ -30,6 +30,7 @@ nav = [
     "start-here/how-this-course-works.md",
     "start-here/syllabus.md",
     "start-here/github-portfolio-setup.md",
+    "start-here/mesa-paseo.md",
     "start-here/labs-and-notebooks.md",
   ] },
   { "Modules" = [

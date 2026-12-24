@@ -27,9 +27,12 @@ sources:
 
     As written, this lab installs Openwork on your own computer. In CS 491
     and CS 591 you are not required to install anything: you do the lab with
-    your CyVerse account, through MESA. Which MESA app the class uses for the
-    Module 1 labs, and the steps for it, are given in class and posted in
-    Canvas. The steps on this page are for students who choose to run the lab
+    your CyVerse account, through MESA. The app the class works in is MESA
+    Paseo, and its tutorial,
+    [Work in MESA Paseo](../../../start-here/mesa-paseo.md), has you give a
+    coding agent a task on the course model. Openwork is a different agent
+    interface. How the class does this lab with a CyVerse account is given
+    in class and posted in Canvas. The steps on this page are for students who choose to run the lab
     on their own computer. Nobody has yet followed them with the course
     model.
 

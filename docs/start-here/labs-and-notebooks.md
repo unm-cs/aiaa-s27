@@ -61,6 +61,12 @@ MESA JupyterLab, so you need no API key for the model. This page says where
 the notebooks are, how to run one, how the notebooks reach a model, how to
 handle API keys safely, and how to turn in a finished lab.
 
+The app the class works in for everything else is MESA Paseo (see
+[Work in MESA Paseo](mesa-paseo.md)). Paseo opens a notebook file as plain
+text, not as cells that you run one at a time, so you open the lab notebooks
+in MESA JupyterLab. Both apps are in the MESA Portal, and you launch them
+the same way with the same account.
+
 !!! info "The course model is `qwen3.5:9b`, run by Ollama in MESA"
 
     All four lab notebooks use the same model by default: Qwen3.5 with 9

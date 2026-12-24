@@ -33,6 +33,10 @@ sources:
     resource: "https://learning.cyverse.org/home/account/"
     title: "CyVerse Learning Center: creating a CyVerse account (the confirmation email)"
     author: "team:cyverse"
+  - id: unm-nebulaone
+    resource: "https://nebulaone-ai.unm.edu/"
+    title: "nebulaONE at UNM (viewed 2026-12-24: the address shows only a Sign in with Microsoft button). That it is expected to open to students in January 2027 is the instructor's statement of 2026-12-24"
+    author: "University of New Mexico"
 ---
 
 # Course information and syllabus
@@ -169,23 +173,25 @@ In addition, students in CS 591 will be able to:
 ## What you need
 
 **A laptop.** Bring a laptop to every class. A laptop with a current web
-browser is enough. You are not required to install Ollama, Openwork, Jupyter
-or any other software on your own computer. You do the labs with your CyVerse
-account, through MESA: the two Module 1 labs, and the lab notebooks of
-Modules 2 to 5, which run in MESA JupyterLab in a web browser.
+browser is enough. You are not required to install Ollama, Paseo, Openwork,
+Jupyter or any other software on your own computer. You do the labs with your
+CyVerse account, through MESA, in a web browser. The app the class works in
+is MESA Paseo, from week 1. The lab notebooks of Modules 2 to 5 open in a
+second MESA app, MESA JupyterLab.
 
 **Accounts.** You need:
 
 - a UNM NetID, for Canvas;
 - a GitHub account, for your course repository and your group's project
   repositories (see the [GitHub setup page](github-portfolio-setup.md));
-- a CyVerse account, for the Module 1 labs and for the lab notebooks of
-  Modules 2 to 5, which you run in MESA JupyterLab. The account is free.
-  The steps are below;
+- a CyVerse account, for MESA Paseo, the app the class works in, and for
+  the lab notebooks of Modules 2 to 5. The account is free. The steps are
+  below;
 - a LangSmith account, for the Module 5 labs.
 
-**CyVerse account and workshop.** Do steps 1 and 2 in week 1. Module 1
-Lab A, in week 2, is the first lab that needs the GPU build.
+**CyVerse account and workshop.** Do these four steps in week 1. The
+[Work in MESA Paseo](mesa-paseo.md) tutorial, which you also do in week 1, is
+the first page that needs the GPU build.
 
 1. Create a CyVerse account at
    [user.cyverse.org](https://user.cyverse.org){target=_blank}. Use your
@@ -219,13 +225,16 @@ account (see the
 [sign-in tutorial](https://idss-mesa.github.io/trainings/tutorials/sign-in/){target=_blank}).
 The portal's featured apps run in a web browser on CyVerse, with AI
 coding-agent command-line tools already installed, so there is nothing to
-install on your computer. One of the featured apps is MESA JupyterLab, where
-you run the lab notebooks of Modules 2 to 5:
+install on your computer. The app the class works in is MESA Paseo, which
+puts coding agents, a terminal and a file browser on one screen:
+[Work in MESA Paseo](mesa-paseo.md) has the steps, and you do the Module 1
+labs in it. MESA JupyterLab is a second app, where you open the lab notebooks
+of Modules 2 to 5, because Paseo shows a notebook as plain text:
 [Labs, notebooks, and API keys](labs-and-notebooks.md) has the steps. Each
-featured app has a standard build and a GPU build, and the GPU build runs an
+app has a standard build and a GPU build, and the GPU build runs an
 [Ollama](https://ollama.com/){target=_blank} server that serves a language
-model. The labs use the GPU build. The steps for doing the Module 1 labs
-with your CyVerse account are given in class and posted in Canvas.
+model. The class uses the GPU build. Any step that is specific to this class
+is given in class and posted in Canvas.
 
 **Optional software on your own computer.** You may install Ollama, Paseo,
 Openwork or Jupyter on your own computer. This is optional, and nothing
@@ -234,7 +243,8 @@ course model, `qwen3.5:9b`, is a download of about 6.6 to 7.6 gigabytes,
 depending on the computer, and `qwen3.5:4b` is a smaller choice at about 3.3
 to 4.0 gigabytes. [Paseo](https://paseo.sh/){target=_blank} is an
 open-source app that runs coding agents such as Claude Code, Codex and
-OpenCode behind one interface. [Openwork](https://openworklabs.com/){target=_blank}
+OpenCode behind one interface; the class uses it in MESA, and a copy on your
+own computer is optional. [Openwork](https://openworklabs.com/){target=_blank}
 is an open-source agent interface that you can point at an Ollama model.
 [Jupyter](https://jupyter.org/){target=_blank} on your own computer is a
 second way to run the lab notebooks of Modules 2 to 5.
@@ -243,6 +253,14 @@ second way to run the lab notebooks of Modules 2 to 5.
 Module 1 have the install steps for Ollama and Openwork, and
 [Labs, notebooks, and API keys](labs-and-notebooks.md) has them for Jupyter
 and for the model.
+
+**An AI service from UNM.** UNM has its own AI service,
+[nebulaONE](https://nebulaone-ai.unm.edu/){target=_blank}. It is expected to
+open to students in January 2027. Its sign-in page asks you to sign in with
+Microsoft. It is one more AI tool that you can use. No lab or homework on
+this site needs it, and it does not replace your CyVerse account. Whether and
+how you may use an AI tool for coursework is in the generative AI rules in
+the Canvas syllabus.
 
 **Model access.** The labs use one open language model, `qwen3.5:9b`
 (Qwen3.5, 9 billion parameters). In MESA, the Ollama server in the GPU build

@@ -39,7 +39,7 @@ The repository is public and holds **no instructor solutions**: the
   admonition sits at the top); `deprecated` means the page is history and
   points at its replacement through `superseded_by`.
 - **`stale_after`**: pages tagged with a fast-moving tool (LangChain,
-  LangGraph, CrewAI, LangSmith, Ollama, OpenWork, n8n, vendor pricing)
+  LangGraph, CrewAI, LangSmith, Ollama, OpenWork, Paseo, n8n, vendor pricing)
   carry an ISO 8601 horizon of last wiki change + 12 months; after it, treat
   version numbers, menus, and prices as suspect.
 - **`docs/archive/`** is history: superseded drafts, the reversed lab
@@ -143,7 +143,18 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    decision, 2026-12-23: "Keep Openwork", when offered a coding agent in the
    MESA GPU build instead), so do not replace it. Its steps for the class in
    MESA are not written and are given in class and in Canvas: do not invent
-   them. Modules 2 to 5 are still laid out by type of page.
+   them. The app the class works in is MESA Paseo Sandbox, in its GPU build
+   (instructor's decision, 2026-12-23: Paseo replaces JupyterLab as the
+   required interface). `start-here/mesa-paseo.md` (*Work in MESA Paseo*) is
+   its tutorial, hand-written and `status: draft` until someone follows it
+   from start to finish with a student's account; its screen names were read
+   from a running GPU build, so change them only from the app itself. Paseo
+   0.20.2 opens an `.ipynb` file as JSON text and has no cell view, so the
+   four lab notebooks of Modules 2 to 5 are still opened in MESA JupyterLab,
+   and the pages say so. The instructor chose this the same day ("Keep
+   JupyterLab", when offered script versions of the labs or a notebook view
+   in the Paseo image instead), so do not move the notebooks to Paseo. UNM's own AI service, nebulaONE (`https://nebulaone-ai.unm.edu/`), is listed as an optional resource on `start-here/syllabus.md` and `start-here/how-this-course-works.md` (instructor's statement, 2026-12-24: it should be rolling out in January and will be available to the students). Its address shows only a Microsoft sign-in, so do not write which models or features it has, and do not make it a requirement of any lab. Modules 2 to 5 are still laid out by type of
+   page.
    **Generated files** are never edited by hand: every section `index.md`,
    `about/wiki-crosswalk.md`, `docs/llms.txt`, `docs/llms-full.txt`.
    Run `migrate_wiki.py --check` after changing the script; it must exit 0.
