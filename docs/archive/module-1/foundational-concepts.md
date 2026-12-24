@@ -1,6 +1,6 @@
 ---
-title: 'Module 1: Foundational Concepts'
-description: 'Five-chapter conceptual lesson for Module 1: what AI agents are, the no-code/low-code/code-first automation spectrum, AI literacy frameworks, workflow decomposition and two-dimensional automation assessment, and responsible AI governance.'
+title: 'Module 1: Foundational Concepts (Superseded)'
+description: 'Superseded single-page lesson for Module 1, in five chapters: what AI agents are, the automation spectrum, AI literacy, workflow thinking and responsible AI. Since 2026-12-23 each chapter is a lesson page with its reading guide and practice questions.'
 type: Lesson
 tags:
 - module-1
@@ -10,8 +10,10 @@ tags:
 - agent-loop
 - automation-paradigms
 - workflow-audit
+- superseded
 module: 1
-status: stable
+status: deprecated
+superseded_by: ../../modules/module-1/overview.md
 generated:
   by: process:scripts/migrate_wiki.py
   at: '2026-09-08T00:00:00Z'
@@ -29,7 +31,11 @@ authorship:
   - M. Yung
 wiki_page: Module-1:-Foundational-Concepts
 ---
-# Module 1: Foundational Concepts
+# Module 1: Foundational Concepts (Superseded)
+
+!!! warning "Superseded"
+
+    This page is kept for history. Module 1 is now arranged by lesson, and each chapter of this page is a lesson page: [Lesson 1: What AI agents actually are](../../modules/module-1/lessons/what-ai-agents-are.md), [Lesson 2: The automation ecosystem](../../modules/module-1/lessons/the-automation-ecosystem.md), [Lesson 3: AI literacy](../../modules/module-1/lessons/ai-literacy.md), [Lesson 4: Workflow thinking](../../modules/module-1/lessons/workflow-thinking.md) and [Lesson 5: Responsible AI](../../modules/module-1/lessons/responsible-ai.md). Start from the [Module 1 pathway](../../modules/module-1/overview.md).
 
 The four-stage agent loop that Chapter 1 defines, and the point at which the agent exits it.
 
@@ -140,7 +146,7 @@ communication protocols — essential for multi-agent systems introduced in Modu
 #### Learning Resources
 
 * [LangChain - What are Agents?](https://docs.langchain.com/oss/python/langchain/agents){target=_blank}
-* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](readings/intelligent-agents-wooldridge-jennings.md). The knowledge engineering review, 10(2), 115-152.
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](../../modules/module-1/readings/intelligent-agents-wooldridge-jennings.md). The knowledge engineering review, 10(2), 115-152.
 * [Video 1: "What are Agents?"](https://www.youtube.com/watch?v=F8NKVhkZZWI){target=_blank} - IBM Technology
 
 [**Reading Guide Chapter 1 - Redefining Intelligence, what AI agents actually are**](reading-guides.md#reading-guide-1)
@@ -346,4 +352,4 @@ permission scoping, and audit logging for production AI systems.
 
 [Take the Chapter 5 Quiz](chapter-quizzes.md#chapter-5-quiz){ .md-button }
 
-<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Foundational-Concepts){target=_blank} (wiki page last changed 2026-07-23). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-1/foundational-concepts.md){target=_blank}.</p>
+<p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Foundational-Concepts){target=_blank} (wiki page last changed 2026-07-23). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/archive/module-1/foundational-concepts.md){target=_blank}.</p>

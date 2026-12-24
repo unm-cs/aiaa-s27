@@ -46,10 +46,10 @@ submit.
 
 ## Before you start
 
-- Take the quiz after you have finished the
-  [Module 1 foundational concepts](foundational-concepts.md) and their
-  [chapter quizzes](chapter-quizzes.md); it assumes the vocabulary from all
-  five chapters.
+- Take the quiz after you have finished the five Module 1 lessons and their
+  practice questions, starting from
+  [Lesson 1](lessons/what-ai-agents-are.md); it assumes the vocabulary from
+  all five lessons.
 - The quiz scores itself **entirely in your browser**. Nothing you enter is
   transmitted or recorded anywhere, the instructor cannot see it, and you can
   retake it as often as you like.
@@ -79,7 +79,8 @@ printable PDF and check your ordering against the answer key at the end.
 ## After the quiz
 
 Note the learning outcome tags on any question you missed. For LO 1.1 gaps,
-re-read *Chapter 1: Redefining Intelligence* in the
-[foundational concepts](foundational-concepts.md); for LO 1.2 gaps, re-read
-*Chapter 2: The Automation Ecosystem* and the agent-loop section. Then
-continue to the [Module 1 activities](activities.md).
+re-read [Lesson 1: What AI agents actually are](lessons/what-ai-agents-are.md);
+for LO 1.2 gaps, re-read
+[Lesson 2: The automation ecosystem](lessons/the-automation-ecosystem.md) and
+the [agent-loop section](lessons/what-ai-agents-are.md#the-four-stage-agent-loop)
+of Lesson 1. Then go back to the [Module 1 pathway](overview.md#pathway).

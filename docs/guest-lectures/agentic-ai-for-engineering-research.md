@@ -171,7 +171,7 @@ change often; check the date.
 | **Claude Free** | Web search, file creation, running code, up to five Projects | Claude Code needs a paid plan |
 | **ChatGPT Free** | Search and Projects; limited uploads and data analysis | Custom GPTs are listed for paid plans |
 | **Gemini Free** | Deep Research, Canvas, Gemini Notebook | With a Google account |
-| **Ollama** | Open-weight models (for example `llama3.2:3b`, 2.0 GB; `gpt-oss:20b`, 14 GB) on hardware you control | On a laptop ([Module 1, Lab A](../modules/module-1/activities.md)) or in an Ollama app in the CyVerse Discovery Environment |
+| **Ollama** | Open-weight models (for example `llama3.2:3b`, 2.0 GB; `gpt-oss:20b`, 14 GB) on hardware you control | On a laptop ([Module 1, Lab A](../modules/module-1/labs/lab-a-run-a-language-model.md)) or in an Ollama app in the CyVerse Discovery Environment |
 | **CyVerse** | The Basic tier is free: the Discovery Environment and 200 CPU core-hours a year | Register at [user.cyverse.org](https://user.cyverse.org){target=_blank} with your `.edu` address, then request VICE (interactive app) access in the User Portal; it is not granted to Gmail-type addresses |
 | **AI VERDE** | Commercial and open-weight models inside university infrastructure, at [chat.cyverse.ai](https://chat.cyverse.ai){target=_blank} | Its page says it currently requires a University of Arizona NetID; students who want access can follow up with the speaker |
 | **MESA** | An open-source, agentic AI platform for research data; portal at [mesa.cyverse.org](https://mesa.cyverse.org){target=_blank} | Signs in with CyVerse; docs at [idss-mesa.github.io](https://idss-mesa.github.io/){target=_blank} |
@@ -361,7 +361,7 @@ program.
     Forty-odd lines of standard-library Python that run draft, check and
     revise against Ollama's chat endpoint (`POST /api/chat`). Save the source
     pack as `source_pack.txt` next to the script. It runs on a laptop with
-    Ollama ([Module 1, Lab A](../modules/module-1/activities.md)) or in an
+    Ollama ([Module 1, Lab A](../modules/module-1/labs/lab-a-run-a-language-model.md)) or in an
     Ollama app in the CyVerse Discovery Environment. Set `MODEL` to a model
     you have pulled, for example `ollama pull llama3.2:3b`, then
     `MODEL=llama3.2:3b python hazard_agent.py`. If `ollama list` says it

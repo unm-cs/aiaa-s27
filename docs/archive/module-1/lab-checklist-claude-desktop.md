@@ -1,6 +1,6 @@
 ---
 title: 'Lab Checklist: Claude Desktop Orientation (Superseded)'
-description: Early checklist lab for installing Claude Desktop and delegating a test task through Chat and Cowork; superseded by Lab B in the Module 1 activities.
+description: Early checklist lab for installing Claude Desktop and delegating a test task through Chat and Cowork; superseded by Lab B of Module 1.
 type: Lab
 tags:
 - module-1
@@ -15,7 +15,7 @@ tags:
 module: 1
 status: deprecated
 stale_after: '2027-09-01T00:00:00Z'
-superseded_by: ../../modules/module-1/activities.md
+superseded_by: ../../modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md
 generated:
   by: process:scripts/migrate_wiki.py
   at: '2026-09-08T00:00:00Z'
@@ -31,7 +31,7 @@ wiki_page: Module-1-Unit-3-Lab-A
 
 !!! warning "Superseded"
 
-    This page is kept for history. The current version is [Module 1 Activities](../../modules/module-1/activities.md).
+    This page is kept for history. The current version is [Lab B: Hand a task to an agent with Openwork](../../modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md).
 
 The goal of this Lab is to help and guide the user to understand the agentic functionalities of Claude Desktop.
 

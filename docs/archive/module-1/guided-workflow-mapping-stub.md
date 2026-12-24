@@ -1,6 +1,6 @@
 ---
 title: Guided Workflow Mapping Exercise (Stub)
-description: Unfinished synopsis of a scaffolded invoice-review mapping rehearsal; the Workflow Audit project in the Module 1 activities absorbs this exercise.
+description: Unfinished synopsis of a scaffolded invoice-review mapping rehearsal; the Module 1 Workflow Audit absorbs this exercise.
 type: Activity
 tags:
 - module-1
@@ -14,7 +14,7 @@ tags:
 - superseded
 module: 1
 status: deprecated
-superseded_by: ../../modules/module-1/activities.md
+superseded_by: ../../modules/module-1/workflow-audit.md
 generated:
   by: process:scripts/migrate_wiki.py
   at: '2026-09-08T00:00:00Z'
@@ -30,7 +30,7 @@ wiki_page: Module-1-Act-11:-Guided-Workflow-Mapping-Exercise
 
 !!! warning "Superseded"
 
-    This page is kept for history. The current version is [Module 1 Activities](../../modules/module-1/activities.md).
+    This page is kept for history. The current version is [The Workflow Audit](../../modules/module-1/workflow-audit.md).
 
 Students receive a pre-written scenario describing an administrative invoice-review process and map it using the Workflow Mapping Template: trigger, steps with input/output formats, tools, conditional branches, and output. 
 

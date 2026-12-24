@@ -149,7 +149,8 @@ for m in NB:
     hits = [r for r in RETIRED if r in text]
     check(f"M{m} notebook names no retired model", not hits, hits)
 pages = ["start-here/syllabus.md", "start-here/how-this-course-works.md", "index.md", "about/ai-agents.md",
-         "modules/module-1/activities.md"] + [f"modules/module-{m}/activities.md" for m in NB]
+         "modules/module-1/overview.md", "modules/module-1/labs/lab-a-run-a-language-model.md",
+         "modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md"] + [f"modules/module-{m}/activities.md" for m in NB]
 hits = [(pg, r) for pg in pages for r in RETIRED if r in (D / pg).read_text()]
 check("no student-facing page outside the labs guide names a retired model", not hits, hits)
 note = labs.split("None of the hosted alternatives has been run")[-1].split("\n\n")[0] if \
@@ -241,13 +242,28 @@ bad = [l.strip()[:80] for t in m4.values() for l in t.split("\n")
        if re.search(r"(?<!\d)40%", l) and "share" not in l and not re.match(r"\s*[A-D]\. ", l)]
 check("every Module 4 use of the 40% rule names the coordination share", not bad, bad)
 
+M1_LESSONS = ("what-ai-agents-are", "the-automation-ecosystem", "ai-literacy", "workflow-thinking", "responsible-ai")
+
+
+def quiz_chapters(m):
+    """The module's practice quizzes, one text for each chapter.
+
+    Modules 2 to 5 keep the five on one chapter-quizzes page. Module 1 has been arranged by lesson
+    since 2026-12-23: each quiz is the "Check your understanding" section of its lesson page.
+    """
+    if m == 1:
+        return [(D / f"modules/module-1/lessons/{s}.md").read_text()
+                .split("{ #check-your-understanding }")[1].split("\n## Next")[0] for s in M1_LESSONS]
+    t = (D / f"modules/module-{m}/chapter-quizzes.md").read_text()
+    return re.split(r"(?m)^## .*\{ #chapter-\d+-quiz \}", t)[1:]
+
+
 print("== quiz keys")
 total = 0
 for m in range(1, 6):
-    t = (D / f"modules/module-{m}/chapter-quizzes.md").read_text()
-    n = t.count('??? success "Show answer and feedback"')
+    n = sum(ch.count('??? success "Show answer and feedback"') for ch in quiz_chapters(m))
     check(f"M{m} has 25 answer collapsibles", n == 25, n)
-    for ch in re.split(r"(?m)^## .*\{ #chapter-\d+-quiz \}", t)[1:]:
+    for ch in quiz_chapters(m):
         for q in re.split(r"(?m)^### Question [\d.]+.*$", ch)[1:]:
             stem, _, key = q.partition("??? success")
             opts = set(re.findall(r"(?m)^\s*(?:[-*]\s*)?\**([A-D])[.)]\**\s", stem))
@@ -260,7 +276,7 @@ check(f"all {total} questions have feedback for every option", total == 125, tot
 # optimal", "is partially valid". A wrong option's label should say it is incorrect, full stop.
 HEDGES = r"partial|partly|plausible|defensible|reasonable|arguabl|also (valid|correct|right)|less optimal|weaker|half"
 partly = [f"M{m}: {l.strip()[:60]}" for m in range(1, 6)
-          for l in (D / f"modules/module-{m}/chapter-quizzes.md").read_text().split("\n")
+          for ch in quiz_chapters(m) for l in ch.split("\n")
           if (h := re.match(r"❌ \*\*([A-D] is [^*]*)\*\*", l.strip())) and re.search(HEDGES, h.group(1), re.I)]
 check("no option is marked wrong while its feedback calls it partially right", not partly, partly)
 q2 = (D / "modules/module-2/chapter-quizzes.md").read_text()

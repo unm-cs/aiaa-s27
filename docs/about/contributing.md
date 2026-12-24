@@ -48,7 +48,8 @@ Before you do, check the page's frontmatter:
   notebook; edit the `.ipynb` under `docs/materials/` and re-run the render.
 - `generated.by` naming an assistant (`"claude/fable-5-2"`, for example) or
   `"human:<netid>"` means a hand-written, **frozen** page (the landing page,
-  everything under *Start here* and *About*, the two interactive Module 1
+  everything under *Start here* and *About*, the Module 1 overview, lecture,
+  lesson and lab pages, its Workflow Audit page and its two interactive
   pages, the guest lectures, and the update log). Edit it directly.
 
 ## The frontmatter contract
@@ -80,7 +81,7 @@ sources:
     last_modified: "2026-07-22T16:42:32-07:00"        # git log -1 --format=%aI
 authorship: { created: "2026-04-22", updated: "2026-07-21", contributors: ["C. Lizárraga", "M. Yung"] }  # from the wiki footer
 wiki_page: "Module-1:-Activities"                       # exact wiki stem; drives the crosswalk
-superseded_by: "../../modules/module-1/activities.md"   # deprecated pages only; lint verifies it resolves
+superseded_by: "../../modules/module-1/overview.md"     # deprecated pages only; lint verifies it resolves
 ---
 ```
 

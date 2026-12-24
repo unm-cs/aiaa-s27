@@ -20,7 +20,7 @@ module: 1                               # module pages only; delete for course-w
                                         # how long something takes
 status: stable                          # draft | stable | deprecated  (default stable)
 # stale_after: "2027-09-01T00:00:00Z"   # REQUIRED if any tool tag is present: source last_modified + 12 months
-# superseded_by: "../../modules/module-1/activities.md"   # deprecated pages only; relative path that must resolve
+# superseded_by: "../../modules/module-1/overview.md"     # deprecated pages only; relative path that must resolve
 generated:
   by: "human:<netid>"                   # who/what wrote the current text: human:<netid> | claude/<model> |
                                         # process:scripts/migrate_wiki.py | process:nbconvert

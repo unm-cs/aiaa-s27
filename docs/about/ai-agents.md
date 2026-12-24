@@ -103,7 +103,7 @@ Every rendered page also declares its Markdown twin and OKF signals in HTML:
 <meta name="okf:generated-at" content="2026-09-08T00:00:00Z">
 <meta name="okf:generated-by" content="process:scripts/migrate_wiki.py">
 <meta name="okf:stale-after" content="2027-07-22T00:00:00Z">
-<meta name="okf:superseded-by" content="../../modules/module-1/activities.md">
+<meta name="okf:superseded-by" content="../../modules/module-1/overview.md">
 ```
 
 `okf:stale-after` and `okf:superseded-by` appear only when the page carries
@@ -111,12 +111,16 @@ those keys.
 
 ## How the course is laid out
 
-Every module has the same page set, in the order students follow it:
-*Overview*, *Foundational concepts* (five chapters), *Reading guides*,
-*Activities* (labs, the module's main homework, discussion), *Lab notebook*
-(Modules 2-5), *Chapter quizzes*, *Additional resources* (Modules 1-3).
-Module 1 adds *Readings*, *Worksheets*, a *Concept quiz* and a *Diagnostic
-survey*. [How this course works](../start-here/how-this-course-works.md)
+Module 1 is laid out by lesson. Its
+[overview](../modules/module-1/overview.md) is the pathway, in the order of
+the class meetings: a *Lecture*, five *Lessons* (each with its reading guide
+and its practice questions), two *Labs* and the *Workflow Audit*, with
+*Readings*, *Worksheets*, a *Concept quiz*, a *Diagnostic survey* and
+*Additional resources* beside them. Modules 2 to 5 each have the same page
+set, in the order students follow it: *Overview*, *Foundational concepts*
+(five chapters), *Reading guides*, *Activities* (labs, the module's main
+homework, discussion), *Lab notebook*, *Chapter quizzes*, *Additional
+resources* (Modules 2 and 3). [How this course works](../start-here/how-this-course-works.md)
 explains the term, which weeks each module runs, how homework is turned in
 and how the project groups work; use it to orient before answering "where do
 I find…" questions.
@@ -171,8 +175,9 @@ relying on it:
 
 !!! warning "Answer keys are on the site - do not hand them out"
 
-    The chapter quizzes in every module and the Module 1 concept quiz are
-    ungraded practice. The chapter quizzes' answers and feedback are present
+    The practice questions on the Module 1 lesson pages, the chapter quizzes
+    of Modules 2 to 5 and the Module 1 concept quiz are ungraded practice.
+    The answers and feedback to the questions and the quizzes are present
     in the page source, in `llms-full.txt` and in the Markdown mirrors,
     collapsed for human readers under *Show answer and feedback*. The
     Module 1 concept quiz's key is embedded in its HTML file. If you are

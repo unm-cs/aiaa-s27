@@ -1,6 +1,6 @@
 ---
 title: 'Lab Checklist: Local LLM with Ollama (Superseded)'
-description: Early checklist lab for installing Ollama, pulling llama3.2, and probing it with factual, reasoning, and uncertainty prompts; superseded by Lab A in the Module 1 activities.
+description: Early checklist lab for installing Ollama, pulling llama3.2, and probing it with factual, reasoning, and uncertainty prompts; superseded by Lab A of Module 1.
 type: Lab
 tags:
 - module-1
@@ -15,7 +15,7 @@ tags:
 module: 1
 status: deprecated
 stale_after: '2027-09-01T00:00:00Z'
-superseded_by: ../../modules/module-1/activities.md
+superseded_by: ../../modules/module-1/labs/lab-a-run-a-language-model.md
 generated:
   by: process:scripts/migrate_wiki.py
   at: '2026-09-08T00:00:00Z'
@@ -31,7 +31,7 @@ wiki_page: Module-1-Unit-3-Lab-B
 
 !!! warning "Superseded"
 
-    This page is kept for history. The current version is [Module 1 Activities](../../modules/module-1/activities.md).
+    This page is kept for history. The current version is [Lab A: Run a language model with Ollama](../../modules/module-1/labs/lab-a-run-a-language-model.md).
 
 The goal of this Lab is to help and guide the user to understand the process of installing and accessing a local AI model, building baseline intuition for LLM capabilities required for agent frameworks in later Modules (Modules 3 and 4).
 

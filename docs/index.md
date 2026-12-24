@@ -265,7 +265,7 @@ and course policies, is in Canvas.
 ## Browse the course
 
 * [Start here](start-here/index.md) - How the course works, course information and key dates, your course repository, and running the lab notebooks.
-* [Modules](modules/index.md) - The five modules: overviews, foundational concepts, reading guides, activities, lab notebooks, and practice quizzes.
+* [Modules](modules/index.md) - The five modules: lessons, reading guides, labs and lab notebooks, each module's main homework, and practice quizzes.
 * [Guest lectures](guest-lectures/index.md) - Lectures the course team gave to other UNM courses, with slides and references.
 * [Course design](course-design/index.md) - The learning design and development plan of the original course.
 * [About](about/index.md) - License and attribution, how to contribute, and the agent-facing surface.

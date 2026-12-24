@@ -25,7 +25,7 @@ wiki_page: Module-1-Act-7:-Automation-Paradigms-Comparison-Diagram
 ---
 # Worksheet: Automation Paradigms Comparison
 
-*Compare the three automation paradigms across each feature row, using Chapter 2 of the [foundational concepts](../foundational-concepts.md) and your own research.*
+*Compare the three automation paradigms across each feature row, using [Lesson 2: The automation ecosystem](../lessons/the-automation-ecosystem.md) and your own research.*
 
 !!! note "Draft"
 
