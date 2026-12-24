@@ -41,11 +41,12 @@ Module 1 objective 4.
 **You need:** one of these two.
 
 - **MESA (what the class uses).** A CyVerse account that is enrolled in the
-  course's CyVerse workshop, and the GPU build of a MESA app.
+  course's CyVerse workshop, and the GPU build of MESA Paseo Sandbox, the
+  app the class works in.
   [What you need](../../../start-here/syllabus.md#what-you-need) has the steps
-  for the account and the workshop. Which MESA app the class uses for the
-  Module 1 labs, and the steps for it, are given in class and posted in
-  Canvas.
+  for the account and the workshop.
+  [Work in MESA Paseo](../../../start-here/mesa-paseo.md) has the steps for
+  launching the app and opening a terminal. Do that tutorial first.
 - **Your own computer (optional).** [Ollama](https://ollama.com/){target=_blank}
   0.30.0 or later, installed from its website for macOS, Linux or Windows, and
   about 6.6 to 7.6 GB of free disk space.
@@ -61,8 +62,8 @@ The lab uses the course model, `qwen3.5:9b`. In MESA, the Ollama server in the
 GPU build of an app runs it, so you need no API key. The standard (CPU) build
 has no Ollama server. To get the GPU build, pick **GPU** on the app card's
 *CPU | GPU* switch before you launch:
-[Run a lab in MESA JupyterLab](../../../start-here/labs-and-notebooks.md#run-a-lab-in-mesa-jupyterlab)
-describes the switch. Launching a GPU build needs GPU access on your CyVerse
+[Work in MESA Paseo](../../../start-here/mesa-paseo.md) describes the
+switch. Launching a GPU build needs GPU access on your CyVerse
 account. You get it by enrolling in the course's
 [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
 
@@ -71,8 +72,10 @@ stops being enough, which is the reason an agent adds tools to a model.
 
 ## Steps
 
-1. **Open a terminal.** In MESA, open a terminal in the running app. In MESA
-   JupyterLab that is *File > New > Terminal*. On your own computer, open
+1. **Open a terminal.** In MESA Paseo, click the *+* at the end of a
+   workspace's row of tabs and choose *Terminal*, as in
+   [Work in MESA Paseo](../../../start-here/mesa-paseo.md). On your own
+   computer, open
    Terminal (macOS or Linux), or Command Prompt or PowerShell (Windows).
 
     You should see: a prompt where you can type a command.
@@ -168,8 +171,8 @@ notes for all three prompts in steps 5 to 7.
 **In MESA, the terminal cannot find `ollama-setup` or `ollama`, or cannot
 reach Ollama.** The most likely cause is that the app is the standard (CPU)
 build, which has no Ollama server. In the portal's sidebar, click *Analyses*:
-the analysis is named after its build, for example *MESA JupyterLab (GPU)*.
-If it is not a GPU build, stop the app, pick **GPU** on the app card's
+the name of an analysis says which build it is, and a GPU build has *(GPU)*
+in its name. If it is not a GPU build, stop the app, pick **GPU** on the app card's
 *CPU | GPU* switch, and launch it again. In a GPU build, the MESA command
 `mesa-gpu-check --ollama` runs a short test of the GPU and of Ollama. If the
 GPU build will not launch, check that you have enrolled in the course's

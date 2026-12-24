@@ -85,7 +85,7 @@ SCOPE_TAGS = {"course", "module-1", "module-2", "module-3", "module-4", "module-
 AUDIENCE_TAGS = {"student-facing", "instructor-facing"}
 TOOL_TAGS = {
     "langchain", "langgraph", "crewai", "langsmith", "langfuse", "ollama",
-    "openwork", "claude-desktop", "n8n", "autogen", "colab", "chroma",
+    "openwork", "claude-desktop", "n8n", "autogen", "colab", "chroma", "paseo",
 }
 RESERVED = {"index.md", "log.md"}
 DEPRECATED_DIRS = {"archive", "course-design"}

@@ -44,8 +44,8 @@ for CS 491 or CS 591, do these five things in week 1.
    repository is for.
 4. **Create a CyVerse account and enroll in the course's CyVerse workshop.**
     The account is free. You do the labs in all five modules with it,
-    through the MESA Portal: the two Module 1 labs, and the lab notebooks of
-    Modules 2 to 5 in MESA JupyterLab.
+    through the MESA Portal. The app the class works in is MESA Paseo. The
+    lab notebooks of Modules 2 to 5 open in MESA JupyterLab.
 
     1. Create a CyVerse account at
        [user.cyverse.org](https://user.cyverse.org){target=_blank}. Use your
@@ -70,10 +70,11 @@ for CS 491 or CS 591, do these five things in week 1.
     tell the instructor. Also tell the instructor if you already have a
     CyVerse account under another email address.
 
-    The labs use the GPU build of a MESA app, which runs the course's
-    language model, so you need no API key for the model. Module 1 Lab A,
-    in week 2, is the first lab that needs the GPU build. You are not
-    required to install software on your own computer. See
+    Then do the [Work in MESA Paseo](start-here/mesa-paseo.md) tutorial. It
+    launches MESA Paseo, the app the class works in, and is the first page
+    that needs the GPU build. The GPU build runs the course's language
+    model, so you need no API key for the model. You are not required to
+    install software on your own computer. See
     [What you need](start-here/syllabus.md#what-you-need) and
     [Labs, notebooks, and API keys](start-here/labs-and-notebooks.md).
 

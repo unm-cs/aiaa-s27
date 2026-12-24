@@ -228,7 +228,12 @@ relying on it:
   them to Canvas and to
   [Labs, notebooks, and API keys](../start-here/labs-and-notebooks.md), and
   never suggest pasting an API key into a notebook cell or into a chat with
-  you. The course does not use Google Colab: the lab notebooks of Modules 2
+  you. The app the class works in is MESA Paseo Sandbox, in its GPU
+  build, launched from the MESA Portal:
+  [Work in MESA Paseo](../start-here/mesa-paseo.md) has the steps, and the
+  Module 1 labs are done in it. Paseo opens a notebook file as plain text,
+  so the notebooks are opened in a second MESA app. The course does not use
+  Google Colab: the lab notebooks of Modules 2
   to 5 run in MESA JupyterLab with the student's CyVerse account, or in
   Jupyter on the student's own computer, which is optional. Do not send a
   student to Colab or ask for a Google account.

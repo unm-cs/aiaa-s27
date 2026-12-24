@@ -37,6 +37,10 @@ sources:
     resource: "https://idss-mesa.github.io/"
     title: "MESA: Multidisciplinary Environment for Scientific Advancement (documentation and trainings: signing in to the MESA Portal)"
     author: "team:idss-mesa"
+  - id: unm-nebulaone
+    resource: "https://nebulaone-ai.unm.edu/"
+    title: "nebulaONE at UNM (viewed 2026-12-24: the address shows only a Sign in with Microsoft button). That it is expected to open to students in January 2027 is the instructor's statement of 2026-12-24"
+    author: "University of New Mexico"
 ---
 
 # How this course works
@@ -95,10 +99,10 @@ final meeting for project demonstrations.
 
 Homework builds the skills that the projects need. It is made up of:
 
-- the module labs: two labs in Module 1 that you do with your CyVerse
-  account, through MESA (see [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need)), and
-  one lab in a Jupyter notebook in each of Modules 2 to 5, which you run in
-  MESA JupyterLab with the same account;
+- the module labs: two labs in Module 1 that you do in MESA Paseo with your
+  CyVerse account (see [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md)), and one lab in a
+  Jupyter notebook in each of Modules 2 to 5, which you open in MESA
+  JupyterLab with the same account;
 - the activities and worksheets on this site;
 - a short quiz in Canvas at the end of each module.
 
@@ -330,6 +334,7 @@ a time afterwards.
 | :-- | :-- |
 | [GitHub](https://github.com/){target=_blank} | Your course repository and your group's project repositories, all term |
 | A [CyVerse account](https://user.cyverse.org){target=_blank} and the [MESA Portal](https://mesa.cyverse.org){target=_blank} | The Module 1 labs and the lab notebooks of Modules 2-5: you sign in to the MESA Portal with your CyVerse account and work in a web browser, with nothing to install |
+| [MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md) | The app the class works in, from week 1: coding agents, a terminal and a file browser on one screen, in a web browser. You do the Module 1 labs in it. Installing [Paseo](https://paseo.sh/){target=_blank} on your own computer is optional |
 | [Ollama](https://ollama.com/){target=_blank} | Module 1 Lab A: you run a language model and observe what it can and cannot do without tools. Modules 2-5: the Ollama server in the GPU build of a MESA app runs the course model, `qwen3.5:9b`, for the lab notebooks. Installing Ollama on your own computer is optional |
 | [Openwork](https://openworklabs.com/){target=_blank} | Module 1 Lab B, as the lab page is written: an open-source agent interface, pointed at an Ollama model. Installing Openwork on your own computer is optional |
 | [Claude Desktop](https://claude.ai/download){target=_blank} (Cowork and Code) and n8n | Introduced and compared in Module 1 |
@@ -338,6 +343,7 @@ a time afterwards.
 | [LangGraph](https://www.langchain.com/langgraph){target=_blank} | Module 4 (three-role pipeline) and Module 5 (instrumented agent) |
 | [CrewAI](https://crewai.com/){target=_blank} | Module 4 (the same pipeline, for a framework comparison) |
 | [LangSmith](https://smith.langchain.com){target=_blank} | Module 5 (tracing and evaluation); needs a LangSmith account and its API key |
+| [nebulaONE](https://nebulaone-ai.unm.edu/){target=_blank} | UNM's own AI service, expected to open to students in January 2027. Its sign-in page asks you to sign in with Microsoft. It is optional: no lab or homework on this site needs it. If you use it for coursework, name it in your [AI-use note](#homework-and-project-work-carry-an-ai-use-note) |
 
 You are not required to install Ollama, Openwork, Jupyter or any other
 software on your own computer: a laptop with a current web browser is enough.
@@ -415,6 +421,10 @@ sources:
     resource: "https://learning.cyverse.org/home/account/"
     title: "CyVerse Learning Center: creating a CyVerse account (the confirmation email)"
     author: "team:cyverse"
+  - id: unm-nebulaone
+    resource: "https://nebulaone-ai.unm.edu/"
+    title: "nebulaONE at UNM (viewed 2026-12-24: the address shows only a Sign in with Microsoft button). That it is expected to open to students in January 2027 is the instructor's statement of 2026-12-24"
+    author: "University of New Mexico"
 ---
 
 # Course information and syllabus
@@ -551,23 +561,25 @@ In addition, students in CS 591 will be able to:
 ## What you need
 
 **A laptop.** Bring a laptop to every class. A laptop with a current web
-browser is enough. You are not required to install Ollama, Openwork, Jupyter
-or any other software on your own computer. You do the labs with your CyVerse
-account, through MESA: the two Module 1 labs, and the lab notebooks of
-Modules 2 to 5, which run in MESA JupyterLab in a web browser.
+browser is enough. You are not required to install Ollama, Paseo, Openwork,
+Jupyter or any other software on your own computer. You do the labs with your
+CyVerse account, through MESA, in a web browser. The app the class works in
+is MESA Paseo, from week 1. The lab notebooks of Modules 2 to 5 open in a
+second MESA app, MESA JupyterLab.
 
 **Accounts.** You need:
 
 - a UNM NetID, for Canvas;
 - a GitHub account, for your course repository and your group's project
   repositories (see the [GitHub setup page](https://unm-cs.github.io/aiaa-s27/start-here/github-portfolio-setup/index.md));
-- a CyVerse account, for the Module 1 labs and for the lab notebooks of
-  Modules 2 to 5, which you run in MESA JupyterLab. The account is free.
-  The steps are below;
+- a CyVerse account, for MESA Paseo, the app the class works in, and for
+  the lab notebooks of Modules 2 to 5. The account is free. The steps are
+  below;
 - a LangSmith account, for the Module 5 labs.
 
-**CyVerse account and workshop.** Do steps 1 and 2 in week 1. Module 1
-Lab A, in week 2, is the first lab that needs the GPU build.
+**CyVerse account and workshop.** Do these four steps in week 1. The
+[Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md) tutorial, which you also do in week 1, is
+the first page that needs the GPU build.
 
 1. Create a CyVerse account at
    [user.cyverse.org](https://user.cyverse.org){target=_blank}. Use your
@@ -601,13 +613,16 @@ account (see the
 [sign-in tutorial](https://idss-mesa.github.io/trainings/tutorials/sign-in/){target=_blank}).
 The portal's featured apps run in a web browser on CyVerse, with AI
 coding-agent command-line tools already installed, so there is nothing to
-install on your computer. One of the featured apps is MESA JupyterLab, where
-you run the lab notebooks of Modules 2 to 5:
+install on your computer. The app the class works in is MESA Paseo, which
+puts coding agents, a terminal and a file browser on one screen:
+[Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md) has the steps, and you do the Module 1
+labs in it. MESA JupyterLab is a second app, where you open the lab notebooks
+of Modules 2 to 5, because Paseo shows a notebook as plain text:
 [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. Each
-featured app has a standard build and a GPU build, and the GPU build runs an
+app has a standard build and a GPU build, and the GPU build runs an
 [Ollama](https://ollama.com/){target=_blank} server that serves a language
-model. The labs use the GPU build. The steps for doing the Module 1 labs
-with your CyVerse account are given in class and posted in Canvas.
+model. The class uses the GPU build. Any step that is specific to this class
+is given in class and posted in Canvas.
 
 **Optional software on your own computer.** You may install Ollama, Paseo,
 Openwork or Jupyter on your own computer. This is optional, and nothing
@@ -616,7 +631,8 @@ course model, `qwen3.5:9b`, is a download of about 6.6 to 7.6 gigabytes,
 depending on the computer, and `qwen3.5:4b` is a smaller choice at about 3.3
 to 4.0 gigabytes. [Paseo](https://paseo.sh/){target=_blank} is an
 open-source app that runs coding agents such as Claude Code, Codex and
-OpenCode behind one interface. [Openwork](https://openworklabs.com/){target=_blank}
+OpenCode behind one interface; the class uses it in MESA, and a copy on your
+own computer is optional. [Openwork](https://openworklabs.com/){target=_blank}
 is an open-source agent interface that you can point at an Ollama model.
 [Jupyter](https://jupyter.org/){target=_blank} on your own computer is a
 second way to run the lab notebooks of Modules 2 to 5.
@@ -625,6 +641,14 @@ second way to run the lab notebooks of Modules 2 to 5.
 Module 1 have the install steps for Ollama and Openwork, and
 [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has them for Jupyter
 and for the model.
+
+**An AI service from UNM.** UNM has its own AI service,
+[nebulaONE](https://nebulaone-ai.unm.edu/){target=_blank}. It is expected to
+open to students in January 2027. Its sign-in page asks you to sign in with
+Microsoft. It is one more AI tool that you can use. No lab or homework on
+this site needs it, and it does not replace your CyVerse account. Whether and
+how you may use an AI tool for coursework is in the generative AI rules in
+the Canvas syllabus.
 
 **Model access.** The labs use one open language model, `qwen3.5:9b`
 (Qwen3.5, 9 billion parameters). In MESA, the Ollama server in the GPU build
@@ -905,6 +929,270 @@ class as they are needed. Two references are worth keeping:
     a portfolio repository by hand, written for the original course. In
     CS 491 and CS 591 the course template replaces those steps.
 
+---8<--- https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/
+
+---
+title: "Work in MESA Paseo"
+description: "Tutorial for the app the class works in: launch the GPU build of MESA Paseo Sandbox from the MESA Portal, open a terminal, pull the course model (qwen3.5:9b) and give one small task to a coding agent that runs on it. Do it in week 1, before Module 1 Lab A."
+type: Tutorial
+tags: [course, student-facing, tutorial, mesa, cyverse, paseo, ollama, ai-agents, labs]
+status: draft
+stale_after: "2027-09-01T00:00:00Z"
+generated:
+  by: "claude/fable-5-2"
+  at: "2026-12-23T00:00:00Z"
+sources:
+  - id: mesa-paseo
+    resource: "https://github.com/idss-mesa/paseo"
+    title: "MESA Paseo: README (the four apps, using it, providers, where files live, pairing, troubleshooting)"
+    author: "team:idss-mesa"
+  - id: paseo-docs
+    resource: "https://paseo.sh/docs"
+    title: "Paseo documentation: what Paseo is, workspaces, agent profiles"
+    author: "Paseo"
+  - id: mesa-agents
+    resource: "https://idss-mesa.github.io/docs/apps/agents/"
+    title: "MESA documentation: AI agents in the MESA apps (local models on a GPU: ollama-setup and mesa-gpu-check)"
+    author: "team:idss-mesa"
+  - id: mesa-tutorial-template
+    resource: "https://idss-mesa.github.io/trainings/template/"
+    title: "MESA Trainings: tutorial template (the six-part layout this page follows)"
+    author: "team:idss-mesa"
+---
+
+# Work in MESA Paseo
+
+!!! warning "Draft: not yet followed from start to finish"
+
+    The screens and commands on this page were read on December 23, 2026 from
+    a running GPU build of MESA Paseo (Paseo 0.20.2). Nobody has yet followed
+    the whole page in MESA Paseo Sandbox with a student's account, so a step
+    may not match what you see. If it does not, ask in class.
+
+**You will:** have launched the app the class works in, run a command in its
+terminal, pulled the course model, and given one small task to a coding agent
+that runs on that model.
+
+**You need:**
+
+- A CyVerse account that is enrolled in the course's CyVerse workshop.
+  [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) has the steps.
+- A laptop with a current web browser. There is nothing to install.
+
+!!! info "In CS 491 and CS 591"
+
+    MESA Paseo is the app the class works in, starting with the Module 1
+    labs. Do this tutorial in week 1, before
+    [Lab A](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-a-run-a-language-model/index.md). This page
+    has nothing to turn in. See Canvas for what is assigned and when it is
+    due.
+
+## What MESA Paseo is
+
+[Paseo](https://paseo.sh/){target=_blank} is an open-source app for working
+with coding agents. A coding agent takes an instruction in plain language and
+carries it out by reading files, running commands and writing files, while a
+language model decides each step. Paseo puts several of them behind one
+screen (OpenCode, Claude Code, Codex and others), next to a terminal and a
+file browser. MESA Paseo is Paseo running on CyVerse. You open it from the
+[MESA Portal](https://mesa.cyverse.org){target=_blank} in a web browser.
+
+The app has a standard (CPU) build and a GPU build. The class uses the **GPU
+build**, because only the GPU build runs the
+[Ollama](https://ollama.com/){target=_blank} server that serves the course
+model, `qwen3.5:9b`. With it you need no API key and no paid account.
+Launching a GPU build needs GPU access on your CyVerse account. You get it by
+enrolling in the course's
+[CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+
+The portal lists two Paseo apps. The class uses **MESA Paseo Sandbox**, in
+which an agent cannot become the administrator (root) of the computer the app
+runs on. In the other app, *MESA Paseo*, you and every agent you start can
+run commands as the administrator. Its own description says to use the
+Sandbox unless you need to change the environment, and nothing in this course
+needs that.
+
+## Steps
+
+1. **Sign in to the MESA Portal.** Go to
+   [mesa.cyverse.org](https://mesa.cyverse.org){target=_blank} and sign in
+   with your CyVerse account. MESA's
+   [sign-in tutorial](https://idss-mesa.github.io/trainings/tutorials/sign-in/){target=_blank}
+   shows each screen.
+
+    You should see: the portal's *Dashboard*, with your name in a welcome
+    line.
+
+2. **Find the app.** In the sidebar, click *Applications*, then the
+   *Sandboxes* tab, and find the **MESA Paseo Sandbox** card.
+
+    You should see: a card with a *CPU | GPU* switch above two buttons,
+    *Instant Launch* and *Launch with Options*.
+
+3. **Launch the GPU build.** Pick **GPU** on the switch, then click *Instant
+   Launch*.
+
+    You should see: Paseo in a browser tab, when the app has started. Its
+    sidebar begins with *New workspace*, and the middle of the screen has
+    three cards: *Add a project*, *Import session* and *Setup providers*. If
+    a page says "Paseo is starting…", wait: it reloads itself.
+
+4. **Add a project.** In Paseo, a project is a folder that agents and
+   terminals work in. Click *Add a project*. On the *Existing* tab, type
+   `~/work` in the search box, select the line that says *Open this path*,
+   and click *Open project*. The app has already made this folder, and it is
+   empty.
+
+    You should see: the project, `work`, in the sidebar under *Workspaces*.
+
+5. **Open a terminal.** A workspace is one piece of work inside a project. It
+   holds tabs: agents, terminals and files. Click *New workspace* in the
+   sidebar, and check that the project menu above the message box reads
+   `work`. Change the menu that reads *Chat* to *Terminal*. Leave the box
+   empty, as its hint says ("Run a command, or leave empty for a blank
+   terminal"), and click the arrow button.
+
+    You should see: a terminal tab with MESA's start screen and then a
+    prompt. The start screen has a line that begins `OLLAMA` and says the
+    server is running, and a line that begins `PASEO`. If there is no
+    `OLLAMA` line, the app is the CPU build: see
+    [If it didn't](#if-it-didnt).
+
+6. **Pull the course model.** In the terminal, run:
+
+    ```bash
+    ollama-setup
+    ```
+
+    You should see: a download that runs to the end, then the word `success`
+    and a line that begins `Local model ready: qwen3.5:9b`. The model is 6.6
+    GB. The command also prints one line for each coding agent, saying how to
+    start it on the model from a terminal. You do not need those lines here:
+    Paseo starts the agent for you in the next step.
+
+7. **Start an agent on the course model.** Click the *+* at the end of the
+   row of tabs, and choose *Agent*. In the new tab, open the model menu below
+   the message box, choose *OpenCode* in its left column, and then choose
+   **Qwen3.5 9B (local GPU)**.
+
+    You should see: the model's name below the message box, and next to it a
+    mode menu that reads *Build*.
+
+8. **Give the agent one small task.** Type this in the message box and send
+   it:
+
+    ```text
+    Create a file named hello.txt in this folder. Put two lines in it: today's date, and the name of the folder you are working in. Then show me the contents of the file.
+    ```
+
+    If the agent asks for permission to run a command or to write a file,
+    read what it asks for, then allow it. Do not turn on the shield button
+    below the message box, *Auto accept permission prompts*: reading each
+    request is how you see what an agent is about to do.
+
+    You should see: the agent's reply in the tab. This page does not say what
+    the reply will be, because nobody has yet run this step with the course
+    model. Write down what the agent did, step by step. You will use that in
+    [Lab B](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-b-hand-a-task-to-an-agent/index.md).
+
+9. **Check the agent's work yourself.** Click the terminal's tab and run:
+
+    ```bash
+    ls -l
+    cat hello.txt
+    ```
+
+    You should see: `hello.txt` in the list and its two lines, if the agent
+    did the task. If the file is missing or wrong, go back to the agent's
+    tab, say what is wrong, and ask again. A second way to look: the button
+    at the top right of the workspace opens a side panel with two tabs,
+    *Files* and *Changes*.
+
+10. **Stop the app when you finish.** Stop it as MESA's
+    [stop an app tutorial](https://idss-mesa.github.io/trainings/tutorials/stop-app-find-results/){target=_blank}
+    shows.
+
+## Check it worked
+
+All three of these are true:
+
+- In the portal, *Analyses* lists an analysis whose name includes *(GPU)*.
+- `ollama list`, run in the terminal, shows a line that begins `qwen3.5:9b`.
+- You sent an agent a task and looked at the result in the terminal yourself.
+
+## If it didn't
+
+**The agent answers with an error that says `model 'qwen3.5:9b' not found`.**
+The model is not on the app yet. Run `ollama-setup` in a terminal, wait for
+`Local model ready`, and send the message again. A pulled model is kept on
+the app's own disk and is deleted when the app ends, so pull it once in every
+session.
+
+**The terminal cannot find `ollama-setup`, or its start screen has no
+`OLLAMA` line.** The app is the standard (CPU) build, which has no Ollama
+server. Stop it, pick **GPU** on the card's *CPU | GPU* switch, and launch it
+again. In a GPU build, the MESA command `mesa-gpu-check --ollama` runs a
+short test of the GPU and of Ollama.
+
+**The GPU build will not launch.** Check that you have enrolled in the
+course's CyVerse workshop, and tell the instructor.
+
+**Paseo shows no host, or an "add host" screen.** The first connection timed
+out, or your CyVerse sign-in expired. Reload the page.
+
+**The model menu has no *Qwen3.5 9B (local GPU)* line.** Check that you chose
+*OpenCode* in the menu's left column. If the line is still missing, the app
+is most likely the CPU build.
+
+## Where your files are kept
+
+A MESA app runs in a temporary container. When the app ends, everything in it
+is deleted except what is in your CyVerse Data Store.
+
+| Folder | What it is | Kept when the app ends |
+| :-- | :-- | :-- |
+| `~/data-store/home/<your CyVerse username>/` | Your Data Store | Yes |
+| `~/work` | The app's own disk. Use it for practice and for copies of a Git repository | No |
+| `~` and `~/.paseo` | The app's own disk: the agents' history and the model you pulled | No |
+
+Keep a copy of a Git repository in `~/work`, not under `~/data-store/home`:
+the Data Store is a network folder, and Git is slow on it. Push your commits
+to GitHub to keep them, and copy other files you want to keep to your Data
+Store folder. See MESA's
+[save your work tutorial](https://idss-mesa.github.io/trainings/tutorials/save-your-work/){target=_blank}.
+
+## Rules for this app
+
+- **Do not pair a phone or another device.** Paseo can make a pairing link or
+  QR code. In MESA that feature is switched off, because such a link opens
+  your terminals and agents to whoever holds it, without a CyVerse sign-in.
+  Leave it off.
+- **Sharing an analysis shares everything in it.** Someone you share the
+  analysis with can use its terminals and agents as you.
+- **You need no other account.** The model menu also lists agents that need
+  your own account with a company, such as Claude, Codex and Copilot, and
+  models named *CyVerse AI Verde* that need a key. This tutorial and the
+  Module 1 labs use none of them. Never paste a key or a password into a
+  message to an agent.
+
+## Lab notebooks and MESA JupyterLab
+
+From Module 2 on, each lab is a Jupyter notebook. Paseo opens a notebook file
+as plain text, not as cells that you run one at a time. So you open the lab
+notebooks in MESA JupyterLab, another app in the same portal, which you
+launch the same way with the same account.
+[Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) has the steps. You do
+not need MESA JupyterLab in Module 1.
+
+## Next
+
+- [Lab A: Run a language model with Ollama](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-a-run-a-language-model/index.md),
+  in the terminal you opened here.
+- [Lesson 1: What AI agents actually are](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/index.md),
+  for what the agent in step 8 was doing.
+
+<p class="course-provenance" markdown>Written on 2026-12-23 for CS 491 / CS 591, in the six-part layout of the [MESA tutorial template](https://idss-mesa.github.io/trainings/template/){target=_blank}. The app's facts come from the [MESA Paseo README](https://github.com/idss-mesa/paseo){target=_blank} and from the screens of a running GPU build. The words for Paseo's own parts (project, workspace, agent) follow the [Paseo documentation](https://paseo.sh/docs){target=_blank}.</p>
+
 ---8<--- https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/
 
 ---
@@ -969,6 +1257,12 @@ notebook uses `qwen3.5:9b`, an open model that
 MESA JupyterLab, so you need no API key for the model. This page says where
 the notebooks are, how to run one, how the notebooks reach a model, how to
 handle API keys safely, and how to turn in a finished lab.
+
+The app the class works in for everything else is MESA Paseo (see
+[Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md)). Paseo opens a notebook file as plain
+text, not as cells that you run one at a time, so you open the lab notebooks
+in MESA JupyterLab. Both apps are in the MESA Portal, and you launch them
+the same way with the same account.
 
 !!! info "The course model is `qwen3.5:9b`, run by Ollama in MESA"
 
@@ -1456,7 +1750,7 @@ and refining the workflows you identify here. Begin it thoughtfully.
 
 ```mermaid
 flowchart LR
-    W["Welcome<br>and setup"] --> L1["Lesson 1<br>Agents"] --> L2["Lesson 2<br>Paradigms"] --> L3["Lesson 3<br>AI literacy"]
+    W["Welcome<br>and setup"] --> P["Tutorial<br>MESA Paseo"] --> L1["Lesson 1<br>Agents"] --> L2["Lesson 2<br>Paradigms"] --> L3["Lesson 3<br>AI literacy"]
     L3 --> A["Lab A<br>A model"] --> B["Lab B<br>An agent"] --> L4["Lesson 4<br>Workflows"] --> L5["Lesson 5<br>Responsible AI"] --> WA["Workflow<br>Audit"]
 ```
 
@@ -1493,6 +1787,12 @@ ahead.
 
 **Essentials**
 
+- [Tutorial: Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md). Hands-on.
+  You launch MESA Paseo, the app the class works in, open a terminal, pull
+  the course model and give a coding agent one small task. It uses the GPU
+  build of the app. Launching a GPU build needs GPU access on your CyVerse
+  account. You get it by enrolling in the course's
+  [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
 - [Lesson 1: What AI agents actually are](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/index.md).
   Reading, with practice questions.
 - [Lesson 2: The automation ecosystem](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/the-automation-ecosystem/index.md).
@@ -1515,9 +1815,7 @@ ahead.
 - [Lesson 3: AI literacy](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/ai-literacy/index.md). Reading, with practice
   questions.
 - [Lab A: Run a language model with Ollama](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-a-run-a-language-model/index.md).
-  **Homework.** It uses the GPU build of a MESA app. Launching a GPU build
-  needs GPU access on your CyVerse account. You get it by enrolling in the
-  course's [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+  **Homework.** You do it in the terminal of MESA Paseo, in the GPU build.
 - [Lab B: Hand a task to an agent with Openwork](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-b-hand-a-task-to-an-agent/index.md).
   **Homework.**
 
@@ -3776,11 +4074,12 @@ Module 1 objective 4.
 **You need:** one of these two.
 
 - **MESA (what the class uses).** A CyVerse account that is enrolled in the
-  course's CyVerse workshop, and the GPU build of a MESA app.
+  course's CyVerse workshop, and the GPU build of MESA Paseo Sandbox, the
+  app the class works in.
   [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) has the steps
-  for the account and the workshop. Which MESA app the class uses for the
-  Module 1 labs, and the steps for it, are given in class and posted in
-  Canvas.
+  for the account and the workshop.
+  [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md) has the steps for
+  launching the app and opening a terminal. Do that tutorial first.
 - **Your own computer (optional).** [Ollama](https://ollama.com/){target=_blank}
   0.30.0 or later, installed from its website for macOS, Linux or Windows, and
   about 6.6 to 7.6 GB of free disk space.
@@ -3796,8 +4095,8 @@ The lab uses the course model, `qwen3.5:9b`. In MESA, the Ollama server in the
 GPU build of an app runs it, so you need no API key. The standard (CPU) build
 has no Ollama server. To get the GPU build, pick **GPU** on the app card's
 *CPU | GPU* switch before you launch:
-[Run a lab in MESA JupyterLab](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md#run-a-lab-in-mesa-jupyterlab)
-describes the switch. Launching a GPU build needs GPU access on your CyVerse
+[Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md) describes the
+switch. Launching a GPU build needs GPU access on your CyVerse
 account. You get it by enrolling in the course's
 [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
 
@@ -3806,8 +4105,10 @@ stops being enough, which is the reason an agent adds tools to a model.
 
 ## Steps
 
-1. **Open a terminal.** In MESA, open a terminal in the running app. In MESA
-   JupyterLab that is *File > New > Terminal*. On your own computer, open
+1. **Open a terminal.** In MESA Paseo, click the *+* at the end of a
+   workspace's row of tabs and choose *Terminal*, as in
+   [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md). On your own
+   computer, open
    Terminal (macOS or Linux), or Command Prompt or PowerShell (Windows).
 
     You should see: a prompt where you can type a command.
@@ -3903,8 +4204,8 @@ notes for all three prompts in steps 5 to 7.
 **In MESA, the terminal cannot find `ollama-setup` or `ollama`, or cannot
 reach Ollama.** The most likely cause is that the app is the standard (CPU)
 build, which has no Ollama server. In the portal's sidebar, click *Analyses*:
-the analysis is named after its build, for example *MESA JupyterLab (GPU)*.
-If it is not a GPU build, stop the app, pick **GPU** on the app card's
+the name of an analysis says which build it is, and a GPU build has *(GPU)*
+in its name. If it is not a GPU build, stop the app, pick **GPU** on the app card's
 *CPU | GPU* switch, and launch it again. In a GPU build, the MESA command
 `mesa-gpu-check --ollama` runs a short test of the GPU and of Ollama. If the
 GPU build will not launch, check that you have enrolled in the course's
@@ -3975,9 +4276,12 @@ sources:
 
     As written, this lab installs Openwork on your own computer. In CS 491
     and CS 591 you are not required to install anything: you do the lab with
-    your CyVerse account, through MESA. Which MESA app the class uses for the
-    Module 1 labs, and the steps for it, are given in class and posted in
-    Canvas. The steps on this page are for students who choose to run the lab
+    your CyVerse account, through MESA. The app the class works in is MESA
+    Paseo, and its tutorial,
+    [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md), has you give a
+    coding agent a task on the course model. Openwork is a different agent
+    interface. How the class does this lab with a CyVerse account is given
+    in class and posted in Canvas. The steps on this page are for students who choose to run the lab
     on their own computer. Nobody has yet followed them with the course
     model.
 
@@ -17122,7 +17426,12 @@ relying on it:
   them to Canvas and to
   [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md), and
   never suggest pasting an API key into a notebook cell or into a chat with
-  you. The course does not use Google Colab: the lab notebooks of Modules 2
+  you. The app the class works in is MESA Paseo Sandbox, in its GPU
+  build, launched from the MESA Portal:
+  [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md) has the steps, and the
+  Module 1 labs are done in it. Paseo opens a notebook file as plain text,
+  so the notebooks are opened in a second MESA app. The course does not use
+  Google Colab: the lab notebooks of Modules 2
   to 5 run in MESA JupyterLab with the student's CyVerse account, or in
   Jupyter on the student's own computer, which is optional. Do not send a
   student to Colab or ask for a Google account.
@@ -19556,6 +19865,11 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 
 # Documentation update log
 
+## 2026-12-24
+
+* **Update**: UNM's AI service, nebulaONE, is in the two lists of what students can use. The instructor of record said today: "for lists of available resources, NebulaOne should be rolling out in January, and will be available to the students, https://nebulaone-ai.unm.edu/". The [syllabus page](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md) has a paragraph for it under *What you need* (*An AI service from UNM*), and [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md) has a row for it at the end of the *Tools you will use* table. Both say that it is expected to open to students in January 2027, that its sign-in page asks for a Microsoft sign-in, and that no lab or homework on this site needs it. Both pages cite the address as a source. The speaker note of the *What you need* slide of [Lecture 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/01-welcome/index.md) says the same in one sentence; no slide changed on screen. `AGENTS.md` records it.
+* **Note**: What was checked about nebulaONE, and what the pages leave out. On 2026-12-24 `https://nebulaone-ai.unm.edu/` showed the name *nebulaONE* and one button, *Sign in with Microsoft*, and nothing else without a sign-in. No page of UNM's AI Resources site (`airesources.unm.edu`) that was read names it, and two addresses for it that a web search returned under `ai.unm.edu/tools-and-resources/` answered "404 Not Found". So the pages do not say which models or features it has, how UNM handles what you type into it, or which account signs in. For the instructor to decide: whether students may use it for graded work beyond what the Canvas syllabus says, and whether a lab should point to it once it is open.
+
 ## 2026-12-23
 
 * **Creation**: Module 1 is arranged by lesson, one set of pages for each class meeting. The instructor of record asked today for the lesson units to "go the same way" as the [MESA trainings](https://idss-mesa.github.io/trainings/){target=_blank}, and chose to restructure Module 1 first. Five lesson pages replace the single foundational-concepts page: [Lesson 1: What AI agents actually are](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/index.md), [Lesson 2: The automation ecosystem](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/the-automation-ecosystem/index.md), [Lesson 3: AI literacy](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/ai-literacy/index.md), [Lesson 4: Workflow thinking](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/workflow-thinking/index.md) and [Lesson 5: Responsible AI](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/responsible-ai/index.md). Each one has the same parts: *You will*, *You need*, the idea in one sentence, the lesson, *Read and watch*, the reading guide and *Check your understanding*. The text of each lesson, its reading guide and its five practice questions is the wiki's, moved from three pages onto one. No question, option, answer or feedback was changed. The three self-check prompts moved from the activities page to Lessons 1 and 2.
@@ -19568,6 +19882,14 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 * **Update**: Pages that described the old layout or linked to the moved pages: [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md) (*How a module is laid out on this site* now has a part for Module 1, by lesson, and a part for Modules 2 to 5, by type of page), [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md), [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md), the [concept quiz](https://unm-cs.github.io/aiaa-s27/modules/module-1/concept-quiz/index.md) and [diagnostic survey](https://unm-cs.github.io/aiaa-s27/modules/module-1/diagnostic-survey/index.md) pages, the two guest-lecture pages, the landing page's list, [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/index.md), [Contributing](https://unm-cs.github.io/aiaa-s27/about/contributing/index.md), the navigation in `zensical.toml`, and `AGENTS.md`, `CLAUDE.md` and `README.md`. Links in earlier entries of this log to the four moved pages now go to the archived copies.
 * **Note**: Lab B keeps Openwork. Asked today whether Lab B should instead run in MESA with a coding agent on the course model (the MESA documentation shows `opencode -m ollama/qwen3.5:9b`, with no key, in the same GPU build as Lab A), the instructor of record answered "Keep Openwork". The agent interface of Lab B is Openwork, and no page names another one as the class's route. Still not written: the steps for doing Lab B with a CyVerse account, through MESA. The lab page says they are given in class and posted in Canvas, and it stays `status: draft`.
 * **Note**: For the instructor to decide. (1) Whether the meeting-by-meeting mapping on the overview matches the Canvas schedule. (2) The reading guide of Lesson 2 names an internal course reading, *Automation Landscape Overview*, that is not on this site under that name. (3) The two worksheets are still `status: draft`. (4) Modules 2 to 5 are still laid out by type of page.
+* **Creation**: [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md), a tutorial for the app the class works in. The instructor of record said today: "I have recently integrated a new kind of IDE, https://paseo.sh into the MESA Portal -- it uses multiple agent harnesses -- I want to add in a lesson early in the course and replace the JupyterLab as the required UI (make JupyterLab an optional UI)". The page has the six parts of a MESA tutorial and ten steps: sign in to the MESA Portal, find the MESA Paseo Sandbox card, launch its GPU build, add a project (`~/work`), open a terminal, run `ollama-setup`, start an OpenCode agent on *Qwen3.5 9B (local GPU)*, give it one small file task, check the result in the terminal, and stop the app. It also says where files are kept, gives three rules (no device pairing, sharing an analysis shares its terminals and agents, no other account is needed), and says why the lab notebooks open in MESA JupyterLab. It is `status: draft`. Its facts come from the [MESA Paseo README](https://github.com/idss-mesa/paseo){target=_blank}, the [Paseo documentation](https://paseo.sh/docs){target=_blank}, and the screens of a GPU build of MESA Paseo (Paseo 0.20.2) that the instructor had running today. The page is in the *Start here* tab and in the Module 1 pathway at the January 21 meeting, before Lesson 1.
+* **Update**: MESA Paseo is the app the class works in, and MESA JupyterLab is the second app, for the lab notebooks only. Changed to say so: the [syllabus page](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md) (*What you need*: the laptop paragraph, the accounts list, the workshop steps, *CyVerse and MESA*, and the optional-software paragraph), the [home page](https://unm-cs.github.io/aiaa-s27/index.md) (step 4 of *Your first week* now ends with the tutorial), [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md) (the homework list, and a new *MESA Paseo* row in the tools table), [Labs, notebooks, and API keys](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) (a paragraph after the introduction), the [Module 1 overview](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md) (the tutorial is the first essential of the January 21 meeting and a node in the pathway diagram; the GPU-access sentence moved to it from the Lab A item), [Lab A](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-a-run-a-language-model/index.md) (*You need*, the link for the *CPU | GPU* switch, step 1 and one *If it didn't* item now name MESA Paseo, not MESA JupyterLab), [Lab B](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-b-hand-a-task-to-an-agent/index.md) (its draft note names the class's app), [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/index.md), `AGENTS.md` and `README.md`. The pages no longer say that Lab A, in week 2, is the first lab that needs the GPU build: the tutorial, in week 1, is.
+* **Update**: [Lecture 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/01-welcome/index.md): four slides of the deck name MESA Paseo (*Homework and practice*'s speaker note, *What you need*, *Your CyVerse account and the course workshop*, and *This week: five things*). The deck still has 30 slides.
+* **Update**: Checks. `scripts/site_lint.py` has `paseo` in `TOOL_TAGS`, so a page tagged `paseo` needs a `stale_after`. `scripts/check_consistency.py` reads the tutorial with the other student-facing pages: it must carry the GPU-access sentence and name no retired model. The description of the *Start here* section in `scripts/migrate_wiki.py` names the app.
+* **Note**: The lab notebooks of Modules 2 to 5 stay in MESA JupyterLab, so JupyterLab is not yet optional for those four labs. The instructor said today: "Paseo has its own Terminal, so it can work like Jupyter Lab -- I'm not sure how it handles notebooks though". Checked today in the running app: Paseo 0.20.2 opens an `.ipynb` file as JSON text and has no cell view (a search of the Paseo source for "ipynb" and "jupyter" finds nothing). The app's container does have Jupyter's command-line tools (`jupyter` in `/opt/conda/bin`, with JupyterLab 4.6.6 and nbconvert 7.17.2), and `jupyter nbconvert --to notebook --execute --inplace` ran a two-cell test notebook from the Paseo terminal. So a whole notebook can be run from the terminal there, but a student cannot work through one cell by cell. Nothing about the notebooks changed: `LAB_PLATFORM` and `lab_model()` in the pipeline, `scripts/render_notebooks.py`, the four notebooks and the steps on the labs guide are as they were.
+* **Note**: The course model stays `qwen3.5:9b`. Asked today which model to use for at least the first two modules, the instructor said: "yes, keep Qwen 3.5 9B". It is the model `ollama-setup` pulls in the MESA GPU builds, and the model the Paseo profile *Qwen3.5 9B (local GPU)* names. The instructor expects to choose again when a better model that fits one GPU of those builds comes out.
+* **Note**: The lab notebooks keep MESA JupyterLab. Told what the check above found, and offered three routes (keep MESA JupyterLab for the four notebooks, give each lab a script version that runs in the Paseo terminal, or add a notebook view to the MESA Paseo image), the instructor of record chose: "Keep JupyterLab". So the class works in MESA Paseo, and opens MESA JupyterLab for the lab notebooks of Modules 2 to 5 only. The pages already say this, and no page changed with the decision.
+* **Note**: For the instructor to decide, about MESA Paseo. (1) The pages name **MESA Paseo Sandbox**, as the app's README recommends for agents that should not become root. The screens were read in the other app, MESA Paseo (GPU), and nobody has followed the tutorial in the Sandbox with a student's account. (2) Step 8 of the tutorial, the agent's task, has not been run with the course model: the one agent turn seen today ended in `model 'qwen3.5:9b' not found`, because the model had not been pulled yet. The page says so and does not say what the agent will reply. (3) The tutorial's agent step overlaps Lab B, which keeps Openwork by today's earlier decision. (4) The tutorial is a *Start here* page listed in the Module 1 pathway, not a numbered Module 1 lesson.
 
 ## 2026-12-16
 

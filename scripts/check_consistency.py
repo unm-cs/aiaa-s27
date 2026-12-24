@@ -148,7 +148,8 @@ for m in NB:
     text = code(NB[m]) + "\n" + md(NB[m])
     hits = [r for r in RETIRED if r in text]
     check(f"M{m} notebook names no retired model", not hits, hits)
-pages = ["start-here/syllabus.md", "start-here/how-this-course-works.md", "index.md", "about/ai-agents.md",
+pages = ["start-here/syllabus.md", "start-here/how-this-course-works.md", "start-here/mesa-paseo.md", "index.md",
+         "about/ai-agents.md",
          "modules/module-1/overview.md", "modules/module-1/labs/lab-a-run-a-language-model.md",
          "modules/module-1/labs/lab-b-hand-a-task-to-an-agent.md"] + [f"modules/module-{m}/activities.md" for m in NB]
 hits = [(pg, r) for pg in pages for r in RETIRED if r in (D / pg).read_text()]

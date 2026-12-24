@@ -11,7 +11,8 @@ automated workflows: systems that take actions, use tools, manage files, and
 complete multi-step tasks on a student's behalf. Module 1 builds the
 conceptual foundation (what agents are, the no-code / low-code / code-first
 automation spectrum, hands-on work with a language model in Ollama and the
-Openwork agent interface); Modules 2-4 introduce
+Openwork agent interface, done in MESA Paseo, the multi-agent interface the
+class works in through the MESA Portal); Modules 2-4 introduce
 LangChain, LangGraph, and CrewAI through guided Jupyter notebook labs (run in
 the GPU build of MESA JupyterLab with a CyVerse account, or in Jupyter on the
 student's own computer; the course does not use Google Colab; the default
