@@ -33,7 +33,7 @@ wiki_page: Module-2:-Foundational-Concepts
 ---
 # Module 2: Foundational Concepts
 
-Each paradigm answers a limitation of the one before it, gaining capability and cost together; ReAct remains the production default and LATS the high-cost frontier.
+Each paradigm answers a limitation of the one before it. The two tree-search paradigms, Tree of Thoughts and LATS, cost far more per task than CoT or ReAct; ReAct remains the production default.
 
 ```mermaid
 flowchart LR
@@ -70,9 +70,7 @@ deliberate, and from low-cost to high-cost reasoning.
 Wei et al. (2022) demonstrated that prompting large language models to produce intermediate
 reasoning steps - a chain of thought - substantially improves performance on complex
 reasoning tasks including arithmetic, commonsense reasoning, and symbolic manipulation. The
-critical finding is that this capacity is emergent: it is absent in smaller models and appears only
-above a scale threshold, suggesting that chain-of-thought reasoning reflects a qualitative
-capability transition rather than a continuous improvement curve.
+paper calls this an emergent ability of model scale. In the models it tested, the large models available in 2022, chain-of-thought prompting raised scores only at about 100 billion parameters; smaller models wrote fluent but illogical chains and scored lower than they did with standard prompting (Section 3.2). That is a result about those models, not a fixed parameter count. The paper could not test later models, so it does not tell you whether chain-of-thought prompting helps a small model released since, such as `qwen3.5:9b`, the default model of the Module 2 lab. For a model the paper did not test, compare the two prompting styles on your own task.
 
 | Dimension | Chain-of-Thought Characteristics |
 | --- | --- |
@@ -100,9 +98,7 @@ The ReAct loop is the default reasoning architecture for production agents today
 
 **Paradigm 3: Tree of Thoughts (Yao et al., 2023)**
 
-Yao et al. (2023) identified a fundamental limitation of ReAct for complex, open-ended problems:
-the linear thought-action-observe cycle commits to a single path and cannot recover gracefully
-from dead ends. Tree of Thoughts (ToT) replaces the linear chain with a deliberate search over
+Yao et al. (2023) identified two shortcomings in the ways language models were then used to solve problems, chain-of-thought prompting among them: they follow one line of reasoning without exploring alternatives, and they have no planning, lookahead or backtracking. The paper does not single out ReAct. This course extends the point to it, because a ReAct agent also follows a single path and has no built-in way to return to an earlier point and try another branch. Tree of Thoughts (ToT) replaces the linear chain with a deliberate search over
 a tree of coherent language sequences (thoughts), where the model generates multiple candidate
 reasoning paths, evaluates them using a heuristic or the model itself, and selects the most
 promising path to explore - with backtracking.
@@ -126,8 +122,8 @@ learning-inspired self-reflection mechanism. In LATS, each node in the search tr
 just a thought but a complete action-observation pair - the agent acts in the world at each search
 node and uses the observation to evaluate node quality. This enables the system to ground its
 deliberate search in real-world feedback rather than purely internal model judgment.
-The cost of LATS is commensurate with its power: it requires many more LLM calls per task, more
-complex state management, and more sophisticated evaluation logic. LATS is the current state
+LATS costs far more than ReAct: it requires many more LLM calls per task, more
+complex state management, and more sophisticated evaluation logic. It is not simply the most expensive of the four, though. Zhou et al. give LATS the same sample complexity as Tree of Thoughts, and in their HotPotQA comparison, with the same search settings, LATS used about 173,000 tokens for each question it solved against about 210,000 for their Tree of Thoughts baseline (Table 9 of the arXiv version). That is one benchmark, so read it as evidence that the order of the two depends on the task, not as a ranking. LATS also assumes that the environment can be put back into an earlier state, because the search tries one action, then returns and tries another. The paper names this as one of its two main limitations. Reading a web page or running code against tests can be repeated from an earlier state. An action with a lasting effect, such as sending an email or charging a card, cannot be taken back, so LATS does not fit that kind of task as it stands. LATS is the current state
 of the art for tasks that require both deliberate planning over a large state space AND real-world
 information retrieval during search. Most production systems today use ReAct for cost reasons;
 LATS represents the frontier of what is possible when cost and latency constraints permit.
@@ -142,10 +138,10 @@ architectural selection in professional practice:
 | **Reasoning structure** | Linear chain — one path, committed at each step | Interleaved Thought-Act-Observe cycles | Branching tree — multiple paths explored and pruned | Tree search with real-world tool use at each node |
 | **Tool use** | None — operates on internal knowledge only | Yes — tool calls interleaved with reasoning | Not inherent — can be added but not the core architecture | Yes — tool use IS the tree expansion mechanism |
 | **Backtracking** | No — errors propagate forward | No — linear like CoT, just grounded | Yes — key feature: prune and backtrack | Yes — core capability |
-| **Computational cost** | Low — one reasoning pass per query | Medium — proportional to number of tool calls | High — proportional to tree breadth × depth | Very high — tree breadth × depth × tool calls |
-| **Best problem type** | Structured, decomposable, linear | Grounded fact-finding, QA with external sources, multi-step task execution | Open-ended planning, constraint satisfaction, proof construction | Complex planning requiring external information at each decision point |
+| **Computational cost** | Low — one reasoning pass per query | Medium — proportional to number of tool calls | High — grows with the branches expanded at each step and the number of paths tried | High — the same order as ToT, plus the tool calls; which of the two costs more depends on the task |
+| **Best problem type** | Structured, decomposable, linear | Grounded fact-finding, QA with external sources, multi-step task execution | Open-ended planning, constraint satisfaction, proof construction | Complex planning requiring external information at each decision point, in an environment that can be returned to an earlier state |
 | **Hallucination risk** | High — no grounding in external facts | Low — observations ground each reasoning step | Medium — internal evaluation may be unreliable | Low — external observations ground evaluations |
-| **Interpretability** | High — trace is a natural language argument | High — trace shows exact tool calls and outcomes | Moderate — tree structure adds complexity | Low — tree plus tool use plus self-reflection is complex |
+| **Interpretability** | Readable — the trace is a natural language argument, but it is the model's own account of its reasoning | Readable and partly checkable — tool calls and observations record what happened; the narrated reasoning is the model's account | Moderate — tree structure adds complexity | Low — tree plus tool use plus self-reflection is complex |
 
 ### Learning Resources
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf){target=_blank}. Advances in neural information processing systems, 35, 24824-24837.
@@ -191,7 +187,7 @@ LangChain's `create_agent` is the current production API for constructing multi-
 * **`model`** — a chat model instance (e.g., `ChatOpenAI`, `ChatAnthropic`) or a model identifier string. This is the LLM backbone that drives all reasoning steps.
 * **`tools`** — a sequence of `BaseTool` objects, callables, or tool-specification dicts. The agent's tool registry is constructed from this sequence; tool descriptions embedded in each `BaseTool` are used for selection at inference time.
 * **`system_prompt`** — an optional string or `SystemMessage` that injects persistent behavioral instructions before any user turn. This is the primary mechanism for role definition, output format constraints, and ethical boundaries.
-* **`middleware`** — an optional sequence of `AgentMiddleware` objects for observability, tracing, and logging. Middleware intercepts each reasoning step without modifying agent logic, enabling production monitoring without altering behavior.
+* **`middleware`** — an optional sequence of `AgentMiddleware` objects that hook into the loop: before and after the agent runs, before and after each model call, and around each model call and each tool call. Middleware can observe a run, for logging and tracing, and it can also change what the agent does. LangChain 1.4.0, the version the Module 2 lab pins, ships middleware that pauses for human approval of a tool call (`HumanInTheLoopMiddleware`), retries a failed model or tool call (`ModelRetryMiddleware`, `ToolRetryMiddleware`), returns a tool's exception to the model as an error message (`ToolErrorMiddleware`), prunes old tool results from the context (`ContextEditingMiddleware`) and caps the number of model or tool calls (`ModelCallLimitMiddleware`, `ToolCallLimitMiddleware`). The Module 2 lab passes no middleware.
 * **`response_format`** — an optional structured output specification (Pydantic model, type, or schema dict) that constrains the agent's final response to a defined schema. When set, that schema is imposed on the model's own output rather than recovered afterwards from text by an output parser. That is the general pattern in a tool-calling agent: an action comes back as a structured call — each entry in the message's `tool_calls` carries a `name` and an `args` dictionary — so there is nothing left for a parsing component to convert.
 
 The agent returned by `create_agent` is a compiled graph that runs the ReAct loop internally: invoke it with `{"messages": [...]}` and it repeats a reasoning → tool call → observation cycle until the model returns a message that requests no tools. That message ends the run and carries the final answer, which you read from `result["messages"][-1].content`; the step cap is the `recursion_limit` config key. Unlike `AgentExecutor`, state management, loop control, and tool dispatch are handled by the underlying LangGraph execution graph — making the agent inherently compatible with checkpointing, streaming, and multi-agent orchestration. *Thought*, *Action* and *Observation* are the ReAct paper's names for the phases of that cycle, not labels the agent emits — the model's message carries structured `tool_calls`, and it is the Module 2 lab's `show_trace` helper that gives the steps printable names (`REASONING:` — only when the model narrates before calling — then `TOOL CALL:`, `ARGUMENTS:`, `OBSERVATION:` and `[final] ANSWER:`).
@@ -281,12 +277,14 @@ Reference](https://reference.langchain.com/python/langchain/agents/factory/creat
 
 ### Chapter 3 Lesson
 
-A reasoning trace is the complete log of an agent's internal reasoning steps, tool calls, and tool
+A reasoning trace is the complete log of the reasoning an agent wrote down, its tool calls, and its tool
 observations during the execution of a task. In production systems, the reasoning trace is the
 primary diagnostic artifact when an agent fails to produce correct output. The ability to read a
 reasoning trace analytically - identifying where reasoning deviated, why a tool call was incorrect,
 and what change to the agent design would fix the failure - is a high-value professional
 competency.
+
+**Readable is not the same as faithful.** A trace holds two kinds of line, and they are not equal as evidence. A tool call, its arguments and the observation are a record of what happened: the runtime wrote them, and you can check them against the tool. Narrated reasoning (the `REASONING:` line in the lab's trace, or the prose of an answer) is the model's own account of why it acted, and an account can leave things out. Chen et al. (2025) put hints in the prompts given to reasoning models and checked whether the models' written reasoning admitted using them. In many of the settings tested, the reasoning mentioned the hint in fewer than 20% of the cases where the model had used it. So read narrated reasoning as a claim to test against the calls and observations around it, not as proof of how the answer was produced.
 
 **The Five Classes of Reasoning Trace Failure**
 
@@ -296,9 +294,9 @@ classes, each with a different root cause and a different fix:
 | Failure Class | Diagnostic Signature | Structural Fix |
 | --- | --- | --- |
 | **Hallucinated Tool Call** | The agent calls a tool that does not exist or calls a real tool with an argument that is not valid per the tool description. The executor returns an error or unexpected output. | Revise the tool description to make the tool's name, purpose, and argument schema unambiguous. Add negative examples if the agent confuses this tool with another. |
-| **Premature Termination** | The agent produces a Final Answer token before completing the task — typically after a successful first tool call, incorrectly treating partial information as a complete answer. | Revise the system prompt to specify the termination condition explicitly. Add a rubric for what 'task complete' means in terms of observable outputs. |
+| **Premature Termination** | The agent returns its final answer before completing the task — typically after a successful first tool call, incorrectly treating partial information as a complete answer. | Revise the system prompt to specify the termination condition explicitly. Add a rubric for what 'task complete' means in terms of observable outputs. |
 | **Observation Misinterpretation** | The agent receives a valid tool output but misreads it — extracts the wrong field from a JSON response, misinterprets a numeric value, or confuses an error string with a data string. | Revise the tool description to specify the output format precisely. Add parsing instructions to the system prompt if the output format is complex. |
-| **Infinite Loop** | The agent repeats the same tool call with the same or similar arguments across multiple iterations, never converging to a Final Answer. The observation does not resolve the agent's reasoning state. | Add a loop-detection stopping criterion. Revise the system prompt to specify what to do when a tool call does not resolve the current uncertainty. |
+| **Infinite Loop** | The agent repeats the same tool call with the same or similar arguments across multiple iterations, never reaching a final answer. The observation does not resolve the agent's reasoning state. | Add a loop-detection stopping criterion. Revise the system prompt to specify what to do when a tool call does not resolve the current uncertainty. |
 | **Logical Gap in Reasoning Chain** | The agent's Thought step contains a reasoning error — an incorrect inference, a false premise, or a misattributed observation — that propagates into subsequent tool selection or argument construction. | Add few-shot examples that demonstrate correct reasoning for this problem type. Consider switching to a more powerful base model or a more deliberate architecture (ToT or LATS) for complex reasoning problems. |
 
 ### Learning Materials
@@ -306,6 +304,7 @@ classes, each with a different root cause and a different fix:
 * Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629){target=_blank}. arXiv preprint arXiv:2210.03629.
 * LangChain [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent){target=_blank} — the streamed step trace from `agent.stream(..., stream_mode="updates")`, which the Module 2 lab wraps in its `show_trace` helper. There is no `verbose=True` switch to turn on.
 * Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406){target=_blank}. arXiv preprint arXiv:2310.04406.
+* Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., ... & Perez, E. (2025). [Reasoning models don't always say what they think](https://arxiv.org/abs/2505.05410){target=_blank}. arXiv preprint arXiv:2505.05410. The source for "readable is not the same as faithful" in the lesson above.
 
 ### Chapter 3 Quiz
 
@@ -330,15 +329,15 @@ The system prompt defines the agent's identity, role, operational domain, and co
 
 **Dimension 2: Tool Descriptions**
 
-As detailed in Theme 2, tool descriptions function as the agent's mental model of its available capabilities. In the prompt architecture, tool descriptions are presented to the agent as a structured list immediately after the system instructions, before any conversation context. The order in which tools are listed can affect which tool the agent selects when multiple tools are plausible candidates for a given subtask — an empirical effect documented in LangChain's design guidance.
+As detailed in Theme 2, tool descriptions function as the agent's mental model of its available capabilities. In an agent built with `create_agent`, tool descriptions are not pasted into the prompt text: each tool's name, description and argument schema are sent to the model with every request, alongside the system prompt and the conversation. The order in which tools are listed can affect which tool the agent selects when multiple tools are plausible candidates for a given subtask — an empirical effect documented in LangChain's design guidance.
 
 **Dimension 3: Few-Shot CoT Scaffolds**
 
-Few-shot examples demonstrate correct reasoning patterns for the agent's task domain. Brown et al. (2020) established that in-context few-shot examples can elicit capabilities in LLMs that zero-shot prompting cannot. For agents, few-shot examples in the system prompt demonstrate: what a correct Thought step looks like for this problem type, how to select the right tool given a specific context, how to interpret the tool's output, and when to conclude versus continue the loop.
+Few-shot examples demonstrate correct reasoning patterns for the agent's task domain. Brown et al. (2020) established that in-context few-shot examples can elicit capabilities in LLMs that zero-shot prompting cannot. For agents, few-shot examples (worked exchanges placed in the message list ahead of the real question, as in Step 4 of the lab, or examples written into the system prompt) demonstrate: what sound reasoning looks like for this problem type, how to select the right tool given a specific context, how to interpret the tool's output, and when to conclude versus continue the loop.
 
 **Dimension 4: Output Format Constraints**
 
-Agents must produce outputs in formats that the AgentExecutor can parse. Output format constraints in the system prompt specify: the exact JSON structure for tool call specifications, the token or string that signals task completion (Final Answer), the format of intermediate Thought steps, and any constraints on output length or content. Poorly specified output format constraints produce parsing errors that terminate the agent prematurely or cause the executor to misinterpret a reasoning step as a tool call.
+Output format constraints say what the agent's final answer must look like: its sections, its length, how it cites sources, how it states confidence. In an agent built with `create_agent` they do not govern how the model calls a tool or how it signals that it has finished. A tool call is structured data whose shape comes from the tool's schema, and the run ends when the model returns a message that requests no tools (Chapter 2). So there is no "Final Answer" token to specify and no output parser to satisfy. Put a format constraint in the system prompt when a person will read the answer, as Step 4 of the lab does. Pass `response_format` when a program will read it, so that the structure is imposed as a schema and not only requested in prose. A vague format constraint does not cause a parsing error; it gives answers whose structure changes from one run to the next.
 
 !!! note "BEHAVIORAL CONTROL IS NOT A PATCH - IT IS AN ARCHITECTURE"
 
@@ -376,25 +375,23 @@ choice given the specific problem context.
 | Dimension | Assessment Questions | Architecture Implications |
 | --- | --- | --- |
 | **Task complexity** | How many sub-tasks are there, and how do they depend on each other? Does the task need backtracking — exploring alternatives and abandoning the ones that fail? | For structured, well-defined tasks, linear reasoning (CoT or ReAct) is typically sufficient. Open-ended or highly constrained tasks, where linear reasoning produces frequent errors, are where ToT and LATS earn their cost by branching and backtracking. |
-| **Inference cost** | What is the total token budget per query at the expected volume? Are per-query cost constraints strict? | CoT has the lowest cost. ReAct cost scales with the number of tool calls. ToT and LATS costs scale super-linearly with tree depth and branching factor. |
+| **Inference cost** | What is the total token budget per query at the expected volume? Are per-query cost constraints strict? | CoT has the lowest cost. ReAct cost scales with the number of tool calls. ToT and LATS multiply that by the branches expanded at each step and the number of paths tried; which of the two costs more depends on the task and the search settings. |
 | **Latency requirements** | What is the acceptable response time? Is the agent operating in a real-time, near-real-time, or batch context? | CoT and ReAct have lower latency than ToT and LATS. Branching search is inappropriate for real-time, user-facing applications. |
 | **External information needs** | Does the task need information that is not in the prompt — retrieval, lookups, live data — while it reasons? | If it does, CoT is ruled out: CoT reasons only over what is already in its context, and ReAct adds the ability to act and observe the result. If everything the task needs is in the prompt, tool calls add cost and failure points without adding information. |
-| **Interpretability requirements** | Must operators, auditors, or regulators be able to follow the reasoning? Does the EU AI Act's Article 13 apply? | CoT and ReAct traces are linear and comparatively easy to audit. ToT and LATS traces branch, so auditing them means logging the whole search tree, not only the path that was selected. |
+| **Interpretability requirements** | Must operators, auditors, or regulators be able to follow the reasoning? Does the EU AI Act's Article 13 apply? | CoT and ReAct traces are linear and comparatively easy to read. Narrated reasoning is still the model's own account, so audit it against the tool calls and observations. ToT and LATS traces branch, so auditing them means logging the whole search tree, not only the path that was selected. |
 | **Deployment risk profile** | Is the domain high-risk — healthcare, legal, financial, employment — so that regulation such as EU AI Act Article 13 applies? Who is harmed if the agent is wrong? | A high-risk domain raises the bar for interpretability and review, but it does not by itself dictate a paradigm: a wrong answer from an easy-to-audit system is not safer than a correct answer from a harder-to-audit one. |
 
 Two further considerations sit alongside the six. **Scalability:** stateless paradigms (CoT, ReAct) scale horizontally more easily than stateful ones (ToT, LATS), which need more sophisticated state-management infrastructure. **Organizational integration:** tool choices must fit the organization's data-governance policies, and ToT and LATS carry a heavier maintenance burden than CoT and ReAct.
 
-The European Parliament's AI Act (2024) is directly relevant to architectural choice for high-risk
-AI systems. Article 13 of the Act requires that high-risk AI systems provide output that is
-'sufficiently transparent' to enable the system's operators to understand and interpret the system's
-outputs. For agent systems deployed in high-risk domains - healthcare decision support, legal
-document processing, financial analysis - this interpretability requirement has direct implications
-for architecture selection. A LATS agent operating in a high-risk domain may face regulatory
-scrutiny that a ReAct agent would not, precisely because the branching trace is harder to audit.
+The European Union's AI Act, Regulation (EU) 2024/1689, is relevant to architectural choice for high-risk AI systems. Article 13 requires that a high-risk system's operation be "sufficiently transparent to enable deployers to interpret a system's output and use it appropriately". (A deployer is the organisation that uses the system.) It also requires instructions for use that cover, among other things, the system's capabilities and limits, information that helps explain its output, and how to collect, store and interpret its logs. Article 13 does not name a reasoning architecture, and it does not require a system to disclose its internal reasoning.
+
+The high-risk uses are listed in Annex III of the Act. Three examples: filtering job applications and evaluating candidates, scoring a person's creditworthiness, and deciding eligibility for public benefits. A system in one of the listed areas can still fall outside the high-risk class under the conditions of Article 6(3), so read the Act's text for a real deployment. These requirements apply to Annex III systems from 2 December 2027: [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744){target=_blank}, the Digital Omnibus on AI, moved the date from 2 August 2026.
+
+This course draws one inference from Article 13 for architecture selection. The trace of a LATS agent branches, so it is harder to log and to explain than the linear trace of a ReAct agent, and a team that deploys LATS in a high-risk use has more to document. That is the course's reading, not wording in the Act.
 
 ### Learning Resources
 
-* European Parliament (2024). [Regulation (EU) 2024/1689 — Artificial Intelligence Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689){target=_blank}. Read Title III, Chapter 2, Article 13 (Transparency and provision of information to deployers). The primary regulatory source cited in Chapter 5; directly governs interpretability requirements for high-risk AI systems.
+* European Parliament and Council (2024). [Regulation (EU) 2024/1689 — Artificial Intelligence Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689){target=_blank}. Read Chapter III, Section 2, Article 13 (Transparency and provision of information to deployers). The primary regulatory source cited in Chapter 5. Its requirements for the high-risk systems of Annex III apply from 2 December 2027, a date set by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744){target=_blank} (the Digital Omnibus on AI).
 * National Institute of Standards and Technology (2023). [AI Risk Management Framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf){target=_blank}. The U.S. federal framework for identifying, measuring, and managing AI risk across the system lifecycle — maps directly onto the safety/risk dimension of Chapter 5's six-dimension trade-off model.
 
 ### Chapter 5 Quiz

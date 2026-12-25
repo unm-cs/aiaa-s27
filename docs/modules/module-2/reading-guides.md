@@ -53,7 +53,7 @@ These guides structure your engagement with the assigned readings. For each guid
 
 1. Wei et al. define a "chain of thought" as a series of intermediate natural language reasoning steps that lead to a final output. In standard few-shot prompting, what is absent from the exemplars, and what does CoT add to each exemplar?
 
-2. The paper identifies emergent capability as a defining property of CoT: the effect is absent in smaller models and appears above a scale threshold. What does this imply about deploying CoT with sub-threshold models — models that have not crossed the emergent capability boundary?
+2. The paper calls chain-of-thought prompting an emergent ability of model scale: in the models it tested, those available in 2022, the gain appeared only at about 100 billion parameters, and smaller models scored lower with CoT than with standard prompting. What does this tell a practitioner about relying on the prompt format alone, and what does it not tell them about a small model released years later?
 
 3. Which task class shows the largest absolute performance gain from CoT prompting, and what property of that task class explains why intermediate reasoning steps help more than they do for, for example, simple factual retrieval?
 
@@ -61,12 +61,12 @@ These guides structure your engagement with the assigned readings. For each guid
 
 - **Reasoning trace (CoT sense):** The sequence of intermediate natural language steps produced by the model between the question and the final answer, serving as explicit intermediate computation.
 - **Few-shot prompting vs. CoT few-shot prompting:** Standard few-shot provides (input, output) pairs as exemplars; CoT few-shot provides (input, reasoning-chain, output) triples, demonstrating the desired intermediate steps.
-- **Emergent capability:** A qualitative capability transition that is absent below a model-scale threshold and appears above it — not a gradual improvement curve.
+- **Emergent ability of model scale:** In Wei et al.'s experiments the benefit of CoT was absent in small models and appeared at about 100 billion parameters; it could not be predicted by extrapolating from the small models. The figure describes the models the paper tested, those available in 2022. It is not a fixed threshold for later models.
 - **Task classes benefiting most from CoT:** Multi-step arithmetic, commonsense reasoning requiring compositional inference, and symbolic manipulation tasks — tasks where intermediate steps reduce the cognitive load on the final generation step.
 
 **Synthesis Task**
 
-Write two sentences in your notes: (1) What CoT adds to standard few-shot prompting in one sentence using the terms *reasoning trace* and *intermediate steps*. (2) Why an emergent capability finding matters for a practitioner choosing whether to use CoT with a 7B-parameter model.
+Write two sentences in your notes: (1) What CoT adds to standard few-shot prompting in one sentence using the terms *reasoning trace* and *intermediate steps*. (2) Why the finding matters for a practitioner choosing whether to use CoT with a 7B-parameter model, and why the paper's figure of 100 billion parameters cannot settle that choice for a model the paper never tested.
 
 ### Part B: ReAct — Reason + Act (Yao et al., 2022)
 
@@ -98,7 +98,7 @@ Draw a single-loop diagram in your notes showing the Thought → Action → Obse
 
 **Reading Focus Questions**
 
-1. Yao et al. state that ReAct's linear Thought-Action-Observation cycle "cannot recover gracefully from dead ends." Describe a concrete scenario in which a ReAct agent commits to an incorrect reasoning path and cannot backtrack — and explain why the linear architecture prevents recovery.
+1. The Chapter 1 lesson says that a ReAct agent follows a single path and has no built-in way to return to an earlier point and try another branch. (Yao et al. make the underlying point about chain-of-thought-style prompting, which explores no alternatives and has no planning, lookahead or backtracking. Their paper does not single out ReAct.) Describe a concrete scenario in which a ReAct agent commits to an incorrect reasoning path and cannot backtrack — and explain why the linear architecture prevents recovery.
 
 2. ToT replaces the single reasoning chain with a tree of "coherent language sequences." What is the node structure of this tree — what does each node represent, and what determines which path is explored next?
 
@@ -187,7 +187,7 @@ Write a complete tool description for a hypothetical "company database lookup" t
 
 **Reading Focus Questions**
 
-1. The chapter lesson defines a reasoning trace as "the complete log of an agent's internal reasoning steps, tool calls, and tool observations during the execution of a task." In the streamed trace the lab's `show_trace` helper prints, which specific labeled lines constitute the reasoning trace? List them in order, and say which one may legitimately be missing from a correct run that did call a tool.
+1. The chapter lesson defines a reasoning trace as "the complete log of the reasoning an agent wrote down, its tool calls, and its tool observations during the execution of a task." In the streamed trace the lab's `show_trace` helper prints, which specific labeled lines constitute the reasoning trace? List them in order, and say which one may legitimately be missing from a correct run that did call a tool.
 
 2. The lesson states that in production systems "the reasoning trace is the primary diagnostic artifact when an agent fails to produce correct output." What does this mean for system design — specifically, what must be true about logging configuration for a production deployment to be diagnosable?
 
@@ -198,6 +198,7 @@ Write a complete tool description for a hypothetical "company database lookup" t
 - **Reasoning trace elements (in order):** `REASONING:` (the model's own text, printed only when it chooses to narrate — frequently absent, and its absence is not a fault) → `TOOL CALL:` (the tool name) → `ARGUMENTS:` (the argument dictionary) → `OBSERVATION:` (the content the tool returned), repeated per loop iteration → `ANSWER:` (the last model message, the one that requests no tools).
 - **Production diagnostic requirement:** There is no `verbose=True` switch to turn on any more. The agent must be streamed (`agent.stream(..., stream_mode="updates")`) or otherwise instrumented so that every tool call, its arguments and the content the tool returned are recorded; a deployment that logs only the final answer cannot be diagnosed post-failure.
 - **Trace-to-cycle mapping:** Thought phase = the model message's own `content` (the `REASONING:` line), which the model may omit entirely; Action phase = `tool_call["name"]` plus `tool_call["args"]` (the `TOOL CALL:` and `ARGUMENTS:` lines); Observation phase = the tool message's `content` (the `OBSERVATION:` line).
+- **Evidence and account:** `TOOL CALL`, `ARGUMENTS` and `OBSERVATION` lines record what happened, and you can check them against the tool. The `REASONING` line and the prose of the answer are the model's own account of why it acted. Chen et al. (2025) found that, in many of the settings they tested, the written reasoning of reasoning models mentioned a hint in fewer than 20% of the cases where the model had used it, so a readable trace is not proof of how an answer was produced.
 
 ### Part B: The Five Classes of Reasoning Trace Failure
 
@@ -335,17 +336,18 @@ Verify that every cell is filled from Liu et al.'s text and the lesson content �
 
 **Reading Focus Questions**
 
-1. The chapter lesson cites EU AI Act (2024) Article 13, which requires that high-risk AI systems provide output that is "sufficiently transparent" to enable operators to understand and interpret the system's outputs. What constitutes a "high-risk AI system" in the Act's scope, and give three examples of agent deployment domains that would trigger this classification.
+1. The chapter lesson cites Article 13 of the EU AI Act, which requires that a high-risk AI system's operation be "sufficiently transparent to enable deployers to interpret a system's output and use it appropriately." What constitutes a "high-risk AI system" in the Act's scope, and give three examples of agent deployment domains that would trigger this classification.
 
-2. The lesson states that "a LATS agent operating in a high-risk domain may face regulatory scrutiny that a ReAct agent would not, precisely because the branching trace is harder to audit." What property of the LATS trace makes it harder to audit than a ReAct trace, and what would a practitioner need to add to a LATS deployment to meet Article 13's transparency requirement?
+2. The lesson infers from Article 13 that a team deploying a LATS agent in a high-risk use has more to document than a team deploying a ReAct agent, because the LATS trace branches. What property of the LATS trace makes it harder to audit than a ReAct trace, and what would a practitioner log to make its output explainable? Say which part of your answer is in the text of Article 13 and which part is the course's inference.
 
 3. A practitioner argues: "We should always use ReAct because it is more interpretable and therefore safer under the AI Act." What is the flaw in this reasoning, and what would a correct application of the six-dimension framework say in response?
 
 **Key Concepts to Extract**
 
-- **High-risk AI systems (EU AI Act scope):** Systems deployed in domains including healthcare decision support, legal document processing, financial analysis, employment screening, biometric identification — domains where incorrect outputs cause significant harm to individuals.
+- **High-risk AI systems (EU AI Act scope):** Annex III of the Act lists the high-risk uses in eight areas: biometrics; critical infrastructure; education and vocational training; employment and workers' management; access to essential private and public services (credit scoring and eligibility for public benefits are two of its entries); law enforcement; migration, asylum and border control; and the administration of justice and democratic processes. The class depends on what a system is intended to be used for, and Article 6(3) lets some systems in these areas fall outside it. A second route to the high-risk class runs through Article 6(1) and Annex I.
+- **When the requirements apply:** from 2 December 2027 for Annex III systems and from 2 August 2028 for Annex I systems. Regulation (EU) 2026/1744 set both dates; the first had been 2 August 2026.
 - **LATS trace auditability challenge:** A LATS trace contains multiple branching paths, evaluation scores at each node, and backtracking decisions — an operator must understand the tree structure, not just a linear chain, to audit the reasoning. This is substantially more complex than a linear ReAct trace.
-- **Article 13 compliance for LATS:** Requires structured trace logging that records the full tree (not just the selected path), evaluation scores, and the reason each branch was or was not selected.
+- **What Article 13 asks, and what the course adds:** Article 13 asks that deployers can interpret the system's output and use it appropriately, and that the instructions for use explain how to collect, store and interpret the logs Article 12 requires. It names no architecture and does not say what a search-based agent must log. The course's practice for LATS is structured trace logging that records the full tree (not just the selected path), evaluation scores, and the reason each branch was or was not selected. That practice serves Article 13's aim; it is not wording from the Act.
 - **Flaw in "always ReAct":** Interpretability is one of six dimensions. A task that requires deliberate planning over a large state space may produce systematically wrong answers with ReAct — and a wrong answer from a more interpretable system is not safer than a correct answer from a less interpretable one. The six-dimension framework requires evaluating all dimensions, not optimizing a single dimension in isolation.
 
 **Synthesis Task**
@@ -358,7 +360,7 @@ Complete a six-row Architectural Specification Brief in your notes:
 | Inference cost | Strict — millions of queries/day | Flexible — low query volume, high value per query |
 | Latency | Strict — &lt;2s response required | Flexible — minutes acceptable |
 | External info needs | Yes — live account data | Yes — live medical literature |
-| Interpretability | Low — no regulatory requirement | High — EU AI Act Article 13 applicable |
+| Interpretability | Low — no regulatory requirement | High — readers must be able to check how each conclusion was reached; whether the EU AI Act classes the system as high-risk depends on its intended use |
 | Deployment risk profile | Low | High |
 | **Recommended paradigm** | **ReAct** | **LATS (with structured trace logging)** |
 
