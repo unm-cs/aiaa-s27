@@ -125,8 +125,11 @@ expect to revise it after peer feedback.
 * Provide a two-sentence justification that references at least one assigned reading.
 Example: 'I selected ReAct because the task requires retrieval of real-time contract
 precedents from legal databases, which requires tool invocation at each reasoning
-step. As Yao et al. (2022) demonstrate, ReAct outperforms CoT on tasks requiring
-external information lookup because...'
+step. As Yao et al. (2022) show, an agent that acts can retrieve facts the model does not hold, and its answers are more grounded in what it retrieved than chain-of-thought answers are...'
+
+!!! note "What the ReAct paper reports"
+
+    Cite the paper for what acting adds, not for a claim that ReAct beats Chain-of-Thought. In its Table 1 (PaLM-540B), ReAct scored higher than CoT on FEVER (60.9 against 56.3 accuracy) and slightly lower on HotpotQA (27.4 against 29.4 exact match). The best result on each benchmark came from combining ReAct with self-consistent CoT (35.1 on HotpotQA, 64.6 on FEVER). What the paper does show for ReAct is fewer hallucinated facts: in the correct HotpotQA answers the authors inspected, 6% of ReAct's rested on a hallucinated fact or reasoning step, against 14% of CoT's.
 
 **Section 3 — Proposed Tool Set**
 

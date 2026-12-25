@@ -590,6 +590,563 @@ ORIGIN_NOTE = ('!!! info "Design of the original course"\n\n'
                "kept as a record of how the course material was designed. The requirements for CS 491 and CS 591 "
                "are in Canvas.\n\n")
 
+# ---------------------------------------------------------------------------
+# Module 2 corrections of 2026-12-25: nine statements checked against their primary sources.
+# Each group names what was checked and where. docs/log.md (2026-12-25) has the same list in prose.
+#
+#   Wei et al. 2022, arXiv:2201.11903, Section 3.2 and Appendix A.1 (chain-of-thought and model scale)
+#   Yao et al. 2022, arXiv:2210.03629, Tables 1 and 2 (ReAct against CoT on HotpotQA and FEVER)
+#   Yao et al. 2023, arXiv:2305.10601v2, Section 1 (what Tree of Thoughts criticises; ReAct is not named)
+#   Zhou et al. 2023, arXiv:2310.04406v3, Section 6, Appendix B and Table 9 (LATS limitations and token counts)
+#   Chen et al. 2025, arXiv:2505.05410, abstract (whether written reasoning admits the hints a model used)
+#   Regulation (EU) 2024/1689, Articles 6, 12, 13 and 113 and Annex III; Regulation (EU) 2026/1744, Article 1(40)
+#   langchain 1.4.0 as installed from PyPI: langchain/agents/middleware/__init__.py and the create_agent docstring
+# ---------------------------------------------------------------------------
+AI_ACT_OMNIBUS_URL = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744"
+ART13_QUOTE = "sufficiently transparent to enable deployers to interpret a system's output and use it appropriately"
+
+
+def corrected(text: str, *pairs: tuple[str, str]) -> str:
+    """Apply literal corrections to a transcribed table or figure caption.
+
+    IMAGE_TABLES and PAGE_DIAGRAMS hold what the wiki's images said. A correction is applied on top,
+    here, so the transcription stays as it was read and each change is visible beside its reason.
+    """
+    for old, new in pairs:
+        if text.count(old) != 1:
+            sys.exit(f"error: corrected(): expected exactly one match for {old[:60]!r}")
+        text = text.replace(old, new)
+    return text
+
+
+# Items 3, 4 and 5. The cost row ranked LATS above ToT ("Very high" against "High"); the LATS paper gives
+# both the same sample complexity and reports fewer tokens for LATS on HotPotQA. The interpretability row
+# called a CoT or ReAct trace "High" because it can be read. LATS needs an environment that can be reverted.
+M2_PARADIGM_TABLE = corrected(
+    IMAGE_TABLES['Four-Paradigm-Comparative-Framework'],
+    ('High — proportional to tree breadth × depth | Very high — tree breadth × depth × tool calls',
+     'High — grows with the branches expanded at each step and the number of paths tried | '
+     'High — the same order as ToT, plus the tool calls; which of the two costs more depends on the task'),
+    ('Complex planning requiring external information at each decision point',
+     'Complex planning requiring external information at each decision point, in an environment that can be '
+     'returned to an earlier state'),
+    ('High — trace is a natural language argument | High — trace shows exact tool calls and outcomes',
+     "Readable — the trace is a natural language argument, but it is the model's own account of its reasoning | "
+     "Readable and partly checkable — tool calls and observations record what happened; the narrated reasoning "
+     "is the model's account"),
+)
+
+# Items 3 and 5. "Super-linearly" is not what the LATS paper reports (its sample complexity is linear in the
+# number of trajectories and of children per node), and a readable trace is not a verified one.
+M2_SIX_DIMENSIONS = corrected(
+    IMAGE_TABLES['Six-Dimensions-Trade-Off_Assessment'],
+    ('ToT and LATS costs scale super-linearly with tree depth and branching factor.',
+     'ToT and LATS multiply that by the branches expanded at each step and the number of paths tried; which of '
+     'the two costs more depends on the task and the search settings.'),
+    ('CoT and ReAct traces are linear and comparatively easy to audit.',
+     "CoT and ReAct traces are linear and comparatively easy to read. Narrated reasoning is still the model's "
+     "own account, so audit it against the tool calls and observations."),
+)
+
+# Item 5. The caption said capability and cost rise together along the whole chain, LATS last.
+M2_PARADIGM_DIAGRAM = corrected(
+    PAGE_DIAGRAMS['Architects-Guide-to-Agents|modules/module-2/foundational-concepts.md'],
+    ('Each paradigm answers a limitation of the one before it, gaining capability and cost together; ReAct '
+     'remains the production default and LATS the high-cost frontier.',
+     'Each paradigm answers a limitation of the one before it. The two tree-search paradigms, Tree of Thoughts '
+     'and LATS, cost far more per task than CoT or ReAct; ReAct remains the production default.'),
+)
+
+# Item 8. Chapter 4 described the LangChain 0.x runtime that Chapter 2 says is gone: an AgentExecutor that
+# parses text, a "Final Answer" token, tool descriptions pasted into the prompt. With create_agent a tool call
+# is structured data, the run ends on a message that requests no tools, and tool schemas travel with each
+# request. The few-shot wording now matches Step 4 of the lab, which puts the worked exchange in `messages`.
+M2_PROMPT_ARCHITECTURE = corrected(
+    IMAGE_TABLES['Agent-Prompt-Architecture'],
+    ('In the prompt architecture, tool descriptions are presented to the agent as a structured list immediately '
+     'after the system instructions, before any conversation context.',
+     "In an agent built with `create_agent`, tool descriptions are not pasted into the prompt text: each tool's "
+     "name, description and argument schema are sent to the model with every request, alongside the system "
+     "prompt and the conversation."),
+    ('For agents, few-shot examples in the system prompt demonstrate: what a correct Thought step looks like for '
+     'this problem type,',
+     'For agents, few-shot examples (worked exchanges placed in the message list ahead of the real question, as '
+     'in Step 4 of the lab, or examples written into the system prompt) demonstrate: what sound reasoning looks '
+     'like for this problem type,'),
+    ('Agents must produce outputs in formats that the AgentExecutor can parse. Output format constraints in the '
+     'system prompt specify: the exact JSON structure for tool call specifications, the token or string that '
+     'signals task completion (Final Answer), the format of intermediate Thought steps, and any constraints on '
+     'output length or content. Poorly specified output format constraints produce parsing errors that terminate '
+     'the agent prematurely or cause the executor to misinterpret a reasoning step as a tool call.',
+     "Output format constraints say what the agent's final answer must look like: its sections, its length, how "
+     "it cites sources, how it states confidence. In an agent built with `create_agent` they do not govern how "
+     "the model calls a tool or how it signals that it has finished. A tool call is structured data whose shape "
+     "comes from the tool's schema, and the run ends when the model returns a message that requests no tools "
+     "(Chapter 2). So there is no \"Final Answer\" token to specify and no output parser to satisfy. Put a format "
+     "constraint in the system prompt when a person will read the answer, as Step 4 of the lab does. Pass "
+     "`response_format` when a program will read it, so that the structure is imposed as a schema and not only "
+     "requested in prose. A vague format constraint does not cause a parsing error; it gives answers whose "
+     "structure changes from one run to the next."),
+)
+
+# Item 8, the same wording in the Chapter 3 failure table.
+M2_TRACE_FAILURES = corrected(
+    IMAGE_TABLES['Reasoning-Trace-Failures'],
+    ('The agent produces a Final Answer token before completing the task',
+     'The agent returns its final answer before completing the task'),
+    ('never converging to a Final Answer.', 'never reaching a final answer.'),
+)
+
+M2_FIX_LESSON: list[tuple[str, str]] = [
+    # Item 1. Wei et al. measured the gain at about 100 billion parameters in the models available in 2022. The lesson
+    # turned that into a general scale threshold, and the lab's default model is far smaller.
+    ('The\ncritical finding is that this capacity is emergent: it is absent in smaller models and appears only\n'
+     'above a scale threshold, suggesting that chain-of-thought reasoning reflects a qualitative\n'
+     'capability transition rather than a continuous improvement curve.',
+     'The\npaper calls this an emergent ability of model scale. In the models it tested, the large models '
+     'available in 2022, chain-of-thought prompting raised scores only at about 100 billion parameters; smaller models '
+     'wrote fluent but illogical chains and scored lower than they did with standard prompting (Section 3.2). '
+     'That is a result about those models, not a fixed parameter count. The paper could not test later models, '
+     'so it does not tell you whether chain-of-thought prompting helps a small model released since, such as '
+     f'`{COURSE_MODEL}`, the default model of the Module 2 lab. For a model the paper did not test, compare the '
+     'two prompting styles on your own task.'),
+    # Item 9. The Tree of Thoughts paper criticises left-to-right prompting (input-output, CoT, CoT-SC). It names
+    # ReAct only in its reference list, and the words "cannot recover gracefully from dead ends" are not in it.
+    ('Yao et al. (2023) identified a fundamental limitation of ReAct for complex, open-ended problems:\n'
+     'the linear thought-action-observe cycle commits to a single path and cannot recover gracefully\n'
+     'from dead ends. Tree of Thoughts (ToT) replaces',
+     'Yao et al. (2023) identified two shortcomings in the ways language models were then used to solve '
+     'problems, chain-of-thought prompting among them: they follow one line of reasoning without exploring '
+     'alternatives, and they have no planning, lookahead or backtracking. The paper does not single out ReAct. '
+     'This course extends the point to it, because a ReAct agent also follows a single path and has no built-in '
+     'way to return to an earlier point and try another branch. Tree of Thoughts (ToT) replaces'),
+    # Items 4 and 5. Zhou et al., Section 6 and Appendix B (two limitations: cost against ReAct and Reflexion,
+    # and the need to revert the environment) and Table 9 (HotPotQA, n=5, k=50: ToT 210,215 tokens upon
+    # success, RAP 176,500, LATS 173,290; the same sample complexity for all three). The email and card
+    # examples are this page's own, not the paper's.
+    ('The cost of LATS is commensurate with its power: it requires many more LLM calls per task, more\n'
+     'complex state management, and more sophisticated evaluation logic. LATS is the current state',
+     'LATS costs far more than ReAct: it requires many more LLM calls per task, more\n'
+     'complex state management, and more sophisticated evaluation logic. It is not simply the most expensive of '
+     'the four, though. Zhou et al. give LATS the same sample complexity as Tree of Thoughts, and in their '
+     'HotPotQA comparison, with the same search settings, LATS used about 173,000 tokens for each question it '
+     'solved against about 210,000 for their Tree of Thoughts baseline (Table 9 of the arXiv version). That is '
+     'one benchmark, so read it as evidence that the order of the two depends on the task, not as a ranking. '
+     'LATS also assumes that the environment can be put back into an earlier state, because the search tries '
+     'one action, then returns and tries another. The paper names this as one of its two main limitations. '
+     'Reading a web page or running code against tests can be repeated from an earlier state. An action with a '
+     'lasting effect, such as sending an email or charging a card, cannot be taken back, so LATS does not fit '
+     'that kind of task as it stands. LATS is the current state'),
+    # Item 7. The create_agent docstring of langchain 1.4.0: "Middleware can intercept and modify agent
+    # behavior at various stages." The classes named are exported by langchain.agents.middleware in 1.4.0.
+    ('* **`middleware`** — an optional sequence of `AgentMiddleware` objects for observability, tracing, and '
+     'logging. Middleware intercepts each reasoning step without modifying agent logic, enabling production '
+     'monitoring without altering behavior.',
+     '* **`middleware`** — an optional sequence of `AgentMiddleware` objects that hook into the loop: before and '
+     'after the agent runs, before and after each model call, and around each model call and each tool call. '
+     'Middleware can observe a run, for logging and tracing, and it can also change what the agent does. '
+     'LangChain 1.4.0, the version the Module 2 lab pins, ships middleware that pauses for human approval of a '
+     'tool call (`HumanInTheLoopMiddleware`), retries a failed model or tool call (`ModelRetryMiddleware`, '
+     '`ToolRetryMiddleware`), returns a tool\'s exception to the model as an error message '
+     '(`ToolErrorMiddleware`), prunes old tool results from the context (`ContextEditingMiddleware`) and caps '
+     'the number of model or tool calls (`ModelCallLimitMiddleware`, `ToolCallLimitMiddleware`). The Module 2 '
+     'lab passes no middleware.'),
+    # Item 3. A readable trace is not a faithful one. Chen et al. 2025, abstract: the written reasoning of
+    # reasoning models reveals the hint in at least 1% of the cases where it was used, "but the reveal rate
+    # is often below 20%". Reading Guide 3 quotes the definition, so its quotation changes with it (below).
+    ("A reasoning trace is the complete log of an agent's internal reasoning steps, tool calls, and tool\n"
+     'observations during the execution of a task.',
+     'A reasoning trace is the complete log of the reasoning an agent wrote down, its tool calls, and its tool\n'
+     'observations during the execution of a task.'),
+    ('competency.\n\n**The Five Classes of Reasoning Trace Failure**',
+     'competency.\n\n'
+     '**Readable is not the same as faithful.** A trace holds two kinds of line, and they are not equal as '
+     'evidence. A tool call, its arguments and the observation are a record of what happened: the runtime wrote '
+     'them, and you can check them against the tool. Narrated reasoning (the `REASONING:` line in the lab\'s '
+     'trace, or the prose of an answer) is the model\'s own account of why it acted, and an account can leave '
+     'things out. Chen et al. (2025) put hints in the prompts given to reasoning models and checked whether the '
+     'models\' written reasoning admitted using them. In many of the settings tested, the reasoning mentioned the hint in '
+     'fewer than 20% of the cases where the model had used it. So read narrated reasoning as a claim to test against the calls '
+     'and observations around it, not as proof of how the answer was produced.\n\n'
+     '**The Five Classes of Reasoning Trace Failure**'),
+    # The anchor is the end of the Chapter 3 reference list: only that copy of the LATS entry ends in a full stop.
+    ('arXiv preprint arXiv:2310.04406.\n',
+     'arXiv preprint arXiv:2310.04406.\n'
+     '* Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., ... & Perez, E. (2025). '
+     "[Reasoning models don't always say what they think](https://arxiv.org/abs/2505.05410). arXiv preprint "
+     'arXiv:2505.05410. The source for "readable is not the same as faithful" in the lesson above.\n'),
+    # Item 6. Regulation (EU) 2024/1689: Article 13 is in Chapter III, Section 2 (the regulation has no Titles);
+    # it speaks of deployers, of explaining output (13(3)(b)(iv)) and of logs (13(3)(f), with Article 12), and
+    # names no architecture. Annex III points 4(a), 5(a) and 5(b); Article 6(3). Regulation (EU) 2026/1744,
+    # Article 1(40), is adopted law (8 July 2026) and sets 2 December 2027 for Annex III systems.
+    ("The European Parliament's AI Act (2024) is directly relevant to architectural choice for high-risk\n"
+     'AI systems. Article 13 of the Act requires that high-risk AI systems provide output that is\n'
+     "'sufficiently transparent' to enable the system's operators to understand and interpret the system's\n"
+     'outputs. For agent systems deployed in high-risk domains - healthcare decision support, legal\n'
+     'document processing, financial analysis - this interpretability requirement has direct implications\n'
+     'for architecture selection. A LATS agent operating in a high-risk domain may face regulatory\n'
+     'scrutiny that a ReAct agent would not, precisely because the branching trace is harder to audit.',
+     "The European Union's AI Act, Regulation (EU) 2024/1689, is relevant to architectural choice for high-risk "
+     f"AI systems. Article 13 requires that a high-risk system's operation be \"{ART13_QUOTE}\". (A deployer is "
+     "the organisation that uses the system.) It also requires instructions for use that cover, among other "
+     "things, the system's capabilities and limits, information that helps explain its output, and how to "
+     "collect, store and interpret its logs. Article 13 does not name a reasoning architecture, and it does not "
+     "require a system to disclose its internal reasoning.\n\n"
+     "The high-risk uses are listed in Annex III of the Act. Three examples: filtering job applications and "
+     "evaluating candidates, scoring a person's creditworthiness, and deciding eligibility for public benefits. "
+     "A system in one of the listed areas can still fall outside the high-risk class under the conditions of "
+     "Article 6(3), so read the Act's text for a real deployment. These requirements apply to Annex III systems "
+     f"from 2 December 2027: [Regulation (EU) 2026/1744]({AI_ACT_OMNIBUS_URL}), the Digital Omnibus on AI, "
+     "moved the date from 2 August 2026.\n\n"
+     "This course draws one inference from Article 13 for architecture selection. The trace of a LATS agent "
+     "branches, so it is harder to log and to explain than the linear trace of a ReAct agent, and a team that "
+     "deploys LATS in a high-risk use has more to document. That is the course's reading, not wording in the "
+     "Act."),
+    ('* European Parliament (2024). [Regulation (EU) 2024/1689 — Artificial Intelligence Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). '
+     'Read Title III, Chapter 2, Article 13 (Transparency and provision of information to deployers). The primary '
+     'regulatory source cited in Chapter 5; directly governs interpretability requirements for high-risk AI systems.',
+     '* European Parliament and Council (2024). [Regulation (EU) 2024/1689 — Artificial Intelligence Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). '
+     'Read Chapter III, Section 2, Article 13 (Transparency and provision of information to deployers). The primary '
+     'regulatory source cited in Chapter 5. Its requirements for the high-risk systems of Annex III apply from '
+     f'2 December 2027, a date set by [Regulation (EU) 2026/1744]({AI_ACT_OMNIBUS_URL}) (the Digital Omnibus on AI).'),
+]
+
+M2_FIX_ACTIVITIES: list[tuple[str, str]] = [
+    # Item 2. Yao et al. 2022, Table 1 (PaLM-540B): HotpotQA exact match, CoT 29.4 and ReAct 27.4; FEVER
+    # accuracy, ReAct 60.9 and CoT 56.3; best, ReAct -> CoT-SC 35.1 (HotpotQA) and CoT-SC -> ReAct 64.6 (FEVER).
+    # Table 2 and Section 3.3: hallucination was a false positive in 14% of CoT successes against 6% for ReAct.
+    ("step. As Yao et al. (2022) demonstrate, ReAct outperforms CoT on tasks requiring\n"
+     "external information lookup because...'",
+     "step. As Yao et al. (2022) show, an agent that acts can retrieve facts the model does not hold, and its "
+     "answers are more grounded in what it retrieved than chain-of-thought answers are...'\n\n"
+     '!!! note "What the ReAct paper reports"\n\n'
+     "    Cite the paper for what acting adds, not for a claim that ReAct beats Chain-of-Thought. In its Table 1 "
+     "(PaLM-540B), ReAct scored higher than CoT on FEVER (60.9 against 56.3 accuracy) and slightly lower on "
+     "HotpotQA (27.4 against 29.4 exact match). The best result on each benchmark came from combining ReAct with "
+     "self-consistent CoT (35.1 on HotpotQA, 64.6 on FEVER). What the paper does show for ReAct is fewer "
+     "hallucinated facts: in the correct HotpotQA answers the authors inspected, 6% of ReAct's rested on a "
+     "hallucinated fact or reasoning step, against 14% of CoT's."),
+]
+
+M2_FIX_GUIDES: list[tuple[str, str]] = [
+    # Item 1, Reading Guide 1, Part A.
+    ('2. The paper identifies emergent capability as a defining property of CoT: the effect is absent in smaller '
+     'models and appears above a scale threshold. What does this imply about deploying CoT with sub-threshold '
+     'models — models that have not crossed the emergent capability boundary?',
+     '2. The paper calls chain-of-thought prompting an emergent ability of model scale: in the models it tested, '
+     'those available in 2022, the gain appeared only at about 100 billion parameters, and smaller models scored '
+     'lower with CoT than with standard prompting. What does this tell a practitioner about relying on the '
+     'prompt format alone, and what does it not tell them about a small model released years later?'),
+    ('- **Emergent capability:** A qualitative capability transition that is absent below a model-scale threshold '
+     'and appears above it — not a gradual improvement curve.',
+     '- **Emergent ability of model scale:** In Wei et al.\'s experiments the benefit of CoT was absent in small '
+     'models and appeared at about 100 billion parameters; it could not be predicted by extrapolating from the '
+     'small models. The figure describes the models the paper tested, those available in 2022. It is not a fixed threshold '
+     'for later models.'),
+    ('(2) Why an emergent capability finding matters for a practitioner choosing whether to use CoT with a '
+     '7B-parameter model.',
+     '(2) Why the finding matters for a practitioner choosing whether to use CoT with a 7B-parameter model, and '
+     'why the paper\'s figure of 100 billion parameters cannot settle that choice for a model the paper never '
+     'tested.'),
+    # Item 9, Reading Guide 1, Part C: the quotation marks and the attribution go.
+    ('1. Yao et al. state that ReAct\'s linear Thought-Action-Observation cycle "cannot recover gracefully from '
+     'dead ends." Describe',
+     '1. The Chapter 1 lesson says that a ReAct agent follows a single path and has no built-in way to return to '
+     'an earlier point and try another branch. (Yao et al. make the underlying point about chain-of-thought-style '
+     'prompting, which explores no alternatives and has no planning, lookahead or backtracking. Their paper does '
+     'not single out ReAct.) Describe'),
+    # Item 3, Reading Guide 3. The quotation follows the lesson's new definition; the bullet is added after
+    # the text an earlier entry of this table wrote, which is why that text is the anchor.
+    ('The chapter lesson defines a reasoning trace as "the complete log of an agent\'s internal reasoning steps, '
+     'tool calls, and tool observations during the execution of a task."',
+     'The chapter lesson defines a reasoning trace as "the complete log of the reasoning an agent wrote down, its '
+     'tool calls, and its tool observations during the execution of a task."'),
+    ("Observation phase = the tool message's `content` (the `OBSERVATION:` line).",
+     "Observation phase = the tool message's `content` (the `OBSERVATION:` line).\n"
+     "- **Evidence and account:** `TOOL CALL`, `ARGUMENTS` and `OBSERVATION` lines record what happened, and you "
+     "can check them against the tool. The `REASONING` line and the prose of the answer are the model's own "
+     "account of why it acted. Chen et al. (2025) found that, in many of the settings they tested, the written "
+     "reasoning of reasoning models mentioned a hint in fewer than 20% of the cases where the model had used it, so a readable trace is not "
+     "proof of how an answer was produced."),
+    # Item 6, Reading Guide 5, Part B.
+    ('The chapter lesson cites EU AI Act (2024) Article 13, which requires that high-risk AI systems provide '
+     'output that is "sufficiently transparent" to enable operators to understand and interpret the system\'s '
+     'outputs.',
+     f'The chapter lesson cites Article 13 of the EU AI Act, which requires that a high-risk AI system\'s '
+     f'operation be "{ART13_QUOTE}."'),
+    ('2. The lesson states that "a LATS agent operating in a high-risk domain may face regulatory scrutiny that a '
+     'ReAct agent would not, precisely because the branching trace is harder to audit." What property of the LATS '
+     'trace makes it harder to audit than a ReAct trace, and what would a practitioner need to add to a LATS '
+     'deployment to meet Article 13\'s transparency requirement?',
+     '2. The lesson infers from Article 13 that a team deploying a LATS agent in a high-risk use has more to '
+     'document than a team deploying a ReAct agent, because the LATS trace branches. What property of the LATS '
+     'trace makes it harder to audit than a ReAct trace, and what would a practitioner log to make its output '
+     'explainable? Say which part of your answer is in the text of Article 13 and which part is the course\'s '
+     'inference.'),
+    ('- **High-risk AI systems (EU AI Act scope):** Systems deployed in domains including healthcare decision '
+     'support, legal document processing, financial analysis, employment screening, biometric identification — '
+     'domains where incorrect outputs cause significant harm to individuals.',
+     "- **High-risk AI systems (EU AI Act scope):** Annex III of the Act lists the high-risk uses in eight "
+     "areas: biometrics; critical infrastructure; education and vocational training; employment and workers' "
+     "management; access to essential private and public services (credit scoring and eligibility for public "
+     "benefits are two of its entries); law enforcement; migration, asylum and border control; and the "
+     "administration of justice and democratic processes. The class depends on what a system is intended to be "
+     "used for, and Article 6(3) lets some systems in these areas fall outside it. A second route to the "
+     "high-risk class runs through Article 6(1) and Annex I.\n"
+     "- **When the requirements apply:** from 2 December 2027 for Annex III systems and from 2 August 2028 for "
+     "Annex I systems. Regulation (EU) 2026/1744 set both dates; the first had been 2 August 2026."),
+    ('- **Article 13 compliance for LATS:** Requires structured trace logging that records the full tree (not '
+     'just the selected path), evaluation scores, and the reason each branch was or was not selected.',
+     "- **What Article 13 asks, and what the course adds:** Article 13 asks that deployers can interpret the "
+     "system's output and use it appropriately, and that the instructions for use explain how to collect, store "
+     "and interpret the logs Article 12 requires. It names no architecture and does not say what a search-based "
+     "agent must log. The course's practice for LATS is structured trace logging that records the full tree "
+     "(not just the selected path), evaluation scores, and the reason each branch was or was not selected. That "
+     "practice serves Article 13's aim; it is not wording from the Act."),
+    ('| Interpretability | Low — no regulatory requirement | High — EU AI Act Article 13 applicable |',
+     '| Interpretability | Low — no regulatory requirement | High — readers must be able to check how each '
+     'conclusion was reached; whether the EU AI Act classes the system as high-risk depends on its intended '
+     'use |'),
+]
+
+M2_FIX_QUIZ: list[tuple[str, str]] = [
+    # Item 1, Chapter 1, Question 1. The key stays B. B now separates what the 2022 paper measured from what
+    # it cannot say about a later model, and C is the over-reading the old key taught.
+    ('**Question 1.** Wei et al. (2022) characterize Chain-of-Thought reasoning as an "emergent" capability. A '
+     'practitioner is evaluating whether to use CoT prompting with a 7-billion-parameter language model. Which '
+     'analysis most correctly applies Wei et al.\'s emergent capability finding to this decision?',
+     '**Question 1.** Wei et al. (2022) call chain-of-thought prompting an "emergent ability of model scale." In '
+     'the models they tested, those available in 2022, it raised scores only at about 100 billion parameters, and '
+     'smaller models scored lower with it than with standard prompting. A practitioner today is deciding whether '
+     'to use CoT prompting with a current 7-billion-parameter language model. Which analysis applies the finding '
+     'to this decision most correctly?'),
+    ('B. Because CoT is emergent, it appears only above a model-scale threshold; applying CoT to a sub-threshold '
+     'model will not produce the performance gains demonstrated in the paper, and may produce worse outputs than '
+     'standard few-shot prompting because the model generates low-quality intermediate steps that are then used '
+     'as the basis for the final answer.',
+     'B. The finding shows that the prompt format alone does not guarantee a gain: the small models in the paper '
+     'wrote fluent but illogical chains and scored lower than they did with standard prompting. But the paper '
+     'tested the models available in 2022, so its figure of about 100 billion parameters describes those models and '
+     'cannot say whether a 7-billion-parameter model released years later benefits. The practitioner should '
+     'compare CoT with standard prompting on their own task before relying on it.'),
+    ('C. The emergent capability finding means that CoT should always be used with the largest available model, '
+     'regardless of cost, because smaller models are incapable of producing any useful reasoning.',
+     'C. A 7-billion-parameter model is below the paper\'s threshold of about 100 billion parameters, so CoT '
+     'prompting will not help it and is likely to make its answers worse; the practitioner should use standard '
+     'prompting, or move to a model above the threshold.'),
+    ('> ✅ **B is correct.** Wei et al.\'s emergent capability finding is the key practical constraint on CoT '
+     'deployment: the performance gains demonstrated in the paper are absent in models below the scale '
+     'threshold, and are not simply "smaller" — they are qualitatively absent. A sub-threshold model prompted '
+     'with CoT does not produce useful intermediate reasoning steps; it produces the appearance of reasoning '
+     'steps (the format), but those steps do not correctly decompose the problem. Because the final answer is '
+     'conditioned on those intermediate steps, a model generating low-quality steps may perform worse than the '
+     'same model without CoT, since the faulty reasoning chain actively misleads the final generation. The '
+     'practitioner must verify that the 7B model is above the relevant threshold for the task class — or accept '
+     'that CoT will not provide its documented benefits.',
+     '> ✅ **B is correct.** It keeps both halves of the result. What Wei et al. found (Section 3.2): '
+     'chain-of-thought prompting did not help the small models they tested and gave gains only at about 100 '
+     'billion parameters. The smaller models produced chains that read fluently but were illogical, and they '
+     'scored lower than with standard prompting. The lesson that lasts is that a chain of thought has the '
+     'format of reasoning whether or not its steps are sound, and a final answer conditioned on unsound steps '
+     'can be worse than one with no steps at all. What the paper cannot tell you is where that line sits for a '
+     'model it never tested. Its models were GPT-3, LaMDA, PaLM, UL2 and Codex, and the figure of 100 billion '
+     'parameters is a measurement of those models, not a constant. So the practitioner treats the benefit of '
+     'CoT as something to measure, on the task, with this model.'),
+    ('But the question asks about the *effect* of applying it, and the emergent capability finding directly '
+     'addresses this: below the threshold, the technique does not produce the documented performance '
+     'improvements. "Can be applied" and "produces the claimed benefit" are distinct claims, and only the former '
+     'is captured by A.',
+     'But the question asks about the *effect* of applying it, and the paper shows that the effect is not '
+     'guaranteed: in its small models the technique produced no gain, and often a loss. "Can be applied" and '
+     '"produces a benefit" are distinct claims, and only the former is captured by A.'),
+    ('> ❌ **C is incorrect.** Wei et al.\'s finding does not imply that CoT requires the largest available model '
+     'regardless of cost — it implies that CoT requires a model above the emergent capability threshold for the '
+     'relevant task class. The threshold is not at the top of the model-size distribution; it is a transition '
+     'point that varies by task. Prescribing the largest possible model regardless of context is a '
+     'cost-insensitive overreach that the paper does not support.',
+     '> ❌ **C is incorrect.** It reads a 2022 measurement as a permanent rule. Wei et al. measured where the '
+     'gain appeared in the models available to them. They did not test later models, and a parameter count '
+     'measured on one generation of models cannot be assumed to hold for another. C also prescribes a remedy, a '
+     'model above 100 billion parameters, that the paper does not support for this case. The paper is a reason '
+     'to check whether CoT helps this model, as B says, not a verdict on it.'),
+    # Item 5. Two quiz statements ranked LATS as the most expensive paradigm, or put a figure on it.
+    ("LATS's multi-branch search multiplies costs by an order of magnitude.",
+     "LATS's multi-branch search multiplies the cost of every query."),
+    ('LATS is the most expensive paradigm, and selecting it',
+     'LATS costs far more per query than CoT or ReAct, and selecting it'),
+    # Item 5. The anchor is text an earlier entry of this table wrote (Chapter 5, Question 1).
+    ("ReAct's cost grows with every tool call, and branching search grows super-linearly.",
+     "ReAct's cost grows with every tool call, and branching search multiplies it by the branches and paths it "
+     "explores."),
+    # Item 6, Chapter 3, Question 5, feedback C: Article 13 is not where logs are required.
+    ('While EU AI Act Article 13 compliance may impose trace review requirements in high-risk deployments, this '
+     'is a regulatory argument, not a diagnostic argument.',
+     "While the EU AI Act's record-keeping and transparency rules for high-risk systems (Articles 12 and 13) "
+     "bear on what a deployment must log, this is a regulatory argument, not a diagnostic argument."),
+    # Item 6, Chapter 5, Question 2. The key stays A. Full-tree logging is now the course's practice in
+    # support of Article 13, not a requirement the Act states.
+    ('**Question 2.** The chapter lesson introduces EU AI Act (2024) Article 13, which requires that high-risk AI '
+     'systems provide output that is "sufficiently transparent" to enable operators to understand and interpret '
+     'the system\'s outputs. A practitioner deploys a LATS-based agent for employment screening — evaluating '
+     'candidate resumes and producing ranked shortlists. Which statement most precisely identifies the Article 13 '
+     'compliance challenge and what the practitioner must add to the deployment?',
+     '**Question 2.** The chapter lesson introduces Article 13 of the EU AI Act, which requires that a high-risk '
+     f'AI system\'s operation be "{ART13_QUOTE}," and that its instructions for use explain how to collect, '
+     'store and interpret its logs. A practitioner deploys a LATS-based agent for employment screening — '
+     'evaluating candidate resumes and producing ranked shortlists. Which statement most precisely describes '
+     'what Article 13 asks of this deployment and what the practitioner should add?'),
+    ("A. Employment screening is a high-risk domain under the EU AI Act; LATS's branching search produces a trace "
+     "that contains multiple reasoning paths, evaluation scores at each node, and backtracking decisions — an "
+     "operator cannot audit the agent's decision by reading only the selected path. Compliance requires "
+     "structured trace logging that records the full search tree (all branches explored, evaluation scores at "
+     "each node, and the reasons each branch was extended or pruned), enabling operators to reconstruct and "
+     "audit the reasoning that produced the candidate ranking.",
+     "A. Filtering job applications and evaluating candidates are on the Act's Annex III list of high-risk uses. "
+     "Article 13 names no architecture and does not require the agent's internal reasoning to be disclosed; it "
+     "requires that deployers can interpret the output and are told how to work with the logs. Because a LATS "
+     "trace branches, the selected path alone does not show how a ranking was reached. The course's recommended "
+     "response is structured trace logging that records the full search tree (all branches explored, evaluation "
+     "scores at each node, and the reasons each branch was extended or pruned), so that the ranking can be "
+     "reconstructed and explained. That is a design practice in support of Article 13, not wording from it."),
+    ("C. Article 13 compliance requires only that the Final Answer includes a natural language explanation of why "
+     "each candidate was ranked; the reasoning trace is a technical artifact that regulators do not inspect, and "
+     "LATS's trace complexity is not a compliance concern if the output is explained in plain language.",
+     "C. Article 13 is met once the final answer includes a natural language explanation of why each candidate "
+     "was ranked; logs are outside the Article's scope, so nothing about the search itself needs to be "
+     "recorded."),
+    ("> ✅ **A is correct.** Employment screening is explicitly a high-risk AI system domain under the EU AI Act — "
+     "systems used in hiring decisions are subject to Article 13's transparency requirements. The Reading Guide "
+     "identifies LATS's specific interpretability challenge: the branching trace contains multiple paths, and "
+     "understanding why the system produced a specific output requires auditing the full tree (which branches "
+     "were explored, why specific branches were extended or pruned, what scores were assigned at each node). "
+     "Article 13 requires this level of operator interpretability — an operator cannot satisfy the requirement "
+     "by reading only the final output or the selected branch. The compliance intervention is structured "
+     "full-tree trace logging, as specified in the Reading Guide: recording all explored branches, evaluation "
+     "scores, and branch selection/pruning decisions in a format that operators can review and reconstruct.",
+     "> ✅ **A is correct.** Annex III, point 4(a) of the Act lists AI systems used to analyse and filter job "
+     "applications and to evaluate candidates, so this deployment is a high-risk use. Article 13 then asks two "
+     "things that matter here: the system's operation must be transparent enough for deployers to interpret its "
+     "output and use it appropriately, and its instructions for use must describe how to collect, store and "
+     "interpret the logs that Article 12 requires the system to keep. Article 13 does not say which reasoning "
+     "architecture to use, and it does not ask for the model's internal reasoning. What follows for LATS is an "
+     "inference, and the course makes it: a branching trace holds several paths, a score at each node and "
+     "backtracking decisions, so the selected path alone cannot show why one candidate ranked above another. "
+     "Logging the full tree (branches explored, scores, and why each branch was extended or pruned) is how a "
+     "team makes that output explainable. These requirements apply to Annex III systems from 2 December 2027."),
+    ('> ❌ **B is incorrect.** The Reading Guide explicitly addresses this argument in the "flaw in always-ReAct '
+     'reasoning" section: switching to a more interpretable paradigm is not the correct response if the task '
+     'genuinely requires LATS\'s deliberate search capability. The six-dimension framework requires evaluating '
+     'all dimensions — if task complexity and quality requirements make LATS necessary, the compliance solution '
+     'is to add the structured logging that makes LATS interpretable, not to switch to a less capable paradigm '
+     'that may produce systematically wrong outputs. A wrong answer from a more interpretable system is not '
+     'compliant.',
+     '> ❌ **B is incorrect.** Article 13 names no architecture, so nothing in it requires a switch to ReAct. The '
+     'Reading Guide addresses the argument in its "flaw in always-ReAct reasoning" section: switching to a more '
+     'interpretable paradigm is not the correct response if the task genuinely requires LATS\'s deliberate '
+     'search capability. The six-dimension framework requires evaluating all dimensions — if task complexity '
+     'and quality requirements make LATS necessary, the response is to add the structured logging that makes '
+     'its output explainable, not to switch to a less capable paradigm that may produce systematically wrong '
+     'outputs. A wrong answer from a system that is easier to read is not a safer one.'),
+    ('> ❌ **C is incorrect.** Article 13\'s transparency requirement is not satisfied solely by plain-language '
+     'explanation of the Final Answer. The requirement is that operators can "understand and interpret the '
+     'system\'s outputs" — which for a complex multi-path reasoning system means access to the reasoning that '
+     'produced the output, not just a post-hoc explanation. Regulators and auditors in high-risk domains do '
+     'inspect system reasoning when output correctness or fairness is contested; plain-language explanations of '
+     'LATS outputs that do not reflect the actual reasoning process would not satisfy a regulatory audit.',
+     "> ❌ **C is incorrect.** Logs are inside Article 13's scope: point 3(f) requires the instructions for use "
+     "to describe how deployers collect, store and interpret the logs kept under Article 12. A plain-language "
+     "explanation written by the agent is also weak evidence on its own. It is the model's account of its "
+     "ranking, and Chapter 3 explains why such an account can leave out what drove the result. For a "
+     "search-based agent, the record of what was explored is what lets a person check the explanation."),
+    ('> ❌ **D is incorrect.** Employment screening — including systems that produce ranked shortlists used in '
+     'hiring processes — is classified as high-risk under the EU AI Act\'s Annex III list of high-risk '
+     'applications, which includes AI systems used for employment, worker management, and access to '
+     'self-employment. The distinction between "ranked shortlists for human review" and "final hiring decisions" '
+     'does not remove the system from the high-risk classification; the Act\'s scope includes systems that '
+     'substantively influence human decision-making in covered domains.',
+     '> ❌ **D is incorrect.** Annex III, point 4(a) covers AI systems intended to be used for recruitment or '
+     'selection, in particular to analyse and filter job applications and to evaluate candidates. A tool that '
+     'ranks candidates for human review is within that wording; the list is not limited to systems that make '
+     'the final hiring decision. Article 6(3) lets some Annex III systems fall outside the high-risk class, for '
+     'example one that performs only a narrow procedural task, but it also says that a system that profiles '
+     'natural persons is always high-risk.'),
+    # Item 6, Chapter 5, Question 5. The key stays B. The stem no longer quotes "may face regulatory scrutiny"
+    # as a fact of the Act, and the example is credit scoring, which Annex III point 5(b) lists.
+    ('**Question 5.** The chapter lesson states that "a LATS agent operating in a high-risk domain may face '
+     'regulatory scrutiny that a ReAct agent would not, precisely because the branching trace is harder to '
+     'audit." Reading Guide 5\'s Part B identifies what the practitioner must add to a LATS deployment to meet '
+     'Article 13\'s transparency requirement. A practitioner deploying a LATS agent for financial analysis asks: '
+     '"Does meeting Article 13 compliance require switching to ReAct?" Which response from the Reading Guide '
+     'most precisely answers this question?',
+     '**Question 5.** The chapter lesson infers from Article 13 that a team deploying a LATS agent in a high-risk '
+     'use has more to document than a team deploying a ReAct agent, because the LATS trace branches and is '
+     'harder to log and to explain. Reading Guide 5\'s Part B describes what a practitioner would add to a LATS '
+     'deployment for that reason. A practitioner deploying a LATS agent for credit scoring asks: "Does meeting '
+     'Article 13 require switching to ReAct?" Which response most precisely answers this question?'),
+    ("B. No — Article 13 requires that the system's outputs be interpretable by operators, not that the system "
+     "use a specific architecture. A LATS deployment can meet Article 13's requirement by implementing "
+     "structured full-tree trace logging: recording all explored branches, evaluation scores at each node, and "
+     "branch selection/pruning decisions in a human-reviewable format. The compliance obligation is to make the "
+     "reasoning auditable, not to make it simple.",
+     "B. No — Article 13 requires that deployers can interpret the system's output and use it appropriately, and "
+     "that the instructions for use cover how to collect, store and interpret its logs. It does not require a "
+     "specific architecture. A LATS deployment can work toward that with structured full-tree trace logging: "
+     "recording all explored branches, evaluation scores at each node, and branch selection/pruning decisions "
+     "in a human-reviewable format. The aim is that the output can be explained, not that the trace be simple."),
+    ("C. Yes — for financial analysis specifically, the EU AI Act's Annex III classification requires",
+     "C. Yes — for credit scoring specifically, the EU AI Act's Annex III classification requires"),
+    ('before any output is acted upon; operator interpretability of the trace is only required for fully '
+     'automated systems.',
+     'before any output is acted upon; transparency is only required of fully automated systems.'),
+    ('> ✅ **B is correct.** Reading Guide 5 directly addresses this question in Part B: "Article 13 compliance for '
+     'LATS requires structured trace logging that records the full tree (not just the selected path), evaluation '
+     'scores, and the reason each branch was or was not selected." The compliance obligation is interpretability '
+     'of the reasoning, not simplicity of the architecture. Article 13\'s requirement is functional — operators '
+     'must be able to understand and interpret system outputs — and LATS can satisfy this requirement if the '
+     'logging infrastructure makes the full search tree reviewable. The practitioner does not need to switch '
+     'paradigms; they need to add a logging layer that captures the branching search in a structured, auditable '
+     'format. The Reading Guide\'s "flaw in always-ReAct reasoning" explicitly addresses this: replacing LATS '
+     'with a less capable paradigm that produces incorrect outputs is not more compliant than a correctly '
+     'logging LATS deployment.',
+     '> ✅ **B is correct.** Article 13 states an outcome, not a design: deployers must be able to interpret the '
+     'system\'s output and use it appropriately, and the instructions for use must explain how to collect, '
+     'store and interpret the logs. Nothing in it names ReAct, LATS or any other architecture. Reading Guide 5, '
+     'Part B gives the course\'s practice for a search-based agent: structured trace logging that records the '
+     'full tree (not just the selected path), evaluation scores, and the reason each branch was or was not '
+     'selected. That practice is the course\'s inference from Article 13, not a rule the Act states. The '
+     'practitioner does not need to switch paradigms; they need a logging layer that makes the branching search '
+     'reviewable. The Reading Guide\'s "flaw in always-ReAct reasoning" makes the same point: replacing LATS '
+     'with a less capable paradigm that produces incorrect outputs does not make the system safer.'),
+    ("> ❌ **A is incorrect.** The EU AI Act does not mandate any specific architecture or trace structure. "
+     "Article 13 specifies an interpretability outcome (operators can understand and interpret outputs), not an "
+     "architectural constraint. The Act is technology-neutral in its specification of transparency "
+     "requirements; compliance is achieved by making the system's reasoning accessible and auditable, "
+     "regardless of whether the trace is linear or branching.",
+     "> ❌ **A is incorrect.** The EU AI Act does not mandate any specific architecture or trace structure. "
+     "Article 13 specifies an outcome (deployers can interpret the output and use it appropriately), not an "
+     "architectural constraint, so it can be met whether the trace is linear or branching."),
+    ("> ❌ **C is incorrect.** The EU AI Act's Annex III classifications identify high-risk application domains "
+     "(employment, healthcare, financial decisions, etc.) — they do not specify required AI architectures or "
+     "trace structures within those domains. There is no provision in the Act that prohibits branching-trace "
+     "architectures in financial analysis; the Act specifies outcomes and transparency requirements, not "
+     "implementation choices.",
+     "> ❌ **C is incorrect.** Annex III lists areas of use that count as high-risk, among them employment, "
+     "access to essential services such as credit, law enforcement and the administration of justice. It does "
+     "not specify AI architectures or trace structures within those areas. Scoring the creditworthiness of "
+     "natural persons is on the list (point 5(b)), but no provision of the Act prohibits a branching-trace "
+     "architecture for it; the Act specifies outcomes and transparency requirements, not implementation "
+     "choices."),
+    ("> ❌ **D is incorrect.** The EU AI Act's Article 13 transparency requirement applies to high-risk AI systems "
+     "regardless of whether a human-in-the-loop step is present. Human oversight (Article 14) is a separate "
+     "requirement from transparency (Article 13); satisfying one does not exempt the system from the other. A "
+     "LATS system with a human approval step but without interpretable trace logging does not satisfy "
+     "Article 13's transparency requirement.",
+     "> ❌ **D is incorrect.** The EU AI Act's Article 13 transparency requirement applies to high-risk AI systems "
+     "regardless of whether a human-in-the-loop step is present. Human oversight (Article 14) is a separate "
+     "requirement from transparency (Article 13); satisfying one does not exempt the system from the other. A "
+     "reviewer who cannot see how an output was produced is also poorly placed to oversee it."),
+]
+
 PATCHES: dict[str, list[tuple[str, str]]] = {
     "modules/module-3/foundational-concepts.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>',
@@ -720,6 +1277,7 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
         # "all four steps" text in place. As in Modules 4 and 5, the project continues in the lab notebook.
         ('Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2__[YourName].ipynb`.',
          'Submit the lab notebook with your new tool added: its definition and description, the three test prompts run with output visible, and your before-and-after comparison. The project has its own section at the end of the lab notebook, so the filename is the same: `Module2_Lab_[YourName].ipynb`.'),
+        *M2_FIX_ACTIVITIES,
     ],
     "modules/module-2/chapter-quizzes.md": [
         # CS 491 / CS 591: the on-site quizzes are practice; attempts and scores were LMS rules.
@@ -847,6 +1405,7 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          "> ✅ **B is correct.** Walk the six dimensions. External information needs: none — the figures are in the prompt, and what ReAct adds over CoT is the ability to act and observe the result, which this task never needs. Task complexity: many steps, but a known structure with no backtracking, so ToT and LATS have no alternatives worth searching. Inference cost: CoT is the cheapest paradigm, ReAct's cost grows with every tool call, and branching search grows super-linearly. Latency, interpretability and deployment risk are all relaxed here, so none of them pulls toward a heavier paradigm; a relaxed budget makes a heavier paradigm affordable, not necessary. CoT is the lightest paradigm that satisfies every dimension."),
         ('> ❌ **C is plausible but less optimal than B.** ReAct is a reasonable choice if the sales data requires tool access (e.g., querying a database API) rather than being provided directly in context. However, the question specifies "internal sales data" with no external real-time data need, suggesting the data can be incorporated in the prompt. For a task where all data is in-context, CoT is more precisely correct — adding a tool-calling layer (ReAct) for data that is already in context adds architectural complexity without benefit.',
          '> ❌ **C is incorrect.** Multi-step is not the same as needing to act. CoT handles multi-step reasoning over data it has been given; ReAct earns its place when the agent must fetch information it does not have, such as by querying a database, searching, or calling an API. Here every figure is already in the prompt, so each tool call would add cost and a new place to fail without adding information. Had the figures lived in a database the agent had to query, ReAct would be the right answer; the stem rules that out.'),
+        *M2_FIX_QUIZ,
     ],
     "modules/module-2/resources.md": [
         # The guide and the quizzes ask for "structural components"; make the heading a learner
@@ -1085,6 +1644,7 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
         # The lesson's dimension table is now text, not an image, and lists the same six as this guide.
         ('(from lesson image and text)',
          "(from the lesson's table and text)"),
+        *M2_FIX_GUIDES,
     ],
     "modules/module-3/reading-guides.md": [
         ('- LangChain Documentation: Document Loaders, Text Splitters, Vector Stores, RetrievalQA',
@@ -1096,19 +1656,19 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
     ],
     "modules/module-2/foundational-concepts.md": [
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Architects-Guide-to-Agents.png" width=900>',
-         PAGE_DIAGRAMS['Architects-Guide-to-Agents|modules/module-2/foundational-concepts.md']),
+         M2_PARADIGM_DIAGRAM),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Chain-of-Thought.png" width=800>',
          IMAGE_TABLES['Chain-of-Thought']),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-Paradigm-Comparative-Framework.png" width=800>',
-         IMAGE_TABLES['Four-Paradigm-Comparative-Framework']),
+         M2_PARADIGM_TABLE),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ReAct-Phase.png" width=800>',
          IMAGE_TABLES['ReAct-Phase']),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Reasoning-Trace-Failures.png" width=800>',
-         IMAGE_TABLES['Reasoning-Trace-Failures']),
+         M2_TRACE_FAILURES),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Six-Dimensions-Trade-Off_Assessment.png" width=800>',
-         IMAGE_TABLES['Six-Dimensions-Trade-Off_Assessment']),
+         M2_SIX_DIMENSIONS),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Agent-Prompt-Architecture.png" width=800>',
-         IMAGE_TABLES['Agent-Prompt-Architecture']),
+         M2_PROMPT_ARCHITECTURE),
         ('<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AgentExecutor-Architecture.png" width=800>',
          M2_AGENT_RUNTIME),
         ("When set, the agent's output parser enforces this format rather than returning raw text.",
@@ -1121,6 +1681,7 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          "The ability to read and diagnose a ReAct trace - identifying which piece of reasoning was faulty, which tool call was incorrectly specified, or which observation was misinterpreted - is the core diagnostic skill of Module 2. Thought, Act and Observe are the paper's names for the three phases, not labels a current agent prints: the Module 2 lab prints the same three steps as `REASONING:`, `TOOL CALL:` / `ARGUMENTS:` and `OBSERVATION:` lines."),
         ('`create_agent` accepts five primary parameters and returns a compiled, runnable agent:',
          "`create_agent` accepts five primary parameters — constructor arguments, not the agent's structural components — and returns a compiled, runnable agent:"),
+        *M2_FIX_LESSON,
     ],
     "modules/module-1/overview.md": [
         ('<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Modern_AI_Stack.png" width=900>',
