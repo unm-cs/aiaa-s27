@@ -38,6 +38,7 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 * **Reasoning paradigms**: Compare Chain-of-Thought, ReAct, Tree of Thoughts, and LATS (Language Agent Tree Search).
 * **ReAct loop**: Understand the Thought → Action → Observation cycle.
 * **Tool integration**: Learn how agents connect to tools through LangChain.
+* **Model Context Protocol (MCP)**: Use, trust and build MCP servers, in three lessons written for this course: [using existing servers](lessons/mcp-using-and-integrating.md), [trusting a third-party server](lessons/mcp-trusting-servers.md) and [building your own](lessons/mcp-building-servers.md).
 * **Prompt design**: See how instructions and examples shape agent behavior.
 * **Trace evaluation**: Practice reading reasoning traces and spotting failures.
 

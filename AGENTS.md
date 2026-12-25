@@ -155,7 +155,16 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    [MESA trainings](https://idss-mesa.github.io/trainings/)):
    `modules/module-1/overview.md` (the pathway by class meeting; it came from
    the wiki and is frozen in the pipeline), `lectures/*`, `lessons/*`,
-   `labs/*` and `workflow-audit.md`. Edit them directly. A lesson page has the
+   `labs/*` and `workflow-audit.md`. Edit them directly.
+   **Module 2 has three hand-written lessons** on the Model Context Protocol
+   (instructor's request, 2026-12-25): `modules/module-2/lessons/*` (except
+   its generated `index.md`). The other Module 2 pages stay pipeline-owned;
+   the overview links the lessons through a `PATCHES` entry. The MCP lessons
+   state versions of fast-moving tools (the MCP specification, SDKs,
+   LangChain, OpenCode) as read on a date: check the tool's documentation
+   before changing a command, and keep the note that the code was not run
+   until someone runs it. They have no *Reading guide* part.
+   A lesson page has the
    parts *You will*, *You need*, *The idea in one sentence*, *The lesson*,
    *Read and watch*, *Reading guide*, *Check your understanding* and *Next*;
    a lab page has *You will*, *You need*, *Steps* (each with "You should
