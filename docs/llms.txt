@@ -163,7 +163,7 @@ Files served verbatim (not Markdown); the module pages link to them.
 
 ## Meta
 
-- [Full corpus in one file](https://unm-cs.github.io/aiaa-s27/llms-full.txt): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute; about 1549 KB. Prefer it over fetching pages one at a time.
+- [Full corpus in one file](https://unm-cs.github.io/aiaa-s27/llms-full.txt): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute; about 1557 KB. Prefer it over fetching pages one at a time.
 - [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/): the endpoints, the Markdown-twin and raw-source conventions, trust signals, and the rules for tutoring learners.
 - [Course update log](https://unm-cs.github.io/aiaa-s27/log/): dated history of changes to this bundle (OKF §9).
 - [Wiki-to-site crosswalk](https://unm-cs.github.io/aiaa-s27/about/wiki-crosswalk/): Where every page of the original GitHub wiki lives on this site: migrated, split, archived, or dropped.
