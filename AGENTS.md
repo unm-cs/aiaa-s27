@@ -6,8 +6,8 @@ Computer Science at the University of New Mexico. It is built with
 [Zensical](https://zensical.org) and deployed to
 <https://unm-cs.github.io/aiaa-s27/>. The syllabus of record (grading, due
 dates, policies) is in UNM Canvas and is not published here. The
-`docs/` tree is an **Open Knowledge Format (OKF) v0.2 knowledge bundle**
-([spec](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)):
+`docs/` tree is an **Open Knowledge Format (OKF) v0.3 knowledge bundle**
+([spec](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)):
 every content page carries YAML frontmatter with `type`, `description`,
 `tags`, provenance (`generated`, `sources`, `authorship`), and lifecycle
 (`status`, `stale_after`, `superseded_by`) fields. Section `index.md` files
@@ -185,6 +185,25 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    ---
    ```
 
+   OKF v0.3 rules that bear on this contract:
+
+   - A path in the frontmatter (`superseded_by`) resolves from the directory
+     of its own file, or from `docs/` when it starts with `/` (§6.2).
+   - A timestamp is an RFC 3339 date-time with an offset, as in the example,
+     or a date. Write `generated.at` as a date-time (§5).
+   - `generated.at` is the time of the last meaningful change to the
+     content. A repair to format, whitespace or a link does not change it
+     (§5.2).
+   - Do not repeat a key in a frontmatter block (§4).
+   - Two things here do not follow a v0.3 SHOULD, and `okf_validate.py`
+     prints each as one note. `sources[].author` holds real names on most
+     pages, where §7 asks for an actor (`human:<id>`, `team:<id>`). The
+     site's own keys (`module`, `time_estimate`, `authorship`, `wiki_page`)
+     have no `x-<producer>-` prefix (§4.1). Both wait on the instructor's
+     decision (`docs/log.md`, 2026-12-25): do not rewrite the authors or
+     rename the keys without it. Write the author of a new source that is an
+     organization as `team:<name>`.
+
    `type` comes from a closed set (the lint warns on anything else):
 
    | `type` | Use for |
@@ -205,7 +224,9 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    | `Reference` | Crosswalk, the agent guide, indexes of record |
 
    Root `docs/index.md` is the only `index.md` with frontmatter
-   (`okf_version: "0.2"`, `title`, `description`, `hide`, `license`).
+   (`okf_version: "0.3"`, `title`, `description`, `license`, and `hide`,
+   which is Zensical's key). These are the bundle metadata of OKF §8.1;
+   keep them when you edit the page.
    Section indexes have none: `# Title`, a blurb, then
    `* [Title](file.md) - description` in nav order. A page in the pipeline's
    `UNLISTED` set (the wiki crosswalk) is left out of its section's index.
@@ -294,7 +315,8 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    stay reproducible.
 
 10. **Deprecating a page**: set `status: deprecated`, add `superseded_by`
-    (a relative path the lint resolves), move the file under `docs/archive/`
+    (a path written relative to the deprecated page's own directory, which
+    is how OKF v0.3 resolves it; the lint and the validator resolve it), move the file under `docs/archive/`
     (course-review documents may stay under `course-design/`), remove it from
     the nav, and log the change. Never delete a page that was ever deployed.
     One page has been deleted, on the instructor's word: the July 2026

@@ -190,7 +190,7 @@ def header(base: str, raw_root: str) -> list[str]:
         "retrieval-augmented generation (Module 3), multi-agent systems with "
         "LangGraph and CrewAI (Module 4), to responsible agentic AI in production: "
         "evaluation, observability, security and governance (Module 5). The "
-        "source repository is an Open Knowledge Format (OKF v0.2) bundle: every "
+        "source repository is an Open Knowledge Format (OKF v0.3) bundle: every "
         "page carries YAML frontmatter with type, description, tags, provenance "
         "(generated, sources with last_modified from the course wiki's git "
         "history) and lifecycle (status, stale_after) fields.",

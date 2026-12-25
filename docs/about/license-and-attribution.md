@@ -128,6 +128,6 @@ covered by the Creative Commons license.
 ## The site itself
 
 The site is built with [Zensical](https://zensical.org){target=_blank} and
-structured as an [Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md){target=_blank}
+structured as an [Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md){target=_blank}
 knowledge bundle; see [Contributing](contributing.md) for how it is
 maintained and [For AI agents](ai-agents.md) for how machines should read it.

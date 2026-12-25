@@ -1,6 +1,6 @@
 # AI Automation and Agents
 
-> Course website for "AI Automation and Agents" (CS 491 / CS 591, Spring 2027), a 3-credit, in-person course in the Department of Computer Science at the University of New Mexico. The syllabus of record, with grading, due dates and course policies, is in UNM Canvas and is not published here; where this site and Canvas disagree, Canvas governs. Across five modules students move from the agent loop and the no-code / low-code / code-first automation spectrum (Module 1) through agent reasoning architectures and tool integration with LangChain (Module 2), memory architectures and retrieval-augmented generation (Module 3), multi-agent systems with LangGraph and CrewAI (Module 4), to responsible agentic AI in production: evaluation, observability, security and governance (Module 5). The source repository is an Open Knowledge Format (OKF v0.2) bundle: every page carries YAML frontmatter with type, description, tags, provenance (generated, sources with last_modified from the course wiki's git history) and lifecycle (status, stale_after) fields.
+> Course website for "AI Automation and Agents" (CS 491 / CS 591, Spring 2027), a 3-credit, in-person course in the Department of Computer Science at the University of New Mexico. The syllabus of record, with grading, due dates and course policies, is in UNM Canvas and is not published here; where this site and Canvas disagree, Canvas governs. Across five modules students move from the agent loop and the no-code / low-code / code-first automation spectrum (Module 1) through agent reasoning architectures and tool integration with LangChain (Module 2), memory architectures and retrieval-augmented generation (Module 3), multi-agent systems with LangGraph and CrewAI (Module 4), to responsible agentic AI in production: evaluation, observability, security and governance (Module 5). The source repository is an Open Knowledge Format (OKF v0.3) bundle: every page carries YAML frontmatter with type, description, tags, provenance (generated, sources with last_modified from the course wiki's git history) and lifecycle (status, stale_after) fields.
 
 Full corpus for ingestion: https://unm-cs.github.io/aiaa-s27/llms-full.txt
 
@@ -163,7 +163,7 @@ Files served verbatim (not Markdown); the module pages link to them.
 
 ## Meta
 
-- [Full corpus in one file](https://unm-cs.github.io/aiaa-s27/llms-full.txt): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute; about 1548 KB. Prefer it over fetching pages one at a time.
+- [Full corpus in one file](https://unm-cs.github.io/aiaa-s27/llms-full.txt): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute; about 1549 KB. Prefer it over fetching pages one at a time.
 - [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/): the endpoints, the Markdown-twin and raw-source conventions, trust signals, and the rules for tutoring learners.
 - [Course update log](https://unm-cs.github.io/aiaa-s27/log/): dated history of changes to this bundle (OKF §9).
 - [Wiki-to-site crosswalk](https://unm-cs.github.io/aiaa-s27/about/wiki-crosswalk/): Where every page of the original GitHub wiki lives on this site: migrated, split, archived, or dropped.

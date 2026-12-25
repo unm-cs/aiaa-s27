@@ -16925,7 +16925,7 @@ covered by the Creative Commons license.
 ## The site itself
 
 The site is built with [Zensical](https://zensical.org){target=_blank} and
-structured as an [Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md){target=_blank}
+structured as an [Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md){target=_blank}
 knowledge bundle; see [Contributing](https://unm-cs.github.io/aiaa-s27/about/contributing/index.md) for how it is
 maintained and [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/index.md) for how machines should read it.
 
@@ -16946,16 +16946,16 @@ sources:
     title: "CARC Documentation: Contributing to these docs (adapted)"
     author: "team:unm-carc"
   - id: okf-spec
-    resource: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"
-    title: "Open Knowledge Format (OKF) v0.2 specification"
-    author: "team:google-cloud"
+    resource: "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md"
+    title: "Open Knowledge Format (OKF) v0.3 specification"
+    author: "team:open-knowledge-format"
 ---
 
 # Contributing to the course site
 
 This site is a git repository of Markdown files under `docs/`, built with
 [Zensical](https://zensical.org){target=_blank} and structured as an
-[Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md){target=_blank}
+[Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md){target=_blank}
 knowledge bundle: every page is readable by people *and* consumable by AI
 agents, with provenance and lifecycle signals in its frontmatter. The content
 was converted from the course wiki
@@ -17034,7 +17034,9 @@ Key by key:
 - **`status`** is `stable` by default. `draft` marks a page with a known
   content problem (it gets a *Draft* banner); `deprecated` marks history.
 - **`superseded_by`** is required on every `deprecated` page and must be a
-  relative path that resolves. Deprecated pages live under `archive/` (or
+  path that resolves. Write it relative to the deprecated page's own
+  directory, as in the example above; OKF v0.3 resolves it from there, and
+  a value with a leading `/` from `docs/`. Deprecated pages live under `archive/` (or
   `course-design/` for historical design documents), carry a *Superseded*
   banner, and are never in the navigation.
 - **`generated`** and **`sources`** are provenance: who or what produced the
@@ -17060,7 +17062,7 @@ failures are annotated on the exact line.
 
 | Check | What it enforces | Typical message and fix |
 | :-- | :-- | :-- |
-| `scripts/okf_validate.py docs` | OKF conformance: parseable frontmatter, a non-empty `type`, `status` in the allowed set, ISO 8601 `stale_after`, no frontmatter on section indexes, ISO date headings in `log.md` | `ERROR modules/module-2/x.md: frontmatter missing non-empty type` - add the key. `unparseable YAML frontmatter` - usually an unquoted colon in a title or description; quote the string. |
+| `scripts/okf_validate.py docs` | OKF v0.3 conformance: parseable frontmatter with no repeated key, a non-empty `type`, `status` in the allowed set, RFC 3339 timestamps, `okf_version: "0.3"` on the root `index.md`, no frontmatter on section indexes or `log.md`, ISO date headings in `log.md`, newest first | `ERROR modules/module-2/x.md: frontmatter missing non-empty type` - add the key. `unparseable YAML frontmatter` - usually an unquoted colon in a title or description; quote the string. |
 | `scripts/site_lint.py docs zensical.toml` | Course rules: one H1, `title` and `description` present, every relative link and image resolves, external links carry `{target=_blank}`, no wiki-era constructs (`[!NOTE]` alerts, `<p><img`, one-column callout tables, wiki or `blob/main/images` URLs), answer keys only inside `???` collapsibles, `stale_after` on tool-tagged pages, deprecated pages have a resolving `superseded_by`, every nav path exists, every page except the built-but-unlisted wiki crosswalk is listed in its section index, `verified.by` starts with `human:` | Printed as `::error file=docs/…,line=N::message`, which GitHub shows inline. Fix the line it names; if it flags a generated page, fix the source (wiki or `PATCHES`) instead. |
 | `scripts/gen_llms_txt.py` + `git diff --exit-code docs/llms*.txt` | The machine-readable indexes must match the pages | "llms.txt drift": you changed a title, description or page set without regenerating. Run `python scripts/gen_llms_txt.py` and commit `docs/llms.txt` and `docs/llms-full.txt`. |
 
@@ -17211,9 +17213,9 @@ sources:
     title: "CARC Documentation: For AI agents (adapted)"
     author: "team:unm-carc"
   - id: okf-spec
-    resource: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"
-    title: "Open Knowledge Format (OKF) v0.2 specification"
-    author: "team:google-cloud"
+    resource: "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md"
+    title: "Open Knowledge Format (OKF) v0.3 specification"
+    author: "team:open-knowledge-format"
   - id: llmstxt
     resource: "https://llmstxt.org"
     title: "The /llms.txt convention"
@@ -17223,7 +17225,7 @@ sources:
 # For AI agents
 
 This site is published for people **and** for AI agents. The source is an
-[Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md){target=_blank}
+[Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md){target=_blank}
 knowledge bundle, and the deployed site exposes that structure directly. If
 you are an agent, or you are wiring one up to tutor students or answer
 questions about this course, consume the content through the endpoints below
@@ -17360,12 +17362,16 @@ relying on it:
   means **unverified**: the page was produced by a script or an assistant and
   no person has signed it off yet, which is the state of most pages at
   launch. `verified: { by: "human:<netid>", at: … }` means
-  **human-reviewed** by an instructor. Prefer human-reviewed pages when
+  **human-reviewed** by an instructor, as long as its `at` is not earlier
+  than the page's `generated.at`: a review that is older than the last
+  change to the page no longer counts. Prefer human-reviewed pages when
   answers conflict, and say which tier your answer rests on when it matters.
 - **Is it still true?** `status` is `stable` by default; `draft` flags a
   known content problem (the page shows a *Draft* banner); `deprecated` pages
   are kept for history under *Archive* and point to their replacement in
-  `superseded_by` - answer from the replacement, not the archived page.
+  `superseded_by` - answer from the replacement, not the archived page. The
+  value is a path that resolves from the directory of the archived page
+  (OKF §6.2).
   `stale_after` (an ISO 8601 instant) appears on pages that name tools and
   frameworks (LangChain, LangGraph, CrewAI, LangSmith, Ollama, Openwork
   and their model providers); after that date treat versions, pricing
@@ -19864,6 +19870,14 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 ---8<--- https://unm-cs.github.io/aiaa-s27/log/
 
 # Documentation update log
+
+## 2026-12-25
+
+* **Update**: The bundle declares Open Knowledge Format v0.3. The instructor of record asked today: "update the OKF format to v0.3", with the address of the specification, which is now `https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md`. The root [index](https://unm-cs.github.io/aiaa-s27/index.md) has `okf_version: "0.3"`; its `title`, `description` and `license` were already the bundle metadata that v0.3 defines (§8.1). No other page needed a change to its frontmatter: the bundle already had no frontmatter on section indexes or on this log, dates newest first here, every timestamp as a date-time with an offset, and every `superseded_by` written relative to its own file, which is how v0.3 resolves a path field (§6.2).
+* **Update**: `scripts/okf_validate.py` checks v0.3. New errors: a repeated key in a frontmatter block; a frontmatter block that does not open and close on a line that is exactly `---`; any timestamp (`generated.at`, `verified[].at`, `stale_after`, `sources[].last_modified`, `usage_window`) that is not an RFC 3339 date-time with an offset or a date. New warnings: `okf_version` missing, unquoted or not `"0.3"`; log dates not newest first; an actor that is not `<producer>/<version>` or `<scheme>:<id>` in `generated.by` or `verified[].by`; a `verified` event without `by` and `at`; a `sources` entry without `resource`, or a repeated `id`; `tags` that is not a list; `superseded_by` on a page that is not deprecated, or one that does not resolve; a footnote whose label is not a `sources[].id`. Files and folders whose names start with `.` are not read. The checks follow the reference validator in the specification's repository, which reports no error on `docs/`, and nothing beyond the two matters in the last note below.
+* **Update**: Pages and files that named v0.2 now name v0.3 and link the new address of the specification: [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/index.md), [Contributing](https://unm-cs.github.io/aiaa-s27/about/contributing/index.md) and [License and attribution](https://unm-cs.github.io/aiaa-s27/about/license-and-attribution/index.md); `README.md`, `AGENTS.md`, `CLAUDE.md`, `templates/page.md`, the CI workflow's step name, the docstrings of `site_lint.py`, `migrate_wiki.py` and `render_notebooks.py`, and the summary that `gen_llms_txt.py` writes at the top of `llms.txt`. *For AI agents* also says that a review older than a page's last change no longer counts (§5.3) and how `superseded_by` resolves. `AGENTS.md` lists the v0.3 rules that bear on the frontmatter contract.
+* **Note**: Left as they were. The two guest-lecture pages and the *Say what you mean* deck cite the specification as version 0.2 at its earlier address, which still opens: they record what the talks cited. The 2026-09-08 entry of this log, which records that the site began as a v0.2 bundle, keeps its wording. `scripts/postbuild_agent_surface.py` still writes "OKF v0.2 frontmatter" in three places (its docstring, the title of each page's Markdown link, and a comment in `robots.txt`); it was not edited in this change.
+* **Note**: For the instructor to decide, about v0.3. (1) **Source authors.** Version 0.3 says that `sources[].author` is an actor (§7): `human:<id>`, `team:<id>` or `<producer>/<version>`. On 61 pages, 100 `author` values are real names, most of them the wiki's authors from its history, and many hold two or three names in one string. The specification's validator warns about each one, and this site's validator prints one note for all of them. Changing them means choosing an identifier for each person (the reference validator allows no space in one), choosing how to write several authors of one source, and keeping the names somewhere for credit under the license. (2) **The site's own keys.** `module`, `time_estimate`, `authorship` and `wiki_page` are extension keys. Version 0.3 says a producer should name its own keys `x-<producer>-<name>`, and promises only that keys with that prefix will never be defined by a later version (§4.1). Renaming them touches every page, the pipeline, the lint and the post-build scripts. Both are SHOULD-level: the bundle is conformant as it stands.
 
 ## 2026-12-24
 

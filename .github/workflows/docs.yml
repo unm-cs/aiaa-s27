@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Every docs/ page must conform to the Open Knowledge Format (OKF v0.2) and
+  # Every docs/ page must conform to the Open Knowledge Format (OKF v0.3) and
   # to the course-specific lint rules; the generated llms.txt indexes must
   # match the committed ones.
   validate:
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: OKF v0.2 conformance
+      - name: OKF v0.3 conformance
         run: python scripts/okf_validate.py docs
       - name: Course lint (frontmatter contract, links, answer keys, nav)
         run: python scripts/site_lint.py docs zensical.toml

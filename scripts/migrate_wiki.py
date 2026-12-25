@@ -9,7 +9,7 @@ Reproducible pipeline (modeled on UNM-CARC/docs scripts/migrate_quickbytes.py):
      "Addendum" pages, converts GitHub-only constructs (raw <img> heroes, [!NOTE] alerts,
      one-column callout tables, exposed answer keys, letter/roman heading prefixes, wiki URLs)
      into Zensical Markdown (admonitions, collapsibles, relative links, attr_list images),
-     applies exact-literal PATCHES, and prepends OKF v0.2 frontmatter with provenance taken
+     applies exact-literal PATCHES, and prepends OKF v0.3 frontmatter with provenance taken
      from the wiki git history.
   3. Writes section index.md directory listings (no frontmatter, OKF section 8) and the
      wiki-to-site crosswalk page.

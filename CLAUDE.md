@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Start with AGENTS.md
 
-`AGENTS.md` is the contract for this repository: what the `docs/` OKF v0.2 bundle is, which pages the migration pipeline owns versus which are hand-edited, the frontmatter contract and closed `type` set, and the rules CI enforces. Read it before touching anything under `docs/` or `scripts/`. This file adds only the command list and the conventions for the interactive HTML activities.
+`AGENTS.md` is the contract for this repository: what the `docs/` OKF v0.3 bundle is, which pages the migration pipeline owns versus which are hand-edited, the frontmatter contract and closed `type` set, and the rules CI enforces. Read it before touching anything under `docs/` or `scripts/`. This file adds only the command list and the conventions for the interactive HTML activities.
 
 Ownership in short: pages written by `scripts/migrate_wiki.py` are fixed through its `PATCHES` / `PAGES` / `ALT_TEXT` tables (or frozen), not edited in place; `docs/index.md`, `start-here/*`, `about/*`, `modules/module-1/{overview,workflow-audit,concept-quiz,diagnostic-survey}.md`, `modules/module-1/{lectures,lessons,labs}/*` (except their generated `index.md`), `guest-lectures/*` (except its generated `index.md`), and `docs/log.md` are hand-written; section `index.md` files, `about/wiki-crosswalk.md`, and `docs/llms*.txt` are generated. Never write a `verified:` key. This repository holds no instructor solutions and none may be added; never link anything under `instructor/` from `docs/`.
 
