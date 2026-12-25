@@ -2,7 +2,7 @@
 """Render the learner notebooks under docs/materials/ into static lab pages.
 
 Each learner notebook is converted with `jupyter nbconvert --to markdown`
-(outputs cleared) and wrapped as an OKF v0.2 page at
+(outputs cleared) and wrapped as an OKF v0.3 page at
 docs/modules/module-N/lab-notebook.md with:
 
   * a single H1 "Module N Lab: <notebook title>" (every heading from the

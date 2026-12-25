@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Course-specific lint for the AI Automation and Agents docs/ bundle.
 
-`scripts/okf_validate.py` checks Open Knowledge Format v0.2 conformance. This
+`scripts/okf_validate.py` checks Open Knowledge Format v0.3 conformance. This
 script layers the course's own conventions (AGENTS.md, templates/page.md) on
 top of it. "Content pages" are every `.md` under docs/ except `index.md` and
 `log.md`; body and link rules apply to every `.md`. Fenced code is ignored.

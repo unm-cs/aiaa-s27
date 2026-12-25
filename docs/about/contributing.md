@@ -13,16 +13,16 @@ sources:
     title: "CARC Documentation: Contributing to these docs (adapted)"
     author: "team:unm-carc"
   - id: okf-spec
-    resource: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"
-    title: "Open Knowledge Format (OKF) v0.2 specification"
-    author: "team:google-cloud"
+    resource: "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md"
+    title: "Open Knowledge Format (OKF) v0.3 specification"
+    author: "team:open-knowledge-format"
 ---
 
 # Contributing to the course site
 
 This site is a git repository of Markdown files under `docs/`, built with
 [Zensical](https://zensical.org){target=_blank} and structured as an
-[Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md){target=_blank}
+[Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md){target=_blank}
 knowledge bundle: every page is readable by people *and* consumable by AI
 agents, with provenance and lifecycle signals in its frontmatter. The content
 was converted from the course wiki
@@ -101,7 +101,9 @@ Key by key:
 - **`status`** is `stable` by default. `draft` marks a page with a known
   content problem (it gets a *Draft* banner); `deprecated` marks history.
 - **`superseded_by`** is required on every `deprecated` page and must be a
-  relative path that resolves. Deprecated pages live under `archive/` (or
+  path that resolves. Write it relative to the deprecated page's own
+  directory, as in the example above; OKF v0.3 resolves it from there, and
+  a value with a leading `/` from `docs/`. Deprecated pages live under `archive/` (or
   `course-design/` for historical design documents), carry a *Superseded*
   banner, and are never in the navigation.
 - **`generated`** and **`sources`** are provenance: who or what produced the
@@ -127,7 +129,7 @@ failures are annotated on the exact line.
 
 | Check | What it enforces | Typical message and fix |
 | :-- | :-- | :-- |
-| `scripts/okf_validate.py docs` | OKF conformance: parseable frontmatter, a non-empty `type`, `status` in the allowed set, ISO 8601 `stale_after`, no frontmatter on section indexes, ISO date headings in `log.md` | `ERROR modules/module-2/x.md: frontmatter missing non-empty type` - add the key. `unparseable YAML frontmatter` - usually an unquoted colon in a title or description; quote the string. |
+| `scripts/okf_validate.py docs` | OKF v0.3 conformance: parseable frontmatter with no repeated key, a non-empty `type`, `status` in the allowed set, RFC 3339 timestamps, `okf_version: "0.3"` on the root `index.md`, no frontmatter on section indexes or `log.md`, ISO date headings in `log.md`, newest first | `ERROR modules/module-2/x.md: frontmatter missing non-empty type` - add the key. `unparseable YAML frontmatter` - usually an unquoted colon in a title or description; quote the string. |
 | `scripts/site_lint.py docs zensical.toml` | Course rules: one H1, `title` and `description` present, every relative link and image resolves, external links carry `{target=_blank}`, no wiki-era constructs (`[!NOTE]` alerts, `<p><img`, one-column callout tables, wiki or `blob/main/images` URLs), answer keys only inside `???` collapsibles, `stale_after` on tool-tagged pages, deprecated pages have a resolving `superseded_by`, every nav path exists, every page except the built-but-unlisted wiki crosswalk is listed in its section index, `verified.by` starts with `human:` | Printed as `::error file=docs/…,line=N::message`, which GitHub shows inline. Fix the line it names; if it flags a generated page, fix the source (wiki or `PATCHES`) instead. |
 | `scripts/gen_llms_txt.py` + `git diff --exit-code docs/llms*.txt` | The machine-readable indexes must match the pages | "llms.txt drift": you changed a title, description or page set without regenerating. Run `python scripts/gen_llms_txt.py` and commit `docs/llms.txt` and `docs/llms-full.txt`. |
 

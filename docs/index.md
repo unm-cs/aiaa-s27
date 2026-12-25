@@ -1,5 +1,5 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
 title: "AI Automation and Agents"
 description: "Course site for AI Automation and Agents, CS 491 / CS 591, Spring 2027, in the Department of Computer Science at the University of New Mexico: agent theory, reasoning architectures, memory and RAG, multi-agent systems, and responsible agentic AI."
 license: "CC-BY-4.0"

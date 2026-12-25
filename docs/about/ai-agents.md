@@ -13,9 +13,9 @@ sources:
     title: "CARC Documentation: For AI agents (adapted)"
     author: "team:unm-carc"
   - id: okf-spec
-    resource: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"
-    title: "Open Knowledge Format (OKF) v0.2 specification"
-    author: "team:google-cloud"
+    resource: "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md"
+    title: "Open Knowledge Format (OKF) v0.3 specification"
+    author: "team:open-knowledge-format"
   - id: llmstxt
     resource: "https://llmstxt.org"
     title: "The /llms.txt convention"
@@ -25,7 +25,7 @@ sources:
 # For AI agents
 
 This site is published for people **and** for AI agents. The source is an
-[Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md){target=_blank}
+[Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md){target=_blank}
 knowledge bundle, and the deployed site exposes that structure directly. If
 you are an agent, or you are wiring one up to tutor students or answer
 questions about this course, consume the content through the endpoints below
@@ -162,12 +162,16 @@ relying on it:
   means **unverified**: the page was produced by a script or an assistant and
   no person has signed it off yet, which is the state of most pages at
   launch. `verified: { by: "human:<netid>", at: … }` means
-  **human-reviewed** by an instructor. Prefer human-reviewed pages when
+  **human-reviewed** by an instructor, as long as its `at` is not earlier
+  than the page's `generated.at`: a review that is older than the last
+  change to the page no longer counts. Prefer human-reviewed pages when
   answers conflict, and say which tier your answer rests on when it matters.
 - **Is it still true?** `status` is `stable` by default; `draft` flags a
   known content problem (the page shows a *Draft* banner); `deprecated` pages
   are kept for history under *Archive* and point to their replacement in
-  `superseded_by` - answer from the replacement, not the archived page.
+  `superseded_by` - answer from the replacement, not the archived page. The
+  value is a path that resolves from the directory of the archived page
+  (OKF §6.2).
   `stale_after` (an ISO 8601 instant) appears on pages that name tools and
   frameworks (LangChain, LangGraph, CrewAI, LangSmith, Ollama, Openwork
   and their model providers); after that date treat versions, pricing
