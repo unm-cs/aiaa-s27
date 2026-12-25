@@ -2,7 +2,7 @@
 
 Thinking like an automation designer: what agents are, the automation spectrum, hands-on agent labs, and your Workflow Audit.
 
-* [Module 1 Overview: From Prompts to Pipelines](overview.md) - The pathway through Module 1, in order of its four class meetings: the first lecture, five lessons, two labs and the Workflow Audit, with the learning objectives, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey.
+* [Module 1 Overview: From Prompts to Pipelines](overview.md) - The pathway through Module 1, in order of its four class meetings: the lecture slides, five lessons, two labs and the Workflow Audit, with the learning objectives, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey.
 * [Module 1 Diagnostic Knowledge Survey](diagnostic-survey.md) - A preview copy of the 12-question, ungraded diagnostic survey on agents, automation paradigms and Python comfort. In CS 491 and CS 591 you take the survey itself in Canvas in week 1, and its final question seeds the Workflow Audit.
 * [The Workflow Audit](workflow-audit.md) - The main homework of Module 1: identify three repetitive workflows from your own work or studies, map each with the Workflow Mapping Template, score them for rule-based specification and consequence severity, and choose an automation paradigm for the top one; with the rubric and discussion post.
 * [Module 1 Concept Quiz](concept-quiz.md) - A 15-question practice quiz on Module 1 learning outcomes 1.1 and 1.2 (definitions, scenario classification and sequencing). It is ungraded and scored in your browser, with a full-screen version and a printable PDF. The graded Module 1 quiz is in Canvas.
@@ -16,6 +16,7 @@ Thinking like an automation designer: what agents are, the automation spectrum, 
 ## Materials
 
 * [Lecture 1 slides: the syllabus, the course website and Canvas (interactive HTML)](../../materials/module1/lecture-01-welcome.html)
+* [Lecture 2 slides: what an agent is, and the automation spectrum (interactive HTML)](../../materials/module1/lecture-02-agents-and-automation.html)
 * [Module 1 concept quiz (interactive HTML)](../../materials/module1/module1_quiz.html)
 * [Module 1 concept quiz (printable PDF)](../../materials/module1/Module_1_Quiz.pdf)
 * [Diagnostic knowledge survey (interactive HTML)](../../materials/module1/diagnostic_survey.html)

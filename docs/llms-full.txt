@@ -2,6 +2,109 @@
 
 Each page below begins with its canonical URL followed by its original Markdown, OKF frontmatter included. Pages are grouped by section in navigation order; the linked outline is at https://unm-cs.github.io/aiaa-s27/llms.txt. Relative links have been rewritten to absolute URLs that point at each linked page's Markdown twin (its URL plus `index.md`), so you can traverse the bundle without leaving Markdown.
 
+---8<--- https://unm-cs.github.io/aiaa-s27/schedule/
+
+---
+title: "Schedule"
+description: "The term week by week for CS 491 / CS 591 AI Automation and Agents, Spring 2027: the thirty class meetings on Tuesday and Thursday, the module each week belongs to, the dates to know from the syllabus, and the lecture, lesson and lab pages for each meeting of Module 1."
+type: Reference
+tags: [course, student-facing, schedule, key-dates, class-meetings]
+status: stable
+generated:
+  by: "claude/fable-5-2"
+  at: "2026-12-25T00:00:00Z"
+sources:
+  - id: site-syllabus
+    resource: "https://unm-cs.github.io/aiaa-s27/start-here/syllabus/"
+    title: "Course information and syllabus (this site): the module weeks and the key dates this page repeats"
+    author: "Tyson Swetnam"
+  - id: canvas-syllabus
+    resource: "https://canvas.unm.edu/courses/78449"
+    title: "CS 491 / CS 591 AI Automation and Agents, Spring 2027: the syllabus of record in UNM Canvas (not public; UNM sign-in required; the CS 591 course is canvas.unm.edu/courses/78448)"
+    author: "Tyson Swetnam"
+---
+
+# Schedule
+
+Class meets on Tuesday and Thursday, 11:00 a.m. to 12:15 p.m., from Tuesday,
+January 19 to Thursday, May 6, 2027. That is 30 class meetings in 15 weeks,
+in five modules. This page lists the meetings week by week.
+
+!!! info "Canvas governs the schedule"
+
+    The dates below come from
+    [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md), which takes
+    them from the schedule in the Canvas syllabus. The schedule may change,
+    and changes are announced in class and in Canvas. Canvas has every
+    assignment and its due date and time, including the weekly homework that
+    this page does not list. Where this page and Canvas disagree, follow
+    Canvas and tell the instructor.
+
+## Week by week
+
+| Week | Tuesday | Thursday | Module | Dates to know |
+| :--: | :-- | :-- | :-- | :-- |
+| 1 | January 19 | January 21 | [Module 1: From Prompts to Pipelines](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md) | Diagnostic survey, taken in Canvas (ungraded). The address of your course repository and of your course website, turned in through its Canvas assignment |
+| 2 | January 26 | January 28 | [Module 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md) | Friday, January 29: project interest statement; Module 1 quiz. CS 591: critique 1 |
+| 3 | February 2 | February 4 | [Module 2: Agent Reasoning Architectures and Tool Integration](https://unm-cs.github.io/aiaa-s27/modules/module-2/overview/index.md) | Project groups and leads announced. CS 591: paper discussions begin and run through week 14 |
+| 4 | February 9 | February 11 | [Module 2](https://unm-cs.github.io/aiaa-s27/modules/module-2/overview/index.md) | Friday, February 12: midterm project proposal |
+| 5 | February 16 | February 18 | [Module 2](https://unm-cs.github.io/aiaa-s27/modules/module-2/overview/index.md) | Friday, February 19: Module 2 quiz. CS 591: critique 2 |
+| 6 | February 23 | February 25 | [Module 3: Memory Architectures and Retrieval-Augmented Generation](https://unm-cs.github.io/aiaa-s27/modules/module-3/overview/index.md) | |
+| 7 | March 2 | March 4 | [Module 3](https://unm-cs.github.io/aiaa-s27/modules/module-3/overview/index.md) | |
+| 8 | March 9 | March 11 | [Module 3](https://unm-cs.github.io/aiaa-s27/modules/module-3/overview/index.md) | Midterm project demonstrations, in class on both days. Friday, March 12: midterm project repository; teammate evaluations; Module 3 quiz. CS 591: critique 3 |
+| - | No class | No class | Spring Break, March 14 to March 21 | |
+| 9 | March 23 | March 25 | [Module 4: Multi-Agent Systems](https://unm-cs.github.io/aiaa-s27/modules/module-4/overview/index.md) | Friday, March 26: final project proposal |
+| 10 | March 30 | April 1 | [Module 4](https://unm-cs.github.io/aiaa-s27/modules/module-4/overview/index.md) | |
+| 11 | April 6 | April 8 | [Module 4](https://unm-cs.github.io/aiaa-s27/modules/module-4/overview/index.md) | Friday, April 9: Module 4 quiz. CS 591: critique 4 |
+| 12 | April 13 | April 15 | [Module 5: Responsible Agentic AI](https://unm-cs.github.io/aiaa-s27/modules/module-5/overview/index.md) | Friday, April 16: final project progress check-in |
+| 13 | April 20 | April 22 | [Module 5](https://unm-cs.github.io/aiaa-s27/modules/module-5/overview/index.md) | |
+| 14 | April 27 | April 29 | [Module 5](https://unm-cs.github.io/aiaa-s27/modules/module-5/overview/index.md) | Friday, April 30: Module 5 quiz. CS 591: critique 5 |
+| 15 | May 4 | May 6 | Final project demonstrations | Demonstrations begin on Tuesday, May 4 and continue on Thursday, May 6 |
+
+**Final meeting.** Expected Tuesday, May 11, 2027, 12:30 to 2:30 p.m.;
+confirm in Canvas. The class uses it for the remaining final project
+demonstrations. The final project repository, the teammate evaluations and
+the CS 591 additional paper are due that day. There is no midterm
+examination and no final examination.
+
+[Key dates](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#key-dates) on the syllabus page has the
+same dates as one list.
+
+## Module 1, meeting by meeting { #module-1 }
+
+Module 1 is arranged by class meeting. The
+[Module 1 overview](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md#pathway) has the full
+pathway, with what to take if you have more time.
+
+| Meeting | Lecture | Pages for the meeting |
+| :-- | :-- | :-- |
+| Tuesday, January 19 | [Lecture 1: The syllabus, the course website and Canvas](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/01-welcome/index.md) | The five things on the [Your first week](https://unm-cs.github.io/aiaa-s27/index.md#your-first-week) list, and the [diagnostic survey](https://unm-cs.github.io/aiaa-s27/modules/module-1/diagnostic-survey/index.md) |
+| Thursday, January 21 | [Lecture 2: What an agent is, and the automation spectrum](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/02-agents-and-automation/index.md) | [Tutorial: Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md), [Lesson 1: What AI agents actually are](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/index.md) and [Lesson 2: The automation ecosystem](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/the-automation-ecosystem/index.md) |
+| Tuesday, January 26 | Slides not yet posted | [Lesson 3: AI literacy](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/ai-literacy/index.md), [Lab A: Run a language model with Ollama](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-a-run-a-language-model/index.md) and [Lab B: Hand a task to an agent with Openwork](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-b-hand-a-task-to-an-agent/index.md) |
+| Thursday, January 28 | Slides not yet posted | [Lesson 4: Workflow thinking](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/workflow-thinking/index.md), [Lesson 5: Responsible AI](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/responsible-ai/index.md) and [The Workflow Audit](https://unm-cs.github.io/aiaa-s27/modules/module-1/workflow-audit/index.md) |
+
+The [Lectures](https://unm-cs.github.io/aiaa-s27/lectures/index.md) page lists the slides for every meeting
+that has them.
+
+## Modules 2 to 5 { #modules-2-to-5 }
+
+The pages of Modules 2 to 5 are arranged by type of page (an overview, the
+lesson, reading guides, activities, a lab and practice quizzes), not by class
+meeting. The schedule in the Canvas syllabus says which topics each week
+covers. Start each module at its overview:
+
+- [Module 2 overview](https://unm-cs.github.io/aiaa-s27/modules/module-2/overview/index.md), weeks 3 to 5
+- [Module 3 overview](https://unm-cs.github.io/aiaa-s27/modules/module-3/overview/index.md), weeks 6 to 8
+- [Module 4 overview](https://unm-cs.github.io/aiaa-s27/modules/module-4/overview/index.md), weeks 9 to 11
+- [Module 5 overview](https://unm-cs.github.io/aiaa-s27/modules/module-5/overview/index.md), weeks 12 to 14
+
+## Next
+
+- [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md), for the settled
+  facts about the course
+- [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md), for what a
+  week in the course looks like
+
 ---8<--- https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/
 
 ---
@@ -1690,7 +1793,7 @@ the instructor.
 
 ---
 title: "Module 1 Overview: From Prompts to Pipelines"
-description: "The pathway through Module 1, in order of its four class meetings: the first lecture, five lessons, two labs and the Workflow Audit, with the learning objectives, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey."
+description: "The pathway through Module 1, in order of its four class meetings: the lecture slides, five lessons, two labs and the Workflow Audit, with the learning objectives, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey."
 type: Overview
 tags: [module-1, student-facing, overview, pathway, ai-agents, agent-loop, automation-paradigms, workflow-audit]
 module: 1
@@ -1787,6 +1890,8 @@ ahead.
 
 **Essentials**
 
+- [Lecture 2: what an agent is, and the automation spectrum](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/02-agents-and-automation/index.md),
+  the slides for this meeting.
 - [Tutorial: Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md). Hands-on.
   You launch MESA Paseo, the app the class works in, open a terminal, pull
   the course model and give a coding agent one small task. It uses the GPU
@@ -2547,6 +2652,104 @@ saves the slides as a PDF.
 ## Next
 
 - [The Module 1 pathway](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md), for what comes when
+
+---8<--- https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/02-agents-and-automation/
+
+---
+title: "Lecture 2: What an agent is, and the automation spectrum"
+description: "Slides for the second class meeting of CS 491 / CS 591 on Thursday, January 21, 2027: the Work in MESA Paseo tutorial done together, the four-stage agent loop and what is not an agent (Lesson 1), and the no-code, low-code and code-first paradigms (Lesson 2)."
+type: Lesson
+tags: [module-1, student-facing, lecture, slides, agent-loop, automation-paradigms, paseo]
+module: 1
+status: draft
+stale_after: "2027-09-01T00:00:00Z"
+generated:
+  by: "claude/fable-5-2"
+  at: "2026-12-25T00:00:00Z"
+sources:
+  - id: lecture-html
+    resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module1/lecture-02-agents-and-automation.html"
+    title: "AI Automation and Agents, Lecture 2: what an agent is, and the automation spectrum (interactive HTML slides)"
+    author: "Tyson L. Swetnam"
+  - id: lesson-1
+    resource: "https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/"
+    title: "Lesson 1: What AI agents actually are (this site): the definition, the agent loop, the four properties and the four lookalikes the slides repeat"
+    author: "Tyson Swetnam"
+  - id: lesson-2
+    resource: "https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/the-automation-ecosystem/"
+    title: "Lesson 2: The automation ecosystem (this site): the three paradigms and the comparison table the slides repeat"
+    author: "Tyson Swetnam"
+  - id: mesa-paseo-tutorial
+    resource: "https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/"
+    title: "Work in MESA Paseo (this site): the tutorial steps the hands-on part follows"
+    author: "Tyson Swetnam"
+---
+
+# Lecture 2: What an agent is, and the automation spectrum
+
+The slides for the second class meeting, on Thursday, January 21, 2027. The
+meeting starts hands-on, with the
+[Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md) tutorial done
+together. It then goes through
+[Lesson 1: What AI agents actually are](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/index.md) and
+[Lesson 2: The automation ecosystem](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/the-automation-ecosystem/index.md).
+
+!!! note "Draft"
+
+    These slides are a draft and may change before the class meeting. They
+    repeat the two lesson pages and the tutorial page, and those pages are
+    the reference. The three exercises (*Find the loop in your notes*,
+    *Classify these four* and *Which paradigm, and why?*) were written for
+    the slides and are not on the lesson pages. Nobody has yet run the
+    tutorial's agent step with the course model, so the slides do not say
+    what the agent replies.
+
+[Open the slides full screen](https://unm-cs.github.io/aiaa-s27/materials/module1/lecture-02-agents-and-automation.html){ .md-button .md-button--primary target=_blank }
+
+<iframe class="course-embed course-embed--slides" src="https://unm-cs.github.io/aiaa-s27/materials/module1/lecture-02-agents-and-automation.html" title="Lecture 2 slides: what an agent is, and the automation spectrum" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+
+Use the arrow keys or the *Prev* and *Next* buttons to move between slides.
+*Notes* shows the speaker notes, *Full screen* fills the screen, and *Print*
+saves the slides as a PDF.
+
+## Outline
+
+| Part | Slides | What it covers |
+| :-- | :-: | :-- |
+| Opening | 1-3 | The plan for the meeting, and a check on the week 1 list |
+| 1. Hands-on: MESA Paseo | 4-11 | What MESA Paseo is, launching the GPU build, a project and a terminal, pulling the course model, giving an agent one small task, checking its work, and the rules for the app |
+| 2. What an agent is | 12-20 | The definition, the four-stage agent loop, finding the loop in your own notes, the four properties of an agent, four things that are not agents, and a classification exercise |
+| 3. The automation ecosystem | 21-25 | The three paradigms, the comparison table, two observations, and an exercise in choosing a paradigm |
+| Before Tuesday | 26-28 | What to read and watch, and what to finish before the next meeting |
+
+## Bring to the meeting
+
+- A laptop with a current web browser.
+- A CyVerse account that is enrolled in the course's CyVerse workshop. The
+  hands-on part uses the GPU build of MESA Paseo. Launching a GPU build needs
+  GPU access on your CyVerse account. You get it by enrolling in the course's
+  [CyVerse workshop](https://user.cyverse.org/workshops/221){target=_blank}.
+  [What you need](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md#what-you-need) has the
+  steps.
+
+## After the lecture
+
+- Finish the [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md)
+  tutorial if you did not finish it in class, and keep your notes on what the
+  agent did. You use them in
+  [Lab B](https://unm-cs.github.io/aiaa-s27/modules/module-1/labs/lab-b-hand-a-task-to-an-agent/index.md).
+- Read [Lesson 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/index.md) and
+  [Lesson 2](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/the-automation-ecosystem/index.md), and try their practice
+  questions. The practice questions are ungraded.
+- Sketch the agent loop from memory, with one sentence for each stage.
+- See Canvas for what is assigned and when it is due.
+
+## Next
+
+- [Lesson 3: AI literacy](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/ai-literacy/index.md), for the meeting on
+  Tuesday, January 26
+- [The Module 1 pathway](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md#meeting-2), for the other pages of
+  this meeting
 
 ---8<--- https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/
 
@@ -19890,6 +20093,14 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 * **Update**: Prompt architecture (Chapter 4, Dimensions 2 to 4; the Chapter 3 failure table). Dimension 4 still described an `AgentExecutor` that parses output and a "Final Answer" token. It now agrees with Chapter 2 and the pinned version: a tool call is structured data, the run ends on a message that requests no tools, a format constraint shapes the final answer, and `response_format` imposes a schema. Dimension 2 says tool schemas are sent with each request, and Dimension 3 says few-shot examples can sit in the message list, as Step 4 of the lab does. Two rows of the Chapter 3 failure table said "Final Answer token" and "a Final Answer" and now say "final answer".
 * **Update**: A quotation that is not in its source (Chapter 1; Reading Guide 1, Part C, question 1). The lesson and the guide gave [Yao et al. (2023)](https://arxiv.org/abs/2305.10601){target=_blank} the words "cannot recover gracefully from dead ends" as a criticism of ReAct. The Tree of Thoughts paper has no such sentence and cites ReAct only in its reference list. Its two stated shortcomings of existing approaches are that they explore no alternatives and have no planning, lookahead or backtracking. The quotation marks and the attribution are gone, and the pages say the extension to ReAct is the course's.
 * **Note**: Seen and left as it was, for the instructor to decide. (1) The lesson's five failure classes in Chapter 3 are not the five of Reading Guide 3 and the Chapter 3 quiz. (2) The lesson still calls LATS "the current state of the art", a claim of its 2023 paper. (3) Chapter 4 says the effect of tool order is "documented in LangChain's design guidance"; that was not checked. (4) The six-dimension table's *Deployment risk profile* row and the feedback of Chapter 5 quiz, question 3, still treat a healthcare use as high-risk without citing an entry of Annex III. (5) Reading Guide 1, Part B, question 1 quotes the ReAct paper as saying CoT operates "entirely within the model's internal knowledge"; those words were not found in the paper. (6) The parameter count of `qwen3.5:9b` was not confirmed, so no page states one. (7) Chen et al. was read in its abstract only.
+
+* **Update**: The site has five tabs: Home, Schedule, Lectures, Modules and About. The instructor of record asked today: "update the index.html to have a standard landing page with directions to the schedule, modules, -- tabs like Guest Lectures and Course Design can be moved into the About tab. Remove the "Start Here" tab as well. The top content tabs should be Home, Schedule, Lectures, Modules, and About". In the `nav` of `zensical.toml`, *Start here* is a group under Home, *Guest lectures* and *Course design* are groups under About, and the lecture pages of Module 1 are listed under Lectures and no longer under Module 1 (a page has one place in the nav). No page moved and no address changed.
+* **Update**: The [home page](https://unm-cs.github.io/aiaa-s27/index.md) is a landing page. It has four buttons (Schedule, Modules, Lectures, Syllabus), six cards under *Find your way* (Schedule, Modules, Lectures, Syllabus, Start here, About), the links to Canvas, the *Your first week* list as it was, and one section, *The five modules*, with the table of modules and dates and the course map. Taken off the page: the nine cards under *The course*, the *Course description*, the *Course learning outcomes* and the *Browse the course* list. The description and the outcomes are on [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md), which the page links.
+* **Creation**: [Schedule](https://unm-cs.github.io/aiaa-s27/schedule/index.md), the term week by week: the thirty class meetings by date, the module of each week, and the dates to know. Every date is from [Course information and syllabus](https://unm-cs.github.io/aiaa-s27/start-here/syllabus/index.md) (*Modules and weeks* and *Key dates*); the dates of the single meetings in weeks 3 to 14 are the Tuesdays and Thursdays inside each module's dates there. A second table lists the lecture, lessons and labs of each Module 1 meeting, from the [Module 1 overview](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md). The page states no topic for a meeting of Modules 2 to 5, because the site has none. It is the first content page at the root of `docs/`, so `scripts/gen_llms_txt.py` now lists root pages first, under the heading *Course*.
+* **Creation**: [Lectures](https://unm-cs.github.io/aiaa-s27/lectures/index.md), the contents page of the Lectures tab. The pipeline generates it (`SECTION_META` and `write_indexes()` in `scripts/migrate_wiki.py`) from the pages under `modules/module-N/lectures/`, and it ends with a link to the guest lectures. The generated [About](https://unm-cs.github.io/aiaa-s27/about/index.md) contents page now also lists the Guest lectures and Course design sections.
+* **Creation**: [Lecture 2: What an agent is, and the automation spectrum](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/02-agents-and-automation/index.md), the slides for the class meeting on Thursday, January 21, 2027: 28 slides in the viewer of Lecture 1 (`materials/module1/lecture-02-agents-and-automation.html`). The instructor of record asked today: "create the lecture slides for the January 21 meeting". The hands-on part follows the ten steps of [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md); the other two parts repeat the definition, the agent loop, the four properties, the four lookalikes and the paradigm comparison of [Lesson 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/what-ai-agents-are/index.md) and [Lesson 2](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/the-automation-ecosystem/index.md). Three exercises were written for the slides and are on no lesson page: *Find the loop in your notes*, *Classify these four* and *Which paradigm, and why?*. The page is `status: draft`. The slides do not say what the agent replies in step 8 of the tutorial, and they state no speed, download time or size for the course model.
+* **Update**: Pages that name the new pages or the tabs. The [Module 1 overview](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md) lists Lecture 2 first under the January 21 meeting. Slide 18 of [Lecture 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/01-welcome/index.md) is *Five tabs across the top* and names the five; the note of its slide 28 says where the GitHub setup page is. `AGENTS.md` has a *Navigation* section, and `README.md` and `CLAUDE.md` name `schedule.md`, `lectures/index.md` and the Lecture 2 deck.
+* **Note**: For the instructor to decide, about the tabs and Lecture 2. (1) *Start here* is still the name of the group under Home and of its contents page; only the tab is gone. (2) The Schedule repeats the key dates of the syllabus page, so a change to one must be made in the other. (3) Lectures 3 and 4, for January 26 and January 28, are not written; the Schedule says "Slides not yet posted" for them. (4) Neither lecture deck has a PDF twin. (5) The scenarios of the two classification exercises in Lecture 2, and the answers in their speaker notes, are new text that no instructor has reviewed.
 
 ## 2026-12-24
 

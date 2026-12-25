@@ -61,6 +61,30 @@ The repository is public and holds **no instructor solutions**: the
 - Chapter-quiz answer keys are public but collapsed inside `???` blocks;
   the interactive quiz carries its key in client-side JavaScript.
 
+## Navigation
+
+The site has five tabs (instructor's request, 2026-12-25): **Home**,
+**Schedule**, **Lectures**, **Modules** and **About**. Do not add a sixth
+without the instructor's word.
+
+- **Home** is `docs/index.md`, a landing page: directions to the other tabs,
+  the first-week list and the table of the five modules. The *Start here*
+  pages (`start-here/*`) are a group under Home; *Start here* is not a tab.
+  The first-week list stays on the landing page:
+  `scripts/check_consistency.py` reads the account and workshop steps there.
+- **Schedule** is `docs/schedule.md`, hand-written: the term week by week.
+  It repeats the module weeks and the key dates of `start-here/syllabus.md`,
+  so change the two together, and it lists the pages of each Module 1
+  meeting, so change it when a lecture is added.
+- **Lectures** opens with `lectures/index.md`, which the pipeline generates
+  from the pages under `modules/module-N/lectures/`. A lecture page stays in
+  its module's directory and is listed in the nav under Lectures, not under
+  the module, because a page has one place in the nav.
+- **About** holds the *Guest lectures* and *Course design* sections as
+  groups; their directories and addresses did not change.
+
+No page was moved for the tabs, so no address changed.
+
 ## Commands
 
 ```bash
@@ -120,6 +144,7 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    steps) were left for the instructor to decide; the 2026-12-16 entries of
    `docs/log.md` list them.
    **Hand-written pages** are edited directly: `docs/index.md`,
+   `docs/schedule.md`,
    `start-here/*` (`github-portfolio-setup.md` came from the wiki and has been
    frozen in the pipeline since 2026-12-13),
    `about/*` (except the crosswalk),
@@ -155,7 +180,8 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    JupyterLab", when offered script versions of the labs or a notebook view
    in the Paseo image instead), so do not move the notebooks to Paseo. UNM's own AI service, nebulaONE (`https://nebulaone-ai.unm.edu/`), is listed as an optional resource on `start-here/syllabus.md` and `start-here/how-this-course-works.md` (instructor's statement, 2026-12-24: it should be rolling out in January and will be available to the students). Its address shows only a Microsoft sign-in, so do not write which models or features it has, and do not make it a requirement of any lab. Modules 2 to 5 are still laid out by type of
    page.
-   **Generated files** are never edited by hand: every section `index.md`,
+   **Generated files** are never edited by hand: every section `index.md`
+   (`lectures/index.md` among them),
    `about/wiki-crosswalk.md`, `docs/llms.txt`, `docs/llms-full.txt`.
    Run `migrate_wiki.py --check` after changing the script; it must exit 0.
 

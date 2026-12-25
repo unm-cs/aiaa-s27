@@ -23,6 +23,9 @@ page out of these two files: they are for agents, and the crosswalk and the
 archived pages stay indexed. The section heading is the
 H1 of that directory's index.md.
 
+Content pages at the bundle root (schedule.md) are listed first, under the
+heading ROOT_HEADING; index.md and log.md are reserved files, not content pages.
+
 Adapted from UNM-CARC/docs (scripts/gen_llms_txt.py).
 
 Usage: python3 scripts/gen_llms_txt.py
@@ -64,6 +67,9 @@ SECTION_ORDER = [
     "archive/module-1",
     "archive/module-2",
 ]
+
+# Heading for content pages that sit at the bundle root, beside index.md and log.md.
+ROOT_HEADING = "Course"
 
 # Top-level directories under docs/ that hold no content pages: served
 # verbatim (assets, materials) or theme-only (stylesheets).
@@ -263,14 +269,21 @@ def main():
 
     n = 0
     listed: set[Path] = set()
+    # Content pages at the bundle root (the schedule) come first, under their own heading.
+    # index.md and log.md are reserved files and are handled elsewhere.
+    groups: list[tuple[str, list[Path]]] = []
+    root_pages = [p for p in section_pages(DOCS, order) if p.name != "log.md"]
+    if root_pages:
+        groups.append((ROOT_HEADING, root_pages))
     for section in SECTION_ORDER:
         sdir = DOCS / section
         if not sdir.is_dir():
             continue
         pages = section_pages(sdir, order)
-        if not pages:
-            continue
-        lines += [f"## {section_heading(sdir)}", ""]
+        if pages:
+            groups.append((section_heading(sdir), pages))
+    for heading, pages in groups:
+        lines += [f"## {heading}", ""]
         for path in pages:
             fm, _ = frontmatter(path)
             rel = path.relative_to(DOCS)
