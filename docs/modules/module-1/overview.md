@@ -1,6 +1,6 @@
 ---
 title: "Module 1 Overview: From Prompts to Pipelines"
-description: "The pathway through Module 1, in order of its four class meetings: the first lecture, five lessons, two labs and the Workflow Audit, with the learning objectives, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey."
+description: "The pathway through Module 1, in order of its four class meetings: the lecture slides, five lessons, two labs and the Workflow Audit, with the learning objectives, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey."
 type: Overview
 tags: [module-1, student-facing, overview, pathway, ai-agents, agent-loop, automation-paradigms, workflow-audit]
 module: 1
@@ -97,6 +97,8 @@ ahead.
 
 **Essentials**
 
+- [Lecture 2: what an agent is, and the automation spectrum](lectures/02-agents-and-automation.md),
+  the slides for this meeting.
 - [Tutorial: Work in MESA Paseo](../../start-here/mesa-paseo.md). Hands-on.
   You launch MESA Paseo, the app the class works in, open a terminal, pull
   the course model and give a coding agent one small task. It uses the GPU

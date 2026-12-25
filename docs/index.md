@@ -16,13 +16,77 @@ CS 491 / CS 591, Spring 2027, Department of Computer Science, University of New 
 { .course-hero__tagline }
 
 <div class="course-actions" markdown>
-[:material-rocket-launch: Start Module 1](modules/module-1/overview.md){ .md-button .md-button--primary }
-[:material-file-document-outline: Course information](start-here/syllabus.md){ .md-button }
-[:material-source-branch: Set up your course repository](start-here/github-portfolio-setup.md){ .md-button }
-[:material-github: Source on GitHub](https://github.com/unm-cs/aiaa-s27){ .md-button target=_blank }
+[:material-calendar-month: Schedule](schedule.md){ .md-button .md-button--primary }
+[:material-view-module: Modules](modules/index.md){ .md-button }
+[:material-presentation-play: Lectures](lectures/index.md){ .md-button }
+[:material-file-document-outline: Syllabus](start-here/syllabus.md){ .md-button }
 </div>
 
 </div>
+
+## Find your way
+
+<div class="grid cards" markdown>
+
+-   :material-calendar-month:{ .lg .middle } __Schedule__
+
+    ---
+
+    The term week by week: the thirty class meetings, the module each week
+    belongs to, and the dates to know.
+
+    [:octicons-arrow-right-24: Schedule](schedule.md)
+
+-   :material-view-module:{ .lg .middle } __Modules__
+
+    ---
+
+    The five modules: lessons, reading guides, labs, each module's main
+    homework and practice quizzes. The term starts with
+    [Module 1](modules/module-1/overview.md).
+
+    [:octicons-arrow-right-24: Modules](modules/index.md)
+
+-   :material-presentation-play:{ .lg .middle } __Lectures__
+
+    ---
+
+    The slides for the class meetings, in the order they are given.
+
+    [:octicons-arrow-right-24: Lectures](lectures/index.md)
+
+-   :material-file-document-outline:{ .lg .middle } __Syllabus__
+
+    ---
+
+    The settled facts: sections, meeting times, what you need, graded work,
+    learning outcomes and key dates. The syllabus of record is in Canvas.
+
+    [:octicons-arrow-right-24: Course information and syllabus](start-here/syllabus.md)
+
+-   :material-rocket-launch:{ .lg .middle } __Start here__
+
+    ---
+
+    How the course works, your course repository on GitHub, the app the
+    class works in, and how to run the labs.
+
+    [:octicons-arrow-right-24: Start here](start-here/index.md)
+
+-   :material-information-outline:{ .lg .middle } __About__
+
+    ---
+
+    License and attribution, how to contribute, the guide for AI agents,
+    guest lectures, course design and the update log.
+
+    [:octicons-arrow-right-24: About](about/index.md)
+
+</div>
+
+Assignments, due dates, grades and announcements are in Canvas:
+[CS 491](https://canvas.unm.edu/courses/78449){target=_blank} or
+[CS 591](https://canvas.unm.edu/courses/78448){target=_blank}.
 
 ## Your first week
 
@@ -86,109 +150,20 @@ for CS 491 or CS 591, do these five things in week 1.
 Then read [How this course works](start-here/how-this-course-works.md) and
 start [Module 1](modules/module-1/overview.md).
 
-## The course
+## The five modules
 
-<div class="grid cards" markdown>
+| # | Module | Key topics | Weeks | Dates |
+| :--: | :-- | :-- | :--: | :-- |
+| 1 | [**From Prompts to Pipelines:** Thinking Like an Automation Designer](modules/module-1/overview.md) | Agent loop; no-code/low-code/code-first spectrum; workflow decomposition; Ollama and Openwork; key vocabulary | 1-2 | January 19 to January 28 |
+| 2 | [**Agent Reasoning Architectures and Tool Integration**](modules/module-2/overview.md) | Chain-of-Thought, ReAct, Tree of Thoughts, LATS; tool integration with LangChain; prompt engineering; trace evaluation; architectural trade-offs | 3-5 | February 2 to February 18 |
+| 3 | [**Total Recall:** Memory Architectures and Retrieval-Augmented Generation](modules/module-3/overview.md) | Parametric vs. non-parametric memory; six-stage RAG pipeline; conversational memory types; retrieval optimization; RAGAS evaluation | 6-8 | February 23 to March 11 |
+| 4 | [**Multi-Agent Systems**](modules/module-4/overview.md) | Coordination architectures; LangGraph multi-agent implementation; three-role pipeline design; CrewAI vs. LangGraph comparison; coordination failure diagnosis | 9-11 | March 23 to April 8 |
+| 5 | [**Responsible Agentic AI:** Production Deployment, Evaluation, and Responsible AI](modules/module-5/overview.md) | Technical debt and production infrastructure; multi-dimensional evaluation and CI/CD; observability with LangSmith; OWASP Top 10; EU AI Act, NIST AI RMF, human-in-the-loop | 12-14 | April 13 to April 29 |
 
--   :material-map-marker-path:{ .lg .middle } __Module 1: From Prompts to Pipelines__
-
-    ---
-
-    *Thinking Like an Automation Designer.* Weeks 1-2. The agent loop; the
-    no-code, low-code, and code-first automation spectrum; workflow
-    decomposition; hands-on agent interaction with Ollama and Openwork; key
-    vocabulary. Main homework: the Workflow Audit.
-
-    [:octicons-arrow-right-24: Module 1](modules/module-1/index.md)
-
--   :material-brain:{ .lg .middle } __Module 2: Agent Reasoning Architectures and Tool Integration__
-
-    ---
-
-    Weeks 3-5. Chain-of-Thought, ReAct, Tree of Thoughts, and LATS; tool
-    integration with LangChain; prompt engineering for agents; reading
-    reasoning traces; architectural trade-offs.
-
-    [:octicons-arrow-right-24: Module 2](modules/module-2/index.md)
-
--   :material-database-search:{ .lg .middle } __Module 3: Total Recall - Memory Architectures and RAG__
-
-    ---
-
-    Weeks 6-8. Parametric vs. non-parametric memory; the six-stage
-    retrieval-augmented generation pipeline; conversational memory types;
-    retrieval optimization; RAGAS evaluation. Midterm project
-    demonstrations in week 8.
-
-    [:octicons-arrow-right-24: Module 3](modules/module-3/index.md)
-
--   :material-account-group:{ .lg .middle } __Module 4: Multi-Agent Systems__
-
-    ---
-
-    Weeks 9-11. Coordination architectures; multi-agent implementation with
-    LangGraph; three-role pipeline design; CrewAI vs. LangGraph; diagnosing
-    coordination failures.
-
-    [:octicons-arrow-right-24: Module 4](modules/module-4/index.md)
-
--   :material-shield-check:{ .lg .middle } __Module 5: Responsible Agentic AI__
-
-    ---
-
-    *Production Deployment, Evaluation, and Responsible AI.* Weeks 12-14.
-    Technical debt and production infrastructure; multi-dimensional
-    evaluation and CI/CD; observability with LangSmith; the OWASP Top 10 for
-    LLM applications; EU AI Act, NIST AI RMF, and human-in-the-loop
-    governance.
-
-    [:octicons-arrow-right-24: Module 5](modules/module-5/index.md)
-
--   :material-account-multiple-check:{ .lg .middle } __Two group projects__
-
-    ---
-
-    A midterm project before Spring Break and a final project at the end of
-    the term, each built by a group of three to five students as a GitHub
-    repository on real datasets.
-
-    [:octicons-arrow-right-24: How this course works](start-here/how-this-course-works.md)
-
--   :material-presentation-play:{ .lg .middle } __Guest lectures__
-
-    ---
-
-    Standalone lectures from the course team to other UNM courses, with
-    interactive slides, a PDF and numbered references: *Agentic AI Loops*,
-    the agent loop read through sequence, selection and iteration; *Say What
-    You Mean*, AI ethics, agentic AI and CARC's resources, given to
-    Introduction to HCI; and *Agentic AI for Engineering Research*, agents,
-    watermarks and a hands-on Mars hazard-assessment agent, given to
-    Introduction to Reliability Engineering.
-
-    [:octicons-arrow-right-24: Guest lectures](guest-lectures/index.md)
-
--   :material-school:{ .lg .middle } __Course design__
-
-    ---
-
-    The formal learning design and the development plan. They document the
-    design of the original course, not the requirements of CS 491 and CS 591.
-
-    [:octicons-arrow-right-24: Course design](course-design/index.md)
-
--   :material-robot:{ .lg .middle } __For AI agents__
-
-    ---
-
-    How agents and harnesses should consume this site: `llms.txt`, per-page
-    Markdown mirrors with OKF frontmatter, and trust signals.
-
-    [:octicons-arrow-right-24: Agent entry points](about/ai-agents.md)
-
-</div>
-
-## Course map
+Spring Break is March 14 to March 21. Final project demonstrations begin in
+week 15, on May 4 and May 6. The [schedule](schedule.md) has every class
+meeting, and the syllabus of record, with grading, due dates and course
+policies, is in Canvas.
 
 Each module builds on the one before it. The Workflow Audit you produce in
 Module 1 (three real workflows from your own work or studies) is the artifact
@@ -216,61 +191,10 @@ flowchart LR
     class WA artifact
 ```
 
-## Course description
-
-This course moves from single [AI prompts](https://en.wikipedia.org/wiki/Prompt_engineering){target=_blank} to [AI agents](https://en.wikipedia.org/wiki/AI_agent){target=_blank} and [automated workflows](https://en.wikipedia.org/wiki/Workflow){target=_blank}: systems
-that take actions, use tools, manage files and complete multi-step tasks for you. You start with the theory
-of agents and finish with the structured agent frameworks that are used in industry.
-
-The course follows a layered progression. Module 1 builds the conceptual foundation: it defines what agents are,
-surveys the [no-code](https://en.wikipedia.org/wiki/No-code_development_platform){target=_blank}, low-code and code-first automation spectrum, and introduces hands-on agent
-interaction through a language model run with [Ollama](https://ollama.com/){target=_blank} and an agent interface ([Openwork](https://openworklabs.com/){target=_blank}). The next three modules introduce three widely used open-source agent frameworks ([LangChain](https://www.langchain.com/){target=_blank},
-[LangGraph](https://www.langchain.com/langgraph){target=_blank} and [CrewAI](https://crewai.com/){target=_blank}) through guided [Jupyter Notebook labs](https://jupyter.org/){target=_blank}. They cover reasoning
-architectures, tool integration, memory, retrieval-augmented generation and multi-agent coordination.
-Throughout, the emphasis is practical: you build working systems and test them.
-
-The course closes with a module on responsible agentic AI. It covers production deployment,
-evaluation, observability, security (the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/){target=_blank}), and governance grounded in the
-[EU AI Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689){target=_blank} and the [NIST AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework){target=_blank}.
-
-The term is organized as five modules across 15 weeks, with homework for nearly every class meeting, a group
-midterm project before Spring Break and a group final project at the end of the term.
-
-## Course learning outcomes
-
-Upon successful completion of this course, students will be able to:
-
-1. Design an AI agent system specification that selects and justifies the reasoning architecture, memory configuration, retrieval pipeline, and multi-agent coordination pattern for a given task and deployment context.
-2. Implement end-to-end AI agent pipelines integrating tool use, vector retrieval, conversational memory, multi-agent workflows, and observability instrumentation using current industry frameworks.
-3. Diagnose failures in AI agent systems by analyzing reasoning traces, RAGAS evaluations, coordination logs, and observability data, attributing deficiencies to specific architectural causes.
-4. Evaluate an AI agent system's production readiness across accuracy, cost, latency, safety, and coordination efficiency, and determine when multi-agent complexity is warranted.
-5. Apply responsible AI governance frameworks (EU AI Act, NIST AI RMF) to classify risk, specify mitigations and human oversight checkpoints, and produce accountability documentation.
-
-CS 591 has two additional outcomes; see
-[Course information and syllabus](start-here/syllabus.md).
-
-## Course overview
-
-| # | Module | Key topics | Weeks | Dates |
-| :--: | :-- | :-- | :--: | :-- |
-| 1 | [**From Prompts to Pipelines:** Thinking Like an Automation Designer](modules/module-1/overview.md) | Agent loop; no-code/low-code/code-first spectrum; workflow decomposition; Ollama and Openwork; key vocabulary | 1-2 | January 19 to January 28 |
-| 2 | [**Agent Reasoning Architectures and Tool Integration**](modules/module-2/overview.md) | Chain-of-Thought, ReAct, Tree of Thoughts, LATS; tool integration with LangChain; prompt engineering; trace evaluation; architectural trade-offs | 3-5 | February 2 to February 18 |
-| 3 | [**Total Recall:** Memory Architectures and Retrieval-Augmented Generation](modules/module-3/overview.md) | Parametric vs. non-parametric memory; six-stage RAG pipeline; conversational memory types; retrieval optimization; RAGAS evaluation | 6-8 | February 23 to March 11 |
-| 4 | [**Multi-Agent Systems**](modules/module-4/overview.md) | Coordination architectures; LangGraph multi-agent implementation; three-role pipeline design; CrewAI vs. LangGraph comparison; coordination failure diagnosis | 9-11 | March 23 to April 8 |
-| 5 | [**Responsible Agentic AI:** Production Deployment, Evaluation, and Responsible AI](modules/module-5/overview.md) | Technical debt and production infrastructure; multi-dimensional evaluation and CI/CD; observability with LangSmith; OWASP Top 10; EU AI Act, NIST AI RMF, human-in-the-loop | 12-14 | April 13 to April 29 |
-
-Spring Break is March 14 to March 21. Final project demonstrations begin in
-week 15, on May 4 and May 6. The syllabus of record, with grading, due dates
-and course policies, is in Canvas.
-
-## Browse the course
-
-* [Start here](start-here/index.md) - How the course works, course information and key dates, your course repository, and running the lab notebooks.
-* [Modules](modules/index.md) - The five modules: lessons, reading guides, labs and lab notebooks, each module's main homework, and practice quizzes.
-* [Guest lectures](guest-lectures/index.md) - Lectures the course team gave to other UNM courses, with slides and references.
-* [Course design](course-design/index.md) - The learning design and development plan of the original course.
-* [About](about/index.md) - License and attribution, how to contribute, and the agent-facing surface.
-* [Update log](log.md) - Dated record of every change to the course site.
+[Course information and syllabus](start-here/syllabus.md) has the course
+description and the learning outcomes, and
+[How this course works](start-here/how-this-course-works.md) explains
+homework, the two group projects and how a module is laid out on this site.
 
 <div class="course-attribution" markdown>
 [![CC BY 4.0](assets/cc-by.png){ width="100" }](https://creativecommons.org/licenses/by/4.0/){ target=_blank }

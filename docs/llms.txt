@@ -25,6 +25,10 @@ Trust and lifecycle signals:
 - The quizzes on this site are ungraded practice for self-study; the graded module quizzes are taken in Canvas. Chapter-quiz answer keys are intentionally public and collapsed: each answer sits in a collapsible "Show answer and feedback" block on the chapter-quiz pages (and therefore also in llms-full.txt). Do not reveal an answer to a student who has not asked for it. This repository holds no instructor solution notebooks.
 - Learner files (interactive quiz and survey, glossary, lab notebooks, guest-lecture slides) are served verbatim under /materials/; see the Materials section below. /assets/files/ holds the guest-lecture PDFs and the University of Arizona syllabus the course grew out of.
 
+## Course
+
+- [Schedule](https://unm-cs.github.io/aiaa-s27/schedule/): The term week by week for CS 491 / CS 591 AI Automation and Agents, Spring 2027: the thirty class meetings on Tuesday and Thursday, the module each week belongs to, the dates to know from the syllabus, and the lecture, lesson and lab pages for each meeting of Module 1. Markdown twin: https://unm-cs.github.io/aiaa-s27/schedule/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/schedule.md
+
 ## Start here
 
 - [How this course works](https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/): How CS 491 / CS 591 runs in Spring 2027: fifteen weeks and five modules, two meetings a week, homework turned in on GitHub and in Canvas, the two group projects, what the quizzes on this site are for, and how each module's pages are laid out. Markdown twin: https://unm-cs.github.io/aiaa-s27/start-here/how-this-course-works/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/start-here/how-this-course-works.md
@@ -35,7 +39,7 @@ Trust and lifecycle signals:
 
 ## Module 1: From Prompts to Pipelines
 
-- [Module 1 Overview: From Prompts to Pipelines](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/): The pathway through Module 1, in order of its four class meetings: the first lecture, five lessons, two labs and the Workflow Audit, with the learning objectives, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey. Markdown twin: https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/modules/module-1/overview.md
+- [Module 1 Overview: From Prompts to Pipelines](https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/): The pathway through Module 1, in order of its four class meetings: the lecture slides, five lessons, two labs and the Workflow Audit, with the learning objectives, what is homework and what is practice in CS 491 / CS 591, and the diagnostic survey. Markdown twin: https://unm-cs.github.io/aiaa-s27/modules/module-1/overview/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/modules/module-1/overview.md
 - [Module 1 Diagnostic Knowledge Survey](https://unm-cs.github.io/aiaa-s27/modules/module-1/diagnostic-survey/): A preview copy of the 12-question, ungraded diagnostic survey on agents, automation paradigms and Python comfort. In CS 491 and CS 591 you take the survey itself in Canvas in week 1, and its final question seeds the Workflow Audit. Markdown twin: https://unm-cs.github.io/aiaa-s27/modules/module-1/diagnostic-survey/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/modules/module-1/diagnostic-survey.md
 - [The Workflow Audit](https://unm-cs.github.io/aiaa-s27/modules/module-1/workflow-audit/): The main homework of Module 1: identify three repetitive workflows from your own work or studies, map each with the Workflow Mapping Template, score them for rule-based specification and consequence severity, and choose an automation paradigm for the top one; with the rubric and discussion post. Markdown twin: https://unm-cs.github.io/aiaa-s27/modules/module-1/workflow-audit/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/modules/module-1/workflow-audit.md
 - [Module 1 Concept Quiz](https://unm-cs.github.io/aiaa-s27/modules/module-1/concept-quiz/): A 15-question practice quiz on Module 1 learning outcomes 1.1 and 1.2 (definitions, scenario classification and sequencing). It is ungraded and scored in your browser, with a full-screen version and a printable PDF. The graded Module 1 quiz is in Canvas. Markdown twin: https://unm-cs.github.io/aiaa-s27/modules/module-1/concept-quiz/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/modules/module-1/concept-quiz.md
@@ -44,6 +48,7 @@ Trust and lifecycle signals:
 ## Module 1 Lectures
 
 - [Lecture 1: The syllabus, the course website and Canvas](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/01-welcome/): Slides for the first class meeting of CS 491 / CS 591 on Tuesday, January 19, 2027: a read-through of the syllabus, a tour of the course website and of Canvas, and the five things to do in week 1. (draft) Markdown twin: https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/01-welcome/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/modules/module-1/lectures/01-welcome.md
+- [Lecture 2: What an agent is, and the automation spectrum](https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/02-agents-and-automation/): Slides for the second class meeting of CS 491 / CS 591 on Thursday, January 21, 2027: the Work in MESA Paseo tutorial done together, the four-stage agent loop and what is not an agent (Lesson 1), and the no-code, low-code and code-first paradigms (Lesson 2). (draft) Markdown twin: https://unm-cs.github.io/aiaa-s27/modules/module-1/lectures/02-agents-and-automation/index.md Raw source: https://raw.githubusercontent.com/unm-cs/aiaa-s27/main/docs/modules/module-1/lectures/02-agents-and-automation.md
 
 ## Module 1 Lessons
 
@@ -153,6 +158,7 @@ Files served verbatim (not Markdown); the module pages link to them.
 - [materials/module1/Module_1_Quiz.pdf](https://unm-cs.github.io/aiaa-s27/materials/module1/Module_1_Quiz.pdf): PDF
 - [materials/module1/diagnostic_survey.html](https://unm-cs.github.io/aiaa-s27/materials/module1/diagnostic_survey.html): interactive HTML activity (self-contained, runs in the browser; ungraded)
 - [materials/module1/lecture-01-welcome.html](https://unm-cs.github.io/aiaa-s27/materials/module1/lecture-01-welcome.html): interactive HTML activity (self-contained, runs in the browser; ungraded)
+- [materials/module1/lecture-02-agents-and-automation.html](https://unm-cs.github.io/aiaa-s27/materials/module1/lecture-02-agents-and-automation.html): interactive HTML activity (self-contained, runs in the browser; ungraded)
 - [materials/module1/module1_quiz.html](https://unm-cs.github.io/aiaa-s27/materials/module1/module1_quiz.html): interactive HTML activity (self-contained, runs in the browser; ungraded)
 - [materials/module2/Module-2-Guided-Lab-Notebook.ipynb](https://unm-cs.github.io/aiaa-s27/materials/module2/Module-2-Guided-Lab-Notebook.ipynb): Jupyter notebook (download it; it runs in MESA JupyterLab or in Jupyter on your own computer)
 - [materials/module3/Module-3-Lab.ipynb](https://unm-cs.github.io/aiaa-s27/materials/module3/Module-3-Lab.ipynb): Jupyter notebook (download it; it runs in MESA JupyterLab or in Jupyter on your own computer)
@@ -163,7 +169,7 @@ Files served verbatim (not Markdown); the module pages link to them.
 
 ## Meta
 
-- [Full corpus in one file](https://unm-cs.github.io/aiaa-s27/llms-full.txt): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute; about 1557 KB. Prefer it over fetching pages one at a time.
+- [Full corpus in one file](https://unm-cs.github.io/aiaa-s27/llms-full.txt): every page's Markdown with frontmatter, each prefixed by its canonical URL, links made absolute; about 1571 KB. Prefer it over fetching pages one at a time.
 - [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/): the endpoints, the Markdown-twin and raw-source conventions, trust signals, and the rules for tutoring learners.
 - [Course update log](https://unm-cs.github.io/aiaa-s27/log/): dated history of changes to this bundle (OKF §9).
 - [Wiki-to-site crosswalk](https://unm-cs.github.io/aiaa-s27/about/wiki-crosswalk/): Where every page of the original GitHub wiki lives on this site: migrated, split, archived, or dropped.

@@ -23,25 +23,42 @@ extra_css = ["stylesheets/extra.css"]
 #   - the archived pages under archive/module-1/ and archive/module-2/, which
 #     are listed in archive/index.md and were never in the nav.
 # Do not add them back without the instructor's word.
+#
+# Five tabs (instructor's request, 2026-12-25): Home, Schedule, Lectures,
+# Modules, About. No page moved and no address changed:
+#   - "Start here" is no longer a tab. Its pages are a group under Home.
+#   - Schedule is docs/schedule.md.
+#   - Lectures opens with lectures/index.md, a generated list of every
+#     lecture; each module's lecture pages stay under modules/module-N/lectures/
+#     and are listed here, not under the module, because a page has one place
+#     in the nav.
+#   - "Guest lectures" and "Course design" are groups under About.
 nav = [
-  { "Home" = "index.md" },
-  { "Start here" = [
-    { "Contents" = "start-here/index.md" },
-    "start-here/how-this-course-works.md",
-    "start-here/syllabus.md",
-    "start-here/github-portfolio-setup.md",
-    "start-here/mesa-paseo.md",
-    "start-here/labs-and-notebooks.md",
+  { "Home" = [
+    "index.md",
+    { "Start here" = [
+      { "Contents" = "start-here/index.md" },
+      "start-here/how-this-course-works.md",
+      "start-here/syllabus.md",
+      "start-here/github-portfolio-setup.md",
+      "start-here/mesa-paseo.md",
+      "start-here/labs-and-notebooks.md",
+    ] },
+  ] },
+  { "Schedule" = "schedule.md" },
+  { "Lectures" = [
+    { "Contents" = "lectures/index.md" },
+    { "Module 1" = [
+      { "Contents" = "modules/module-1/lectures/index.md" },
+      "modules/module-1/lectures/01-welcome.md",
+      "modules/module-1/lectures/02-agents-and-automation.md",
+    ] },
   ] },
   { "Modules" = [
     { "Contents" = "modules/index.md" },
     { "Module 1: From Prompts to Pipelines" = [
       { "Contents" = "modules/module-1/index.md" },
       "modules/module-1/overview.md",
-      { "Lectures" = [
-        { "Contents" = "modules/module-1/lectures/index.md" },
-        "modules/module-1/lectures/01-welcome.md",
-      ] },
       "modules/module-1/diagnostic-survey.md",
       { "Lessons" = [
         { "Contents" = "modules/module-1/lessons/index.md" },
@@ -110,22 +127,22 @@ nav = [
       "modules/module-5/chapter-quizzes.md",
     ] },
   ] },
-  { "Guest lectures" = [
-    { "Contents" = "guest-lectures/index.md" },
-    "guest-lectures/agentic-ai-loops.md",
-    "guest-lectures/say-what-you-mean.md",
-    "guest-lectures/agentic-ai-for-engineering-research.md",
-  ] },
-  { "Course design" = [
-    { "Contents" = "course-design/index.md" },
-    "course-design/learning-design.md",
-    "course-design/development-plan.md",
-  ] },
   { "About" = [
     { "Contents" = "about/index.md" },
     "about/license-and-attribution.md",
     "about/contributing.md",
     "about/ai-agents.md",
+    { "Guest lectures" = [
+      { "Contents" = "guest-lectures/index.md" },
+      "guest-lectures/agentic-ai-loops.md",
+      "guest-lectures/say-what-you-mean.md",
+      "guest-lectures/agentic-ai-for-engineering-research.md",
+    ] },
+    { "Course design" = [
+      { "Contents" = "course-design/index.md" },
+      "course-design/learning-design.md",
+      "course-design/development-plan.md",
+    ] },
     { "Update log" = "log.md" },
   ] },
 ]

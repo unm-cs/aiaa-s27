@@ -1901,6 +1901,9 @@ CALLOUT_MAP = [
 
 SECTION_META: dict[str, tuple[str, str]] = {
     "start-here": ("Start here", "How the course works, course information and the syllabus, your course GitHub repository, the app the class works in, and how to run the labs."),
+    # The Lectures tab (2026-12-25). The directory holds only this contents page: write_indexes()
+    # lists every page under modules/module-N/lectures/ in it, so a lecture page stays with its module.
+    "lectures": ("Lectures", "Slides for the class meetings of CS 491 / CS 591, in the order they are given. Each lecture page embeds its slides and lists what to do after the meeting."),
     "modules": ("Modules", "The five course modules. Module 1 is arranged by lesson; Modules 2 to 5 each have an overview, foundational concepts, reading guides, activities, a lab, chapter quizzes and resources."),
     "modules/module-1": ("Module 1: From Prompts to Pipelines", "Thinking like an automation designer: what agents are, the automation spectrum, hands-on agent labs, and your Workflow Audit."),
     "modules/module-1/lectures": ("Module 1 Lectures", "Slides for the Module 1 class meetings."),
@@ -1914,12 +1917,13 @@ SECTION_META: dict[str, tuple[str, str]] = {
     "modules/module-5": ("Module 5: Responsible Agentic AI", "Production deployment, multi-dimensional evaluation, observability with LangSmith, OWASP Top 10 for LLM applications, and EU AI Act / NIST AI RMF governance."),
     "guest-lectures": ("Guest lectures", "Standalone lectures the course team gives to other programs, each published with interactive slides, a PDF and numbered references."),
     "course-design": ("Course design", "Design documents of the original course at the University of Arizona and CARC: the formal learning design and the development plan. The requirements for CS 491 and CS 591 are in Canvas."),
-    "about": ("About", "License and attribution, how to contribute, and how AI agents should consume this site."),
+    "about": ("About", "License and attribution, how to contribute, how AI agents should consume this site, the guest lectures the course team has given, and the design documents of the original course."),
     "archive": ("Archive", "Superseded wiki pages kept for history. Each page names the live page that replaced it."),
 }
 
 MODULE_MATERIALS = {
     1: [("materials/module1/lecture-01-welcome.html", "Lecture 1 slides: the syllabus, the course website and Canvas (interactive HTML)"),
+        ("materials/module1/lecture-02-agents-and-automation.html", "Lecture 2 slides: what an agent is, and the automation spectrum (interactive HTML)"),
         ("materials/module1/module1_quiz.html", "Module 1 concept quiz (interactive HTML)"),
         ("materials/module1/Module_1_Quiz.pdf", "Module 1 concept quiz (printable PDF)"),
         ("materials/module1/diagnostic_survey.html", "Diagnostic knowledge survey (interactive HTML)"),
@@ -2999,10 +3003,20 @@ def write_indexes(out_root: Path) -> list[str]:
 
     for section, (title, blurb) in SECTION_META.items():
         d = out_root / section
+        if section == "lectures":
+            d.mkdir(parents=True, exist_ok=True)
         if not d.exists():
             continue
         lines = [f"# {title}", "", blurb, ""]
-        if section == "modules":
+        if section == "lectures":
+            # One list for the whole course: the lecture pages of each module, in module order.
+            for n in range(1, 6):
+                for name, fm in entries(f"modules/module-{n}/lectures"):
+                    lines.append(bullet(f"../modules/module-{n}/lectures/{name}", fm))
+            gt, gb = SECTION_META["guest-lectures"]
+            lines += ["", "## Guest lectures", "",
+                      f"* [{gt}](../guest-lectures/index.md) - {gb}"]
+        elif section == "modules":
             for n in range(1, 6):
                 mt, mb = SECTION_META[f"modules/module-{n}"]
                 lines.append(f"* [{mt}](module-{n}/index.md) - {mb}")
@@ -3017,6 +3031,11 @@ def write_indexes(out_root: Path) -> list[str]:
                 if (d / sub / "index.md").exists() or (d / sub).is_dir():
                     st, sb = SECTION_META.get(f"{section}/{sub}", (sub.title(), ""))
                     lines.append(f"* [{st}]({sub}/index.md) - {sb}")
+            if section == "about":
+                # Guest lectures and Course design are groups of the About tab (2026-12-25).
+                for other in ("guest-lectures", "course-design"):
+                    ot, ob = SECTION_META[other]
+                    lines.append(f"* [{ot}](../{other}/index.md) - {ob}")
         m = re.fullmatch(r"modules/module-(\d)", section)
         if m:
             n = int(m.group(1))
