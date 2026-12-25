@@ -92,6 +92,12 @@ nav = [
       { "Contents" = "modules/module-2/index.md" },
       "modules/module-2/overview.md",
       "modules/module-2/foundational-concepts.md",
+      { "Lessons: MCP" = [
+        { "Contents" = "modules/module-2/lessons/index.md" },
+        "modules/module-2/lessons/mcp-using-and-integrating.md",
+        "modules/module-2/lessons/mcp-trusting-servers.md",
+        "modules/module-2/lessons/mcp-building-servers.md",
+      ] },
       "modules/module-2/reading-guides.md",
       "modules/module-2/activities.md",
       "modules/module-2/lab-notebook.md",

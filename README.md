@@ -103,6 +103,7 @@ Before committing content changes:
     │                             # concept-quiz, diagnostic-survey, resources, readings/, worksheets/
     ├── modules/module-{2..5}/    # By type of page: overview, foundational-concepts, reading-guides, activities,
     │                             # lab-notebook, chapter-quizzes, resources
+    ├── modules/module-2/lessons/ # Hand-written: three lessons on the Model Context Protocol (MCP)
     ├── course-design/            # Learning design and development plan (the original course)
     ├── about/                    # License, contributing, for AI agents; wiki crosswalk (built, not in nav or contents)
     └── archive/                  # Deprecated pages kept for history (built, listed in archive/index.md, none in nav)

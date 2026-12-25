@@ -1735,6 +1735,13 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          PAGE_DIAGRAMS['Visual_vs_Programmatic|modules/module-1/resources.md']),
     ],
     "modules/module-2/overview.md": [
+        # The three MCP lessons are hand-written pages of this site (instructor's request, 2026-12-25).
+        ("* **Tool integration**: Learn how agents connect to tools through LangChain.",
+         "* **Tool integration**: Learn how agents connect to tools through LangChain.\n"
+         "* **Model Context Protocol (MCP)**: Use, trust and build MCP servers, in three lessons written for this course: "
+         "[using existing servers](lessons/mcp-using-and-integrating.md), "
+         "[trusting a third-party server](lessons/mcp-trusting-servers.md) and "
+         "[building your own](lessons/mcp-building-servers.md)."),
         # CS 491 / CS 591 does not use Google Colab: the lab is a Jupyter notebook (see LAB_PLATFORM).
         ("| **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Colab Notebook + Agent Instruction Log |",
          "| **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Jupyter notebook + Agent Instruction Log |"),
@@ -1910,6 +1917,8 @@ SECTION_META: dict[str, tuple[str, str]] = {
     "modules/module-1/lessons": ("Module 1 Lessons", "The five lessons of Module 1, each with its reading guide and its practice questions."),
     "modules/module-1/labs": ("Module 1 Labs", "The two Module 1 labs: run a language model, then hand a task to an agent."),
     "modules/module-1/readings": ("Module 1 Readings", "Course reading packages for Module 1."),
+    # Module 2's hand-written lessons (2026-12-25): the three MCP lessons. The other Module 2 pages are the wiki's.
+    "modules/module-2/lessons": ("Module 2 Lessons", "Three lessons on the Model Context Protocol (MCP), written for CS 491 / CS 591: using existing servers, trusting a third-party server, and building your own."),
     "modules/module-1/worksheets": ("Module 1 Worksheets", "Fill-in worksheets used in the Module 1 lessons (drafts under construction)."),
     "modules/module-2": ("Module 2: Agent Reasoning Architectures and Tool Integration", "How agents reason and act: Chain-of-Thought, ReAct, Tree of Thoughts, LATS, tool integration with LangChain, prompt design, and trace evaluation."),
     "modules/module-3": ("Module 3: Memory Architectures and RAG", "Parametric and non-parametric memory, the six-stage RAG pipeline, conversational memory patterns, retrieval optimization, and RAGAS evaluation."),

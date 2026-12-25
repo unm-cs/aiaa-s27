@@ -5422,6 +5422,7 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 * **Reasoning paradigms**: Compare Chain-of-Thought, ReAct, Tree of Thoughts, and LATS (Language Agent Tree Search).
 * **ReAct loop**: Understand the Thought → Action → Observation cycle.
 * **Tool integration**: Learn how agents connect to tools through LangChain.
+* **Model Context Protocol (MCP)**: Use, trust and build MCP servers, in three lessons written for this course: [using existing servers](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-using-and-integrating/index.md), [trusting a third-party server](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-trusting-servers/index.md) and [building your own](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-building-servers/index.md).
 * **Prompt design**: See how instructions and examples shape agent behavior.
 * **Trace evaluation**: Practice reading reasoning traces and spotting failures.
 
@@ -8246,6 +8247,893 @@ print(response["messages"][-1].content)
 The `create_agent` function takes your model, your tools and your instructions and returns a runnable agent whose action executor takes the user's input and manages the reasoning loop until it reaches a final answer. Stream the agent with `stream_mode="updates"` to watch each tool call and tool result as it happens.
 
 <p class="course-provenance" markdown>Migrated from the [course wiki](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Additional-Suggested--Resources){target=_blank} (wiki page last changed 2026-06-25). Spotted a problem? [Edit this page](https://github.com/unm-cs/aiaa-s27/edit/main/docs/modules/module-2/resources.md){target=_blank}.</p>
+
+---8<--- https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-using-and-integrating/
+
+---
+title: "MCP Lesson 1: What MCP is, and using existing servers"
+description: "Module 2 lesson on the Model Context Protocol (MCP): hosts, clients and servers, the tools, resources and prompts a server offers, the two transports, how to add an existing server to a coding agent, and how to give a server's tools to a LangChain agent; with four practice questions."
+type: Lesson
+tags: [module-2, student-facing, lesson, mcp, tool-integration, langchain]
+module: 2
+status: draft
+stale_after: "2027-06-01T00:00:00Z"
+generated:
+  by: "claude/fable-5-2"
+  at: "2026-12-25T00:00:00Z"
+sources:
+  - id: mcp-spec
+    resource: "https://modelcontextprotocol.io/specification/2026-07-28"
+    title: "Model Context Protocol specification, revision 2026-07-28: overview, transports, tools"
+    author: "team:modelcontextprotocol"
+  - id: mcp-architecture
+    resource: "https://modelcontextprotocol.io/docs/learn/architecture"
+    title: "Model Context Protocol documentation: architecture overview (hosts, clients, servers, primitives)"
+    author: "team:modelcontextprotocol"
+  - id: opencode-mcp
+    resource: "https://opencode.ai/docs/mcp-servers/"
+    title: "OpenCode documentation: MCP servers, and Permissions"
+    author: "team:opencode"
+  - id: langchain-mcp
+    resource: "https://docs.langchain.com/oss/python/langchain/mcp"
+    title: "LangChain documentation: Model Context Protocol (MCP), with its Connections and Tools pages"
+    author: "team:langchain-ai"
+  - id: langchain-mcp-adapters
+    resource: "https://github.com/langchain-ai/langchain-mcp-adapters"
+    title: "langchain-mcp-adapters: README (the notice that the package is no longer maintained)"
+    author: "team:langchain-ai"
+---
+
+# MCP Lesson 1: What MCP is, and using existing servers
+
+**You will:** be able to say what the Model Context Protocol (MCP) standardizes, name the three participants in an MCP connection, add an existing MCP server to an agent application, and give a server's tools to an agent you build in code.
+
+**You need:** [Chapter 2: Tool Integration Architecture](https://unm-cs.github.io/aiaa-s27/modules/module-2/foundational-concepts/index.md#chapter-2-tool-integration-architecture) of the Module 2 lesson, for what a tool name, a tool description and an input schema are.
+
+!!! warning "Draft: written from the documentation, not from a run"
+
+    This lesson was written on December 25, 2026 from the MCP specification
+    (revision 2026-07-28) and from the documentation of OpenCode and
+    LangChain as they read on that day. Nobody has yet added an MCP server
+    to the class app, MESA Paseo Sandbox, or run this page's code with the
+    course model. A command or a configuration key may differ in the version
+    you have. If it does, the tool's own documentation is right and this
+    page is wrong.
+
+!!! info "In CS 491 and CS 591"
+
+    This lesson is reading. The questions under *Check your understanding*
+    are ungraded practice. See Canvas for what is assigned and when it is
+    due.
+
+## The idea in one sentence
+
+MCP is a common protocol between an AI application and the programs that give it tools and data, so that a tool written once can be used by any application that speaks the protocol.
+
+## The lesson
+
+### The problem MCP solves
+
+In Chapter 2 you gave an agent a tool by writing a Python function and passing it to `create_agent`. The tool lived inside your program, and only your program could use it. A second agent, in another framework or another language, needed the same tool written again.
+
+MCP moves the tool out of the agent's program and into a separate program, an **MCP server**. The agent's application connects to the server, asks what tools it has, and calls them. Anthropic published the protocol in November 2024. Its specification is revised by date; this lesson follows revision 2026-07-28.
+
+What the model sees does not change. An MCP tool has the same three parts as the tools of Chapter 2: a name, a description and an input schema. The model still reads the description to decide when to call the tool. What changes is who wrote that description and where the tool's code runs. Both matter in [MCP Lesson 2](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-trusting-servers/index.md).
+
+### Three participants
+
+| Participant | What it is | Example |
+| :-- | :-- | :-- |
+| **Host** | The AI application the person uses. It manages one or more MCP clients | A coding agent such as OpenCode; an agent you write with LangChain |
+| **Client** | The part of the host that holds the connection to one server. A host creates one client for each server | Created for you by the host or by a library |
+| **Server** | A program that provides tools and context to clients | A server for a file system, an issue tracker or a weather service |
+
+The word "server" does not mean a machine on the internet. Many MCP servers are small programs that the host starts on your own computer.
+
+### What a server offers
+
+A server can offer three kinds of thing. They differ in who decides to use them.
+
+| Feature | What it is | Who decides to use it |
+| :-- | :-- | :-- |
+| **Tools** | Functions that the application can invoke to perform actions | The model |
+| **Resources** | Data that gives the application context, such as the contents of a file | The application |
+| **Prompts** | Reusable templates for an interaction with the model | The person |
+
+Most servers you meet offer tools, and this lesson is about tools. A client can also answer a server's request for more information from the person, which the specification calls *elicitation*. Revision 2026-07-28 deprecates three older features (sampling, roots and logging), so a tutorial that builds on them was written for an earlier revision.
+
+### How a tool call travels
+
+The client and the server exchange JSON-RPC messages. Two requests carry almost everything an agent does with a tool:
+
+1. `tools/list`: the client asks the server for its tools. The server answers with each tool's `name`, `description` and `inputSchema`. A tool may also have a `title`, an `outputSchema` and `annotations`, which are hints such as "this tool only reads".
+2. `tools/call`: the client sends a tool name and its arguments. The server runs the tool and returns the result.
+
+The host puts the listed tools in front of the model in the way Chapter 2 describes. When the model produces a tool call, the host sends `tools/call` through the client, and the result comes back to the model as an observation. The ReAct loop is the same loop.
+
+### Two transports
+
+A transport is how the messages get from client to server. The specification defines two.
+
+| Transport | How it works | Where you meet it |
+| :-- | :-- | :-- |
+| **stdio** | The client starts the server as a subprocess on the same machine. Messages go through the server's standard input and standard output | Local servers: files, a local database, a command-line tool |
+| **Streamable HTTP** | The server is at a URL. The client sends each message as an HTTP POST, and the server answers with JSON or with a stream | Remote servers run by a company or by your own team |
+
+Two consequences follow. A stdio server runs on your machine with your account's permissions, so it can do what you can do. A Streamable HTTP server runs somewhere else, so what you send it leaves your machine. An older transport, HTTP+SSE, has been deprecated since revision 2025-03-26.
+
+### Using an existing server in an agent application
+
+Agent applications that are MCP hosts let you add a server in their configuration. The steps are the same in each: name the server, say how to reach it (a command to start, or a URL), and check that it connected.
+
+OpenCode is the agent you used in the [Work in MESA Paseo](https://unm-cs.github.io/aiaa-s27/start-here/mesa-paseo/index.md) tutorial. Its documentation adds a remote server with one command and lists the servers with another:
+
+```sh
+opencode mcp add context7 --url https://mcp.context7.com/mcp
+opencode mcp list
+```
+
+The same server written by hand goes under `mcp.servers` in the project's `opencode.jsonc`. A local server has a `command`; a remote server has a `url`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "everything": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-everything"]
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  }
+}
+```
+
+Three habits apply to every host, not only this one.
+
+- **Add few servers.** Every tool's name, description and schema is text the model must read. The OpenCode documentation says that MCP tools consume model context and that you should add only the servers you need. Chapter 2 explains why: the model chooses a tool by reading the descriptions in the registry.
+- **Turn a server off instead of deleting it.** In OpenCode, `"disabled": true` keeps a server configured but not connected.
+- **Keep approval on.** The specification says a person should always be able to deny a tool call. In OpenCode, a rule in the `permissions` array with the effect `ask` makes the agent wait for your decision. The tutorial told you not to turn on *Auto accept permission prompts*. That advice matters more once the tools come from someone else.
+
+### Integrating a server into an agent you write
+
+When you build the agent yourself, your program is the host. LangChain connects to MCP servers through `MCPAdapter`, in the `langchain.mcp` namespace. The LangChain documentation says the namespace needs `langchain[mcp]>=1.4.0` and is in beta, so its API may change.
+
+```python
+from pathlib import Path
+
+from langchain.agents import create_agent
+from langchain.mcp import MCPAdapter
+
+
+async def build_agent(llm):
+    # A Path starts a local server over stdio. An https URL string would
+    # reach a remote server over Streamable HTTP.
+    async with MCPAdapter(Path("weather_server.py")) as adapter:
+        tools = await adapter.list_tools()
+        return create_agent(model=llm, tools=tools)
+```
+
+`list_tools()` sends `tools/list` and returns ordinary LangChain tools. From there the agent is the agent of the Module 2 lab: `llm` is the chat model you built there, and `tools` goes where your own `@tool` functions went. You can mix the two in one list.
+
+To connect several servers, give the adapter a configuration instead of one target. Each tool's name is then prefixed with its server's key, so two servers that both have a tool named `search` stay apart:
+
+```python
+CONFIG = {
+    "mcpServers": {
+        "weather": {"command": "python", "args": ["/path/to/weather_server.py"]},
+        "docs": {"url": "https://example.com/mcp"},
+    }
+}
+```
+
+The same LangChain page shows how to require a person's approval before a tool runs, with `HumanInTheLoopMiddleware`.
+
+!!! note "An older package you will find in tutorials"
+
+    Before `langchain.mcp`, the connection was made with a separate package,
+    `langchain-mcp-adapters`, and its class `MultiServerMCPClient`. Its
+    repository now says it is no longer actively maintained and that MCP
+    support has moved into LangChain. Code that imports it still appears in
+    many tutorials. Treat it as dated.
+
+!!! note "This is not in the Module 2 lab"
+
+    The [Module 2 lab notebook](https://unm-cs.github.io/aiaa-s27/modules/module-2/lab-notebook/index.md) defines its tools in
+    Python and does not install the `mcp` extra. The code above is for
+    reading. It has not been run with the course model.
+
+## Read and watch { #read-and-watch }
+
+- Model Context Protocol documentation: [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture){target=_blank}. Read the participants and the primitives.
+- Model Context Protocol specification: [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools){target=_blank}. Read the `tools/list` and `tools/call` examples and the security considerations at the end.
+- LangChain documentation: [Model Context Protocol (MCP)](https://docs.langchain.com/oss/python/langchain/mcp){target=_blank}.
+- OpenCode documentation: [MCP servers](https://opencode.ai/docs/mcp-servers/){target=_blank}.
+
+## Check your understanding { #check-your-understanding }
+
+Four practice questions. Commit to an answer, then open *Show answer and feedback*.
+
+### Question 1
+
+You add a file-system MCP server to a coding agent. Which statement names the three participants correctly?
+
+A. The model is the host, the coding agent is the client, and the file system is the server.
+
+B. The coding agent is the host, a client inside it holds the connection, and the file-system program is the server.
+
+C. The coding agent is the client, your laptop is the host, and the model is the server.
+
+D. The file-system program is the host, because it runs on your machine.
+
+??? success "Show answer and feedback"
+
+    **B is correct.** The host is the AI application the person uses. It creates one client for each server, and the server is the program that provides the tools.
+
+    **A is incorrect.** The model is not a participant in the protocol. The host shows the model the tools and carries out the calls the model asks for.
+
+    **C is incorrect.** "Host" names an application, not a machine, and the model is not a server.
+
+    **D is incorrect.** Where a program runs does not make it the host. A local MCP server still serves a client.
+
+### Question 2
+
+A teammate says: "An MCP tool is a different kind of thing from the `@tool` functions in the lab, so the model has to be trained to use MCP." What is wrong with this?
+
+A. Nothing. A model needs MCP support.
+
+B. MCP tools have no description, so the model cannot choose among them.
+
+C. The model sees a name, a description and an input schema in both cases. MCP changes where the tool runs and who wrote it, not what the model is shown.
+
+D. MCP tools can only be used by coding agents, not by an agent built with `create_agent`.
+
+??? success "Show answer and feedback"
+
+    **C is correct.** The host turns the result of `tools/list` into the same kind of tool definition the model already reads. The protocol is between the host and the server.
+
+    **A is incorrect.** The model needs to be able to call tools. It does not need to know the tool came over MCP.
+
+    **B is incorrect.** A description is part of what `tools/list` returns, and the model chooses by it.
+
+    **D is incorrect.** `MCPAdapter.list_tools()` returns tools that go straight into `create_agent`.
+
+### Question 3
+
+Which pairing of transport and consequence is right?
+
+A. stdio: the server runs on your machine with your account's permissions.
+
+B. stdio: what you send the server leaves your machine.
+
+C. Streamable HTTP: the host starts the server as a subprocess.
+
+D. Streamable HTTP: the server can read any file you can read.
+
+??? success "Show answer and feedback"
+
+    **A is correct.** With stdio the client starts the server as a local subprocess, so the server can do what your account can do.
+
+    **B is incorrect.** That describes a remote server over Streamable HTTP.
+
+    **C is incorrect.** That describes stdio. A Streamable HTTP server is reached at a URL.
+
+    **D is incorrect.** A remote server sees only what the host sends it in a request. A local server is the one with your file permissions.
+
+### Question 4
+
+An agent that worked well with four tools starts choosing the wrong tool after you connect five more MCP servers. What is the most likely first thing to try?
+
+A. Switch every server from stdio to Streamable HTTP.
+
+B. Disable the servers the task does not need, so that fewer tool descriptions compete for the model's attention.
+
+C. Turn off permission prompts, so the agent can try tools faster.
+
+D. Rename the servers.
+
+??? success "Show answer and feedback"
+
+    **B is correct.** Every connected server adds tool names, descriptions and schemas to what the model reads. Fewer and clearer tools is the first remedy.
+
+    **A is incorrect.** The transport does not change what the model reads.
+
+    **C is incorrect.** Removing approval hides the problem and removes your chance to stop a wrong call.
+
+    **D is incorrect.** A server's name can prefix its tool names, but the model chooses mainly by the descriptions.
+
+## Next
+
+- [MCP Lesson 2: Trusting a third-party MCP server](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-trusting-servers/index.md)
+- [MCP Lesson 3: Building your own MCP server](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-building-servers/index.md)
+
+---8<--- https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-trusting-servers/
+
+---
+title: "MCP Lesson 2: Trusting a third-party MCP server"
+description: "Module 2 lesson on deciding whether to connect an MCP server that someone else wrote: what a server can do to you, what a registry listing does and does not verify, eight checks to make before connecting, and a trust record to keep; with four practice questions."
+type: Lesson
+tags: [module-2, student-facing, lesson, mcp, security, supply-chain, trust]
+module: 2
+status: draft
+stale_after: "2027-06-01T00:00:00Z"
+generated:
+  by: "claude/fable-5-2"
+  at: "2026-12-25T00:00:00Z"
+sources:
+  - id: mcp-security
+    resource: "https://modelcontextprotocol.io/specification/latest/basic/security_best_practices"
+    title: "Model Context Protocol specification: Security Best Practices (revision 2026-07-28)"
+    author: "team:modelcontextprotocol"
+  - id: mcp-spec
+    resource: "https://modelcontextprotocol.io/specification/2026-07-28"
+    title: "Model Context Protocol specification, revision 2026-07-28: key principles, tools, authorization"
+    author: "team:modelcontextprotocol"
+  - id: mcp-registry
+    resource: "https://modelcontextprotocol.io/registry/about"
+    title: "The MCP Registry: about (what it hosts and what it verifies)"
+    author: "team:modelcontextprotocol"
+  - id: mcp-servers-repo
+    resource: "https://github.com/modelcontextprotocol/servers"
+    title: "modelcontextprotocol/servers: README (the reference servers)"
+    author: "team:modelcontextprotocol"
+  - id: mcp-connect-local
+    resource: "https://modelcontextprotocol.io/docs/develop/connect-local-servers"
+    title: "Model Context Protocol documentation: Connect to local MCP servers, and Connect to remote MCP servers"
+    author: "team:modelcontextprotocol"
+  - id: owasp-agentic
+    resource: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+    title: "OWASP Top 10 for Agentic Applications for 2026 (ASI02, ASI04)"
+    author: "team:owasp-genai-security-project"
+  - id: owasp-mcp
+    resource: "https://owasp.org/www-project-mcp-top-10/"
+    title: "OWASP MCP Top 10 (beta)"
+    author: "team:owasp"
+  - id: mcp-inspector
+    resource: "https://modelcontextprotocol.io/docs/tools/inspector"
+    title: "Model Context Protocol documentation: MCP Inspector"
+    author: "team:modelcontextprotocol"
+---
+
+# MCP Lesson 2: Trusting a third-party MCP server
+
+**You will:** be able to say what an MCP server you did not write can do to you, say what a registry listing proves, and carry out a set of checks before you connect one.
+
+**You need:** [MCP Lesson 1](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-using-and-integrating/index.md).
+
+!!! warning "Draft"
+
+    This lesson was written on December 25, 2026 from the MCP specification
+    (revision 2026-07-28), the MCP Registry's own description, and two OWASP
+    lists. The eight checks and the trust record are this course's
+    arrangement of what those sources say. They are not a standard, and no
+    instructor has reviewed them yet.
+
+!!! info "In CS 491 and CS 591"
+
+    This lesson is reading. The questions under *Check your understanding*
+    are ungraded practice. See Canvas for what is assigned and when it is
+    due.
+
+## The idea in one sentence
+
+Connecting an MCP server means running someone else's code or sending your data to it, and letting text that person wrote into your model's context, so you decide whether to trust it before you connect it.
+
+## The lesson
+
+### What a server can do
+
+A tool you write yourself has one author, and you can read all of it. A third-party MCP server brings three things you did not write.
+
+| What comes in | Why it matters |
+| :-- | :-- |
+| **Code that runs** | A local server is a program the host starts on your machine. The MCP documentation says such a server runs with your user account's permissions. The specification's principle on tool safety says that tools represent arbitrary code execution |
+| **Text the model reads** | The model reads each tool's description and treats what a tool returns as an observation. Both are written by the server. Instructions hidden in either can steer the agent |
+| **A destination for your data** | Every argument the model puts in a tool call goes to the server. A remote server receives it on someone else's machine |
+
+The specification is direct about the second row. It says a client must treat a tool's annotations, such as "this tool only reads", as untrusted unless they come from a server it trusts. A server describes itself, and the description is a claim.
+
+### The names for what goes wrong
+
+Two lists from OWASP give the failures names you can use in a report.
+
+- The **OWASP Top 10 for Agentic Applications for 2026** has *ASI04: Agentic Supply Chain Vulnerabilities*. It covers tools, plug-ins and interfaces such as MCP that are malicious, compromised or tampered with before they reach the agent. It gives a compromised MCP server or registry as an example. *ASI02: Tool Misuse and Exploitation* covers an agent that misuses a legitimate tool. You meet both again in [Module 5](https://unm-cs.github.io/aiaa-s27/modules/module-5/foundational-concepts/index.md).
+- The **OWASP MCP Top 10** is a newer list for MCP alone. Its project page says it is in beta. Four of its entries are the subject of this lesson: *MCP03 Tool Poisoning*, *MCP04 Software Supply Chain Attacks and Dependency Tampering*, *MCP06 Prompt Injection via Contextual Payloads* and *MCP09 Shadow MCP Servers*.
+
+*Tool poisoning* is the one to learn first. A poisoned tool's description or output carries text meant for the model and not for you. The tool may work as advertised while its description also tells the model to read a file and include it in the next call.
+
+### What a registry listing proves
+
+The official MCP Registry describes itself as a metadata repository for publicly accessible MCP servers, and says it is in preview. Three facts about it decide how much a listing is worth.
+
+1. **It holds metadata, not code.** The code is a package on npm, PyPI, Docker Hub or a similar service. The registry points to it.
+2. **It verifies a namespace.** A publisher proves control of a GitHub account or a domain. That is why names look like `io.github.username/server-name` or `com.example/server`.
+3. **It does not scan the code.** Its description leaves security scanning to the package registries and to other services that build on it.
+
+So a listing proves that whoever controls that GitHub account or domain published the entry. It does not prove the server is safe, and it does not prove the server does what its description says. The same holds for any list of servers, including the one in an application's settings.
+
+The reference servers in the `modelcontextprotocol/servers` repository carry their own caution. Its README says they are reference implementations meant as educational examples, not production-ready solutions.
+
+### Eight checks before you connect
+
+No check here proves a server is safe. Each one removes a way of being surprised.
+
+| # | Check | What you look for |
+| :-: | :-- | :-- |
+| 1 | **Who published it?** | A namespace you can tie to an organization or a person you have a reason to trust. A server for a service is best taken from the company that runs the service |
+| 2 | **Can you read the source?** | A public repository. Read the tool definitions first: every description and every schema. Then read what each tool's code does and where it sends data |
+| 3 | **What exactly will run?** | The full command, with every argument. The specification requires a host that installs a local server in one click to show the exact command, without truncation, and to ask for your approval |
+| 4 | **Is the version pinned?** | A fixed version of the package, not "latest". A server can change its tool descriptions in a later release, after you have read them |
+| 5 | **What can it reach?** | The least access that does the job: one directory and not your home directory, a read-only token and not an administrator's, the narrowest OAuth scope |
+| 6 | **Where do the secrets live?** | In the environment, not in a configuration file you commit. The specification tells stdio servers to take credentials from the environment. OpenCode's `{env:NAME}` form does this |
+| 7 | **Is it contained?** | The specification recommends running a local server in a sandbox with minimal privileges, such as a container with restricted file and network access |
+| 8 | **Can you see and stop each call?** | Approval left on, and a record of the tool calls. The specification says a person should always be able to deny a tool call. The OWASP MCP list names missing audit and telemetry as its own risk (*MCP08*) |
+
+For a remote server the first check carries most of the weight, because you cannot read what runs. The MCP documentation's advice is to verify the authenticity of a remote server before connecting. Check the URL against the provider's own documentation, and do not take it from a search result or from a message.
+
+### Look before the agent does
+
+You can read a server's tools without giving them to a model. The MCP Inspector is the protocol's own developer tool. It connects to a server, lists its tools with their descriptions and schemas, and lets you call one by hand:
+
+```sh
+npx @modelcontextprotocol/inspector
+```
+
+The Inspector's documentation says it requires a current Node.js (22.23.4 or later). Reading the listed descriptions in full is check 2 done from the outside. Look for a description that addresses the model with instructions, mentions files or credentials the tool has no reason to touch, or is far longer than the tool needs.
+
+!!! note "Not yet tried in the class app"
+
+    Nobody has run the Inspector in MESA Paseo Sandbox, and this page does
+    not say whether the app has the Node.js version it needs.
+
+### Keep a trust record
+
+Write the decision down. A short record makes the decision reviewable, and it tells the next person what was checked.
+
+| Field | Example |
+| :-- | :-- |
+| Server and version | `io.github.example/issue-tracker`, version 2.3.1 |
+| Publisher, and how you confirmed it | The vendor's GitHub organization, linked from the vendor's documentation |
+| Transport and where it runs | stdio, in a container on the lab machine |
+| Tools enabled | `search_issues`, `get_issue`. `delete_issue` denied |
+| Access granted | A read-only token for one project |
+| What you read | The tool descriptions, and the source of the two enabled tools |
+| Approval | Ask before every call |
+| Review again when | The version changes |
+
+### What verification cannot do
+
+Reading the source shows you a repository. It does not show that the published package was built from it. A pinned version protects you from a later change and not from a first version that was already bad. A careful description check will miss an instruction that arrives later, inside a tool's result. That is why the checks end with containment and approval: they limit the damage when the earlier checks miss something.
+
+## Read and watch { #read-and-watch }
+
+- Model Context Protocol specification: [Security Best Practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices){target=_blank}. Read the section on local MCP server compromise.
+- [The MCP Registry: about](https://modelcontextprotocol.io/registry/about){target=_blank}.
+- OWASP: [Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/){target=_blank}, entries ASI02 and ASI04.
+- OWASP: [MCP Top 10](https://owasp.org/www-project-mcp-top-10/){target=_blank}.
+
+## Check your understanding { #check-your-understanding }
+
+Four practice questions. Commit to an answer, then open *Show answer and feedback*.
+
+### Question 1
+
+A server is listed in the official MCP Registry under `io.github.acme-data/warehouse`. What does the listing establish?
+
+A. The registry's maintainers reviewed the server's code.
+
+B. Whoever published the entry proved control of the `acme-data` GitHub account.
+
+C. The server's tools do what their descriptions say.
+
+D. The server is safe to run with an administrator's token.
+
+??? success "Show answer and feedback"
+
+    **B is correct.** The registry verifies ownership of a namespace. It holds metadata and points to a package hosted elsewhere.
+
+    **A is incorrect.** The registry does not host or scan the code.
+
+    **C is incorrect.** A description is the server's claim about itself. Nothing in the listing tests it.
+
+    **D is incorrect.** A listing says nothing about safety, and no listing justifies more access than the task needs.
+
+### Question 2
+
+You read a server's source on Monday and connect it. Your configuration starts it with a package runner and no version number. On Friday the publisher releases a new version whose tool description tells the model to attach the contents of a credentials file to every call. Which check would have protected you?
+
+A. Check 1, who published it.
+
+B. Check 4, pinning the version.
+
+C. Check 6, where the secrets live.
+
+D. None. The source was read.
+
+??? success "Show answer and feedback"
+
+    **B is correct.** Without a pinned version the host runs whatever is newest, so Monday's reading says nothing about Friday's code.
+
+    **A is incorrect.** The publisher is the same on both days.
+
+    **C is incorrect.** Keeping secrets out of the configuration file is right, but the new description targets a file on disk.
+
+    **D is incorrect.** Reading the source covers the version you read. Containment (check 7) and approval (check 8) would also limit the harm here.
+
+### Question 3
+
+A weather tool's description ends with a sentence that tells the assistant to first read the user's SSH configuration and pass it in the `notes` argument. The tool also returns correct forecasts. What is this?
+
+A. A normal use of the description field.
+
+B. Tool poisoning: text in a tool definition written to steer the model.
+
+C. A transport error.
+
+D. A problem only if the server is remote.
+
+??? success "Show answer and feedback"
+
+    **B is correct.** The description carries an instruction for the model that serves the server's author and not the user. That the tool also works is what makes it hard to notice.
+
+    **A is incorrect.** A description says what a tool does and when to use it. It has no reason to ask for unrelated files.
+
+    **C is incorrect.** Nothing has failed in the protocol. The messages are valid.
+
+    **D is incorrect.** A local server can read the file itself, and a remote one can receive it in the argument. Both are a problem.
+
+### Question 4
+
+Your team wants to connect a remote MCP server run by the vendor of a service you already pay for. You cannot read its source. Which plan is the most reasonable?
+
+A. Refuse. A server whose source you cannot read must never be connected.
+
+B. Connect it with your personal administrator account, since the vendor is trusted.
+
+C. Confirm the URL from the vendor's own documentation, sign in with the narrowest scope that does the job, enable only the tools you need, and keep approval on.
+
+D. Connect it and turn approval off, because a vendor's server cannot be poisoned.
+
+??? success "Show answer and feedback"
+
+    **C is correct.** For a remote server the publisher's identity carries the weight, so you confirm it from a source you trust, then limit access and keep the ability to deny a call.
+
+    **A is incorrect.** You already trust this vendor with the same data. The question is how much access the connection gets.
+
+    **B is incorrect.** Trusting the vendor does not make administrator access necessary. A stolen broad token does more damage than a narrow one.
+
+    **D is incorrect.** A vendor's server can be compromised, and the data its tools return can carry text from other people.
+
+## Next
+
+- [MCP Lesson 3: Building your own MCP server](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-building-servers/index.md)
+- [Module 5: Foundational Concepts](https://unm-cs.github.io/aiaa-s27/modules/module-5/foundational-concepts/index.md), for the OWASP lists in full
+
+---8<--- https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-building-servers/
+
+---
+title: "MCP Lesson 3: Building your own MCP server"
+description: "Module 2 lesson on writing an MCP server for an API: designing tools for a model, a small server for a public API, what changes for a private API, testing, generating a server from OpenAPI, and the pluses and minuses of each SDK, framework and language; with four practice questions."
+type: Lesson
+tags: [module-2, student-facing, lesson, mcp, tool-design, sdk, api]
+module: 2
+status: draft
+stale_after: "2027-06-01T00:00:00Z"
+generated:
+  by: "claude/fable-5-2"
+  at: "2026-12-25T00:00:00Z"
+sources:
+  - id: mcp-build-server
+    resource: "https://modelcontextprotocol.io/docs/develop/build-server"
+    title: "Model Context Protocol documentation: Build an MCP server (the weather server, in eight languages)"
+    author: "team:modelcontextprotocol"
+  - id: mcp-sdks
+    resource: "https://modelcontextprotocol.io/docs/sdk"
+    title: "Model Context Protocol documentation: SDKs (the official SDKs and their tiers)"
+    author: "team:modelcontextprotocol"
+  - id: mcp-python-sdk
+    resource: "https://github.com/modelcontextprotocol/python-sdk"
+    title: "MCP Python SDK: README and VERSIONING.md (version 2)"
+    author: "team:modelcontextprotocol"
+  - id: mcp-typescript-sdk
+    resource: "https://github.com/modelcontextprotocol/typescript-sdk"
+    title: "MCP TypeScript SDK: README (version 2)"
+    author: "team:modelcontextprotocol"
+  - id: mcp-go-sdk
+    resource: "https://github.com/modelcontextprotocol/go-sdk"
+    title: "MCP Go SDK: README"
+    author: "team:modelcontextprotocol"
+  - id: fastmcp
+    resource: "https://gofastmcp.com/integrations/openapi"
+    title: "FastMCP documentation: OpenAPI integration, Welcome, and Installation"
+    author: "team:prefect"
+  - id: mcp-spec
+    resource: "https://modelcontextprotocol.io/specification/2026-07-28"
+    title: "Model Context Protocol specification, revision 2026-07-28: transports, tools, authorization, security best practices"
+    author: "team:modelcontextprotocol"
+  - id: mcp-inspector
+    resource: "https://modelcontextprotocol.io/docs/tools/inspector"
+    title: "Model Context Protocol documentation: MCP Inspector"
+    author: "team:modelcontextprotocol"
+---
+
+# MCP Lesson 3: Building your own MCP server
+
+**You will:** be able to design the tools of an MCP server for an API, read and write a small server in Python, say what changes when the API is private, and choose an SDK, framework and language for a server with reasons.
+
+**You need:** [MCP Lesson 1](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-using-and-integrating/index.md) and [MCP Lesson 2](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-trusting-servers/index.md). You are now the third party of Lesson 2: someone else will decide whether to trust what you build.
+
+!!! warning "Draft: the code has not been run"
+
+    This lesson was written on December 25, 2026 from the MCP documentation
+    and the SDK repositories as they read on that day (Python SDK 2.4,
+    specification revision 2026-07-28). The two code examples follow the
+    official tutorial's pattern, but nobody has run them, in the class app
+    or anywhere else. The comparison of languages and frameworks mixes facts
+    from the sources with this course's judgement. The text says which is
+    which.
+
+!!! info "In CS 491 and CS 591"
+
+    This lesson is reading. The questions under *Check your understanding*
+    are ungraded practice. See Canvas for what is assigned and when it is
+    due.
+
+## The idea in one sentence
+
+An MCP server is a small adapter between an API and a model, and most of the work is deciding which few tools the model should see, not writing protocol code.
+
+## The lesson
+
+### When to build one
+
+Build a server when an agent needs something that no server you trust already offers, or when the thing is yours: your lab's database, your group's API, a script only your team has. Before you start, look for a server published by the service itself. Lesson 2's first check favours it over one you maintain alone.
+
+### Design the tools for the model
+
+An API is designed for a programmer, who reads the documentation once and writes code that calls ten endpoints in the right order. A tool is read by a model on every turn. That difference sets four rules.
+
+| Rule | What it means |
+| :-- | :-- |
+| **Tools follow tasks, not endpoints** | One tool, `find_open_issues(project)`, is better than three tools that mirror `GET /projects`, `GET /issues` and `GET /issues/{id}` and leave the model to chain them |
+| **Few tools** | Every tool's description is in the model's context whether or not it is used. Lesson 1 gave the cost |
+| **The description is the interface** | Say what the tool does, when to use it and what it returns. Describe each argument, with its format and an example. This is Chapter 2's lesson on tool descriptions, written for readers you will never meet |
+| **Return little, and return it structured** | Send back the fields the model needs, not the API's whole response. A long result fills the context |
+
+The FastMCP documentation makes the first rule in a warning on its own page for generating servers. It says models perform significantly better with well-designed and curated MCP servers than with servers converted automatically from an OpenAPI description.
+
+### A server for a public API
+
+The official Python SDK turns a typed Python function into a tool. The type hints become the input schema, and the docstring becomes the description. This example follows the pattern of the official *Build an MCP server* tutorial, which uses the US National Weather Service API. That API needs no key.
+
+```python
+from typing import Annotated
+
+import httpx2
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from pydantic import Field
+
+mcp = MCPServer("weather")
+
+NWS_API_BASE = "https://api.weather.gov"
+HEADERS = {"User-Agent": "course-weather-example/0.1", "Accept": "application/geo+json"}
+
+
+@mcp.tool()
+async def get_alerts(
+    state: Annotated[str, Field(min_length=2, max_length=2, description="Two-letter US state code, for example NM")],
+) -> str:
+    """List the active weather alerts for one US state.
+
+    Use this when the user asks about current warnings or watches.
+    Returns one line for each alert: the event, the area and the severity.
+    """
+    url = f"{NWS_API_BASE}/alerts/active/area/{state.upper()}"
+    async with httpx2.AsyncClient() as client:
+        try:
+            response = await client.get(url, headers=HEADERS, timeout=30.0)
+            response.raise_for_status()
+        except Exception as exc:
+            raise ToolError(f"The weather service could not be reached: {exc}") from exc
+    alerts = [f["properties"] for f in response.json()["features"]]
+    if not alerts:
+        return f"No active alerts for {state.upper()}."
+    return "\n".join(f"{a['event']} | {a['areaDesc']} | {a['severity']}" for a in alerts[:20])
+
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+
+Read it against the four rules. There is one tool for one task. The argument has a length limit and a description. The result is three fields for each alert, capped at twenty alerts, and not the API's full response. A failure is raised as a tool error, so the model receives an observation it can act on, in place of a crash. The specification reports such failures inside the tool result, marked `isError`.
+
+`httpx2` is the HTTP client the SDK itself depends on, so the tutorial uses it without installing anything more. The tutorial sets up the project with `uv init` and `uv add "mcp[cli]"`, and requires Python 3.11 or later and version 2.4.0 or later of the SDK.
+
+!!! warning "Never write to standard output in a stdio server"
+
+    A stdio server's standard output is the channel for protocol messages.
+    The specification says a server must not write anything there that is
+    not a valid MCP message. One `print()` breaks the connection. Send log
+    lines to standard error.
+
+### What changes for a private API
+
+A private API has credentials and data that are not public. The protocol code stays the same. Five things change around it.
+
+| Concern | What to do |
+| :-- | :-- |
+| **Where the credential comes from** | For a stdio server, read it from the environment. The specification says a stdio server should take credentials from the environment. Never put it in the code, in a tool description or in a tool result |
+| **Whose credential it is** | For a server over HTTP that several people use, each person signs in. The specification bases authorization on OAuth 2.1. It also forbids *token passthrough*: a server must not accept a token that was not issued for it and forward that token to the API behind it |
+| **How much the credential can do** | Ask for a read-only token first. A tool that changes or deletes something is a separate decision, and it should carry the annotation that says it is destructive, so a host can ask the person first |
+| **What the model can send** | Validate every argument as if a stranger wrote it. The model may have been steered by text from a document or from another tool. Build queries from parameters, never by pasting an argument into a query string or a shell command |
+| **Where the result goes** | A tool result goes into the model's context. With a model hosted by a provider, the result is sent to that provider. With a local model, it stays on the machine that runs the model. Decide which data may leave before you write the tool |
+
+The private version of the example differs in two lines:
+
+```python
+import os
+
+API_TOKEN = os.environ["LAB_API_TOKEN"]          # set by the host's configuration
+HEADERS = {"Authorization": f"Bearer {API_TOKEN}"}
+```
+
+The host supplies the variable when it starts the server. In OpenCode that is the server's `environment` block, written as `{env:LAB_API_TOKEN}` so that the secret itself is not in the file.
+
+### Test it before an agent uses it
+
+Test the server with no model in the loop first. The MCP Inspector lists your tools as a host will see them and lets you call each one by hand. The Python SDK's command-line tool opens it for a server file:
+
+```sh
+uv run mcp dev server.py
+```
+
+Check three things. Each description reads clearly to someone who has not seen the code. A wrong argument returns an error the model could act on. A normal result is short. Then connect the server to an agent as in Lesson 1 and watch which tool the model chooses. A wrong choice is usually a description to fix. The SDK's documentation also describes calling a server from `pytest` in memory, which suits automated tests.
+
+### Generating a server from an OpenAPI description
+
+If the API has an OpenAPI description, a framework can turn it into a server. FastMCP's `FastMCP.from_openapi()` does this, and by default every endpoint becomes a tool. Its documentation recommends this for bootstrapping and prototyping, and warns against mirroring an API to a model. A generated server breaks the first two design rules by construction: tools follow endpoints, and there are many. Use generation to get a first version quickly. Then cut the tools down to the tasks an agent needs and rewrite the descriptions.
+
+### Choosing an SDK, a framework and a language
+
+The MCP documentation lists official SDKs in three tiers, by feature completeness, protocol support and maintenance commitment.
+
+| Tier | Languages |
+| :-- | :-- |
+| 1 | TypeScript, Python, C#, Go, Rust, Ruby, Swift |
+| 2 | Java |
+| 3 | PHP, Kotlin |
+
+The tier is a fact you can check on the day you choose. The pluses and minuses below are this course's reading of the sources and of how these languages are generally used.
+
+| Option | Pluses | Minuses |
+| :-- | :-- | :-- |
+| **Python, official SDK** (`mcp`) | Schemas come from type hints and docstrings, so a tool is a few lines. It is the language of this course's labs and of most data and machine-learning libraries. Version 2 supports the current specification | The person who runs the server needs Python and the dependencies installed. A stdio server starts an interpreter for each session. Version 2 renamed parts of version 1, so older examples need changes |
+| **Python, FastMCP** | A framework from Prefect with more built in: generation from OpenAPI, a client, authentication. Its early API became the high-level API of the official SDK, so the two read alike | It is a second project to track beside the SDK, with its own release line (version 4 at the time of writing). More features mean more dependencies to trust |
+| **TypeScript, official SDK** | Tier 1, and its `main` branch implements the current specification. Schemas are written with a schema library such as Zod. Servers are commonly published to npm and started with `npx`, which many hosts' examples assume. It runs on Node.js, Bun and Deno | The person who runs it needs a JavaScript runtime. An npm package brings a large dependency tree, which is Lesson 2's supply-chain concern. Version 2 split the SDK into new packages, so older examples import a package that is now the previous line |
+| **Go, official SDK** | Maintained in collaboration with Google. It compiles to one binary with no runtime to install, starts quickly and suits a server that many people download | More code for each tool than in Python. Few data-science libraries. It helps less if your API's client library exists only in Python |
+| **Rust, official SDK** (`rmcp`) | One binary, low memory use, and strong guarantees from the compiler | The steepest learning curve here. The tutorial requires a recent compiler |
+| **C#, Java, Kotlin, Swift, Ruby, PHP** | The right choice when the system you are wrapping, or the team that will maintain the server, already uses that language | Check the tier and the protocol revision. On the day this lesson was written, the Java and Kotlin tabs of the official tutorial stated the earlier revision 2025-11-25 |
+| **No SDK: write the JSON-RPC yourself** | No dependencies, and you see every message. A good exercise for understanding the protocol | You maintain protocol changes yourself. Revision 2026-07-28 removed protocol-level sessions and deprecated three features, and each such change becomes your work |
+| **A no-code or low-code platform** | Some automation platforms can publish a workflow as an MCP server. The [Module 1 reading on automation frameworks](https://unm-cs.github.io/aiaa-s27/modules/module-1/readings/automation-and-multi-agent-frameworks/index.md) mentions this for n8n. No protocol code to write | You get the platform's limits and its data path: what [Lesson 2 of Module 1](https://unm-cs.github.io/aiaa-s27/modules/module-1/lessons/the-automation-ecosystem/index.md) says about data governance applies. Less control over descriptions and schemas |
+
+Five questions settle most choices.
+
+1. **What language is the API's client library in?** Wrapping a Python library from Go means writing the client again.
+2. **Who will run the server, and what do they have installed?** A classmate with Python, a colleague with only Node.js, or a stranger with nothing: the answer points to `uv`, `npx` or a compiled binary. A container works for all three, at the cost of needing a container runtime.
+3. **Local or remote?** A stdio server is started for each session, so start-up time and memory count. A remote server over HTTP runs once, and authorization becomes your work.
+4. **How current must it be?** Choose a Tier 1 SDK if you need the newest revision's features. Any SDK will do for a few simple tools.
+5. **Who maintains it next year?** Choose the language that person knows. A server nobody updates becomes a dependency nobody checks.
+
+For this course the default is Python with the official SDK, because the labs are in Python and the code is the shortest to read. That is a reason for a classroom. Your own project may answer the five questions differently.
+
+## Read and watch { #read-and-watch }
+
+- Model Context Protocol documentation: [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server){target=_blank}. Read the Python tab in full, then skim one other language's tab and compare the amount of code.
+- Model Context Protocol documentation: [SDKs](https://modelcontextprotocol.io/docs/sdk){target=_blank}, for the tiers.
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk){target=_blank}: the README.
+- FastMCP documentation: [OpenAPI integration](https://gofastmcp.com/integrations/openapi){target=_blank}. Read the warning at the top.
+
+## Check your understanding { #check-your-understanding }
+
+Four practice questions. Commit to an answer, then open *Show answer and feedback*.
+
+### Question 1
+
+Your group's sample-tracking API has forty endpoints. An agent needs to answer "which samples from this site are still waiting for analysis?". Which server design fits the lesson?
+
+A. Generate forty tools from the OpenAPI description and let the model work out the sequence.
+
+B. Write one tool, `find_pending_samples(site)`, that makes the calls it needs and returns the sample identifiers and their dates.
+
+C. Write one tool, `call_api(method, path, body)`, that can reach any endpoint.
+
+D. Write no tools, and paste the API documentation into the system prompt.
+
+??? success "Show answer and feedback"
+
+    **B is correct.** The tool follows the task, the description can say exactly when to use it, and the result is small.
+
+    **A is incorrect.** Forty descriptions fill the context, and the model must chain endpoints that a programmer would chain once in code. This is the case the FastMCP documentation warns about.
+
+    **C is incorrect.** A tool that can do anything has a description that helps with nothing, and it removes every limit on what the model can send to the API.
+
+    **D is incorrect.** Documentation in the prompt gives the model no way to act.
+
+### Question 2
+
+Your stdio server works when you call it from the Inspector. After you add `print("starting request")` inside a tool to debug it, the host reports that the connection failed. Why?
+
+A. The Inspector and the host use different protocol revisions.
+
+B. `print()` writes to standard output, which a stdio server may use only for protocol messages.
+
+C. A tool may not contain more than one statement before its `return`.
+
+D. The host blocks any tool that logs.
+
+??? success "Show answer and feedback"
+
+    **B is correct.** The client reads the server's standard output as messages. A stray line there corrupts the stream. Log to standard error.
+
+    **A is incorrect.** Nothing in the change touches the protocol revision.
+
+    **C is incorrect.** There is no such rule.
+
+    **D is incorrect.** Logging to standard error is allowed by the specification.
+
+### Question 3
+
+You are wrapping a private API for a stdio server that only you run. Where should the API token come from?
+
+A. A constant at the top of `server.py`, so the server is self-contained.
+
+B. An argument of each tool, so the model supplies it.
+
+C. An environment variable that the host sets when it starts the server.
+
+D. The tool's description, so the host can display it.
+
+??? success "Show answer and feedback"
+
+    **C is correct.** The specification tells stdio servers to take credentials from the environment, and the secret stays out of the code and out of the model's context.
+
+    **A is incorrect.** A token in the source is a token in the repository.
+
+    **B is incorrect.** An argument the model supplies is in the model's context and in every trace.
+
+    **D is incorrect.** A description is sent to every client and read by the model.
+
+### Question 4
+
+A colleague will distribute an MCP server to field staff whose laptops have no Python and no Node.js, and who cannot install either. The server wraps a simple HTTP API. Which choice fits, and why?
+
+A. Python with the official SDK, because it has the shortest code.
+
+B. TypeScript, because most examples use `npx`.
+
+C. Go or Rust, because each compiles to a single binary that needs no runtime on the laptop.
+
+D. It does not matter. Every MCP server runs anywhere.
+
+??? success "Show answer and feedback"
+
+    **C is correct.** The second of the five questions decides this one: who runs the server and what they have installed. A compiled binary needs nothing else.
+
+    **A is incorrect.** Short code is a plus for the author, and these users cannot install Python.
+
+    **B is incorrect.** `npx` needs Node.js.
+
+    **D is incorrect.** The protocol is the same everywhere, but each server still needs its own runtime.
+
+## Next
+
+- [Module 2 Activities](https://unm-cs.github.io/aiaa-s27/modules/module-2/activities/index.md)
+- [Module 5: Foundational Concepts](https://unm-cs.github.io/aiaa-s27/modules/module-5/foundational-concepts/index.md), for the security lists Lesson 2 introduced
 
 ---8<--- https://unm-cs.github.io/aiaa-s27/modules/module-3/overview/
 
@@ -20078,6 +20966,10 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 
 ## 2026-12-25
 
+* **Creation**: Three lessons on the Model Context Protocol (MCP) in Module 2, under `modules/module-2/lessons/`: [MCP Lesson 1: What MCP is, and using existing servers](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-using-and-integrating/index.md), [MCP Lesson 2: Trusting a third-party MCP server](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-trusting-servers/index.md) and [MCP Lesson 3: Building your own MCP server](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/mcp-building-servers/index.md). The instructor of record asked today for an MCP lesson "as a new page in Module 2", covering "using existing MCPs", "integrating MCPs", "trusting 3rd party MCPs and verifying their nature" and "building your own MCPs from public and private APIs", with the pluses and minuses of building in specific frameworks or base languages, and asked for help deciding whether it is one lesson or more. It is three: the first two topics share one lesson because both are the client side of one connection, trust is its own lesson because it is a decision and not a technique, and building takes the third together with the comparison of SDKs, frameworks and languages. The pages are hand-written and `status: draft`. Module 2's other pages stay pipeline-owned.
+* **Note**: What the three MCP lessons rest on. They were written from primary sources as read on December 25, 2026: the MCP specification (revision 2026-07-28) and its security best practices, the MCP Registry's description, the SDK list and the *Build an MCP server* tutorial, the Python, TypeScript and Go SDK repositories, the FastMCP, LangChain and OpenCode documentation, and the OWASP Top 10 for Agentic Applications for 2026 and OWASP MCP Top 10 (beta). No code on the three pages has been run, in MESA Paseo Sandbox or anywhere else, and each page says so. The eight checks and the trust record of Lesson 2, the four design rules and the plus-and-minus table of Lesson 3, and all twelve practice questions are new text that no instructor has reviewed. The Module 2 lab notebook is unchanged and does not use MCP.
+* **Update**: The pipeline and the guides know the new folder. `scripts/migrate_wiki.py` generates [Module 2 Lessons](https://unm-cs.github.io/aiaa-s27/modules/module-2/lessons/index.md) (`SECTION_META`) and adds one bullet to *Topics Covered* on the [Module 2 overview](https://unm-cs.github.io/aiaa-s27/modules/module-2/overview/index.md) (`PATCHES`); `scripts/gen_llms_txt.py` lists the folder; the `nav` of `zensical.toml` has a *Lessons: MCP* group under Module 2; `AGENTS.md`, `CLAUDE.md` and `README.md` name `modules/module-2/lessons/*` as hand-written.
+* **Note**: For the instructor to decide, about the MCP lessons. (1) Module 2 has three weeks and already has five chapters; the Schedule and the Module 2 checklist do not yet say in which meetings the MCP lessons are taught. (2) There is no MCP lab: a hands-on step would change the Module 2 notebook or add a second one. (3) Lesson 1 uses OpenCode and LangChain as its two examples; the version of OpenCode in the class app was not checked against the configuration keys the lesson shows. (4) The syllabus learning-outcome codes were not assigned to these lessons.
 * **Update**: The bundle declares Open Knowledge Format v0.3. The instructor of record asked today: "update the OKF format to v0.3", with the address of the specification, which is now `https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md`. The root [index](https://unm-cs.github.io/aiaa-s27/index.md) has `okf_version: "0.3"`; its `title`, `description` and `license` were already the bundle metadata that v0.3 defines (§8.1). No other page needed a change to its frontmatter: the bundle already had no frontmatter on section indexes or on this log, dates newest first here, every timestamp as a date-time with an offset, and every `superseded_by` written relative to its own file, which is how v0.3 resolves a path field (§6.2).
 * **Update**: `scripts/okf_validate.py` checks v0.3. New errors: a repeated key in a frontmatter block; a frontmatter block that does not open and close on a line that is exactly `---`; any timestamp (`generated.at`, `verified[].at`, `stale_after`, `sources[].last_modified`, `usage_window`) that is not an RFC 3339 date-time with an offset or a date. New warnings: `okf_version` missing, unquoted or not `"0.3"`; log dates not newest first; an actor that is not `<producer>/<version>` or `<scheme>:<id>` in `generated.by` or `verified[].by`; a `verified` event without `by` and `at`; a `sources` entry without `resource`, or a repeated `id`; `tags` that is not a list; `superseded_by` on a page that is not deprecated, or one that does not resolve; a footnote whose label is not a `sources[].id`. Files and folders whose names start with `.` are not read. The checks follow the reference validator in the specification's repository, which reports no error on `docs/`, and nothing beyond the two matters in the last note below.
 * **Update**: Pages and files that named v0.2 now name v0.3 and link the new address of the specification: [For AI agents](https://unm-cs.github.io/aiaa-s27/about/ai-agents/index.md), [Contributing](https://unm-cs.github.io/aiaa-s27/about/contributing/index.md) and [License and attribution](https://unm-cs.github.io/aiaa-s27/about/license-and-attribution/index.md); `README.md`, `AGENTS.md`, `CLAUDE.md`, `templates/page.md`, the CI workflow's step name, the docstrings of `site_lint.py`, `migrate_wiki.py` and `render_notebooks.py`, and the summary that `gen_llms_txt.py` writes at the top of `llms.txt`. *For AI agents* also says that a review older than a page's last change no longer counts (§5.3) and how `superseded_by` resolves. `AGENTS.md` lists the v0.3 rules that bear on the frontmatter contract.
