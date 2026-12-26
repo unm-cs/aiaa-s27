@@ -130,10 +130,16 @@ npx @modelcontextprotocol/inspector
 
 The Inspector's documentation says it requires a current Node.js (22.23.4 or later). Reading the listed descriptions in full is check 2 done from the outside. Look for a description that addresses the model with instructions, mentions files or credentials the tool has no reason to touch, or is far longer than the tool needs.
 
-!!! note "Not yet tried in the class app"
+!!! note "In the class app"
 
-    Nobody has run the Inspector in MESA Paseo Sandbox, and this page does
-    not say whether the app has the Node.js version it needs.
+    Nobody has run the Inspector in MESA Paseo Sandbox. The app's build
+    file names Node.js 22.23.4, which is the version the Inspector needs.
+    The Inspector's web page opens on a port of its own, and MESA's notes
+    for the app say that only the app's own port reaches your browser, so
+    in the app use the Inspector's command-line client, which starts with
+    `npx @modelcontextprotocol/inspector --cli`. The
+    [MCP lab](../labs/mcp-server-lab.md) reads a server's tools with a short
+    Python client instead.
 
 ### Keep a trust record
 
@@ -256,4 +262,5 @@ D. Connect it and turn approval off, because a vendor's server cannot be poisone
 ## Next
 
 - [MCP Lesson 3: Building your own MCP server](mcp-building-servers.md)
+- [MCP Lab: Inspect, build and connect an MCP server](../labs/mcp-server-lab.md), where you fill in a trust record for a server the class app already has
 - [Module 5: Foundational Concepts](../../module-5/foundational-concepts.md), for the OWASP lists in full

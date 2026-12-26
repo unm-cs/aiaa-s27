@@ -10,7 +10,10 @@ How agents reason and act: Chain-of-Thought, ReAct, Tree of Thoughts, LATS, tool
 * [Module 2 Chapter Quizzes](chapter-quizzes.md) - Five ungraded practice quizzes of five questions each, with collapsed answer keys and per-option feedback, for Module 2, Agent Reasoning Architectures and Tool Integration. The graded module quiz is in Canvas.
 * [Module 2: Additional Suggested Resources](resources.md) - Supplementary notes for Module 2 comparing LLM agent reasoning paradigms (Chain-of-Thought, ReAct, Tree of Thoughts, LATS), the Belief-Desire-Intention model, and how LangChain's create_agent runtime runs the ReAct loop.
 * [Module 2 Lessons](lessons/index.md) - Three lessons on the Model Context Protocol (MCP), written for CS 491 / CS 591: using existing servers, trusting a third-party server, and building your own.
+* [Module 2 MCP Lab](labs/index.md) - The hands-on lab for the three MCP lessons, done in a terminal of MESA Paseo: inspect the servers the class app has, build a server, and connect it to an agent. The Module 2 lab notebook is a separate page.
 
 ## Materials
 
 * [Module 2 guided lab notebook](../../materials/module2/Module-2-Guided-Lab-Notebook.ipynb)
+* [MCP lab starter: a small MCP server for a public weather API (Python)](../../materials/module2/mcp-lab/weather_server.py)
+* [MCP lab starter: a client that lists a server's tools and calls one (Python)](../../materials/module2/mcp-lab/inspect_server.py)

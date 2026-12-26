@@ -19,9 +19,17 @@ sources:
     title: "Model Context Protocol documentation: architecture overview (hosts, clients, servers, primitives)"
     author: "team:modelcontextprotocol"
   - id: opencode-mcp
-    resource: "https://opencode.ai/docs/mcp-servers/"
-    title: "OpenCode documentation: MCP servers, and Permissions"
+    resource: "https://github.com/anomalyco/opencode/tree/v1.19.4/packages/web/src/content/docs"
+    title: "OpenCode documentation at release 1.19.4 (the version in the class app): MCP servers, Permissions, CLI"
     author: "team:opencode"
+  - id: opencode-mcp-v2
+    resource: "https://opencode.ai/docs/mcp-servers/"
+    title: "OpenCode documentation, version 2: MCP servers (for the differences from 1.19.4)"
+    author: "team:opencode"
+  - id: mesa-cli
+    resource: "https://github.com/idss-mesa/cli"
+    title: "MESA CLI image: build files (the OpenCode version and the MCP servers the class app configures)"
+    author: "team:idss-mesa"
   - id: langchain-mcp
     resource: "https://docs.langchain.com/oss/python/langchain/mcp"
     title: "LangChain documentation: Model Context Protocol (MCP), with its Connections and Tools pages"
@@ -41,10 +49,10 @@ sources:
 !!! warning "Draft: written from the documentation, not from a run"
 
     This lesson was written on December 25, 2026 from the MCP specification
-    (revision 2026-07-28) and from the documentation of OpenCode and
-    LangChain as they read on that day. Nobody has yet added an MCP server
-    to the class app, MESA Paseo Sandbox, or run this page's code with the
-    course model. A command or a configuration key may differ in the version
+    (revision 2026-07-28) and from the documentation of OpenCode (release
+    1.19.4, the version in the class app) and LangChain as they read on
+    that day. Nobody has yet added an MCP server to the class app, MESA
+    Paseo Sandbox, or run this page's code with the course model. A command or a configuration key may differ in the version
     you have. If it does, the tool's own documentation is right and this
     page is wrong.
 
@@ -114,38 +122,44 @@ Two consequences follow. A stdio server runs on your machine with your account's
 
 Agent applications that are MCP hosts let you add a server in their configuration. The steps are the same in each: name the server, say how to reach it (a command to start, or a URL), and check that it connected.
 
-OpenCode is the agent you used in the [Work in MESA Paseo](../../../start-here/mesa-paseo.md) tutorial. Its documentation adds a remote server with one command and lists the servers with another:
+OpenCode is the agent you used in the [Work in MESA Paseo](../../../start-here/mesa-paseo.md) tutorial. The class app has OpenCode 1.19.4, and the forms below are that version's. Each server is an entry under `mcp` in a file named `opencode.json`: one in the project's folder, or the global one at `~/.config/opencode/opencode.json`. A local server has a `command`; a remote server has a `url`:
 
-```sh
-opencode mcp add context7 --url https://mcp.context7.com/mcp
-opencode mcp list
-```
-
-The same server written by hand goes under `mcp.servers` in the project's `opencode.jsonc`. A local server has a `command`; a remote server has a `url`:
-
-```jsonc
+```json
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "servers": {
-      "everything": {
-        "type": "local",
-        "command": ["npx", "-y", "@modelcontextprotocol/server-everything"]
-      },
-      "context7": {
-        "type": "remote",
-        "url": "https://mcp.context7.com/mcp"
-      }
+    "everything": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-everything"],
+      "enabled": true
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
     }
   }
 }
 ```
 
+Two commands go with the file. `opencode mcp list` lists the configured servers and the connection status of each. `opencode mcp add` asks you questions and writes the entry for you.
+
+The class app comes with several MCP servers already configured, among them one for the files of your work folder and one for the CyVerse Data Store. You have been using a host with third-party servers since the tutorial. The [MCP lab](../labs/mcp-server-lab.md) begins by reading them.
+
 Three habits apply to every host, not only this one.
 
-- **Add few servers.** Every tool's name, description and schema is text the model must read. The OpenCode documentation says that MCP tools consume model context and that you should add only the servers you need. Chapter 2 explains why: the model chooses a tool by reading the descriptions in the registry.
-- **Turn a server off instead of deleting it.** In OpenCode, `"disabled": true` keeps a server configured but not connected.
-- **Keep approval on.** The specification says a person should always be able to deny a tool call. In OpenCode, a rule in the `permissions` array with the effect `ask` makes the agent wait for your decision. The tutorial told you not to turn on *Auto accept permission prompts*. That advice matters more once the tools come from someone else.
+- **Add few servers.** Every tool's name, description and schema is text the model must read. The OpenCode documentation says that MCP servers add to the context, and recommends being careful about which ones you use. Chapter 2 explains why: the model chooses a tool by reading the descriptions in the registry.
+- **Turn a server off instead of deleting it.** In OpenCode 1.19.4, `"enabled": false` keeps a server configured but not connected.
+- **Keep approval on.** The specification says a person should always be able to deny a tool call. OpenCode 1.19.4 allows most actions by default, so an MCP tool runs without asking unless a rule says otherwise. A rule such as `"permission": {"context7_*": "ask"}` makes the agent wait for your decision before any tool of that server runs. The tutorial told you not to turn on *Auto accept permission prompts*. That advice matters more once the tools come from someone else.
+
+!!! note "OpenCode version 2 writes this differently"
+
+    OpenCode's website now documents version 2. There a server goes under
+    `mcp.servers`, `"disabled": true` takes the place of `"enabled": false`,
+    permission rules are a `permissions` list, and `opencode mcp add` takes
+    the server's name and address on the command line. An example copied
+    from the website may not work in version 1.19.4. Run
+    `opencode --version` before you copy one.
 
 ### Integrating a server into an agent you write
 
@@ -193,14 +207,16 @@ The same LangChain page shows how to require a person's approval before a tool r
 
     The [Module 2 lab notebook](../lab-notebook.md) defines its tools in
     Python and does not install the `mcp` extra. The code above is for
-    reading. It has not been run with the course model.
+    reading. It has not been run with the course model. The
+    [MCP lab](../labs/mcp-server-lab.md) connects a server to OpenCode, and
+    lists this code as an optional extra.
 
 ## Read and watch { #read-and-watch }
 
 - Model Context Protocol documentation: [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture){target=_blank}. Read the participants and the primitives.
 - Model Context Protocol specification: [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools){target=_blank}. Read the `tools/list` and `tools/call` examples and the security considerations at the end.
 - LangChain documentation: [Model Context Protocol (MCP)](https://docs.langchain.com/oss/python/langchain/mcp){target=_blank}.
-- OpenCode documentation: [MCP servers](https://opencode.ai/docs/mcp-servers/){target=_blank}.
+- OpenCode documentation: [MCP servers](https://opencode.ai/docs/mcp-servers/){target=_blank}. The website describes version 2. The same page for the class app's version is in the [1.19.4 release](https://github.com/anomalyco/opencode/blob/v1.19.4/packages/web/src/content/docs/mcp-servers.mdx){target=_blank}.
 
 ## Check your understanding { #check-your-understanding }
 
@@ -298,3 +314,4 @@ D. Rename the servers.
 
 - [MCP Lesson 2: Trusting a third-party MCP server](mcp-trusting-servers.md)
 - [MCP Lesson 3: Building your own MCP server](mcp-building-servers.md)
+- [MCP Lab: Inspect, build and connect an MCP server](../labs/mcp-server-lab.md), the hands-on part of the three lessons

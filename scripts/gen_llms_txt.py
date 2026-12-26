@@ -58,6 +58,7 @@ SECTION_ORDER = [
     "modules/module-1/worksheets",
     "modules/module-2",
     "modules/module-2/lessons",
+    "modules/module-2/labs",
     "modules/module-3",
     "modules/module-4",
     "modules/module-5",
