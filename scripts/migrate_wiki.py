@@ -1741,7 +1741,8 @@ PATCHES: dict[str, list[tuple[str, str]]] = {
          "* **Model Context Protocol (MCP)**: Use, trust and build MCP servers, in three lessons written for this course: "
          "[using existing servers](lessons/mcp-using-and-integrating.md), "
          "[trusting a third-party server](lessons/mcp-trusting-servers.md) and "
-         "[building your own](lessons/mcp-building-servers.md)."),
+         "[building your own](lessons/mcp-building-servers.md). "
+         "The [MCP lab](labs/mcp-server-lab.md) is their hands-on part."),
         # CS 491 / CS 591 does not use Google Colab: the lab is a Jupyter notebook (see LAB_PLATFORM).
         ("| **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Colab Notebook + Agent Instruction Log |",
          "| **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Jupyter notebook + Agent Instruction Log |"),
@@ -1919,6 +1920,8 @@ SECTION_META: dict[str, tuple[str, str]] = {
     "modules/module-1/readings": ("Module 1 Readings", "Course reading packages for Module 1."),
     # Module 2's hand-written lessons (2026-12-25): the three MCP lessons. The other Module 2 pages are the wiki's.
     "modules/module-2/lessons": ("Module 2 Lessons", "Three lessons on the Model Context Protocol (MCP), written for CS 491 / CS 591: using existing servers, trusting a third-party server, and building your own."),
+    # Module 2's hand-written lab (2026-12-25): the MCP lab. The notebook lab stays at modules/module-2/lab-notebook.md.
+    "modules/module-2/labs": ("Module 2 MCP Lab", "The hands-on lab for the three MCP lessons, done in a terminal of MESA Paseo: inspect the servers the class app has, build a server, and connect it to an agent. The Module 2 lab notebook is a separate page."),
     "modules/module-1/worksheets": ("Module 1 Worksheets", "Fill-in worksheets used in the Module 1 lessons (drafts under construction)."),
     "modules/module-2": ("Module 2: Agent Reasoning Architectures and Tool Integration", "How agents reason and act: Chain-of-Thought, ReAct, Tree of Thoughts, LATS, tool integration with LangChain, prompt design, and trace evaluation."),
     "modules/module-3": ("Module 3: Memory Architectures and RAG", "Parametric and non-parametric memory, the six-stage RAG pipeline, conversational memory patterns, retrieval optimization, and RAGAS evaluation."),
@@ -1938,7 +1941,9 @@ MODULE_MATERIALS = {
         ("materials/module1/diagnostic_survey.html", "Diagnostic knowledge survey (interactive HTML)"),
         ("materials/module1/Diagnostic_Knowledge_Survey.pdf", "Diagnostic knowledge survey (printable PDF)"),
         ("materials/module1/Illustrated_AI_Glossary.docx", "Illustrated AI glossary worksheet (Word)")],
-    2: [("materials/module2/Module-2-Guided-Lab-Notebook.ipynb", "Module 2 guided lab notebook")],
+    2: [("materials/module2/Module-2-Guided-Lab-Notebook.ipynb", "Module 2 guided lab notebook"),
+        ("materials/module2/mcp-lab/weather_server.py", "MCP lab starter: a small MCP server for a public weather API (Python)"),
+        ("materials/module2/mcp-lab/inspect_server.py", "MCP lab starter: a client that lists a server's tools and calls one (Python)")],
     3: [("materials/module3/Module-3-Lab.ipynb", "Module 3 RAG lab notebook"),
         ("materials/module3/NIST.AI.100-1.pdf", "Lab corpus 1: NIST AI 100-1, AI Risk Management Framework (PDF)"),
         ("materials/module3/NIST.AI.600-1.pdf", "Lab corpus 2: NIST AI 600-1, Generative AI Profile (PDF)")],

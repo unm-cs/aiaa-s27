@@ -141,8 +141,11 @@ Read it against the four rules. There is one tool for one task. The argument has
 
     A stdio server's standard output is the channel for protocol messages.
     The specification says a server must not write anything there that is
-    not a valid MCP message. One `print()` breaks the connection. Send log
-    lines to standard error.
+    not a valid MCP message. A `print()` puts a line there that no client
+    can read. When the files of the [MCP lab](../labs/mcp-server-lab.md)
+    were run, the Python SDK's client reported such a line as an error and
+    carried on. Another host may drop the connection. Send log lines to
+    standard error.
 
 ### What changes for a private API
 
@@ -174,6 +177,8 @@ Test the server with no model in the loop first. The MCP Inspector lists your to
 ```sh
 uv run mcp dev server.py
 ```
+
+In the class app, the Inspector's web page cannot be reached from your browser. The [MCP lab](../labs/mcp-server-lab.md) uses a short Python client that does the same two things: it lists the tools and calls one.
 
 Check three things. Each description reads clearly to someone who has not seen the code. A wrong argument returns an error the model could act on. A normal result is short. Then connect the server to an agent as in Lesson 1 and watch which tool the model chooses. A wrong choice is usually a description to fix. The SDK's documentation also describes calling a server from `pytest` in memory, which suits automated tests.
 
@@ -315,5 +320,6 @@ D. It does not matter. Every MCP server runs anywhere.
 
 ## Next
 
+- [MCP Lab: Inspect, build and connect an MCP server](../labs/mcp-server-lab.md), where you write a server and connect it to an agent
 - [Module 2 Activities](../activities.md)
 - [Module 5: Foundational Concepts](../../module-5/foundational-concepts.md), for the security lists Lesson 2 introduced

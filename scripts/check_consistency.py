@@ -285,5 +285,17 @@ q1 = re.split(r"(?m)^### Question", q2.split("{ #chapter-5-quiz }")[1])[1]
 check("M2 ch5 Q1 keyed B without a pending note",
       "**Correct Answer: B**\n" in q1 and "pending" not in q1 and "B or C" not in q1)
 
+print("== MCP lab starter files")
+# The Module 2 MCP lab page shows its two starter files in full, and the same files are served
+# from docs/materials/ for `curl`. This fails if the page and a file differ.
+import textwrap
+mcp_lab = (D / "modules/module-2/labs/mcp-server-lab.md").read_text()
+blocks = [textwrap.dedent(b).strip() for b in re.findall(r"(?ms)^[ ]*```python\n(.*?)^[ ]*```", mcp_lab)]
+for name in ("weather_server.py", "inspect_server.py"):
+    src = (D / "materials/module2/mcp-lab" / name).read_text().strip()
+    check(f"MCP lab page shows {name} as the file is", src in blocks)
+    check(f"MCP lab page gives the download address of {name}",
+          f"https://unm-cs.github.io/aiaa-s27/materials/module2/mcp-lab/{name}" in mcp_lab)
+
 print(f"\n{'ALL CONSISTENT' if not fails else f'{fails} FAILURE(S)'}")
 raise SystemExit(1 if fails else 0)

@@ -98,6 +98,10 @@ nav = [
         "modules/module-2/lessons/mcp-trusting-servers.md",
         "modules/module-2/lessons/mcp-building-servers.md",
       ] },
+      { "Lab: MCP" = [
+        { "Contents" = "modules/module-2/labs/index.md" },
+        "modules/module-2/labs/mcp-server-lab.md",
+      ] },
       "modules/module-2/reading-guides.md",
       "modules/module-2/activities.md",
       "modules/module-2/lab-notebook.md",

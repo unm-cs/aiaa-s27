@@ -164,6 +164,29 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    LangChain, OpenCode) as read on a date: check the tool's documentation
    before changing a command, and keep the note that the code was not run
    until someone runs it. They have no *Reading guide* part.
+   **Module 2 has one hand-written lab**, the MCP lab (instructor's request,
+   2026-12-25: "create an MCP lab for Module 2"):
+   `modules/module-2/labs/mcp-server-lab.md` (the folder's `index.md` is
+   generated). It is done in a terminal of MESA Paseo, not in a notebook,
+   and it is separate from the pipeline-owned `lab-notebook.md`. Its two
+   starter files are `docs/materials/module2/mcp-lab/weather_server.py` and
+   `inspect_server.py`; the page shows both in full, and
+   `scripts/check_consistency.py` fails if the page and a file differ, so
+   change them together. What the lab says about the class app (OpenCode
+   1.19.4 and its `mcp` and `permission` config keys, the MCP servers the
+   app configures, Python from conda with no `uv`, Node.js 22.23.4, one
+   port reaching the browser) was read on 2026-12-25 from the public build
+   files of `idss-mesa/cli` and `idss-mesa/paseo`, not from a running app:
+   read those files again before changing a command, and when the app's
+   OpenCode moves to version 2 rewrite the `opencode.json` of the lab and of
+   MCP Lesson 1 (version 2 uses `mcp.servers`, `disabled` and a
+   `permissions` list). The two Python files were run on 2026-12-26 on a
+   Mac (Python 3.12, SDK 2.4.1) for Part B, steps 3, 4 and 7. Nobody has
+   done the lab in the class app, Parts A, C and D have not been run, and
+   the page says so; it gives "You should see" only for what was seen in
+   that run or what the tools' documentation states. Run both files again
+   after changing either. Whether the lab is assigned is the instructor's
+   decision, so the page sends the student to Canvas for that.
    A lesson page has the
    parts *You will*, *You need*, *The idea in one sentence*, *The lesson*,
    *Read and watch*, *Reading guide*, *Check your understanding* and *Next*;
