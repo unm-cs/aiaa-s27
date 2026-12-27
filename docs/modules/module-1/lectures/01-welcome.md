@@ -7,7 +7,7 @@ module: 1
 status: draft
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-23T00:00:00Z"
+  at: "2026-12-26T00:00:00Z"
 sources:
   - id: lecture-html
     resource: "https://github.com/unm-cs/aiaa-s27/blob/main/docs/materials/module1/lecture-01-welcome.html"
@@ -34,8 +34,10 @@ and end with the five things to do in week 1.
     These slides are a draft and may change before the first class meeting.
     They repeat the settled facts from
     [Course information and syllabus](../../../start-here/syllabus.md). They
-    state no grading weights and no policies: those are in the Canvas
-    syllabus, and Canvas governs.
+    state no grading weights and no policies. The weights and the grade
+    scale are under
+    [Grading](../../../start-here/how-this-course-works.md#grading), the
+    policies are in the Canvas syllabus, and Canvas governs.
 
 [Open the slides full screen](../../../materials/module1/lecture-01-welcome.html){ .md-button .md-button--primary target=_blank }
 

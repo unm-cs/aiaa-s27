@@ -1,13 +1,13 @@
 ---
 title: "How this course works"
-description: "How CS 491 / CS 591 runs in Spring 2027: fifteen weeks and five modules, two meetings a week, homework turned in on GitHub and in Canvas, the two group projects, what the quizzes on this site are for, and how each module's pages are laid out."
+description: "How CS 491 / CS 591 runs in Spring 2027: fifteen weeks and five modules, two meetings a week, homework turned in on GitHub and in Canvas, the two group projects, the grading weights and grade scale, what the quizzes on this site are for, and how each module's pages are laid out."
 type: Guide
-tags: [course, student-facing, schedule, homework, projects, groups, canvas, github, workflow-audit]
+tags: [course, student-facing, schedule, homework, projects, groups, grading, canvas, github, workflow-audit]
 time_estimate: "10 minutes"
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-16T00:00:00Z"
+  at: "2026-12-26T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -42,14 +42,15 @@ sources:
 *AI Automation and Agents* (CS 491 and CS 591) meets in person for fifteen
 weeks in Spring 2027. You work through five modules, do homework for nearly
 every class meeting, and build two projects with a group. This page describes
-the term, the weekly rhythm, where your work is turned in, and how the module
-pages on this site are laid out.
+the term, the weekly rhythm, where your work is turned in, how the course is
+graded, and how the module pages on this site are laid out.
 
 !!! info "Canvas governs"
 
-    The syllabus of record is in Canvas, with the grading weights, the due
-    dates and the course policies. This page describes how the work is done.
-    It states no weights and no policies. Where this site and Canvas disagree,
+    The syllabus of record is in Canvas, with the grading, the due dates and
+    the course policies. This page describes how the work is done, and
+    [Grading](#grading) repeats the weights and the grade scale from the
+    syllabus. It states no other policy. Where this site and Canvas disagree,
     follow Canvas and tell the instructor.
     [Course information and syllabus](syllabus.md) lists the settled facts
     and the key dates.
@@ -197,6 +198,95 @@ partners. If you are a graduate student with your own thesis or laboratory
 data, you may propose your advisor as the partner.
 
 Each part of a project has a Canvas assignment, which says what to submit.
+
+## Grading
+
+Your final grade is a percentage from 0 to 100. It is the weighted sum of the
+components below: the course does not add up points across components. The
+percentage converts to a letter grade on the [grade scale](#grade-scale).
+
+### Weights
+
+| Component | CS 491 | CS 591 |
+| :-- | :-: | :-: |
+| Homework | 20% | 18% |
+| Midterm project | 30% | 27% |
+| Final project | 35% | 31.5% |
+| Class participation | 15% | 13.5% |
+| Graduate component (additional paper, mentoring, project leadership) | Not required | 10% |
+| **Total** | **100%** | **100%** |
+
+In CS 591, the four shared components keep the same proportions as in CS 491
+and together make up 90% of the grade. The graduate component is the other
+10%.
+
+Module quizzes count as homework items. In CS 591, the five paper critiques
+also count as homework, and the paper discussion that you lead counts toward
+class participation. See Canvas for how the items inside a component are
+counted, for example the homework items.
+
+### How the projects are scored
+
+Each project is scored in parts. The shares below are shares of that
+project's grade, not of the course grade.
+
+| Part | Midterm project | Final project |
+| :-- | :-: | :-: |
+| Proposal | 10% | 10% |
+| Progress check-in | Not a part | 10% |
+| Repository | 60% | 50% |
+| Demonstration | 30% | 30% |
+| **Total** | **100%** | **100%** |
+
+The result is the group's grade on the project. Your own grade on the project
+is the group's grade adjusted by your teammates' evaluations of you.
+
+### Grade scale
+
+UNM uses plus and minus letter grades. Your final percentage converts to a
+letter grade as shown below. UNM does not assign the grades C-, D+, D or D-
+to graduate students, so in CS 591 a final percentage below 73 is an F.
+
+| Letter grade | CS 491: minimum percent | CS 591: minimum percent |
+| :-- | :-: | :-: |
+| A+ | 97 | 97 |
+| A | 93 | 93 |
+| A- | 90 | 90 |
+| B+ | 87 | 87 |
+| B | 83 | 83 |
+| B- | 80 | 80 |
+| C+ | 77 | 77 |
+| C | 73 | 73 |
+| C- | 70 | Not assigned |
+| D+ | 67 | Not assigned |
+| D | 63 | Not assigned |
+| D- | 60 | Not assigned |
+| F | Below 60 | Below 73 |
+
+The instructor may lower these cut-offs and will never raise them. Apart from
+that, percentages are not rounded up: 89.9 is below the cut-off of 90.
+
+### Credit/no credit, Incomplete and audit
+
+UNM's rules for these are in the
+[UNM Catalog](https://catalog.unm.edu){target=_blank}. The dates that apply
+this term are on the
+[Registrar's semester deadline dates page](https://registrar.unm.edu/semester-deadline-dates/index.html){target=_blank}.
+In brief:
+
+- A grade of credit (CR) under credit/no credit (CR/NC) grading is the
+  equivalent of at least a C.
+- For graduate students, no more than 6 credit hours with a grade of C, C+ or
+  CR count toward a graduate degree.
+- A grade of Incomplete (I) is given only when circumstances beyond your
+  control prevent you from finishing the work within the term.
+- Auditing the course requires the instructor's written permission.
+
+Talk with the instructor and with your advisor before you change your grade
+mode (letter grade, credit/no credit or audit) or withdraw.
+
+The late-work policy, regrade requests and the other course policies are in
+the Canvas syllabus.
 
 ## Your course repository
 

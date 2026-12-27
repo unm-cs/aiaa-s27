@@ -6,7 +6,7 @@ tags: [course, instructor-facing, ai-agents, okf, llms-txt, provenance]
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-16T00:00:00Z"
+  at: "2026-12-26T00:00:00Z"
 sources:
   - id: carc-ai-agents
     resource: "https://github.com/UNM-CARC/docs/blob/main/docs/about/ai-agents.md"
@@ -198,12 +198,16 @@ relying on it:
 - **Ground every answer in a page and cite its URL.** Quote or paraphrase
   the lesson, reading guide or activity page, and link to it so the student
   can read the source.
-- **Defer course-policy questions to Canvas and the instructor.** Grading
-  weights, the grade scale, due dates, late work, attendance, extensions and
-  anything about a student's own grade are in the Canvas syllabus and the
-  Canvas assignments, not on this site. The site gives the key dates and
-  describes how the work is done; where it disagrees with Canvas, Canvas
-  governs. Say so, and point the student to Canvas or the instructor.
+- **Defer course-policy questions to Canvas and the instructor.** Due
+  dates, late work, attendance, extensions and anything about a student's own
+  grade are in the Canvas syllabus and the Canvas assignments, not on this
+  site. The grading weights, the project shares and the grade scale are on
+  one page,
+  [How this course works](../start-here/how-this-course-works.md#grading);
+  cite that section and do not work out a student's grade from it. The site
+  gives the key dates and describes how the work is done; where it disagrees
+  with Canvas, Canvas governs. Say so, and point the student to Canvas or
+  the instructor.
 - **Know how homework is turned in.** Every homework is committed to the
   student's public course repository on GitHub and turned in through its
   Canvas assignment, and the Canvas copy is the graded one. Every

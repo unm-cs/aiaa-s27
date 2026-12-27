@@ -6,7 +6,7 @@ tags: [course, student-facing, syllabus, course-information, learning-outcomes, 
 status: stable
 generated:
   by: "claude/fable-5-2"
-  at: "2026-12-15T00:00:00Z"
+  at: "2026-12-26T00:00:00Z"
 sources:
   - id: canvas-syllabus
     resource: "https://canvas.unm.edu/courses/78449"
@@ -53,6 +53,8 @@ together.
     the late-work and attendance policies, office hours, the classroom and
     the University statements. Use the Canvas course for the section you are
     registered in. Where this site and Canvas disagree, Canvas governs.
+    The weights and the grade scale are also on this site, under
+    [Grading](how-this-course-works.md#grading).
 
     The University's principles for the use of AI are in UNM's
     [Statement of Values, Ethics, and Principles for Artificial Intelligence at UNM](https://ai.unm.edu/guidelines-policies/statement-of-values-ethics-and-principles-for-artificial-intelligence-at-unm.pdf){target=_blank}
@@ -279,9 +281,10 @@ work.
 
 ## Graded work
 
-The work below is what the course grades. This page gives no weights: how
-much each item counts, the grade scale and the late-work policy are in the
-Canvas syllabus. There is no midterm examination and no final examination.
+The work below is what the course grades. How much each item counts and the
+grade scale are under [Grading](how-this-course-works.md#grading) on
+*How this course works*. The late-work policy is in the Canvas syllabus.
+There is no midterm examination and no final examination.
 
 - **Homework.** Homework is assigned for nearly every class meeting: the
   module labs, activities and worksheets on this site, plus a short quiz in
@@ -297,8 +300,8 @@ Canvas syllabus. There is no midterm examination and no final examination.
   Canvas discussions; the help you give other students; and how often other
   students credit your homework.
 - **Teammate evaluations.** After each project you evaluate the contribution
-  of every teammate in a short, private Canvas form; the Canvas syllabus says
-  how the evaluations are used.
+  of every teammate in a short, private Canvas form. Your own grade on a
+  project is the group's grade adjusted by those evaluations.
 - **Graduate component (CS 591 only).** An additional paper that you write on
   your own, mentoring the undergraduates in your group, and project
   leadership.
