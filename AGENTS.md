@@ -127,7 +127,15 @@ wiki, pinned to `WIKI_REF`) and `repo-v2` (images and notebooks, pinned to
    The pipeline also carries the CS 491 / CS 591 framing of the module pages
    (what is homework, what is ungraded practice, "see Canvas"): the constants
    above its `PATCHES` table. State no grade weight, point value, workload
-   total or course policy on a page; those are in Canvas.
+   total or course policy on a page; those are in Canvas. **One exception**
+   (instructor's decision, 2026-12-26: "Add grading to site"): the *Grading*
+   section of `docs/start-here/how-this-course-works.md` repeats the
+   component weights, the project shares, the grade scale and the credit/no
+   credit rules from the instructor's syllabus. Every other page links to
+   that section and repeats none of its numbers. Change the section only to
+   match the syllabus; the late-work policy, regrade requests and the other
+   policies stay in Canvas. The syllabus defines no point total, so write
+   none.
    **No "Estimated time" lines** (instructor's decision, 2026-12-16: "we
    are not going to suggest this to people"): no module page and no lab
    notebook carries one, and none carries an "**Estimated study time:**"
