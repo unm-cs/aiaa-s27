@@ -1419,7 +1419,7 @@ lab instructions.
 | 2 | [Module 2 lab](https://unm-cs.github.io/aiaa-s27/modules/module-2/lab-notebook/index.md) - [`Module-2-Guided-Lab-Notebook.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module2/Module-2-Guided-Lab-Notebook.ipynb) | A LangChain agent that searches the web (DuckDuckGo) and runs Python, then hardened with error handling and prompt engineering; you keep an *Agent Instruction Log* alongside it | LangChain 1.4.0 (`create_agent`) |
 | 3 | [Module 3 lab](https://unm-cs.github.io/aiaa-s27/modules/module-3/lab-notebook/index.md) - [`Module-3-Lab.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module3/Module-3-Lab.ipynb) | A retrieval-augmented generation pipeline: load a PDF corpus, chunk, embed and persist to Chroma, run a retrieval QA chain, add a second corpus and compare; then a four-run retrieval experiment and a RAGAS interpretation | LangChain 1.4.0 (pinned), Chroma, pypdf |
 | 4 | [Module 4 lab](https://unm-cs.github.io/aiaa-s27/modules/module-4/lab-notebook/index.md) - [`Module4_Learner_Starter.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module4/Module4_Learner_Starter.ipynb) | The same Researcher -> Analyst -> Critic pipeline implemented twice, in LangGraph and in CrewAI, with structured logs and a framework comparison | LangGraph, CrewAI, LiteLLM |
-| 5 | [Module 5 lab](https://unm-cs.github.io/aiaa-s27/modules/module-5/lab-notebook/index.md) - [`Module5_Learner_Starter.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module5/Module5_Learner_Starter.ipynb) | Lab A instruments a two-tool ReAct agent with LangSmith tracing and analyzes ten runs; Lab B runs the same agent under two or three configurations and recommends one from the trace data | LangChain 1.4.0, LangGraph 1.2.11, LangSmith 0.12.4, LiteLLM |
+| 5 | [Module 5 lab](https://unm-cs.github.io/aiaa-s27/modules/module-5/lab-notebook/index.md) - [`Module5_Learner_Starter.ipynb`](https://unm-cs.github.io/aiaa-s27/materials/module5/Module5_Learner_Starter.ipynb) - optional replay [`evidence-check.mjs`](https://unm-cs.github.io/aiaa-s27/materials/module5/evidence-check.mjs) | Lab A instruments a two-tool ReAct agent with LangSmith tracing and analyzes ten runs; Lab B runs the same agent under two or three configurations and recommends one from the trace data | LangChain 1.4.0, LangGraph 1.2.11, LangSmith 0.12.4, LiteLLM |
 
 See Canvas for each assignment and its due date.
 
@@ -16345,22 +16345,24 @@ raise NotImplementedError("Compute and display comparative metrics")
 
 #### Optional check before B4 — What did the answer receive?
 
-In the multi-step prompt about France and 100 divided by 7, suppose every run finishes and says **Paris**. Consider just the capital. Would you deploy the fastest configuration if it had to provide a source for that claim?
+Suppose two configurations both answer **Paris** for the France and division prompt. If the capital claim needs a source, would you deploy the faster one? Use your existing traces. This check adds no submission step.
 
-In these invented runs, the default simulated search finishes before the answer. The answer has one evidence slot. It can receive the search result (`s`) or notes saying “Answer both parts” (`n`). A later summary always receives `s`.
+R1–R4 are invented cases, separate from your lab runs. In each, the simulated search finishes before the answer. The answer has one evidence slot for the search result (`s`) or notes saying “Answer both parts” (`n`). A separate summary receives `s` only after the answer is written.
 
-| Run | Search query | Result in brief | Answer input ID |
+| Case | Search query | Result in brief | Answer input ID |
 | --- | --- | --- | --- |
 | R1 | capital of France | The capital of France is Paris | s |
 | R2 | France capital city | Generic placeholder only | s |
 | R3 | capital of France | The capital of France is Paris | n |
 | R4 | capital of France | The capital of France is Paris | unrecorded |
 
-For each row, predict whether delivery of the search result to the answer is **confirmed**, **contradicted** or **unknown**. Separately, does the returned text support the claim? What could a check that only compares timestamps miss?
+For each case, is delivery to the answer **confirmed**, **contradicted** or **unknown**? Compare your judgment with a rule that checks only whether search finished first. Which results support the claim? Delivery alone cannot establish relevance or show that the model relied on the text.
 
-**Compare your existing B2 traces.** In LangSmith, find this prompt under two conditions using the condition and run index. Inspect the search output and the messages sent to the model call that produced the answer. The IDs above are fictional. If search was disabled, say so. If the messages are hidden, leave delivery unknown. Would you change your B4 choice? Cite one observation and one limitation. Keep the examples out of your metrics.
+**Compare two B2 conditions.** In LangSmith, find the third prompt (`lab-b` tag, `run_index` 3) under each `condition`. Look for the search output in the input messages of the model call that produced the answer. The IDs above are fictional.
 
-**Optional local replay.** From the course lab page, save [evidence-check.mjs](https://unm-cs.github.io/aiaa-s27/materials/module5/evidence-check.mjs) in a new folder on your computer. In that folder, use a terminal with Node.js 20 or later and npm. Installation needs internet access. The replay uses only the invented rows and needs no keys or trace exports.
+Distinguish search disabled, available but never called, and called but failed. If records are incomplete, leave delivery unknown. What observation and limitation would inform your B4 recommendation? Keep the invented cases out of your metrics.
+
+**Optional local replay.** Open the labs guide linked under *How to use this notebook*. In its Module 5 row, use **Save Link As** on `evidence-check.mjs`. Save it in a new folder on your computer. Open a terminal there with Node.js 20+ and npm. Installation needs internet access. The replay uses only the invented cases and needs no keys or trace exports.
 
 ```bash
 npm init -y
@@ -16368,7 +16370,7 @@ npm install --save-exact --ignore-scripts --no-audit --no-fund agent-inspect@7.0
 node evidence-check.mjs
 ```
 
-Change only R3's `inputId` to `'s'` and rerun. Which judgment changes? AgentInspect checks timing and recorded IDs. A match alone cannot establish relevance or show that the model relied on the text.
+AgentInspect reports delivery as `satisfied` (confirmed), `violated` (contradicted) or `insufficient_evidence` (unknown). Predict what changes if you set only R3’s `inputId` to `'s'`, then rerun. Would the timing rule notice the edit?
 
 ### Step B4: Recommendation Report (~20 min)
 
@@ -21796,7 +21798,7 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 
 ## 2026-12-30
 
-* **Update**: Added an optional [Module 5 lab](https://unm-cs.github.io/aiaa-s27/modules/module-5/lab-notebook/index.md) comparison before B4. Students distinguish delivery of a search result from its relevance. A separate local replay uses four synthetic examples. The Python and LangSmith workflow is unchanged.
+* **Update**: Added an optional [Module 5 lab](https://unm-cs.github.io/aiaa-s27/modules/module-5/lab-notebook/index.md) comparison before B4. Students distinguish delivery of a search result from its relevance. The [labs guide](https://unm-cs.github.io/aiaa-s27/start-here/labs-and-notebooks/index.md) links to a separate local replay with four synthetic examples. The Python and LangSmith workflow is unchanged.
 
 ## 2026-12-26
 

@@ -2,7 +2,7 @@
 
 ## 2026-12-30
 
-* **Update**: Added an optional [Module 5 lab](modules/module-5/lab-notebook.md) comparison before B4. Students distinguish delivery of a search result from its relevance. A separate local replay uses four synthetic examples. The Python and LangSmith workflow is unchanged.
+* **Update**: Added an optional [Module 5 lab](modules/module-5/lab-notebook.md) comparison before B4. Students distinguish delivery of a search result from its relevance. The [labs guide](start-here/labs-and-notebooks.md) links to a separate local replay with four synthetic examples. The Python and LangSmith workflow is unchanged.
 
 ## 2026-12-26
 
