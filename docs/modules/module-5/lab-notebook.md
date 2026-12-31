@@ -716,6 +716,35 @@ Now compute the same metrics from Lab A — but for each condition separately. T
 raise NotImplementedError("Compute and display comparative metrics")
 ```
 
+#### Optional check before B4 — What did the answer receive?
+
+Suppose two configurations both answer **Paris** for the France and division prompt. If the capital claim needs a source, would you deploy the faster one? Use your existing traces. This check adds no submission step.
+
+R1–R4 are invented cases, separate from your lab runs. In each, the simulated search finishes before the answer. The answer has one evidence slot for the search result (`s`) or notes saying “Answer both parts” (`n`). A separate summary receives `s` only after the answer is written.
+
+| Case | Search query | Result in brief | Answer input ID |
+| --- | --- | --- | --- |
+| R1 | capital of France | The capital of France is Paris | s |
+| R2 | France capital city | Generic placeholder only | s |
+| R3 | capital of France | The capital of France is Paris | n |
+| R4 | capital of France | The capital of France is Paris | unrecorded |
+
+For each case, is delivery to the answer **confirmed**, **contradicted** or **unknown**? Compare your judgment with a rule that checks only whether search finished first. Which results support the claim? Delivery alone cannot establish relevance or show that the model relied on the text.
+
+**Compare two B2 conditions.** In LangSmith, find the third prompt (`lab-b` tag, `run_index` 3) under each `condition`. Look for the search output in the input messages of the model call that produced the answer. The IDs above are fictional.
+
+Distinguish search disabled, available but never called, and called but failed. If records are incomplete, leave delivery unknown. What observation and limitation would inform your B4 recommendation? Keep the invented cases out of your metrics.
+
+**Optional local replay.** Open the labs guide linked under *How to use this notebook*. In its Module 5 row, use **Save Link As** on `evidence-check.mjs`. Save it in a new folder on your computer. Open a terminal there with Node.js 20+ and npm. Installation needs internet access. The replay uses only the invented cases and needs no keys or trace exports.
+
+```bash
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund agent-inspect@7.0.2
+node evidence-check.mjs
+```
+
+AgentInspect reports delivery as `satisfied` (confirmed), `violated` (contradicted) or `insufficient_evidence` (unknown). Predict what changes if you set only R3’s `inputId` to `'s'`, then rerun. Would the timing rule notice the edit?
+
 ### Step B4: Recommendation Report (~20 min)
 
 Write a structured report that answers: **Which configuration should be deployed, and under what conditions?**
