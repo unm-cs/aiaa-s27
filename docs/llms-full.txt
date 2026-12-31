@@ -16343,6 +16343,33 @@ Now compute the same metrics from Lab A — but for each condition separately. T
 raise NotImplementedError("Compute and display comparative metrics")
 ```
 
+#### Optional check before B4 — What did the answer receive?
+
+In the multi-step prompt about France and 100 divided by 7, suppose every run finishes and says **Paris**. Consider just the capital. Would you deploy the fastest configuration if it had to provide a source for that claim?
+
+In these invented runs, the default simulated search finishes before the answer. The answer has one evidence slot. It can receive the search result (`s`) or notes saying “Answer both parts” (`n`). A later summary always receives `s`.
+
+| Run | Search query | Result in brief | Answer input ID |
+| --- | --- | --- | --- |
+| R1 | capital of France | The capital of France is Paris | s |
+| R2 | France capital city | Generic placeholder only | s |
+| R3 | capital of France | The capital of France is Paris | n |
+| R4 | capital of France | The capital of France is Paris | unrecorded |
+
+For each row, predict whether delivery of the search result to the answer is **confirmed**, **contradicted** or **unknown**. Separately, does the returned text support the claim? What could a check that only compares timestamps miss?
+
+**Compare your existing B2 traces.** In LangSmith, find this prompt under two conditions using the condition and run index. Inspect the search output and the messages sent to the model call that produced the answer. The IDs above are fictional. If search was disabled, say so. If the messages are hidden, leave delivery unknown. Would you change your B4 choice? Cite one observation and one limitation. Keep the examples out of your metrics.
+
+**Optional local replay.** From the course lab page, save [evidence-check.mjs](https://unm-cs.github.io/aiaa-s27/materials/module5/evidence-check.mjs) in a new folder on your computer. In that folder, use a terminal with Node.js 20 or later and npm. Installation needs internet access. The replay uses only the invented rows and needs no keys or trace exports.
+
+```bash
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund agent-inspect@7.0.2
+node evidence-check.mjs
+```
+
+Change only R3's `inputId` to `'s'` and rerun. Which judgment changes? AgentInspect checks timing and recorded IDs. A match alone cannot establish relevance or show that the model relied on the text.
+
 ### Step B4: Recommendation Report (~20 min)
 
 Write a structured report that answers: **Which configuration should be deployed, and under what conditions?**
@@ -21766,6 +21793,10 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 ---8<--- https://unm-cs.github.io/aiaa-s27/log/
 
 # Documentation update log
+
+## 2026-12-30
+
+* **Update**: Added an optional [Module 5 lab](https://unm-cs.github.io/aiaa-s27/modules/module-5/lab-notebook/index.md) comparison before B4. Students distinguish delivery of a search result from its relevance. A separate local replay uses four synthetic examples. The Python and LangSmith workflow is unchanged.
 
 ## 2026-12-26
 

@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-30
+
+* **Update**: Added an optional [Module 5 lab](modules/module-5/lab-notebook.md) comparison before B4. Students distinguish delivery of a search result from its relevance. A separate local replay uses four synthetic examples. The Python and LangSmith workflow is unchanged.
+
 ## 2026-12-26
 
 * **Update**: The two starter files of the [MCP lab](modules/module-2/labs/mcp-server-lab.md) were run, at the instructor's request ("Run the files"), on a Mac with Python 3.12.13 and version 2.4.1 of the MCP Python SDK, against the live National Weather Service API. Part B's steps 3, 4 and 7 did what the page says: `inspect_server.py` listed one tool at protocol version 2026-07-28, `get_alerts` returned alerts for New Mexico, the three failing calls each came back as a tool result with `is_error: True` (two stopped by the schema, one by the weather service's 404), and the server saw `LAB_USER_AGENT` only after the client's `env=` line was uncommented. The run changed four things. (1) `inspect_server.py` printed a long Python traceback when the arguments were not valid JSON, and a hundred lines of one when the server had a syntax error; it now reads the command line before it connects and reports both in one or two lines. (2) *If it didn't* named the wrong error for version 1 of the SDK: the files fail there on `Client` and on `httpx2`, not on `MCPServer`. (3) The lab page and [MCP Lesson 3](modules/module-2/lessons/mcp-building-servers.md) said one `print()` in a stdio server breaks the connection. With this SDK's client it does not: the client reports the line as an error and carries on. Both pages now say that, and that another host may drop the connection. (4) The page's draft warning, its "You should see" lines for those three steps, its provenance line and `AGENTS.md` now say what was run and where.
